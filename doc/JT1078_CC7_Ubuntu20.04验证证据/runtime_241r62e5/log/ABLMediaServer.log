@@ -1,0 +1,102 @@
+[2026-12-04 23:45:50.718] [debug] [thread 426][ABLMediaServer.cpp main:4458] ABLMediaServer.ini : /mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04楠岃瘉璇佹嵁/runtime_241r62e5/ABLMediaServer.ini 
+[2026-12-04 23:45:50.718] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4108] -+-----------------------------------------------------+
+[2026-12-04 23:45:50.719] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4109]  |                                                    |
+[2026-12-04 23:45:50.720] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4110]  |          ABL SERVER vABLMediaServer-6.3.6(2025-06-19)                  |
+[2026-12-04 23:45:50.723] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4111]  |                                                    |
+[2026-12-04 23:45:50.724] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4112]  |         Started at 2026-12-04 23:45:50                    |
+[2026-12-04 23:45:50.725] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4113]  |                                                    |
+[2026-12-04 23:45:50.725] [debug] [thread 426][ABLMediaServer.cpp printfVersion:4114] -+------------------------------------------------------+
+[2026-12-04 23:45:50.742] [debug] [thread 426][ABLMediaServer.cpp main:4475] 读取到配置文件的IP : 127.0.0.1 
+[2026-12-04 23:45:50.743] [debug] [thread 426][ABLMediaServer.cpp main:4476] 本机cpu物理核心数量 nCurrentSystemCpuCount 16 
+[2026-12-04 23:45:50.743] [debug] [thread 426][ABLMediaServer.cpp main:4490] 本机IP地址 ABL_szLocalIP : 127.0.0.1 
+[2026-12-04 23:45:50.801] [debug] [thread 426][ABLMediaServer.cpp main:4714] 创建成功录像路径：/mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04楠岃瘉璇佹嵁/runtime_241r62e5/record/ ,创建图片路径成功：/mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04楠岃瘉璇佹嵁/runtime_241r62e5/picture/ 
+[2026-12-04 23:45:50.802] [debug] [thread 426][ABLMediaServer.cpp main:4723] 设置core文件大小为: 18446744073709551615 
+[2026-12-04 23:45:50.802] [debug] [thread 426][ABLMediaServer.cpp main:4732] 设置最大Socket套接字最大连接数: 1048576 
+[2026-12-04 23:45:50.807] [debug] [thread 426][ABLMediaServer.cpp main:4762]  dlopen libcudaCodecDLL.so failed , NVIDIA graphics card is not installed  
+[2026-12-04 23:45:50.809] [debug] [thread 426][ABLMediaServer.cpp main:4777]  dlopen libcudaEncodeDLL.so failed , NVIDIA graphics card is not installed  
+[2026-12-04 23:45:50.810] [debug] [thread 426][ABLMediaServer.cpp main:4789]  H265DecodeCpuGpuType = 0 
+[2026-12-04 23:45:50.811] [debug] [thread 426][ABLMediaServer.cpp main:4792] ....高性能流媒体服务器 ABLMediaServer Start ....
+[2026-12-04 23:45:50.811] [debug] [thread 426][ABLMediaServer.cpp main:4794] 从配置文件中读取到 
+运行参数：http = 17088, rtsp = 15544 , rtmp = 11938 ,http-flv = 18088 ,ws-flv = 16088 ,http-mp4 = 15088, nHlsPort = 19088 , nHlsEnable = 0 nHLSCutType = 0 
+ 网络接收线程数量 RecvThreadCount = 2 网络发送线程数量 SendThreadCount = 2 
+[2026-12-04 23:45:50.851] [debug] [thread 426][ABLMediaServer.cpp main:4832] www 路径为 /mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04楠岃瘉璇佹嵁/runtime_241r62e5/www 
+[2026-12-04 23:45:51.018] [debug] [thread 426][NetBaseThreadPool.cpp CNetBaseThreadPool:45] CNetBaseThreadPool 构造 = DDAA2FD0, 
+[2026-12-04 23:45:51.025] [debug] [thread 426][NetBaseThreadPool.cpp CNetBaseThreadPool:45] CNetBaseThreadPool 构造 = DDAAD6E0, 
+[2026-12-04 23:45:51.057] [debug] [thread 426][NetBaseThreadPool.cpp CNetBaseThreadPool:45] CNetBaseThreadPool 构造 = DDAB5A00, 
+[2026-12-04 23:45:51.142] [debug] [thread 426][NetBaseThreadPool.cpp CNetBaseThreadPool:45] CNetBaseThreadPool 构造 = DDABE4F0, 
+[2026-12-04 23:45:51.147] [debug] [thread 426][ABLMediaServer.cpp main:4872] Network Init = 0 
+
+[2026-12-04 23:45:51.148] [debug] [thread 426][ABLMediaServer.cpp main:4887] 绑定端口 [ http ] 17088 成功(success) 
+[2026-12-04 23:45:51.149] [debug] [thread 426][ABLMediaServer.cpp main:4888] 绑定端口 [ rtsp ] 15544 成功(success)  
+[2026-12-04 23:45:51.150] [debug] [thread 426][ABLMediaServer.cpp main:4889] 绑定端口 [ rtmp ] 11938 成功(success)  
+[2026-12-04 23:45:51.150] [debug] [thread 426][ABLMediaServer.cpp main:4890] 绑定端口 [ ws-flv ] 16088 成功(success)  
+[2026-12-04 23:45:51.151] [debug] [thread 426][ABLMediaServer.cpp main:4891] 绑定端口 [ http-flv ] 18088 成功(success)  
+[2026-12-04 23:45:51.151] [debug] [thread 426][ABLMediaServer.cpp main:4892] 绑定端口 [ http-hls ] 19088 成功(success)  
+[2026-12-04 23:45:51.152] [debug] [thread 426][ABLMediaServer.cpp main:4893] 绑定端口 [ http-mp4 ] 15088 成功(success)  
+[2026-12-04 23:45:51.152] [debug] [thread 426][ABLMediaServer.cpp main:4894] 绑定端口 [ ws-recvpcm ] 19298 成功(success)  
+[2026-12-04 23:45:51.153] [debug] [thread 426][ABLMediaServer.cpp main:4895] 绑定端口 [ tcp ] 11000  成功(success)  
+[2026-12-04 23:45:51.153] [debug] [thread 426][ABLMediaServer.cpp main:4896] 绑定端口 [ rtp_1078 ] 12078 成功(success) 
+[2026-12-04 23:45:51.154] [debug] [thread 426][ABLMediaServer.cpp main:4897] 绑定端口 [ https-webrtc ] 18192 成功(success) 
+[2026-12-04 23:45:51.155] [debug] [thread 426][NetServerRecvRtpTS_PS.cpp CNetServerRecvRtpTS_PS:48] 绑定端口 [ udp ] 11000 成功(success) 
+[2026-12-04 23:45:51.155] [debug] [thread 426][NetServerRecvRtpTS_PS.cpp CNetServerRecvRtpTS_PS:49] CNetServerRecvRtpTS_PS 构造 = 35A3E020  nClient = 12 ,nRet = 0 
+[2026-12-04 23:45:51.199] [debug] [thread 497][NetServerHTTP.cpp CNetServerHTTP:126] CNetServerHTTP 构造 = EE4E2020  nClient = 13 
+[2026-12-04 23:45:51.200] [debug] [thread 514][ABLMediaServer.cpp onclose:3275] 远程的连接对象主动断开网络，nClient = 13 
+[2026-12-04 23:45:51.201] [debug] [thread 506][NetGB28181RtpServer.cpp CNetGB28181RtpServer:938] CNetGB28181RtpServer 构造 = 3452F020  nClient = 14 
+[2026-12-04 23:45:51.201] [debug] [thread 514][NetServerHTTP.cpp ~CNetServerHTTP:135] CNetServerHTTP 析构 = EE4E2020  nClient = 13 
+
+[2026-12-04 23:45:51.201] [debug] [thread 515][ABLMediaServer.cpp onclose:3275] 远程的连接对象主动断开网络，nClient = 14 
+[2026-12-04 23:45:51.202] [debug] [thread 506][NetGB28181RtpServer.cpp CNetGB28181RtpServer:938] CNetGB28181RtpServer 构造 = E00011C0  nClient = 15 
+[2026-12-04 23:45:51.203] [debug] [thread 515][NetGB28181RtpServer.cpp ~CNetGB28181RtpServer:1045] CNetGB28181RtpServer 析构 = 3452F020  nClient = 14 , hParent= 10 , app =  ,stream =  ,bUpdateVideoFrameSpeedFlag = 0 
+[2026-12-04 23:45:52.200] [debug] [thread 442][FFVideoDecode.cpp CFFVideoDecode:26] CFFVideoDecode 构造 = E4001818 line= 26 
+[2026-12-04 23:45:52.201] [debug] [thread 442][FFVideoEncode.cpp CFFVideoEncode:25] CFFVideoEncode 构造函数 = E4001960 创建编码器成功 line= 25 
+[2026-12-04 23:45:52.210] [debug] [thread 442][MediaStreamSource.cpp CMediaStreamSource:284] CMediaStreamSource 构造 E4000B90 , 新媒体源 /1078/15194780139_2 ，nClient = 15 
+
+[2026-12-04 23:45:52.212] [debug] [thread 442][MediaStreamSource.cpp PushVideo:1320]  创建图片文件源成功 app = 1078 ,stream = 15194780139_2  
+[2026-12-04 23:45:52.226] [debug] [thread 442][MediaStreamSource.cpp GetVideoWidthHeight:2609] 分析出媒体源 /1078/15194780139_2 宽 = 704 ,高 = 576 
+[2026-12-04 23:45:54.711] [debug] [thread 497][NetServerHTTP.cpp CNetServerHTTP:126] CNetServerHTTP 构造 = E80011B0  nClient = 16 
+[2026-12-04 23:45:54.712] [debug] [thread 481][NetServerHTTP.cpp ResponseHttpRequest:626] CNetServerHTTP = E80011B0  nClient = 16  , szModem = GET ，httpURL = /index/api/getMediaList
+[2026-12-04 23:45:54.714] [debug] [thread 481][NetServerHTTP.cpp SplitterTextParam:472] CNetServerHTTP = E80011B0  nClient = 16 获取HTTP请求参数  secret = jt1078_verify_only
+[2026-12-04 23:45:54.719] [debug] [thread 481][ABLMediaServer.cpp GetAllMediaStreamSource:780] getMediaList() start .... getTickCount = 1796399154719 
+[2026-12-04 23:45:54.720] [debug] [thread 481][ABLMediaServer.cpp GetAllMediaStreamSource:912] getMediaList() end .... getTickCount = 1796399154720 , 所花时间 = 1 毫秒 
+[2026-12-04 23:45:54.721] [debug] [thread 481][NetServerHTTP.cpp ResponseSuccess:616] {"code":0,"memo":"success","mediaList":[{"key":15,"port":37932,"app":"1078","stream":"15194780139_2","sourceType":0,"duration":2,"sim":"15194780139","status":false,"enable_hls":false,"transcodingStatus":false,"sourceURL":"rtp://127.0.0.1:37932/1078/15194780139_2","networkType":61,"readerCount":0,"noneReaderDuration":2,"videoCodec":"H264","videoFrameSpeed":12,"width":704,"height":576,"videoBitrate":0,"audioCodec":"AAC","audioChannels":1,"audioSampleRate":8000,"audioBitrate":0,"url":{"rtsp":"rtsp://127.0.0.1:15544/1078/15194780139_2","rtmp":"rtmp://127.0.0.1:11938/1078/15194780139_2","http-flv":"http://127.0.0.1:18088/1078/15194780139_2.flv","ws-flv":"ws://127.0.0.1:16088/1078/15194780139_2.flv","http-mp4":"http://127.0.0.1:15088/1078/15194780139_2.mp4","http-hls":"http://127.0.0.1:19088/1078/15194780139_2.m3u8","webrtc":"http://127.0.0.1:18192/rtc/v1/whep/?app=1078&stream=15194780139_2"}}]}
+[2026-12-04 23:45:54.721] [debug] [thread 517][ABLMediaServer.cpp onclose:3275] 远程的连接对象主动断开网络，nClient = 16 
+[2026-12-04 23:45:54.725] [debug] [thread 498][NetRtspServer.cpp CNetRtspServer:350] CNetRtspServer 构造 nClient = 17 ,netBaseNetType = 15 
+[2026-12-04 23:45:54.729] [debug] [thread 518][ABLMediaServer.cpp onclose:3275] 远程的连接对象主动断开网络，nClient = 17 
+[2026-12-04 23:45:54.730] [debug] [thread 518][NetRtspServer.cpp ~CNetRtspServer:355] CNetRtspServer 等待任务退出 nTime = 1796399154730, nClient = 17 
+[2026-12-04 23:45:54.731] [debug] [thread 518][NetRtspServer.cpp ~CNetRtspServer:366] CNetRtspServer 任务退出完毕 nTime = 1796399154731, nClient = 17 
+[2026-12-04 23:45:54.732] [debug] [thread 518][NetRtspServer.cpp ~CNetRtspServer:425] CNetRtspServer 析构 nClient = 17 
+
+[2026-12-04 23:45:54.971] [debug] [thread 498][NetRtspServer.cpp CNetRtspServer:350] CNetRtspServer 构造 nClient = 18 ,netBaseNetType = 15 
+[2026-12-04 23:45:54.978] [debug] [thread 444][NetRtspServer.cpp InputRtspData:1569] Setup 回复 nClient = 18 , szResponseBuffer = 
+RTSP/1.0 200 OK
+Server: ABLMediaServer-6.3.6(2025-06-19)
+CSeq: 3
+Cache-Control: no-cache
+Session: ABLMediaServer_1001
+Date: Tue, 13 Nov 2019 02:49:48 GMT
+Expires: Tue, 13 Nov 2018 02:49:48 GMT
+Transport: RTP/AVP/TCP;unicast;interleaved=0-1
+
+
+[2026-12-04 23:45:54.979] [debug] [thread 444][NetRtspServer.cpp InputRtspData:1569] Setup 回复 nClient = 18 , szResponseBuffer = 
+RTSP/1.0 200 OK
+Server: ABLMediaServer-6.3.6(2025-06-19)
+CSeq: 4
+Cache-Control: no-cache
+Session: ABLMediaServer_1001
+Date: Tue, 13 Nov 2019 02:49:48 GMT
+Expires: Tue, 13 Nov 2018 02:49:48 GMT
+Transport: RTP/AVP/TCP;unicast;interleaved=2-3
+
+
+[2026-12-04 23:45:54.984] [debug] [thread 444][MediaStreamSource.cpp AddClientToMap:2045] 把一个客户端 nClient = 18 加入到媒体资源 /1078/15194780139_2 拷贝线程中 
+[2026-12-04 23:45:55.224] [debug] [thread 481][NetServerHTTP.cpp ~CNetServerHTTP:135] CNetServerHTTP 析构 = E80011B0  nClient = 16 
+
+[2026-12-04 23:45:55.963] [debug] [thread 519][ABLMediaServer.cpp onclose:3275] 远程的连接对象主动断开网络，nClient = 18 
+[2026-12-04 23:45:55.963] [debug] [thread 444][NetRtspServer.cpp InputRtspData:1722] 收到 TEARDOWN 命令，立即执行删除 nClient = 18 
+[2026-12-04 23:45:55.964] [debug] [thread 442][NetRtspServer.cpp SumSendRtpMediaBuffer:1008] 发送rtp 包失败 ,累计次数 nSendRtpFailCount = 1 次 ，nClient = 18 , nSendRet = 16777218
+[2026-12-04 23:45:55.965] [debug] [thread 519][MediaStreamSource.cpp DeleteClientFromMap:2076] 把一个客户端 18 从媒体资源拷贝线程移除 
+[2026-12-04 23:45:55.966] [debug] [thread 519][NetRtspServer.cpp ~CNetRtspServer:355] CNetRtspServer 等待任务退出 nTime = 1796399155966, nClient = 18 
+[2026-12-04 23:45:55.966] [debug] [thread 519][NetRtspServer.cpp ~CNetRtspServer:366] CNetRtspServer 任务退出完毕 nTime = 1796399155966, nClient = 18 
+[2026-12-04 23:45:55.967] [debug] [thread 519][NetRtspServer.cpp ~CNetRtspServer:425] CNetRtspServer 析构 nClient = 18 
+

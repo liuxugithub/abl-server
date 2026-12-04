@@ -1,0 +1,149 @@
+
+/mnt/e/projects/ABLMediaServer/docker/ABL/bin/ABLMediaServer:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004d379a <CNetRevcBase::Jude1078Version(unsigned char*, int)>:
+  4d379a:	55                   	push   %rbp
+  4d379b:	48 89 e5             	mov    %rsp,%rbp
+  4d379e:	48 89 7d d8          	mov    %rdi,-0x28(%rbp)
+  4d37a2:	48 89 75 d0          	mov    %rsi,-0x30(%rbp)
+  4d37a6:	89 55 cc             	mov    %edx,-0x34(%rbp)
+  4d37a9:	8b 45 cc             	mov    -0x34(%rbp),%eax
+  4d37ac:	48 98                	cltq   
+  4d37ae:	48 83 f8 1d          	cmp    $0x1d,%rax
+  4d37b2:	77 0a                	ja     4d37be <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x24>
+  4d37b4:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d37b9:	e9 85 01 00 00       	jmpq   4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d37be:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  4d37c5:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4d37c8:	48 63 d0             	movslq %eax,%rdx
+  4d37cb:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d37cf:	48 01 d0             	add    %rdx,%rax
+  4d37d2:	0f b6 00             	movzbl (%rax),%eax
+  4d37d5:	3c 30                	cmp    $0x30,%al
+  4d37d7:	75 45                	jne    4d381e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x84>
+  4d37d9:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4d37dc:	48 98                	cltq   
+  4d37de:	48 8d 50 01          	lea    0x1(%rax),%rdx
+  4d37e2:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d37e6:	48 01 d0             	add    %rdx,%rax
+  4d37e9:	0f b6 00             	movzbl (%rax),%eax
+  4d37ec:	3c 31                	cmp    $0x31,%al
+  4d37ee:	75 2e                	jne    4d381e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x84>
+  4d37f0:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4d37f3:	48 98                	cltq   
+  4d37f5:	48 8d 50 02          	lea    0x2(%rax),%rdx
+  4d37f9:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d37fd:	48 01 d0             	add    %rdx,%rax
+  4d3800:	0f b6 00             	movzbl (%rax),%eax
+  4d3803:	3c 63                	cmp    $0x63,%al
+  4d3805:	75 17                	jne    4d381e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x84>
+  4d3807:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4d380a:	48 98                	cltq   
+  4d380c:	48 8d 50 03          	lea    0x3(%rax),%rdx
+  4d3810:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d3814:	48 01 d0             	add    %rdx,%rax
+  4d3817:	0f b6 00             	movzbl (%rax),%eax
+  4d381a:	3c 64                	cmp    $0x64,%al
+  4d381c:	74 0a                	je     4d3828 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x8e>
+  4d381e:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d3823:	e9 1b 01 00 00       	jmpq   4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d3828:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d382c:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  4d3830:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3834:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d3838:	83 e0 c0             	and    $0xffffffc0,%eax
+  4d383b:	3c 80                	cmp    $0x80,%al
+  4d383d:	75 2d                	jne    4d386c <CNetRevcBase::Jude1078Version(unsigned char*, int)+0xd2>
+  4d383f:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3843:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d3847:	83 e0 20             	and    $0x20,%eax
+  4d384a:	84 c0                	test   %al,%al
+  4d384c:	75 1e                	jne    4d386c <CNetRevcBase::Jude1078Version(unsigned char*, int)+0xd2>
+  4d384e:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3852:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d3856:	83 e0 10             	and    $0x10,%eax
+  4d3859:	84 c0                	test   %al,%al
+  4d385b:	75 0f                	jne    4d386c <CNetRevcBase::Jude1078Version(unsigned char*, int)+0xd2>
+  4d385d:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3861:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d3865:	83 e0 0f             	and    $0xf,%eax
+  4d3868:	3c 01                	cmp    $0x1,%al
+  4d386a:	74 0a                	je     4d3876 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0xdc>
+  4d386c:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d3871:	e9 cd 00 00 00       	jmpq   4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d3876:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d387a:	0f b6 40 0e          	movzbl 0xe(%rax),%eax
+  4d387e:	84 c0                	test   %al,%al
+  4d3880:	74 34                	je     4d38b6 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x11c>
+  4d3882:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3886:	0f b6 40 0e          	movzbl 0xe(%rax),%eax
+  4d388a:	3c 10                	cmp    $0x10,%al
+  4d388c:	77 28                	ja     4d38b6 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x11c>
+  4d388e:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d3892:	0f b6 40 0f          	movzbl 0xf(%rax),%eax
+  4d3896:	c0 e8 04             	shr    $0x4,%al
+  4d3899:	3c 03                	cmp    $0x3,%al
+  4d389b:	77 19                	ja     4d38b6 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x11c>
+  4d389d:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  4d38a1:	0f b6 40 0f          	movzbl 0xf(%rax),%eax
+  4d38a5:	83 e0 0f             	and    $0xf,%eax
+  4d38a8:	3c 03                	cmp    $0x3,%al
+  4d38aa:	77 0a                	ja     4d38b6 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x11c>
+  4d38ac:	b8 01 00 00 00       	mov    $0x1,%eax
+  4d38b1:	e9 8d 00 00 00       	jmpq   4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d38b6:	48 8b 45 d0          	mov    -0x30(%rbp),%rax
+  4d38ba:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  4d38be:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d38c2:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d38c6:	83 e0 c0             	and    $0xffffffc0,%eax
+  4d38c9:	3c 80                	cmp    $0x80,%al
+  4d38cb:	75 2d                	jne    4d38fa <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x160>
+  4d38cd:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d38d1:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d38d5:	83 e0 20             	and    $0x20,%eax
+  4d38d8:	84 c0                	test   %al,%al
+  4d38da:	75 1e                	jne    4d38fa <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x160>
+  4d38dc:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d38e0:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d38e4:	83 e0 10             	and    $0x10,%eax
+  4d38e7:	84 c0                	test   %al,%al
+  4d38e9:	75 0f                	jne    4d38fa <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x160>
+  4d38eb:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d38ef:	0f b6 40 04          	movzbl 0x4(%rax),%eax
+  4d38f3:	83 e0 0f             	and    $0xf,%eax
+  4d38f6:	3c 01                	cmp    $0x1,%al
+  4d38f8:	74 07                	je     4d3901 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x167>
+  4d38fa:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d38ff:	eb 42                	jmp    4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d3901:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d3905:	0f b6 40 12          	movzbl 0x12(%rax),%eax
+  4d3909:	84 c0                	test   %al,%al
+  4d390b:	74 31                	je     4d393e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a4>
+  4d390d:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d3911:	0f b6 40 12          	movzbl 0x12(%rax),%eax
+  4d3915:	3c 10                	cmp    $0x10,%al
+  4d3917:	77 25                	ja     4d393e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a4>
+  4d3919:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d391d:	0f b6 40 13          	movzbl 0x13(%rax),%eax
+  4d3921:	c0 e8 04             	shr    $0x4,%al
+  4d3924:	3c 03                	cmp    $0x3,%al
+  4d3926:	77 16                	ja     4d393e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a4>
+  4d3928:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  4d392c:	0f b6 40 13          	movzbl 0x13(%rax),%eax
+  4d3930:	83 e0 0f             	and    $0xf,%eax
+  4d3933:	3c 03                	cmp    $0x3,%al
+  4d3935:	77 07                	ja     4d393e <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a4>
+  4d3937:	b8 02 00 00 00       	mov    $0x2,%eax
+  4d393c:	eb 05                	jmp    4d3943 <CNetRevcBase::Jude1078Version(unsigned char*, int)+0x1a9>
+  4d393e:	b8 00 00 00 00       	mov    $0x0,%eax
+  4d3943:	5d                   	pop    %rbp
+  4d3944:	c3                   	retq   
+
+Disassembly of section .fini:

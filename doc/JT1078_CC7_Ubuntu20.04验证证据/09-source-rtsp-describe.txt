@@ -1,0 +1,26 @@
+RTSP/1.0 200 OK
+Content-Length: 444
+Content-Type: application/sdp
+Content-Base: rtsp://127.0.0.1:15544/1078/15194780139_2/
+Server: ABLMediaServer-6.3.6(2025-06-19)
+CSeq: 1
+Session: ABLMeidaServer_1000
+x-Accept-Dynamic-Rate: 1
+x-Accept-Retransmit: our-retransmit
+
+v=0
+o=- 0 0 IN IP4 127.0.0.1
+s=No Name
+c=IN IP4 190.15.240.36
+t=0 0
+a=tool:libavformat 55.19.104
+a=range: npt=0-
+m=video 0 RTP/AVP 98
+b=AS:832
+a=rtpmap:98 H264/90000
+a=fmtp:98 packetization-mode=1
+a=control:streamid=0
+m=audio 0 RTP/AVP 104
+a=rtpmap:104 MPEG4-GENERIC/8000/1
+a=fmtp:104 profile-level-id=15; streamtype=5; mode=AAC-hbr; config=1588;SizeLength=13; IndexLength=3; IndexDeltaLength=3; Profile=1;
+a=control:streamid=1

@@ -1,0 +1,6 @@
+/mnt/e/projects/ABLMediaServer/bin/linux86/libXHNetSDK.so.1.0.0: ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=20bc9ee546a4849a0907903a57da8a5c513cdeff, not stripped
+/mnt/e/projects/ABLMediaServer/bin/linux86/libps_demux.so:       ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=dd521fb80595dc74dfa20d467b0c6dfbb8d9ad6f, not stripped
+/mnt/e/projects/ABLMediaServer/bin/linux86/libps_mux.so:         ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=3a9f3b80263b00c9b4af28c102f8070c98a808be, not stripped
+/mnt/e/projects/ABLMediaServer/bin/linux86/librtpdepacket.so:    ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=f1c77ea2e03ea04b6b6f8d4a0eacf5d5ae8c934d, not stripped
+/mnt/e/projects/ABLMediaServer/bin/linux86/librtppacket.so:      ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=7f7492f79a426b32b049bb625a7dfa6f5d1f4fa1, not stripped
+/mnt/e/projects/ABLMediaServer/bin/linux86/libspdloghead.so:     ELF 64-bit LSB shared object, x86-64, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=7a45dce98e49b0b9f5deb7cd6a40fc2c0bf169df, not stripped

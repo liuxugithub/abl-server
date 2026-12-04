@@ -1,0 +1,46 @@
+测试目录: /mnt/e/projects/ABLMediaServer/.jt1078_tcp_replay_qz552ptu
+
+[original] getMediaList:
+{"code": -1005, "memo": "MediaSource [app:  , stream: ] Not Found ."}
+[original] 未生成媒体源
+
+已在内存中处理 1497 个包，仅将 CC 改为 1
+
+[cc1] getMediaList:
+{"code": 0, "memo": "success", "mediaList": [{"key": 156, "port": 33060, "app": "1078", "stream": "15194780139_2", "sourceType": 0, "duration": 2, "sim": "15194780139", "status": false, "enable_hls": false, "transcodingStatus": false, "sourceURL": "rtp://127.0.0.1:33060/1078/15194780139_2", "networkType": 61, "readerCount": 0, "noneReaderDuration": 3, "videoCodec": "H264", "videoFrameSpeed": 12, "width": 704, "height": 576, "videoBitrate": 0, "audioCodec": "AAC", "audioChannels": 1, "audioSampleRate": 8000, "audioBitrate": 0, "url": {"rtsp": "rtsp://127.0.0.1:15544/1078/15194780139_2", "rtmp": "rtmp://127.0.0.1:11938/1078/15194780139_2", "http-flv": "http://127.0.0.1:18088/1078/15194780139_2.flv", "ws-flv": "ws://127.0.0.1:16088/1078/15194780139_2.flv", "http-mp4": "http://127.0.0.1:15088/1078/15194780139_2.mp4", "http-hls": "http://127.0.0.1:19088/1078/15194780139_2.m3u8", "webrtc": "http://127.0.0.1:18192/rtc/v1/whep/?app=1078&stream=15194780139_2"}}]}
+[cc1] RTSP 地址: rtsp://127.0.0.1:15544/1078/15194780139_2
+[cc1] RTSP 响应头:
+RTSP/1.0 200 OK
+Content-Length: 444
+Content-Type: application/sdp
+Content-Base: rtsp://127.0.0.1:15544/1078/15194780139_2/
+Server: ABLMediaServer-6.3.6(2025-08-08)
+CSeq: 1
+Session: ABLMeidaServer_1000
+x-Accept-Dynamic-Rate: 1
+x-Accept-Retransmit: our-retransmit
+[cc1] SDP:
+v=0
+o=- 0 0 IN IP4 127.0.0.1
+s=No Name
+c=IN IP4 190.15.240.36
+t=0 0
+a=tool:libavformat 55.19.104
+a=range: npt=0-
+m=video 0 RTP/AVP 98
+b=AS:832
+a=rtpmap:98 H264/90000
+a=fmtp:98 packetization-mode=1
+a=control:streamid=0
+m=audio 0 RTP/AVP 104
+a=rtpmap:104 MPEG4-GENERIC/8000/1
+a=fmtp:104 profile-level-id=15; streamtype=5; mode=AAC-hbr; config=1588;SizeLength=13; IndexLength=3; IndexDeltaLength=3; Profile=1;
+a=control:streamid=1
+
+
+========== 结果汇总 ==========
+原始 CC=7 流可生成媒体源并获得 RTSP 200: False
+对照 CC=1 流可生成媒体源并获得 RTSP 200: True
+对照结果确认：当前二进制不接受 CC=7，负载本身可以解析。
+
+临时测试目录已清理

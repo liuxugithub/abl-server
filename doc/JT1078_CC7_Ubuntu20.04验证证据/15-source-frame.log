@@ -1,0 +1,31 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04验证证据/10-source-rtsp-capture.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : No Name
+    encoder         : Lavf58.29.100
+  Duration: 00:00:12.03, start: 0.000000, bitrate: 145 kb/s
+    Stream #0:0(und): Video: h264 (Baseline) (avc1 / 0x31637661), yuvj420p(pc, bt709), 704x576, 86 kb/s, 12.01 fps, 12 tbr, 90k tbn, 28 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 8000 Hz, mono, fltp, 59 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> mjpeg (native))
+Output #0, image2, to '/mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04验证证据/15-source-frame.jpg':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    title           : No Name
+    encoder         : Lavf58.29.100
+    Stream #0:0(und): Video: mjpeg, yuvj420p(pc), 704x576, q=2-31, 200 kb/s, 12 fps, 12 tbn, 12 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc58.54.100 mjpeg
+    Side data:
+      cpb: bitrate max/min/avg: 0/0/200000 buffer size: 0 vbv_delay: -1
+frame=    1 fps=0.0 q=5.7 Lsize=N/A time=00:00:00.08 bitrate=N/A speed=4.38x    
+video:23kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown

@@ -1,0 +1,33 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 704,
+            "height": 576,
+            "r_frame_rate": "12/1",
+            "avg_frame_rate": "3127500/260357",
+            "duration": "11.571422",
+            "nb_frames": "139"
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "8000",
+            "channels": 1,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "duration": "12.032000",
+            "nb_frames": "95"
+        }
+    ],
+    "format": {
+        "duration": "12.032000",
+        "size": "218516"
+    }
+}

@@ -1,0 +1,127 @@
+# syntax=docker/dockerfile:1
+FROM --platform=linux/amd64 ubuntu:20.04 AS builder
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        cmake \
+        pkg-config \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
+
+WORKDIR /src
+COPY CMakeLists.txt ./
+COPY ABLMediaServer ./ABLMediaServer
+COPY XHNetSDK ./XHNetSDK
+COPY 3rd ./3rd
+COPY packet ./packet
+COPY media-server-master ./media-server-master
+COPY rapidjson-master ./rapidjson-master
+COPY webrtc-streamer ./webrtc-streamer
+
+RUN cmake -S . -B build/ubuntu20.04 \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DUSE_BOOST=OFF \
+        -DUSE_WEBRTC=OFF \
+    && cmake --build build/ubuntu20.04 -- -j4
+
+COPY docker/ABL/bin/libcudaCodecDLL.so \
+    docker/ABL/bin/libcudaEncodeDLL.so \
+    docker/ABL/bin/libstdc++.so.6 \
+    /gpu-assets/
+COPY docker/ABL/bin/libboost_*.so.1.73.0 /gpu-assets/
+
+RUN set -eu; \
+    test "$(uname -m)" = "x86_64"; \
+    mkdir -p /runtime; \
+    cp \
+        bin/linux86/ABLMediaServer \
+        bin/linux86/libXHNetSDK.so.1.0.0 \
+        bin/linux86/libps_demux.so \
+        bin/linux86/libps_mux.so \
+        bin/linux86/librtpdepacket.so \
+        bin/linux86/librtppacket.so \
+        bin/linux86/libspdloghead.so \
+        /runtime/; \
+    cp \
+        3rd/faac-1.30/lib/linux86/libfaac.so.0.0.0 \
+        3rd/ffmpeg6/lib/linux86/libavcodec.so.60.3.100 \
+        3rd/ffmpeg6/lib/linux86/libavfilter.so.9.3.100 \
+        3rd/ffmpeg6/lib/linux86/libavformat.so.60.3.100 \
+        3rd/ffmpeg6/lib/linux86/libavutil.so.58.2.100 \
+        3rd/ffmpeg6/lib/linux86/libpostproc.so.57.1.100 \
+        3rd/ffmpeg6/lib/linux86/libswresample.so.4.10.100 \
+        3rd/ffmpeg6/lib/linux86/libswscale.so.7.1.100 \
+        /runtime/; \
+    cp /gpu-assets/* /runtime/; \
+    ln -s libXHNetSDK.so.1.0.0 /runtime/libXHNetSDK.so.1; \
+    ln -s libfaac.so.0.0.0 /runtime/libfaac.so.0; \
+    ln -s libavcodec.so.60.3.100 /runtime/libavcodec.so.60; \
+    ln -s libavfilter.so.9.3.100 /runtime/libavfilter.so.9; \
+    ln -s libavformat.so.60.3.100 /runtime/libavformat.so.60; \
+    ln -s libavutil.so.58.2.100 /runtime/libavutil.so.58; \
+    ln -s libpostproc.so.57.1.100 /runtime/libpostproc.so.57; \
+    ln -s libswresample.so.4.10.100 /runtime/libswresample.so.4; \
+    ln -s libswscale.so.7.1.100 /runtime/libswscale.so.7; \
+    strip --strip-unneeded \
+        /runtime/ABLMediaServer \
+        /runtime/libXHNetSDK.so.1.0.0 \
+        /runtime/libps_demux.so \
+        /runtime/libps_mux.so \
+        /runtime/librtpdepacket.so \
+        /runtime/librtppacket.so \
+        /runtime/libspdloghead.so \
+        /runtime/libfaac.so.0.0.0 \
+        /runtime/libavcodec.so.60.3.100 \
+        /runtime/libavfilter.so.9.3.100 \
+        /runtime/libavformat.so.60.3.100 \
+        /runtime/libavutil.so.58.2.100 \
+        /runtime/libpostproc.so.57.1.100 \
+        /runtime/libswresample.so.4.10.100 \
+        /runtime/libswscale.so.7.1.100 \
+        /runtime/libcudaCodecDLL.so \
+        /runtime/libcudaEncodeDLL.so \
+        /runtime/libboost_*.so.1.73.0 \
+        /runtime/libstdc++.so.6; \
+    chmod 0755 /runtime/ABLMediaServer
+
+RUN LD_LIBRARY_PATH=/runtime ldd /runtime/ABLMediaServer > /tmp/abl-ldd.txt \
+    && cat /tmp/abl-ldd.txt \
+    && ! grep -q "not found" /tmp/abl-ldd.txt
+
+RUN set -eu; \
+    for library in libcudaCodecDLL.so libcudaEncodeDLL.so; do \
+        output="/tmp/${library}.ldd"; \
+        LD_LIBRARY_PATH=/runtime ldd "/runtime/${library}" > "$output" 2>&1 || true; \
+        unexpected="$(grep "not found" "$output" | grep -Ev "(libcuda\.so\.1|libnvcuvid\.so\.1|libnvidia-encode\.so\.1)" || true)"; \
+        if [ -n "$unexpected" ]; then \
+            cat "$output"; \
+            exit 1; \
+        fi; \
+    done
+
+FROM --platform=linux/amd64 ubuntu:20.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libstdc++6 tini \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
+
+ENV NVIDIA_VISIBLE_DEVICES=all \
+    NVIDIA_DRIVER_CAPABILITIES=compute,video,utility \
+    LD_LIBRARY_PATH=/opt/media/ABLMediaServer:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+WORKDIR /opt/media/ABLMediaServer
+
+COPY --from=builder /runtime/ ./
+COPY docker/ABL/bin/ABLMediaServer.ini ./ABLMediaServer.ini
+COPY docker/ABL/bin/simhei.ttf ./simhei.ttf
+COPY docker/ABL/bin/start.sh /usr/local/bin/ablmediaserver
+
+RUN chmod 0755 /usr/local/bin/ablmediaserver ./ABLMediaServer \
+    && mkdir -p /data /etc/ablmediaserver \
+    && for directory in record picture www debugFile; do \
+        ln -s "/data/${directory}" "./${directory}"; \
+    done
+VOLUME ["/data"]
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["/usr/local/bin/ablmediaserver"]

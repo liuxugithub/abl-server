@@ -1,0 +1,4 @@
++ ffmpeg -hide_banner -nostdin -loglevel info -i /mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04验证证据/10-source-rtsp-capture.mp4 -map 0:v:0 -map 0:a:0? -f null -
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x6071cd933300] Format mov,mp4,m4a,3gp,3g2,mj2 detected only with low score of 1, misdetection possible!
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x6071cd933300] moov atom not found
+/mnt/e/projects/ABLMediaServer/doc/JT1078_CC7_Ubuntu20.04验证证据/10-source-rtsp-capture.mp4: Invalid data found when processing input

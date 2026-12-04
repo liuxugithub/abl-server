@@ -1,0 +1,9 @@
++ git rev-parse HEAD
+062f7412a2b200082f8ceeca3c724ef28370e610
++ git log -1
+062f7412a2b200082f8ceeca3c724ef28370e610
+2026-01-07T15:37:36+08:00
+新增了缺少的头文件
++ git diff -- ABLMediaServer CMakeLists.txt XHNetSDK packet media-server-master 3rd/spdlog
++ sha256sum 8080.bin
+5d46acb16cb807300a1c99e47820794c093f9baf3b16685e75cc1c439f3ab5c4 *8080.bin
