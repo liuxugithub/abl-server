@@ -3,6 +3,7 @@
 .idea
 # Compiled Object files
 *.slo
+
 *.lo
 *.o
 *.obj
@@ -12,7 +13,7 @@
 *.pch
 
 # Compiled Dynamic libraries
-*.so
+
 *.dylib
 *.dll
 
@@ -25,7 +26,8 @@
 *.la
 *.a
 *.lib
-
+!docker/ABL/bin/*.so
+*.so
 # Executables
 *.exe
 *.out
