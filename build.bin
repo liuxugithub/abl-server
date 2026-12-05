@@ -1,7 +1,8 @@
- # cpu版本
+ ## 构建命令
+ ### cpu版本
  docker build   --no-cache --progress=plain  -f docker/ABL/Dockerfile   -t ablmediaserver:6.3.6-ubuntu20.04 .
- #gpu版本
+ ### gpu版本
 docker build --no-cache  --provenance=false --platform linux/amd64 --progress=plain -f docker/ABL/Dockerfile.gpu -t ablmediaserver:6.3.6-ubuntu20.04-gpu .
-
-
-docker run -d   --name ablmediaserver-gpu   --restart=always    ablmediaserver:6.3.6-ubuntu20.04-gpu
+## 启动命令
+docker run -d   --name ablmediaserver-gpu   --restart=always    ablmediaserver:6.3.6-ubuntu20.04
+docker run -d  --name ablmediaserver-gpu  --gpus all  --restart=always    ablmediaserver:6.3.6-ubuntu20.04-gpu
