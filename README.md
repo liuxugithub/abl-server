@@ -18,21 +18,39 @@ QQ群：873666268
 
 ## 快速开始
 
-1. **编译与运行**
-	 - Windows 推荐使用 Visual Studio 打开 `ABLMediaServer.sln` 编译。
-	 - Linux 推荐使用 CMake：
-		 ```bash
-		 mkdir build && cd build
-		 cmake ..
-		 make
-		 ```
-	 - 运行主程序，确保 `ABLMediaServer.ini` 配置正确。
+1. **Docker 构建与运行（推荐）**
 
-2. **配置说明**
+	 将完整项目目录复制到已安装 Docker 的 Linux x86_64 机器，在项目根目录执行（不需要预装 Make、编译器或 CMake）：
+	 ```bash
+	 docker build --no-cache --progress=plain --platform linux/amd64 \
+	   -f docker/ABL/Dockerfile -t ablmediaserver:6.3.6-ubuntu20.04 .
+	 ```
+
+	 如果主机另装有 GNU Make，可使用等价便捷入口：
+	 ```bash
+	 make docker-build       # 始终使用 --no-cache
+	 make docker-check       # 逐一检查主程序和镜像内所有动态库
+	 make docker-run         # 前台运行，挂载默认配置和 docker/ABL/data
+	 ```
+
+	 GPU 镜像使用 `make docker-build-gpu`，运行还需要兼容的 NVIDIA 驱动和 NVIDIA Container Toolkit。也可仅启动 Compose 中的媒体服务：
+	 ```bash
+	 docker compose -f docker/docker-compose.yml up -d --build ablmediaserver
+	 ```
+
+	 Docker 构建需要访问 Ubuntu 软件源和 Docker 镜像仓库，不默认支持离线构建。FFmpeg 6、FAAC、项目内 C/C++ 库均已随项目提供；编译工具、CMake、pkg-config、tini 和基础运行库由 Dockerfile 显式安装，不需要原机器的 `/Linux`、home 目录或全局开发包。
+
+2. **本机编译**
+
+	 - Windows 推荐使用 Visual Studio 打开 `ABLMediaServer.sln` 编译。
+	 - Linux 可执行 `make -C ABLMediaServer`，该兼容入口调用根目录 CMake；也可用标准 CMake 命令配置根目录。输出位于 `bin/linux86`，运行时需将该目录加入 `LD_LIBRARY_PATH`。
+	 - 运行主程序前确保 `ABLMediaServer.ini` 配置正确。
+
+3. **配置说明**
 	 - `localipAddress`：本机 IP，建议手动配置，影响媒体 URL 拼接。
 	 - `recordPath`：录像保存路径，建议配置为大容量硬盘。
 
-3. **推流/拉流示例**
+4. **推流/拉流示例**
 	 - 使用 ffmpeg 推送 RTSP：
 		 ```bash
 		 ffmpeg -rtsp_transport tcp -i <源地址> -vcodec copy -acodec copy -f rtsp -rtsp_transport tcp rtsp://<服务器IP>:554/Media/Camera_00001

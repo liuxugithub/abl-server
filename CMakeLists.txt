@@ -6,22 +6,22 @@ project(ABLMediaServer
 )
 
 # =============================
-# ππΩ®—°œÓ
+# ÊûÑÂª∫ÈÄâÈ°π
 # =============================
 option(USE_BOOST "Use Boost library" OFF)
 option(USE_WEBRTC "Use WEBRTC library" OFF)
 option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
 
 # =============================
-# ππΩ®¿‡–Õ£®ƒ¨»œ Release£©
+# ÊûÑÂª∫Á±ªÂûãÔºàÈªòËÆ§ ReleaseÔºâ
 # =============================
 set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose build type: Debug or Release" FORCE)
-set(CMAKE_CXX_FLAGS_RELEASE "$ENV{CXXFLAGS} -O0 -Wall")
+set(CMAKE_CXX_FLAGS_RELEASE "-O0 -Wall")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
 
 # =============================
-# º‹ππ≈–∂œ
+# Êû∂ÊûÑÂà§Êñ≠
 # =============================
 if(WIN32)
     set(ARCH_DIR "${CMAKE_BUILD_TYPE}")
@@ -35,19 +35,45 @@ endif()
 message(STATUS "CMAKE_SYSTEM_PROCESSOR:${CMAKE_SYSTEM_PROCESSOR}  Target architecture: ${ARCH_DIR}")
 
 # =============================
-#  ‰≥ˆ”Î“¿¿µƒø¬º
+# ËæìÂá∫‰∏é‰æùËµñÁõÆÂΩï
 # =============================
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/libs/${ARCH_DIR}")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin/${ARCH_DIR}")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin/${ARCH_DIR}")
 
 # =============================
-# RPATH …Ë÷√
+# RPATH ËÆæÁΩÆ
 # =============================
 set(CMAKE_BUILD_RPATH_USE_ORIGIN TRUE)
 set(CMAKE_INSTALL_RPATH "$ORIGIN")
 set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
-set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+
+# =============================
+# ÈöèÈ°πÁõÆÊèê‰æõÁöÑÁºñËß£Á†Å‰æùËµñ
+# =============================
+set(FFMPEG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/3rd/ffmpeg6" CACHE PATH "FFmpeg 6 directory")
+set(FAAC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/3rd/faac-1.30" CACHE PATH "FAAC directory")
+
+if(WIN32)
+    set(FFMPEG_LIBRARIES avcodec avutil avformat swscale avfilter swresample)
+else()
+    set(FFMPEG_LIBRARY_DIR "${FFMPEG_DIR}/lib/${ARCH_DIR}")
+    set(FFMPEG_LIBRARIES
+        "${FFMPEG_LIBRARY_DIR}/libavcodec.so.60.3.100"
+        "${FFMPEG_LIBRARY_DIR}/libavutil.so.58.2.100"
+        "${FFMPEG_LIBRARY_DIR}/libavformat.so.60.3.100"
+        "${FFMPEG_LIBRARY_DIR}/libswscale.so.7.1.100"
+        "${FFMPEG_LIBRARY_DIR}/libavfilter.so.9.3.100"
+        "${FFMPEG_LIBRARY_DIR}/libswresample.so.4.10.100"
+    )
+    set(FAAC_LIBRARY "${FAAC_DIR}/lib/${ARCH_DIR}/libfaac.so.0.0.0")
+    foreach(dependency IN LISTS FFMPEG_LIBRARIES FAAC_LIBRARY)
+        if(NOT EXISTS "${dependency}")
+            message(FATAL_ERROR "Missing bundled dependency for ${ARCH_DIR}: ${dependency}")
+        endif()
+    endforeach()
+endif()
 
 # =============================
 # Boost
@@ -62,7 +88,7 @@ if(USE_BOOST)
 endif()
 
 # =============================
-# ◊”œÓƒø
+# Â≠êÈ°πÁõÆ
 # =============================
 
 
@@ -75,13 +101,13 @@ add_subdirectory(packet)
 add_subdirectory(media-server-master)
 
 # =============================
-# ƒø±Í√˚ ’ºØ£¨±„”⁄Œ¨ª§
+# ÁõÆÊ†áÂêçÊî∂ÈõÜÔºå‰æø‰∫éÁª¥Êä§
 # =============================
 set(MEDIA_SERVER_LIBS flv rtmp mpeg hls mov rtp)
 set(PACKET_LIBS ps_mux ps_demux rtpdepacket rtppacket)
 
 # =============================
-# …Ë÷√◊”ø‚ ‰≥ˆ Ù–‘
+# ËÆæÁΩÆÂ≠êÂ∫ìËæìÂá∫Â±ûÊÄß
 # =============================
 foreach(lib XHNetSDK spdloghead ${PACKET_LIBS} ${MEDIA_SERVER_LIBS})
     set_target_properties(${lib} PROPERTIES
@@ -96,7 +122,7 @@ foreach(lib XHNetSDK spdloghead ${PACKET_LIBS} ${MEDIA_SERVER_LIBS})
 endforeach()
 
 # =============================
-# ‘¥Œƒº˛
+# Ê∫êÊñá‰ª∂
 # =============================
 file(GLOB ABL_SRCS
     ${CMAKE_CURRENT_SOURCE_DIR}/ABLMediaServer/*.cpp
@@ -106,15 +132,15 @@ file(GLOB ABL_SRCS
 list(FILTER ABL_SRCS EXCLUDE REGEX ".*/test\\.cpp$")
 
 # =============================
-# ÃÌº”ø…÷¥––Œƒº˛
+# Ê∑ªÂä†ÂèØÊâßË°åÊñá‰ª∂
 # =============================
 add_executable(${PROJECT_NAME} ${ABL_SRCS})
 
 # =============================
-# ∞¸∫¨ƒø¬º
+# ÂåÖÂê´ÁõÆÂΩï
 # =============================
 target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/3rd/ffmpeg6/include
+    ${FFMPEG_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/rapidjson-master/include
     ${CMAKE_CURRENT_SOURCE_DIR}/media-server-master/libflv/include
     ${CMAKE_CURRENT_SOURCE_DIR}/media-server-master/librtmp/include
@@ -131,14 +157,12 @@ target_link_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}
     ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}
     ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}
-    ${CMAKE_CURRENT_SOURCE_DIR}/3rd/ffmpeg6/lib/${ARCH_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/3rd/faac-1.30/lib/${ARCH_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/XHNetSDK/openssl/lib/${ARCH_DIR}
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE FFMPEG6)
 
-# ºÏ≤‚≤Ÿ◊˜œµÕ≥
+# Ê£ÄÊµãÊìç‰ΩúÁ≥ªÁªü
 if(WIN32)
     target_compile_definitions(${PROJECT_NAME} PRIVATE OS_WINDOWS) 
 endif()
@@ -154,7 +178,7 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 )
 
 # =============================
-# ¡¥Ω”–Ë“™µƒø‚Œƒº˛
+# ÈìæÊé•ÈúÄË¶ÅÁöÑÂ∫ìÊñá‰ª∂
 # =============================
 if(WIN32)
     target_link_directories(${PROJECT_NAME} PRIVATE 
@@ -168,19 +192,14 @@ if(WIN32)
 else()
   target_link_libraries(${PROJECT_NAME}
     PRIVATE
-    faac
+    "${FAAC_LIBRARY}"
     )
 endif()
 
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
-    ${MEDIA_SERVER_LIBS}   
-    avcodec
-    avutil
-    avformat
-    swscale
-    avfilter
-    swresample
+    ${MEDIA_SERVER_LIBS}
+    ${FFMPEG_LIBRARIES}
     XHNetSDK
     ${PACKET_LIBS}
     spdloghead
@@ -203,7 +222,7 @@ if(USE_BOOST)
 endif()
 
 # =============================
-# ∞≤◊∞
+# ÂÆâË£Ö
 # =============================
 install(TARGETS ${PROJECT_NAME}
     RUNTIME DESTINATION bin

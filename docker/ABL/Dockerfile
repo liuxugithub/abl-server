@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM --platform=linux/amd64 ubuntu:20.04 AS builder
+FROM ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214 AS builder
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
@@ -18,6 +18,14 @@ COPY packet ./packet
 COPY media-server-master ./media-server-master
 COPY rapidjson-master ./rapidjson-master
 COPY webrtc-streamer ./webrtc-streamer
+
+RUN set -eu; \
+    test "$(uname -m)" = "x86_64"; \
+    export PKG_CONFIG_PATH=/src/3rd/ffmpeg6/lib/linux86/pkgconfig; \
+    pkg-config --exists libavcodec libavformat libavfilter libavutil libswresample libswscale; \
+    test -d "$(pkg-config --variable=includedir libavcodec)"; \
+    test -d "$(pkg-config --variable=libdir libavcodec)"; \
+    pkg-config --cflags --libs libavcodec libavformat libavfilter libavutil libswresample libswscale
 
 RUN cmake -S . -B build/ubuntu20.04 \
         -DCMAKE_BUILD_TYPE=Release \
@@ -78,7 +86,7 @@ RUN LD_LIBRARY_PATH=/runtime ldd /runtime/ABLMediaServer > /tmp/abl-ldd.txt \
     && cat /tmp/abl-ldd.txt \
     && ! grep -q "not found" /tmp/abl-ldd.txt
 
-FROM --platform=linux/amd64 ubuntu:20.04
+FROM ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
@@ -92,6 +100,10 @@ COPY --from=builder /runtime/ ./
 COPY docker/ABL/bin/ABLMediaServer.ini ./ABLMediaServer.ini
 COPY docker/ABL/bin/simhei.ttf ./simhei.ttf
 COPY docker/ABL/bin/start.sh /usr/local/bin/ablmediaserver
+COPY LICENSE /usr/share/doc/ablmediaserver/LICENSE
+COPY media-server-master/LICENSE /usr/share/doc/ablmediaserver/LICENSE.media-server
+COPY 3rd/ffmpeg6/COPYING.GPLv3 3rd/ffmpeg6/README.md /usr/share/doc/ablmediaserver/ffmpeg/
+COPY 3rd/faac-1.30/COPYING 3rd/faac-1.30/README.md /usr/share/doc/ablmediaserver/faac/
 
 RUN chmod 0755 /usr/local/bin/ablmediaserver ./ABLMediaServer \
     && mkdir -p /data /etc/ablmediaserver \

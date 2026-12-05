@@ -1,6 +1,6 @@
-prefix=${pcfiledir}/../..
+prefix=${pcfiledir}/../../..
 exec_prefix=${prefix}
-libdir=${prefix}/lib
+libdir=${prefix}/lib/linux86
 includedir=${prefix}/include
 
 Name: libswscale
@@ -9,5 +9,5 @@ Version: 7.1.100
 Requires: 
 Requires.private: libavutil >= 58.2.100
 Conflicts:
-Libs: -L${libdir}  -lswscale 
+Libs: -L${libdir} -l:libswscale.so.7
 Cflags: -I${includedir}

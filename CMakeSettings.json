@@ -10,7 +10,6 @@
       "buildCommandArgs": "",
       "ctestCommandArgs": "",
       "inheritEnvironments": [ "linux_x64" ],
-      "remoteMachineName": "-2063977131;192.168.2.11 (username=server, port=22, authentication=Password)",
       "remoteCMakeListsRoot": "$HOME/${projectDirName}/src",
       "remoteBuildRoot": "$HOME/${projectDirName}/out/build/${name}",
       "remoteInstallRoot": "$HOME/${projectDirName}/out/install/${name}",
@@ -21,7 +20,7 @@
       "variables": [
         {
           "name": "USE_BOOST",
-          "value": "True",
+          "value": "False",
           "type": "BOOL"
         }
       ]

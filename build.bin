@@ -1,7 +1,7 @@
  # cpu°æ±¾
  docker build   --no-cache --progress=plain  -f docker/ABL/Dockerfile   -t ablmediaserver:6.3.6-ubuntu20.04 .
  #gpu°æ±¾
- docker build --no-cache  --provenance=false --platform linux/amd64 --progress=plain -f docker/ABL/Dockerfile.gpu -t ablmediaserver:6.3.6-ubuntu20.04-gpu .
+docker build --no-cache  --provenance=false --platform linux/amd64 --progress=plain -f docker/ABL/Dockerfile.gpu -t ablmediaserver:6.3.6-ubuntu20.04-gpu .
 
 
- docker run -d   --name ablmediaserver-gpu   --restart=always    ablmediaserver:6.3.6-ubuntu20.04-gpu
+docker run -d   --name ablmediaserver-gpu   --restart=always    ablmediaserver:6.3.6-ubuntu20.04-gpu
