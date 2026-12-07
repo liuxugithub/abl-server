@@ -138,7 +138,7 @@ COPY docker/ABL/bin/COPYING.RUNTIME /usr/share/doc/ablmediaserver/COPYING.libstd
 
 RUN chmod 0755 /usr/local/bin/ablmediaserver ./ABLMediaServer \
     && mkdir -p /data /etc/ablmediaserver \
-    && for directory in record picture www debugFile; do \
+    && for directory in record picture www debugFile log; do \
         ln -s "/data/${directory}" "./${directory}"; \
     done
 VOLUME ["/data"]
