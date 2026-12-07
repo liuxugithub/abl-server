@@ -22,12 +22,12 @@ using namespace boost;
 #endif
 
 
-//#define  WriteFlvFileByDebug   1 //ÓÃÓÚ¶¨ÒåÊÇ·ñĞ´FLVÎÄ¼ş 
+//#define  WriteFlvFileByDebug   1 //ç”¨äºå®šä¹‰æ˜¯å¦å†™FLVæ–‡ä»¶ 
 
-//#define    WriteFlvToEsFileFlag  1 //ÓÃÓÚĞ´FLV½â°üºóµÄESÁ÷£¬²âÊÔflv½â°üÊÓÆµ¡¢ÒôÆµÊÇ·ñÕıÈ· 
+//#define    WriteFlvToEsFileFlag  1 //ç”¨äºå†™FLVè§£åŒ…åçš„ESæµï¼Œæµ‹è¯•flvè§£åŒ…è§†é¢‘ã€éŸ³é¢‘æ˜¯å¦æ­£ç¡® 
 
-//#define    WriteG711toPCMFileFlag  1 //ÓÃÓÚĞ´pcmÎÄ¼ş 
-//#define      WritMp3FileFlag         1 //Ğ´mp3ÎÄ¼ş
+//#define    WriteG711toPCMFileFlag  1 //ç”¨äºå†™pcmæ–‡ä»¶ 
+//#define      WritMp3FileFlag         1 //å†™mp3æ–‡ä»¶
 
 class CNetRtmpServerRecv : public CNetRevcBase
 {
@@ -50,12 +50,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    struct rtmp_server_handler_t handler;
    rtmp_server_t*               rtmp;
@@ -69,7 +69,7 @@ public:
    std::shared_ptr<CMediaStreamSource> pMediaSource;
 #endif
 
-   volatile bool                         bDeleteRtmpPushH265Flag; //ÒòÎªÍÆrtmp265±»É¾³ı±êÖ¾ 
+   volatile bool                         bDeleteRtmpPushH265Flag; //å› ä¸ºæ¨rtmp265è¢«åˆ é™¤æ ‡å¿— 
 
 #ifdef  WriteFlvFileByDebug
    void*                        s_flv;

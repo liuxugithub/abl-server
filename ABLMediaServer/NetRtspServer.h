@@ -21,16 +21,16 @@
 #define  MaxRtspProtectCount        24 
 #define   MaxRtpHandleCount         2
 
-//#define  WriteRtpDepacketFileFlag   1 //ÊÇ·ñĞ´rtp½â°üÎÄ¼ş
-//#define    WriteVideoDataFlag         1 //Ğ´ÈëÊÓÆµ±êÖ¾  
-//#define      WritRtspMp3FileFlag         1 //Ğ´mp3ÎÄ¼ş
+//#define  WriteRtpDepacketFileFlag   1 //æ˜¯å¦å†™rtpè§£åŒ…æ–‡ä»¶
+//#define    WriteVideoDataFlag         1 //å†™å…¥è§†é¢‘æ ‡å¿—  
+//#define      WritRtspMp3FileFlag         1 //å†™mp3æ–‡ä»¶
 
-#define    RtspServerRecvDataLength             1024*32      //ÓÃÓÚÇĞ¸î»º´æÇøµÄ´óĞ¡ 
-#define    MaxRtpSendVideoMediaBufferLength     1024*64      //ÓÃÓÚÆ´½ÓRTP°ü£¬×¼±¸·¢ËÍ 
-#define    MaxRtpSendAudioMediaBufferLength     1024*8       //ÓÃÓÚÆ´½ÓRTP°ü£¬×¼±¸·¢ËÍ 
-#define    VideoStartTimestampFlag              0xEFEFEFEF   //ÊÓÆµ¿ªÊ¼Ê±¼ä´Á 
+#define    RtspServerRecvDataLength             1024*32      //ç”¨äºåˆ‡å‰²ç¼“å­˜åŒºçš„å¤§å° 
+#define    MaxRtpSendVideoMediaBufferLength     1024*64      //ç”¨äºæ‹¼æ¥RTPåŒ…ï¼Œå‡†å¤‡å‘é€ 
+#define    MaxRtpSendAudioMediaBufferLength     1024*8       //ç”¨äºæ‹¼æ¥RTPåŒ…ï¼Œå‡†å¤‡å‘é€ 
+#define    VideoStartTimestampFlag              0xEFEFEFEF   //è§†é¢‘å¼€å§‹æ—¶é—´æˆ³ 
 
-//HTTPÍ·½á¹¹
+//HTTPå¤´ç»“æ„
 struct HttpHeadStruct
 {
 	char szKey[128];
@@ -43,15 +43,15 @@ struct RtspFieldValue
 	char szValue[384];
 };
 
-//rtsp Ğ­ÒéÊı¾İ
+//rtsp åè®®æ•°æ®
 struct RtspProtect
 {
 	char  szRtspCmdString[512];//  OPTIONS rtsp://190.15.240.36:554/Camera_00001.sdp RTSP/1.0
-	char  szRtspCommand[64];//  rtspÃüÁîÃû×Ö ,OPTIONS ANNOUNCE SETUP  RECORD   
+	char  szRtspCommand[64];//  rtspå‘½ä»¤åå­— ,OPTIONS ANNOUNCE SETUP  RECORD   
 	char  szRtspURL[512];// rtsp://190.15.240.36:554/Camera_00001.sdp
 
 	RtspFieldValue rtspField[MaxRtspValueCount];
-	char  szRtspContentSDP[1024]; //  Ã½ÌåÃèÊöÄÚÈİ
+	char  szRtspContentSDP[1024]; //  åª’ä½“æè¿°å†…å®¹
 	int   nRtspSDPLength;
 };
 
@@ -64,20 +64,20 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
 
-   virtual int SendVideo() ;//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio() ;//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int SendVideo() ;//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio() ;//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    bool            SendPlayMessage();
    bool            destroy();
    uint32_t        nVdeoFrameNumber ;
    uint32_t        nAudioFrameNumber ;
    bool            responseUdpSetup();
-   bool            createTcpRtpDecode();//´´½¨rtp½â°ü
+   bool            createTcpRtpDecode();//åˆ›å»ºrtpè§£åŒ…
    char            responseTransport[string_length_512];
    int             nRecvRtpPacketCount;
    unsigned short  nMaxRtpLength;
@@ -103,7 +103,7 @@ public:
    unsigned short         nAudioClientPort[MaxRtpHandleCount];
    unsigned short         nSetupOrder;
 
-   int                     nRtspPlayCount;//playµÄ´ÎÊı
+   int                     nRtspPlayCount;//playçš„æ¬¡æ•°
    bool                    FindRtpPacketFlag();
 
    unsigned char           s_extra_data[string_length_2048];
@@ -113,7 +113,7 @@ public:
    bool                     bStartWriteFlag ;
 #endif 
 
-   int                     nSendRtpFailCount;//ÀÛ¼Æ·¢ËÍrtp°üÊ§°Ü´ÎÊı 
+   int                     nSendRtpFailCount;//ç´¯è®¡å‘é€rtpåŒ…å¤±è´¥æ¬¡æ•° 
 
    bool                    GetSPSPPSFromDescribeSDP();
 
@@ -122,25 +122,25 @@ public:
    unsigned char           szRtcpSRBuffer[string_length_2048];
    unsigned int            rtcpSRBufferLength;
    unsigned char           szRtcpDataOverTCP[string_length_2048];
-   void                    SendRtcpReportData(unsigned int nSSRC,int nChan);//·¢ËÍrtcp ±¨¸æ°ü,·¢ËÍ¶Ë
-   void                    SendRtcpReportDataRR(unsigned int nSSRC, int nChan);//·¢ËÍrtcp ±¨¸æ°ü,½ÓÊÕ¶Ë
+   void                    SendRtcpReportData(unsigned int nSSRC,int nChan);//å‘é€rtcp æŠ¥å‘ŠåŒ…,å‘é€ç«¯
+   void                    SendRtcpReportDataRR(unsigned int nSSRC, int nChan);//å‘é€rtcp æŠ¥å‘ŠåŒ…,æ¥æ”¶ç«¯
    void                    ProcessRtcpData(char* szRtpData, int nDataLength, int nChan);
 
-   int                     GetRtspPathCount(char* szRtspURL);//Í³¼Ærtsp URL Â·¾¶ÊıÁ¿
+   int                     GetRtspPathCount(char* szRtspURL);//ç»Ÿè®¡rtsp URL è·¯å¾„æ•°é‡
 
-   volatile                uint64_t tRtspProcessStartTime; //¿ªÊ¼Ê±¼ä
+   volatile                uint64_t tRtspProcessStartTime; //å¼€å§‹æ—¶é—´
 
    unsigned  char          szSendRtpVideoMediaBuffer[MaxRtpSendVideoMediaBufferLength];
    unsigned  char          szSendRtpAudioMediaBuffer[MaxRtpSendAudioMediaBufferLength];
-   int                     nSendRtpVideoMediaBufferLength; //ÒÑ¾­»ıÀÛµÄ³¤¶È  ÊÓÆµ
-   int                     nSendRtpAudioMediaBufferLength; //ÒÑ¾­»ıÀÛµÄ³¤¶È  ÒôÆµ
-   uint32_t                nStartVideoTimestamp; //ÉÏÒ»Ö¡ÊÓÆµ³õÊ¼Ê±¼ä´Á £¬
-   uint32_t                nCurrentVideoTimestamp;// µ±Ç°Ö¡Ê±¼ä´Á
-   int                     nCalcAudioFrameCount;//»ıÀÛÒôÆµ°üÊıÁ¿
+   int                     nSendRtpVideoMediaBufferLength; //å·²ç»ç§¯ç´¯çš„é•¿åº¦  è§†é¢‘
+   int                     nSendRtpAudioMediaBufferLength; //å·²ç»ç§¯ç´¯çš„é•¿åº¦  éŸ³é¢‘
+   uint32_t                nStartVideoTimestamp; //ä¸Šä¸€å¸§è§†é¢‘åˆå§‹æ—¶é—´æˆ³ ï¼Œ
+   uint32_t                nCurrentVideoTimestamp;// å½“å‰å¸§æ—¶é—´æˆ³
+   int                     nCalcAudioFrameCount;//ç§¯ç´¯éŸ³é¢‘åŒ…æ•°é‡
 
    void                    ProcessRtpVideoData(unsigned char* pRtpVideo, int nDataLength);
    void                    ProcessRtpAudioData(unsigned char* pRtpAudio, int nDataLength);
-   void                    SumSendRtpMediaBuffer(unsigned char* pRtpMedia,int nRtpLength);//ÀÛ»ırtp°ü£¬×¼±¸·¢ËÍ
+   void                    SumSendRtpMediaBuffer(unsigned char* pRtpMedia,int nRtpLength);//ç´¯ç§¯rtpåŒ…ï¼Œå‡†å¤‡å‘é€
    std::mutex              MediaSumRtpMutex;
 
    unsigned short          nVideoRtpLen, nAudioRtpLen;
@@ -155,7 +155,7 @@ public:
    bool                    GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpContent,bool bGetFlag);
    char                    szRtspSDPContent[string_length_2048];
    char                    szRtspAudioSDP[string_length_2048];
-   bool                    GetMediaURLFromRtspSDP(); //»ñÈ¡rtspµØÖ·ÖĞµÄÃ½ÌåÎÄ¼ş £¬±ÈÈç /Media/Camera_00001
+   bool                    GetMediaURLFromRtspSDP(); //è·å–rtspåœ°å€ä¸­çš„åª’ä½“æ–‡ä»¶ ï¼Œæ¯”å¦‚ /Media/Camera_00001
 
    bool                    GetMediaInfoFromRtspSDP();
    void                    SplitterRtpAACData(unsigned char* rtpAAC, int nLength);
@@ -171,12 +171,12 @@ public:
 
 
    std::mutex              netDataLock;
-   unsigned char           netDataCache[MaxNetDataCacheBufferLength]; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char           netDataCache[MaxNetDataCacheBufferLength]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    int                     MaxNetDataCacheCount;
 
-   unsigned char           data_[RtspServerRecvDataLength];//Ã¿Ò»Ö¡rtspÊı¾İ£¬°üÀ¨rtsp ¡¢ rtp °ü 
+   unsigned char           data_[RtspServerRecvDataLength];//æ¯ä¸€å¸§rtspæ•°æ®ï¼ŒåŒ…æ‹¬rtsp ã€ rtp åŒ… 
    unsigned int            data_Length;
    unsigned short          nRtpLength;
    int                     nContentLength;
@@ -190,10 +190,10 @@ public:
    int             FillHttpHeadToStruct();
    bool            GetFieldValue(char* szFieldName, char* szFieldValue);
 
-   bool            bReadHeadCompleteFlag; //ÊÇ·ñ¶ÁÈ¡Íê±ÏHTTPÍ·
-   int             nRecvLength;           //ÒÑ¾­¶ÁÈ¡Íê±ÏµÄ³¤¶È
-   unsigned char   szHttpHeadEndFlag[8];  //HttpÍ·½áÊø±êÖ¾
-   int             nHttpHeadEndLength;    //HttpÍ·½áÊø±êÖ¾µãµÄ³¤¶È 
+   bool            bReadHeadCompleteFlag; //æ˜¯å¦è¯»å–å®Œæ¯•HTTPå¤´
+   int             nRecvLength;           //å·²ç»è¯»å–å®Œæ¯•çš„é•¿åº¦
+   unsigned char   szHttpHeadEndFlag[8];  //Httpå¤´ç»“æŸæ ‡å¿—
+   int             nHttpHeadEndLength;    //Httpå¤´ç»“æŸæ ‡å¿—ç‚¹çš„é•¿åº¦ 
    char            szResponseHttpHead[string_length_2048];
    char            szCSeq[string_length_2048];
    char            szTransport[string_length_2048];
@@ -205,7 +205,7 @@ public:
   char             szCurRtspURL[string_length_2048];
   int64_t           nPrintCount;
 
-   //Ö»´¦ÀírtspÃüÁî£¬±ÈÈç OPTIONS,DESCRIBE,SETUP,PALY 
+   //åªå¤„ç†rtspå‘½ä»¤ï¼Œæ¯”å¦‚ OPTIONS,DESCRIBE,SETUP,PALY 
    void            InputRtspData(unsigned char* pRecvData, int nDataLength);
 
    void           AddADTSHeadToAAC(unsigned char* szData, int nAACLength);
@@ -216,13 +216,13 @@ public:
    char           szAudioName[64];
    int            nVideoPayload;
    int            nAudioPayload;
-   int            sample_index;//²ÉÑùÆµÂÊËù¶ÔÓ¦µÄĞòºÅ 
-   int            nChannels; //ÒôÆµÍ¨µÀÊı
-   int            nSampleRate; //ÒôÆµ²ÉÑùÆµÂÊ
+   int            sample_index;//é‡‡æ ·é¢‘ç‡æ‰€å¯¹åº”çš„åºå· 
+   int            nChannels; //éŸ³é¢‘é€šé“æ•°
+   int            nSampleRate; //éŸ³é¢‘é‡‡æ ·é¢‘ç‡
    char           szRtspContentSDP[string_length_1024];
    char           szVideoSDP[string_length_2048];
    char           szAudioSDP[string_length_2048];
-   CABLSipParse   sipParseV, sipParseA;   //sdp ĞÅÏ¢·ÖÎö
+   CABLSipParse   sipParseV, sipParseA;   //sdp ä¿¡æ¯åˆ†æ
 
 #ifdef USE_BOOST
    boost::shared_ptr<CMediaStreamSource> pMediaSource;
@@ -230,7 +230,7 @@ public:
    std::shared_ptr<CMediaStreamSource> pMediaSource;
 #endif
 
-   volatile bool  bIsInvalidConnectFlag; //ÊÇ·ñÎª·Ç·¨Á¬½Ó 
+   volatile bool  bIsInvalidConnectFlag; //æ˜¯å¦ä¸ºéæ³•è¿æ¥ 
    volatile bool  bExitProcessFlagArray[3];
 
 #ifdef WriteRtpDepacketFileFlag

@@ -32,14 +32,14 @@ using namespace boost;
 #define     Send_MP4File_MaxPacketCount          1024*16
 #define     Send_DownloadFile_MaxPacketCount     1024*256
 
-//°Ñmp4ÇĞÆ¬Ğ´ÈëÎÄ¼ş
+//æŠŠmp4åˆ‡ç‰‡å†™å…¥æ–‡ä»¶
 //#define  WriteMp4BufferToFile     1
 
 enum HttpMP4Type
 {
-	HttpMp4Type_Unknow = 0 ,    //Î´Öª
-	HttpMp4Type_Play = 1 ,      //²¥·Å
-	HttpMp4Type_Download = 2 ,  //ÏÂÔØ 
+	HttpMp4Type_Unknow = 0 ,    //æœªçŸ¥
+	HttpMp4Type_Play = 1 ,      //æ’­æ”¾
+	HttpMp4Type_Download = 2 ,  //ä¸‹è½½ 
 };
 
 class CNetServerHTTP_MP4 : public CNetRevcBase
@@ -51,14 +51,14 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
-   int                     nCurrentRecordFileOrder;//µ±Ç°Â¼ÏñÎÄ¼şĞòºÅ£¬´Ó0¿ªÊ¼ 
+   int                     nCurrentRecordFileOrder;//å½“å‰å½•åƒæ–‡ä»¶åºå·ï¼Œä»0å¼€å§‹ 
    bool                    ResponseError(char* szErrorMsg);
    int                     nPos;
    int                     nSendErrorCount;
@@ -67,14 +67,14 @@ public:
    volatile    bool        bWaitIFrameSuccessFlag;
    volatile    bool        bAddSendThreadToolFlag;
    char                    httpResponseData[1024];
-   unsigned char           netDataCache[1024*64]; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char           netDataCache[1024*64]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    int                     MaxNetDataCacheCount;
    int                     data_Length;
    char                    szMP4Name[string_length_2048];
    volatile bool           bFindMP4NameFlag;
-   volatile  bool          bCheckHttpMP4Flag; //¼ì²âÊÇ·ñÎªhttp-MP4Ğ­Òé 
+   volatile  bool          bCheckHttpMP4Flag; //æ£€æµ‹æ˜¯å¦ä¸ºhttp-MP4åè®® 
    int                     nWriteRet;
 
 #ifdef WriteMp4BufferToFile
@@ -107,9 +107,9 @@ public:
    struct mpeg4_hevc_t    hevc;
    struct mpeg4_avc_t     avc;
    bool                   VideoFrameToFMP4File(unsigned char* szVideoData, int nLength);
-   int                    nHttpDownloadSpeed;//ÏÂÔØËÙ¶È
+   int                    nHttpDownloadSpeed;//ä¸‹è½½é€Ÿåº¦
    HttpMP4Type            httpMp4Type;
-   FILE*                  fFileMp4;//¶ÁÈ¡mp4ÎÄ¼ş
+   FILE*                  fFileMp4;//è¯»å–mp4æ–‡ä»¶
    int                    nReadLength;
    int                    nRecordFileSize ;
    CABLSipParse           mp4Parse;

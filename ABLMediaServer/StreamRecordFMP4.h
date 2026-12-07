@@ -37,14 +37,14 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
-   unsigned char*          pWriteDiskRecordBuffer;//Ğ´ÈëÓ²ÅÌÂ¼Ïñ»º´æ 
+   unsigned char*          pWriteDiskRecordBuffer;//å†™å…¥ç¡¬ç›˜å½•åƒç¼“å­˜ 
    char                    szFileNameOrder[64];
    bool                    writeTSBufferToMP4File(unsigned char* pTSData, int nLength);
    char                    szFileName[512] ;
@@ -52,14 +52,14 @@ public:
    volatile    bool        bWaitIFrameSuccessFlag;
    volatile    bool        bAddSendThreadToolFlag;
    char                    httpResponseData[string_length_4096];
-   unsigned char           netDataCache[1024*32]; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char           netDataCache[1024*32]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    int                     MaxNetDataCacheCount;
    int                     data_Length;
    char                    szMP4Name[512];
    volatile bool           bFindMP4NameFlag;
-   volatile  bool          bCheckHttpMP4Flag; //¼ì²âÊÇ·ñÎªhttp-MP4Ğ­Òé 
+   volatile  bool          bCheckHttpMP4Flag; //æ£€æµ‹æ˜¯å¦ä¸ºhttp-MP4åè®® 
    int                     nWriteRet;
 
    FILE*                 fWriteMP4;

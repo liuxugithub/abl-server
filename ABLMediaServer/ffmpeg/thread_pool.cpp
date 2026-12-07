@@ -29,7 +29,7 @@ namespace ABL
 		//m_vecThread.resize(m_nThreadNumber);
 		for (int i = 0; i < m_nThreadNumber; i++)
 		{
-			m_vecThread.push_back(std::make_shared<std::thread>(std::bind(&ThreadPool::threadWork, this)));//Ñ­»·´´½¨Ïß³Ì     
+			m_vecThread.push_back(std::make_shared<std::thread>(std::bind(&ThreadPool::threadWork, this)));//å¾ªç¯åˆ›å»ºçº¿ç¨‹     
 		}
 
 		return true;
@@ -68,12 +68,12 @@ namespace ABL
 
 	/*
 	*	Function:		append
-	*	Explanation:	Ìí¼Ó¹¤×÷µ½¶ÓÁĞ
-	*	Input:			ThreadTask			º¯Êı
+	*	Explanation:	æ·»åŠ å·¥ä½œåˆ°é˜Ÿåˆ—
+	*	Input:			ThreadTask			å‡½æ•°
 
-	bPriority	ÊÇ·ñÒªÓÅÏÈÖ´ĞĞ
+	bPriority	æ˜¯å¦è¦ä¼˜å…ˆæ‰§è¡Œ
 
-	*	Return:			true ³É¹¦ false Ê§°Ü
+	*	Return:			true æˆåŠŸ false å¤±è´¥
 	*/
 	bool ThreadPool::append(ThreadTask task, bool bPriority /* = false */)
 	{
@@ -83,10 +83,10 @@ namespace ABL
 		}
 		{
 			std::lock_guard<std::mutex> guard(m_mutex);
-			m_taskList.emplace(task);   //½«¸ÃÈÎÎñ¼ÓÈëÈÎÎñ¶ÓÁĞ
+			m_taskList.emplace(task);   //å°†è¯¥ä»»åŠ¡åŠ å…¥ä»»åŠ¡é˜Ÿåˆ—
 		}
 
-		m_condition_empty.notify_one();//»½ĞÑÄ³¸öÏß³ÌÀ´Ö´ĞĞ´ËÈÎÎñ
+		m_condition_empty.notify_one();//å”¤é†’æŸä¸ªçº¿ç¨‹æ¥æ‰§è¡Œæ­¤ä»»åŠ¡
 		return true;
 	}
 
@@ -102,7 +102,7 @@ namespace ABL
 
 	ThreadPool& ThreadPool::getInstance()
 	{
-		auto thread_count = std::thread::hardware_concurrency(); //unsigned ±íÊ¾µÄ¾ÍÊÇ unsigned int
+		auto thread_count = std::thread::hardware_concurrency(); //unsigned è¡¨ç¤ºçš„å°±æ˜¯ unsigned int
 
 		if (thread_count > 0 && thread_count <= 4)
 			thread_count = thread_count * 4 * 2;
@@ -129,11 +129,11 @@ namespace ABL
 			ThreadTask task;
 			{
 				std::unique_lock<std::mutex> lock(m_mutex);
-				//ÔÚstd::condition_variableµÄwait()º¯ÊıÖĞ£¬µ±µÈ´ıÌõ¼ş£¨¼´µÚÒ»¸ö²ÎÊı£©ÎªfalseÊ±£¬Ïß³Ì»á±»×èÈû¡£
-	//¼´µ±ÈÎÎñ¶ÓÁĞ²»Îª¿Õ(tasks_.empty()Îªfalse)»òÕßÏß³Ì³ØÒÑ¾­±»Í£Ö¹(stop_Îªtrue)Ê±
-	//£¬Ïß³ÌÓ¦¸Ã¼ÌĞøÖ´ĞĞÏÂÈ¥¡£µ±µÈ´ıÌõ¼şÎªtrueÊ±£¬Ïß³Ì»á´Ówait()º¯ÊıÖĞ·µ»Ø£¬¼ÌĞøÖ´ĞĞºóÃæµÄ´úÂë¡£
+				//åœ¨std::condition_variableçš„wait()å‡½æ•°ä¸­ï¼Œå½“ç­‰å¾…æ¡ä»¶ï¼ˆå³ç¬¬ä¸€ä¸ªå‚æ•°ï¼‰ä¸ºfalseæ—¶ï¼Œçº¿ç¨‹ä¼šè¢«é˜»å¡ã€‚
+	//å³å½“ä»»åŠ¡é˜Ÿåˆ—ä¸ä¸ºç©º(tasks_.empty()ä¸ºfalse)æˆ–è€…çº¿ç¨‹æ± å·²ç»è¢«åœæ­¢(stop_ä¸ºtrue)æ—¶
+	//ï¼Œçº¿ç¨‹åº”è¯¥ç»§ç»­æ‰§è¡Œä¸‹å»ã€‚å½“ç­‰å¾…æ¡ä»¶ä¸ºtrueæ—¶ï¼Œçº¿ç¨‹ä¼šä»wait()å‡½æ•°ä¸­è¿”å›ï¼Œç»§ç»­æ‰§è¡Œåé¢çš„ä»£ç ã€‚
 				m_condition_empty.wait(lock, [this]() { return !m_taskList.empty() || !m_bRunning.load(); });
-				//µÈ´ıÓĞÈÎÎñµ½À´±»»½ĞÑ
+				//ç­‰å¾…æœ‰ä»»åŠ¡åˆ°æ¥è¢«å”¤é†’
 				if (!m_bRunning.load())
 				{
 					m_nCompletedTasks = m_nCompletedTasks - 1;
@@ -155,21 +155,21 @@ namespace ABL
 
 	ThreadTask ThreadPool::get_one_task()
 	{
-		//ÔÚstd::condition_variableµÄwait()º¯ÊıÖĞ£¬µ±µÈ´ıÌõ¼ş£¨¼´µÚÒ»¸ö²ÎÊı£©ÎªfalseÊ±£¬
-		//Ïß³Ì»á±»×èÈû¡£
-		//ÔÚÕâ¸öÀı×ÓÖĞ£¬ÎÒÃÇÊ¹ÓÃÁËlambda±í´ïÊ½À´¶¨ÒåµÈ´ıÌõ¼ş£¬
-		//¼´µ±ÈÎÎñ¶ÓÁĞ²»Îª¿Õ(tasks_.empty()Îªfalse)»òÕßÏß³Ì³ØÒÑ¾­±»Í£Ö¹(stop_Îªtrue)Ê±
-		//£¬Ïß³ÌÓ¦¸Ã¼ÌĞøÖ´ĞĞÏÂÈ¥¡£µ±µÈ´ıÌõ¼şÎªtrueÊ±£¬Ïß³Ì»á´Ówait()º¯ÊıÖĞ·µ»Ø£¬¼ÌĞøÖ´ĞĞºóÃæµÄ´úÂë¡£
+		//åœ¨std::condition_variableçš„wait()å‡½æ•°ä¸­ï¼Œå½“ç­‰å¾…æ¡ä»¶ï¼ˆå³ç¬¬ä¸€ä¸ªå‚æ•°ï¼‰ä¸ºfalseæ—¶ï¼Œ
+		//çº¿ç¨‹ä¼šè¢«é˜»å¡ã€‚
+		//åœ¨è¿™ä¸ªä¾‹å­ä¸­ï¼Œæˆ‘ä»¬ä½¿ç”¨äº†lambdaè¡¨è¾¾å¼æ¥å®šä¹‰ç­‰å¾…æ¡ä»¶ï¼Œ
+		//å³å½“ä»»åŠ¡é˜Ÿåˆ—ä¸ä¸ºç©º(tasks_.empty()ä¸ºfalse)æˆ–è€…çº¿ç¨‹æ± å·²ç»è¢«åœæ­¢(stop_ä¸ºtrue)æ—¶
+		//ï¼Œçº¿ç¨‹åº”è¯¥ç»§ç»­æ‰§è¡Œä¸‹å»ã€‚å½“ç­‰å¾…æ¡ä»¶ä¸ºtrueæ—¶ï¼Œçº¿ç¨‹ä¼šä»wait()å‡½æ•°ä¸­è¿”å›ï¼Œç»§ç»­æ‰§è¡Œåé¢çš„ä»£ç ã€‚
 		ThreadTask task = nullptr;
 		std::unique_lock<std::mutex> _lock(m_mutex);
 		if (m_taskList.empty())
 		{
-			m_condition_empty.wait(_lock);  //µÈ´ıÓĞÈÎÎñµ½À´±»»½ĞÑ
+			m_condition_empty.wait(_lock);  //ç­‰å¾…æœ‰ä»»åŠ¡åˆ°æ¥è¢«å”¤é†’
 		}
 		if (!m_taskList.empty() && m_bRunning.load())
 		{
-			task = std::move(m_taskList.front());  //´ÓÈÎÎñ¶ÓÁĞÖĞ»ñÈ¡×î¿ªÊ¼ÈÎÎñ
-			m_taskList.pop();     //½«È¡×ßµÄÈÎÎñµ¯³öÈÎÎñ¶ÓÁĞ			
+			task = std::move(m_taskList.front());  //ä»ä»»åŠ¡é˜Ÿåˆ—ä¸­è·å–æœ€å¼€å§‹ä»»åŠ¡
+			m_taskList.pop();     //å°†å–èµ°çš„ä»»åŠ¡å¼¹å‡ºä»»åŠ¡é˜Ÿåˆ—			
 		}
 		return task;
 
@@ -293,15 +293,15 @@ namespace ABL
 	//
 	//int main()
 	//{
-	//	// »ñÈ¡Ïß³Ì³ØÊµÀı
+	//	// è·å–çº¿ç¨‹æ± å®ä¾‹
 	//	netlib::ThreadPool* threadPool = netlib::ThreadPool::GetInstance();
 	//
-	//	// ÏòÏß³Ì³ØÌí¼ÓÈÎÎñ
+	//	// å‘çº¿ç¨‹æ± æ·»åŠ ä»»åŠ¡
 	//	int arg1 = 42;
 	//	std::string arg2 = "Hello, world!";
 	//	threadPool->append(myTask, arg1, arg2);
 	//
-	//	// ÆäËû´úÂë...
+	//	// å…¶ä»–ä»£ç ...
 	//
 	//	return 0;
 	//}

@@ -42,12 +42,12 @@ namespace ABL {
 		return s;
 	}
 
-	// É¾³ı×Ö·û´®ÖĞÖ¸¶¨µÄ×Ö·û´®
+	// åˆ é™¤å­—ç¬¦ä¸²ä¸­æŒ‡å®šçš„å­—ç¬¦ä¸²
 	int erase_all(std::string& strBuf, const std::string& strDel)
 	{
 		if (strDel.empty())
 		{
-			return 0;  // ÎŞĞèÉ¾³ı£¬·µ»ØÉ¾³ı´ÎÊıÎª0
+			return 0;  // æ— éœ€åˆ é™¤ï¼Œè¿”å›åˆ é™¤æ¬¡æ•°ä¸º0
 		}
 
 		std::size_t pos = 0;
@@ -78,7 +78,7 @@ namespace ABL {
 	{
 		if (strSrc.empty())
 		{
-			return 0;  // ÎŞĞèÌæ»»£¬·µ»ØÌæ»»´ÎÊıÎª0
+			return 0;  // æ— éœ€æ›¿æ¢ï¼Œè¿”å›æ›¿æ¢æ¬¡æ•°ä¸º0
 		}
 
 		std::size_t pos = 0;
@@ -102,9 +102,9 @@ namespace ABL {
 
 	/*
  *	Function:		StrToLwr
- *	Explanation:	×Ö·û´®×ªĞ¡Ğ´
- *	Input:			strBuf		×Ö·û´®
- *	Return:			Ğ¡Ğ´×Ö·û´®
+ *	Explanation:	å­—ç¬¦ä¸²è½¬å°å†™
+ *	Input:			strBuf		å­—ç¬¦ä¸²
+ *	Return:			å°å†™å­—ç¬¦ä¸²
  */
 
 	void to_lower(char* str)
@@ -145,9 +145,9 @@ namespace ABL {
 	}
 	/*
 *	Function:		StrToLwr
-*	Explanation:	×Ö·û´®×ª´óĞ´
-*	Input:			strBuf		×Ö·û´®
-*	Return:			´óĞ´×Ö·û´®
+*	Explanation:	å­—ç¬¦ä¸²è½¬å¤§å†™
+*	Input:			strBuf		å­—ç¬¦ä¸²
+*	Return:			å¤§å†™å­—ç¬¦ä¸²
 */
 	std::string  StrToUpr(std::string  strBuf)
 	{
@@ -187,398 +187,398 @@ namespace ABL {
 
 	std::string IniToJson()
 	{
-		// ´´½¨Ò»¸ö¿ÕµÄÎÄµµ¶ÔÏó
+		// åˆ›å»ºä¸€ä¸ªç©ºçš„æ–‡æ¡£å¯¹è±¡
 		Document document;
 		document.SetObject();
-		// ´´½¨Ò»¸öÊı×é±£´æËùÓĞµÄÊı¾İÏî
+		// åˆ›å»ºä¸€ä¸ªæ•°ç»„ä¿å­˜æ‰€æœ‰çš„æ•°æ®é¡¹
 		Value params(kArrayType);
 		Document::AllocatorType& allocator = document.GetAllocator();
 
-		// Ìí¼Ó secret ²ÎÊı¶ÔÏó
+		// æ·»åŠ  secret å‚æ•°å¯¹è±¡
 		Value secret(kObjectType);
 		secret.AddMember("secret", Value(ABL_MediaServerPort.secret, allocator).Move(), allocator);
 		secret.AddMember("memo", "server password", allocator);
 		params.PushBack(secret, allocator);
 
-		// Ìí¼Ó ServerIP ²ÎÊı¶ÔÏó
+		// æ·»åŠ  ServerIP å‚æ•°å¯¹è±¡
 		Value ServerIP(kObjectType);
 		ServerIP.AddMember("ServerIP", Value(ABL_MediaServerPort.ABL_szLocalIP, allocator).Move(), allocator);
 		ServerIP.AddMember("memo", "ABLMediaServer ip address", allocator);
 		params.PushBack(ServerIP, allocator);
 
-		// Ìí¼Ó mediaServerID ²ÎÊı¶ÔÏó
+		// æ·»åŠ  mediaServerID å‚æ•°å¯¹è±¡
 		Value mediaServerID(kObjectType);
 		mediaServerID.AddMember("mediaServerID", Value(ABL_MediaServerPort.mediaServerID, allocator).Move(), allocator);
 		mediaServerID.AddMember("memo", "media Server ID", allocator);
 		params.PushBack(mediaServerID, allocator);
 
-		// Ìí¼Ó hook_enable ²ÎÊı¶ÔÏó
+		// æ·»åŠ  hook_enable å‚æ•°å¯¹è±¡
 		Value hook_enable(kObjectType);
 		hook_enable.AddMember("hook_enable", ABL_MediaServerPort.hook_enable, allocator);
 		hook_enable.AddMember("memo", "hook_enable = 1 open notice , hook_enable = 0 close notice", allocator);
 		params.PushBack(hook_enable, allocator);
 
-		// Ìí¼Ó enable_audio ²ÎÊı¶ÔÏó
+		// æ·»åŠ  enable_audio å‚æ•°å¯¹è±¡
 		Value enable_audio(kObjectType);
 		enable_audio.AddMember("enable_audio", ABL_MediaServerPort.nEnableAudio, allocator);
 		enable_audio.AddMember("memo", "enable_audio = 1 open Audio , enable_audio = 0 Close Audio", allocator);
 		params.PushBack(enable_audio, allocator);
 
-		// Ìí¼Ó httpServerPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  httpServerPort å‚æ•°å¯¹è±¡
 		Value httpServerPort(kObjectType);
 		httpServerPort.AddMember("httpServerPort", ABL_MediaServerPort.nHttpServerPort, allocator);
 		httpServerPort.AddMember("memo", "http api port", allocator);
 		params.PushBack(httpServerPort, allocator);
 
-		// Ìí¼Ó rtspPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  rtspPort å‚æ•°å¯¹è±¡
 		Value rtspPort(kObjectType);
 		rtspPort.AddMember("rtspPort", ABL_MediaServerPort.nRtspPort, allocator);
 		rtspPort.AddMember("memo", "rtsp port", allocator);
 		params.PushBack(rtspPort, allocator);
 
-		// Ìí¼Ó rtmpPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  rtmpPort å‚æ•°å¯¹è±¡
 		Value rtmpPort(kObjectType);
 		rtmpPort.AddMember("rtmpPort", ABL_MediaServerPort.nRtmpPort, allocator);
 		rtmpPort.AddMember("memo", "rtmp port", allocator);
 		params.PushBack(rtmpPort, allocator);
 
-		// Ìí¼Ó ht	tpFlvPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  ht	tpFlvPort å‚æ•°å¯¹è±¡
 		Value httpFlvPort(kObjectType);
 		httpFlvPort.AddMember("httpFlvPort", ABL_MediaServerPort.nHttpFlvPort, allocator);
 		httpFlvPort.AddMember("memo", "http-flv port", allocator);
 		params.PushBack(httpFlvPort, allocator);
 
-		// Ìí¼Ó hls_enable ²ÎÊı¶ÔÏó
+		// æ·»åŠ  hls_enable å‚æ•°å¯¹è±¡
 		Value hls_enable(kObjectType);
 		hls_enable.AddMember("hls_enable", ABL_MediaServerPort.nHlsEnable, allocator);
 		hls_enable.AddMember("memo", "hls whether enable", allocator);
 		params.PushBack(hls_enable, allocator);
 
-		// Ìí¼Ó hlsPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  hlsPort å‚æ•°å¯¹è±¡
 		Value hlsPort(kObjectType);
 		hlsPort.AddMember("hlsPort", ABL_MediaServerPort.nHlsPort, allocator);
 		hlsPort.AddMember("memo", "hls port", allocator);
 		params.PushBack(hlsPort, allocator);
 
-		// Ìí¼Ó wsPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  wsPort å‚æ•°å¯¹è±¡
 		Value wsPort(kObjectType);
 		wsPort.AddMember("wsPort", ABL_MediaServerPort.nWSFlvPort, allocator);
 		wsPort.AddMember("memo", "websocket flv port", allocator);
 		params.PushBack(wsPort, allocator);
 
-		// Ìí¼Ó mp4Port ²ÎÊı¶ÔÏó
+		// æ·»åŠ  mp4Port å‚æ•°å¯¹è±¡
 		Value mp4Port(kObjectType);
 		mp4Port.AddMember("mp4Port", ABL_MediaServerPort.nHttpMp4Port, allocator);
 		mp4Port.AddMember("memo", "http mp4 port", allocator);
 		params.PushBack(mp4Port, allocator);
 
-		// Ìí¼Ó ps_tsRecvPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  ps_tsRecvPort å‚æ•°å¯¹è±¡
 		Value ps_tsRecvPort(kObjectType);
 		ps_tsRecvPort.AddMember("ps_tsRecvPort", ABL_MediaServerPort.ps_tsRecvPort, allocator);
 		ps_tsRecvPort.AddMember("memo", "recv ts , ps Stream port", allocator);
 		params.PushBack(ps_tsRecvPort, allocator);
 
-		// Ìí¼Ó hlsCutType ²ÎÊı¶ÔÏó
+		// æ·»åŠ  hlsCutType å‚æ•°å¯¹è±¡
 		Value hlsCutType(kObjectType);
 		hlsCutType.AddMember("hlsCutType", ABL_MediaServerPort.nHLSCutType, allocator);
 		hlsCutType.AddMember("memo", "hlsCutType = 1 hls cut to Harddisk,hlsCutType = 2 hls cut Media to memory", allocator);
 		params.PushBack(hlsCutType, allocator);
 
-		// Ìí¼Ó h265CutType ²ÎÊı¶ÔÏó
+		// æ·»åŠ  h265CutType å‚æ•°å¯¹è±¡
 		Value h265CutType(kObjectType);
 		h265CutType.AddMember("h265CutType", ABL_MediaServerPort.nH265CutType, allocator);
 		h265CutType.AddMember("memo", "1 h265 cut TS , 2 cut fmp4", allocator);
 		params.PushBack(h265CutType, allocator);
 
-		// Ìí¼Ó RecvThreadCount ²ÎÊı¶ÔÏó
+		// æ·»åŠ  RecvThreadCount å‚æ•°å¯¹è±¡
 		Value RecvThreadCount(kObjectType);
 		RecvThreadCount.AddMember("RecvThreadCount", ABL_MediaServerPort.nRecvThreadCount, allocator);
 		RecvThreadCount.AddMember("memo", "RecvThreadCount", allocator);
 		params.PushBack(RecvThreadCount, allocator);
 
-		// Ìí¼Ó SendThreadCount ²ÎÊı¶ÔÏó
+		// æ·»åŠ  SendThreadCount å‚æ•°å¯¹è±¡
 		Value SendThreadCount(kObjectType);
 		SendThreadCount.AddMember("SendThreadCount", ABL_MediaServerPort.nSendThreadCount, allocator);
 		SendThreadCount.AddMember("memo", "SendThreadCount", allocator);
 		params.PushBack(SendThreadCount, allocator);
 
-		// Ìí¼Ó GB28181RtpTCPHeadType ²ÎÊı¶ÔÏó
+		// æ·»åŠ  GB28181RtpTCPHeadType å‚æ•°å¯¹è±¡
 		Value GB28181RtpTCPHeadType(kObjectType);
 		GB28181RtpTCPHeadType.AddMember("GB28181RtpTCPHeadType", ABL_MediaServerPort.nGBRtpTCPHeadType, allocator);
 		GB28181RtpTCPHeadType.AddMember("memo", "rtp Length Type", allocator);
 		params.PushBack(GB28181RtpTCPHeadType, allocator);
 
-		// Ìí¼Ó ReConnectingCount ²ÎÊı¶ÔÏó
+		// æ·»åŠ  ReConnectingCount å‚æ•°å¯¹è±¡
 		Value ReConnectingCount(kObjectType);
 		ReConnectingCount.AddMember("ReConnectingCount", ABL_MediaServerPort.nReConnectingCount, allocator);
 		ReConnectingCount.AddMember("memo", "Try reconnections times", allocator);
 		params.PushBack(ReConnectingCount, allocator);
 
-		// Ìí¼Ó maxTimeNoOneWatch ²ÎÊı¶ÔÏó
+		// æ·»åŠ  maxTimeNoOneWatch å‚æ•°å¯¹è±¡
 		Value maxTimeNoOneWatch(kObjectType);
 		maxTimeNoOneWatch.AddMember("maxTimeNoOneWatch", ABL_MediaServerPort.maxTimeNoOneWatch, allocator);
 		maxTimeNoOneWatch.AddMember("memo", "maxTimeNoOneWatch", allocator);
 		params.PushBack(maxTimeNoOneWatch, allocator);
 
-		// Ìí¼Ó pushEnable_mp4 ²ÎÊı¶ÔÏó
+		// æ·»åŠ  pushEnable_mp4 å‚æ•°å¯¹è±¡
 		Value pushEnable_mp4(kObjectType);
 		pushEnable_mp4.AddMember("pushEnable_mp4", ABL_MediaServerPort.pushEnable_mp4, allocator);
 		pushEnable_mp4.AddMember("memo", "pushEnable_mp4", allocator);
 		params.PushBack(pushEnable_mp4, allocator);
 
-		// Ìí¼Ó fileSecond ²ÎÊı¶ÔÏó
+		// æ·»åŠ  fileSecond å‚æ•°å¯¹è±¡
 		Value fileSecond(kObjectType);
 		fileSecond.AddMember("fileSecond", ABL_MediaServerPort.fileSecond, allocator);
 		fileSecond.AddMember("memo", "fileSecond", allocator);
 		params.PushBack(fileSecond, allocator);
 
-		// Ìí¼Ó fileKeepMaxTime ²ÎÊı¶ÔÏó
+		// æ·»åŠ  fileKeepMaxTime å‚æ•°å¯¹è±¡
 		Value fileKeepMaxTime(kObjectType);
 		fileKeepMaxTime.AddMember("fileKeepMaxTime", ABL_MediaServerPort.fileKeepMaxTime, allocator);
 		fileKeepMaxTime.AddMember("memo", "fileKeepMaxTime", allocator);
 		params.PushBack(fileKeepMaxTime, allocator);
 
-		// Ìí¼Ó httpDownloadSpeed ²ÎÊı¶ÔÏó
+		// æ·»åŠ  httpDownloadSpeed å‚æ•°å¯¹è±¡
 		Value httpDownloadSpeed(kObjectType);
 		httpDownloadSpeed.AddMember("httpDownloadSpeed", ABL_MediaServerPort.httpDownloadSpeed, allocator);
 		httpDownloadSpeed.AddMember("memo", "httpDownloadSpeed", allocator);
 		params.PushBack(httpDownloadSpeed, allocator);
 
-		// Ìí¼Ó RecordReplayThread ²ÎÊı¶ÔÏó
+		// æ·»åŠ  RecordReplayThread å‚æ•°å¯¹è±¡
 		Value RecordReplayThread(kObjectType);
 		RecordReplayThread.AddMember("RecordReplayThread", ABL_MediaServerPort.nRecordReplayThread, allocator);
 		RecordReplayThread.AddMember("memo", "Total number of video playback threads", allocator);
 		params.PushBack(RecordReplayThread, allocator);
 
-		// Ìí¼Ó convertMaxObject ²ÎÊı¶ÔÏó
+		// æ·»åŠ  convertMaxObject å‚æ•°å¯¹è±¡
 		Value convertMaxObject(kObjectType);
 		convertMaxObject.AddMember("convertMaxObject", ABL_MediaServerPort.convertMaxObject, allocator);
 		convertMaxObject.AddMember("memo", "Max number of video Convert", allocator);
 		params.PushBack(convertMaxObject, allocator);
 
-		// Ìí¼Ó version ²ÎÊı¶ÔÏó
+		// æ·»åŠ  version å‚æ•°å¯¹è±¡
 		Value version(kObjectType);
 		version.AddMember("version", Value(MediaServerVerson, allocator).Move(), allocator);
 		version.AddMember("memo", "ABLMediaServer current Version", allocator);
 		params.PushBack(version, allocator);
 
-		// Ìí¼Ó recordPath ²ÎÊı¶ÔÏó
+		// æ·»åŠ  recordPath å‚æ•°å¯¹è±¡
 		Value recordPath(kObjectType);
 		recordPath.AddMember("recordPath", Value(ABL_MediaServerPort.recordPath, allocator).Move(), allocator);
 		recordPath.AddMember("memo", "ABLMediaServer Record File Path", allocator);
 		params.PushBack(recordPath, allocator);
 
-		// Ìí¼Ó picturePath ²ÎÊı¶ÔÏó
+		// æ·»åŠ  picturePath å‚æ•°å¯¹è±¡
 		Value picturePath(kObjectType);
 		picturePath.AddMember("picturePath", Value(ABL_MediaServerPort.picturePath, allocator).Move(), allocator);
 		picturePath.AddMember("memo", "ABLMediaServer Snap Picture Path", allocator);
 		params.PushBack(picturePath, allocator);
 
-		// Ìí¼Ó noneReaderDuration ²ÎÊı¶ÔÏó
+		// æ·»åŠ  noneReaderDuration å‚æ•°å¯¹è±¡
 		Value noneReaderDuration(kObjectType);
 		noneReaderDuration.AddMember("noneReaderDuration", ABL_MediaServerPort.noneReaderDuration,  allocator);
 		noneReaderDuration.AddMember("memo", "How many seconds does it take for no one to watch and send notifications  .", allocator);
 		params.PushBack(noneReaderDuration, allocator);
 
-		// Ìí¼Ó on_server_started ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_server_started å‚æ•°å¯¹è±¡
 		Value on_server_started(kObjectType);
 		on_server_started.AddMember("on_server_started", Value(ABL_MediaServerPort.on_server_started, allocator).Move(), allocator);
 		on_server_started.AddMember("memo", "How many seconds does it take for no one to watch and send notifications  .", allocator);
 		params.PushBack(on_server_started, allocator);
 
-		// Ìí¼Ó on_server_keepalive ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_server_keepalive å‚æ•°å¯¹è±¡
 		Value on_server_keepalive(kObjectType);
 		on_server_keepalive.AddMember("on_server_keepalive", Value(ABL_MediaServerPort.on_server_keepalive, allocator).Move(), allocator);
 		on_server_keepalive.AddMember("memo", "How many seconds does it take for no one to watch and send notifications  .", allocator);
 		params.PushBack(on_server_keepalive, allocator);
 
-		// Ìí¼Ó on_play ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_play å‚æ•°å¯¹è±¡
 		Value on_play(kObjectType);
 		on_play.AddMember("on_play", Value(ABL_MediaServerPort.on_play, allocator).Move(), allocator);
 		on_play.AddMember("memo", "Play a certain stream to send event notifications  ", allocator);
 		params.PushBack(on_play, allocator);
 
-		// Ìí¼Ó on_publish ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_publish å‚æ•°å¯¹è±¡
 		Value on_publish(kObjectType);
 		on_publish.AddMember("on_publish", Value(ABL_MediaServerPort.on_publish, allocator).Move(), allocator);
 		on_publish.AddMember("memo", "Registering a certain stream to the server to send event notifications  .", allocator);
 		params.PushBack(on_publish, allocator);
 
-		// Ìí¼Ó on_stream_arrive ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_stream_arrive å‚æ•°å¯¹è±¡
 		Value on_stream_arrive(kObjectType);
 		on_stream_arrive.AddMember("on_stream_arrive", Value(ABL_MediaServerPort.on_stream_arrive, allocator).Move(), allocator);
 		on_stream_arrive.AddMember("memo", "Send event notification when a certain media source stream reaches its destination  .", allocator);
 		params.PushBack(on_stream_arrive, allocator);
 
-		// Ìí¼Ó on_stream_not_arrive ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_stream_not_arrive å‚æ•°å¯¹è±¡
 		Value on_stream_not_arrive(kObjectType);
 		on_stream_not_arrive.AddMember("on_stream_not_arrive", Value(ABL_MediaServerPort.on_stream_not_arrive, allocator).Move(), allocator);
 		on_stream_not_arrive.AddMember("memo", "A certain media source was registered but the stream timed out and did not arrive. Send event notification  .", allocator);
 		params.PushBack(on_stream_not_arrive, allocator);
 
-		// Ìí¼Ó on_stream_none_reader ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_stream_none_reader å‚æ•°å¯¹è±¡
 		Value on_stream_none_reader(kObjectType);
 		on_stream_none_reader.AddMember("on_stream_none_reader", Value(ABL_MediaServerPort.on_stream_none_reader, allocator).Move(), allocator);
 		on_stream_none_reader.AddMember("memo", "Send event notification when no one is watching a certain media source  .", allocator);
 		params.PushBack(on_stream_none_reader, allocator);
 
-		// Ìí¼Ó on_stream_disconnect ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_stream_disconnect å‚æ•°å¯¹è±¡
 		Value on_stream_disconnect(kObjectType);
 		on_stream_disconnect.AddMember("on_stream_disconnect", Value(ABL_MediaServerPort.on_stream_disconnect, allocator).Move(), allocator);
 		on_stream_disconnect.AddMember("memo", "Send event notification when no one is watching a certain media source  .", allocator);
 		params.PushBack(on_stream_disconnect, allocator);
 
-		// Ìí¼Ó on_stream_not_found ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_stream_not_found å‚æ•°å¯¹è±¡
 		Value on_stream_not_found(kObjectType);
 		on_stream_not_found.AddMember("on_stream_not_found", Value(ABL_MediaServerPort.on_stream_not_found, allocator).Move(), allocator);
 		on_stream_not_found.AddMember("memo", "Media source not found Send event notification .", allocator);
 		params.PushBack(on_stream_not_found, allocator);
 
-		// Ìí¼Ó on_record_mp4 ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_record_mp4 å‚æ•°å¯¹è±¡
 		Value on_record_mp4(kObjectType);
 		on_record_mp4.AddMember("on_record_mp4", Value(ABL_MediaServerPort.on_record_mp4, allocator).Move(), allocator);
 		on_record_mp4.AddMember("memo", "Send event notification when a recording is completed .", allocator);
 		params.PushBack(on_record_mp4, allocator);
 
-		// Ìí¼Ó on_delete_record_mp4 ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_delete_record_mp4 å‚æ•°å¯¹è±¡
 		Value on_delete_record_mp4(kObjectType);
 		on_delete_record_mp4.AddMember("on_delete_record_mp4", Value(ABL_MediaServerPort.on_delete_record_mp4, allocator).Move(), allocator);
 		on_delete_record_mp4.AddMember("memo", "Send event notification when a video recording is overwritten .", allocator);
 		params.PushBack(on_delete_record_mp4, allocator);
 
-		// Ìí¼Ó on_record_progress ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_record_progress å‚æ•°å¯¹è±¡
 		Value on_record_progress(kObjectType);
 		on_record_progress.AddMember("on_record_progress", Value(ABL_MediaServerPort.on_record_progress, allocator).Move(), allocator);
 		on_record_progress.AddMember("memo", "Sending event notifications every 1 second while recording .", allocator);
 		params.PushBack(on_record_progress, allocator);
 
-		// Ìí¼Ó on_record_ts ²ÎÊı¶ÔÏó
+		// æ·»åŠ  on_record_ts å‚æ•°å¯¹è±¡
 		Value on_record_ts(kObjectType);
 		on_record_ts.AddMember("on_record_ts", Value(ABL_MediaServerPort.on_record_ts, allocator).Move(), allocator);
 		on_record_ts.AddMember("memo", "Send event notification when hls slicing completes a section of ts file .", allocator);
 		params.PushBack(on_record_ts, allocator);
 
-		// Ìí¼Ó enable_GetFileDuration ²ÎÊı¶ÔÏó
+		// æ·»åŠ  enable_GetFileDuration å‚æ•°å¯¹è±¡
 		Value enable_GetFileDuration(kObjectType);
 		enable_GetFileDuration.AddMember("enable_GetFileDuration", ABL_MediaServerPort.enable_GetFileDuration, allocator);
 		enable_GetFileDuration.AddMember("memo", "Whether to enable the acquistition of record File duration  .", allocator);
 		params.PushBack(enable_GetFileDuration, allocator);
 
-		// Ìí¼Ó keepaliveDuration ²ÎÊı¶ÔÏó
+		// æ·»åŠ  keepaliveDuration å‚æ•°å¯¹è±¡
 		Value keepaliveDuration(kObjectType);
 		keepaliveDuration.AddMember("keepaliveDuration", ABL_MediaServerPort.keepaliveDuration,  allocator);
 		keepaliveDuration.AddMember("memo", "Time interval for sending heartbeat .", allocator);
 		params.PushBack(keepaliveDuration, allocator);
 
-		// Ìí¼Ó captureReplayType ²ÎÊı¶ÔÏó
+		// æ·»åŠ  captureReplayType å‚æ•°å¯¹è±¡
 		Value captureReplayType(kObjectType);
 		captureReplayType.AddMember("captureReplayType", ABL_MediaServerPort.captureReplayType, allocator);
 		captureReplayType.AddMember("memo", "Time interval for sending heartbeat .", allocator);
 		params.PushBack(captureReplayType, allocator);
 
-		// Ìí¼Ó pictureMaxCount ²ÎÊı¶ÔÏó
+		// æ·»åŠ  pictureMaxCount å‚æ•°å¯¹è±¡
 		Value pictureMaxCount(kObjectType);
 		pictureMaxCount.AddMember("pictureMaxCount", ABL_MediaServerPort.pictureMaxCount, allocator);
 		pictureMaxCount.AddMember("memo", "Maximum number of saved captured images  .", allocator);
 		params.PushBack(pictureMaxCount, allocator);
 
-		// Ìí¼Ó videoFileFormat ²ÎÊı¶ÔÏó
+		// æ·»åŠ  videoFileFormat å‚æ•°å¯¹è±¡
 		Value videoFileFormat(kObjectType);
 		videoFileFormat.AddMember("videoFileFormat", ABL_MediaServerPort.videoFileFormat, allocator);
 		videoFileFormat.AddMember("memo", "Video files are in sliced format [1  fmp4 , 2  mp4 , 3  ts ]  .", allocator);
 		params.PushBack(videoFileFormat, allocator);
 
-		// Ìí¼Ó MaxDiconnectTimeoutSecond ²ÎÊı¶ÔÏó
+		// æ·»åŠ  MaxDiconnectTimeoutSecond å‚æ•°å¯¹è±¡
 		Value MaxDiconnectTimeoutSecond(kObjectType);
 		MaxDiconnectTimeoutSecond.AddMember("MaxDiconnectTimeoutSecond", ABL_MediaServerPort.MaxDiconnectTimeoutSecond, allocator);
 		MaxDiconnectTimeoutSecond.AddMember("memo", "Maximum timeout for recviving data  .", allocator);
 		params.PushBack(MaxDiconnectTimeoutSecond, allocator);
 
-		// Ìí¼Ó G711ConvertAAC ²ÎÊı¶ÔÏó
+		// æ·»åŠ  G711ConvertAAC å‚æ•°å¯¹è±¡
 		Value G711ConvertAAC(kObjectType);
 		G711ConvertAAC.AddMember("G711ConvertAAC", ABL_MediaServerPort.nG711ConvertAAC, allocator);
 		G711ConvertAAC.AddMember("memo", "Do G711a and g711u transcode to aac  .", allocator);
 		params.PushBack(G711ConvertAAC, allocator);
 
-		// Ìí¼Ó filterVideo_enable ²ÎÊı¶ÔÏó
+		// æ·»åŠ  filterVideo_enable å‚æ•°å¯¹è±¡
 		Value filterVideo_enable(kObjectType);
 		filterVideo_enable.AddMember("filterVideo_enable", ABL_MediaServerPort.filterVideo_enable, allocator);
 		filterVideo_enable.AddMember("memo", "Do you want to turn on video watermark  .", allocator);
 		params.PushBack(filterVideo_enable, allocator);
 
-		// Ìí¼Ó filterVideo_text ²ÎÊı¶ÔÏó
+		// æ·»åŠ  filterVideo_text å‚æ•°å¯¹è±¡
 		Value filterVideo_text(kObjectType);
 		filterVideo_text.AddMember("filterVideo_text", Value(ABL_MediaServerPort.filterVideoText, allocator).Move(), allocator);
 		filterVideo_text.AddMember("memo", "Time interval for sending heartbeat .", allocator);
 		params.PushBack(filterVideo_text, allocator);
 
-		// Ìí¼Ó FilterFontSize ²ÎÊı¶ÔÏó
+		// æ·»åŠ  FilterFontSize å‚æ•°å¯¹è±¡
 		Value FilterFontSize(kObjectType);
 		FilterFontSize.AddMember("FilterFontSize", ABL_MediaServerPort.nFilterFontSize,  allocator);
 		FilterFontSize.AddMember("memo", "Time interval for sending heartbeat .", allocator);
 		params.PushBack(FilterFontSize, allocator);
 
-		// Ìí¼Ó FilterFontColor ²ÎÊı¶ÔÏó
+		// æ·»åŠ  FilterFontColor å‚æ•°å¯¹è±¡
 		Value FilterFontColor(kObjectType);
 		FilterFontColor.AddMember("FilterFontColor", Value(ABL_MediaServerPort.nFilterFontColor, allocator).Move(), allocator);
 		FilterFontColor.AddMember("memo", "Set Video watermark font color .", allocator);
 		params.PushBack(FilterFontColor, allocator);
 
-		// Ìí¼Ó FilterFontLeft ²ÎÊı¶ÔÏó
+		// æ·»åŠ  FilterFontLeft å‚æ•°å¯¹è±¡
 		Value FilterFontLeft(kObjectType);
 		FilterFontLeft.AddMember("FilterFontLeft", ABL_MediaServerPort.nFilterFontLeft, allocator);
 		FilterFontLeft.AddMember("memo", "Set the left coordinate of th Video watermark  .", allocator);
 		params.PushBack(FilterFontLeft, allocator);
 
-		// Ìí¼Ó FilterFontTop ²ÎÊı¶ÔÏó
+		// æ·»åŠ  FilterFontTop å‚æ•°å¯¹è±¡
 		Value FilterFontTop(kObjectType);
 		FilterFontTop.AddMember("FilterFontTop", ABL_MediaServerPort.nFilterFontTop, allocator);
 		FilterFontTop.AddMember("memo", "Set the top coordinate of th Video watermark  .", allocator);
 		params.PushBack(FilterFontTop, allocator);
 
-		// Ìí¼Ó FilterFontAlpha ²ÎÊı¶ÔÏó
+		// æ·»åŠ  FilterFontAlpha å‚æ•°å¯¹è±¡
 		Value FilterFontAlpha(kObjectType);
 		FilterFontAlpha.AddMember("FilterFontAlpha", ABL_MediaServerPort.nFilterFontAlpha, allocator);
 		FilterFontAlpha.AddMember("memo", "Set the transparency of th Video watermark  .", allocator);
 		params.PushBack(FilterFontAlpha, allocator);
 
-		// Ìí¼Ó convertOutWidth ²ÎÊı¶ÔÏó
+		// æ·»åŠ  convertOutWidth å‚æ•°å¯¹è±¡
 		Value convertOutWidth(kObjectType);
 		convertOutWidth.AddMember("convertOutWidth", ABL_MediaServerPort.convertOutWidth, allocator);
 		convertOutWidth.AddMember("memo", "Set transcoding video Width  .", allocator);
 		params.PushBack(convertOutWidth, allocator);
 
-		// Ìí¼Ó convertOutHeight ²ÎÊı¶ÔÏó
+		// æ·»åŠ  convertOutHeight å‚æ•°å¯¹è±¡
 		Value convertOutHeight(kObjectType);
 		convertOutHeight.AddMember("convertOutHeight", ABL_MediaServerPort.convertOutHeight, allocator);
 		convertOutHeight.AddMember("memo", "Set transcoding video Height  .", allocator);
 		params.PushBack(convertOutHeight, allocator);
 
-		// Ìí¼Ó convertOutBitrate ²ÎÊı¶ÔÏó
+		// æ·»åŠ  convertOutBitrate å‚æ•°å¯¹è±¡
 		Value convertOutBitrate(kObjectType);
 		convertOutBitrate.AddMember("convertOutBitrate", ABL_MediaServerPort.convertOutBitrate, allocator);
 		convertOutBitrate.AddMember("memo", "Set th bitrate for video transcoding  ..", allocator);
 		params.PushBack(convertOutBitrate, allocator);
 
-		// Ìí¼Ó webrtcPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  webrtcPort å‚æ•°å¯¹è±¡
 		Value webrtcPort(kObjectType);
 		webrtcPort.AddMember("webrtcPort", ABL_MediaServerPort.nWebRtcPort, allocator);
 		webrtcPort.AddMember("memo", "WebRtc Player port  .", allocator);
 		params.PushBack(webrtcPort, allocator);
 
-		// Ìí¼Ó WsRecvPcmPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  WsRecvPcmPort å‚æ•°å¯¹è±¡
 		Value WsRecvPcmPort(kObjectType);
 		WsRecvPcmPort.AddMember("WsRecvPcmPort", ABL_MediaServerPort.WsRecvPcmPort, allocator);
 		WsRecvPcmPort.AddMember("memo", "the port for recv audio by Websocket .", allocator);
 		params.PushBack(WsRecvPcmPort, allocator);
 
-		// Ìí¼Ó flvPlayAddMute ²ÎÊı¶ÔÏó
+		// æ·»åŠ  flvPlayAddMute å‚æ•°å¯¹è±¡
 		Value flvPlayAddMute(kObjectType);
 		flvPlayAddMute.AddMember("flvPlayAddMute", ABL_MediaServerPort.flvPlayAddMute, allocator);
 		flvPlayAddMute.AddMember("memo", "When playing HTTP FLV and WS FLV, do you want to turn on mute when there is no audio in the source stream .", allocator);
 		params.PushBack(flvPlayAddMute, allocator);
 
-		// Ìí¼Ó gb28181LibraryUse ²ÎÊı¶ÔÏó
+		// æ·»åŠ  gb28181LibraryUse å‚æ•°å¯¹è±¡
 		Value gb28181LibraryUse(kObjectType);
 		gb28181LibraryUse.AddMember("gb28181LibraryUse", ABL_MediaServerPort.gb28181LibraryUse, allocator);
 		gb28181LibraryUse.AddMember("memo", "When playing HTTP FLV and WS FLV, do you want to turn on mute when there is no audio in the source stream .", allocator);
@@ -588,20 +588,20 @@ namespace ABL {
 		strcat(szMediaSourceInfoBuffer, szTempBuffer);
 		sprintf(szTempBuffer, ",{\"GB28181RtpMaxPort\":%d,\"memo\":\"Recv GB28181 max Port .\"}", ABL_MediaServerPort.GB28181RtpMaxPort);
 		strcat(szMediaSourceInfoBuffer, szTempBuffer);*/
-		// Ìí¼Ó GB28181RtpMinPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  GB28181RtpMinPort å‚æ•°å¯¹è±¡
 		Value GB28181RtpMinPort(kObjectType);
 		GB28181RtpMinPort.AddMember("GB28181RtpMinPort", ABL_MediaServerPort.GB28181RtpMinPort, allocator);
 		GB28181RtpMinPort.AddMember("memo", "Recv GB28181 min Port ..", allocator);
 		params.PushBack(GB28181RtpMinPort, allocator);
 
-		// Ìí¼Ó GB28181RtpMaxPort ²ÎÊı¶ÔÏó
+		// æ·»åŠ  GB28181RtpMaxPort å‚æ•°å¯¹è±¡
 		Value GB28181RtpMaxPort(kObjectType);
 		GB28181RtpMaxPort.AddMember("GB28181RtpMaxPort", ABL_MediaServerPort.GB28181RtpMaxPort, allocator);
 		GB28181RtpMaxPort.AddMember("memo", "Recv GB28181 max Port .", allocator);
 		params.PushBack(GB28181RtpMaxPort, allocator);
 
 
-		// Ìí¼Ó listeningip ²ÎÊı¶ÔÏó
+		// æ·»åŠ  listeningip å‚æ•°å¯¹è±¡
 		Value listeningip(kObjectType);
 		listeningip.AddMember("rtc.listening-ip", Value(ABL_MediaServerPort.listeningip, allocator).Move(), allocator);
 		listeningip.AddMember("memo", "webrtc listeningip .", allocator);
@@ -613,19 +613,19 @@ namespace ABL {
 		listeningport.AddMember("memo", "webrtc listening port .", allocator);
 		params.PushBack(listeningport, allocator);
 
-		// Ìí¼Ó externalip ²ÎÊı¶ÔÏó
+		// æ·»åŠ  externalip å‚æ•°å¯¹è±¡
 		Value externalip(kObjectType);
 		externalip.AddMember("rtc.external-ip", Value(ABL_MediaServerPort.externalip, allocator).Move(), allocator);
 		externalip.AddMember("memo", "webrtc externalip  .", allocator);
 		params.PushBack(externalip, allocator);
 
-		// Ìí¼Ó realm ²ÎÊı¶ÔÏó
+		// æ·»åŠ  realm å‚æ•°å¯¹è±¡
 		Value realm(kObjectType);
 		realm.AddMember("rtc.realm", Value(ABL_MediaServerPort.realm, allocator).Move(), allocator);
 		realm.AddMember("memo", "webrtc realm  .", allocator);
 		params.PushBack(realm, allocator);
 
-		// Ìí¼Ó user ²ÎÊı¶ÔÏó
+		// æ·»åŠ  user å‚æ•°å¯¹è±¡
 		Value user(kObjectType);
 		user.AddMember("rtc.user", Value(ABL_MediaServerPort.user, allocator).Move(), allocator);
 		user.AddMember("memo", "webrtc user  .", allocator);
@@ -639,15 +639,15 @@ namespace ABL {
 		maxport.AddMember("memo", "webrtc listening port .", allocator);
 		params.PushBack(maxport, allocator);
 
-		// ½«Êı×é¶ÔÏóÌí¼Óµ½Ö÷¶ÔÏóÖĞ
+		// å°†æ•°ç»„å¯¹è±¡æ·»åŠ åˆ°ä¸»å¯¹è±¡ä¸­
 		document.AddMember("code", 0, allocator);
 		document.AddMember("params", params, allocator);
 
-		// Ê¹ÓÃStringBufferÀ´±£´æÉú³ÉµÄJSONÊı¾İ
+		// ä½¿ç”¨StringBufferæ¥ä¿å­˜ç”Ÿæˆçš„JSONæ•°æ®
 		StringBuffer buffer;
 		Writer<StringBuffer> writer(buffer);
 		document.Accept(writer);
-		// Êä³öÉú³ÉµÄJSONÊı¾İ
+		// è¾“å‡ºç”Ÿæˆçš„JSONæ•°æ®
 		std::cout << buffer.GetString() << std::endl;
 		return buffer.GetString();
 	
@@ -694,7 +694,7 @@ namespace ABL {
 			for (const auto& key : keys) {
 				const char* value = ini.GetValue(section.pItem, key.pItem, "");
 				std::string memo = GetIniMemo(ini, section.pItem, key.pItem);
-				// Èç¹û²»ÊÇUTF-8£¬Ğè×ªÂë
+				// å¦‚æœä¸æ˜¯UTF-8ï¼Œéœ€è½¬ç 
 			//	std::string value_utf8 = GbkToUtf8(value);
 			//	std::string memo_utf8 = GbkToUtf8(memo.c_str());
 				rapidjson::Value item(rapidjson::kObjectType);

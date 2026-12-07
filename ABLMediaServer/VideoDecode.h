@@ -15,15 +15,15 @@ public:
 
 	int                m_outWidth, m_outHeight;
 	CAVFrameSWS*       frameSWS;
-	uint64_t           nPort;//½âÂëÍ¨µÀ
+	uint64_t           nPort;//è§£ç é€šé“
 	std::mutex         m_decodeLockMutex;
 
 	int                m_nWidth, m_nHeight;
 	char               m_szCodecName[64];
 	int                nFrameGopCount ;
 
-	//±ê×¼½âÂëÆ÷ h264,mpeg4,MJPEG,h265
-	int                nDecodeErrorCount; //½âÂë³ö´í´ÎÊı
+	//æ ‡å‡†è§£ç å™¨ h264,mpeg4,MJPEG,h265
+	int                nDecodeErrorCount; //è§£ç å‡ºé”™æ¬¡æ•°
 	AVPacket*          packet;
 	int                nGet,frameFinished ;
 	bool               m_bInitDecode ;

@@ -22,12 +22,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    int                                   nRecvSampleRate, nRecvChannels;
    ps_demuxer_t*                         psBeiJingLaoChen;
@@ -40,8 +40,8 @@ public:
 #endif
    _rtp_header                           rtpHead;
 
-   int                    m_gbPayload;            //¹ú±êpayload 
-   uint32_t               hRtpHandle;             //¹ú±êrtp´ò°ü¡¢»òÕß½â°ü
+   int                    m_gbPayload;            //å›½æ ‡payload 
+   uint32_t               hRtpHandle;             //å›½æ ‡rtpæ‰“åŒ…ã€æˆ–è€…è§£åŒ…
 
 };
 

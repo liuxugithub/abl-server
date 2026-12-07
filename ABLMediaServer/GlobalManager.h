@@ -38,13 +38,13 @@ public:
 
 
 #endif
-	//ÎŞËø²éÕÒ£¬ÔÚÍâ²ãÒÑ¾­ÓĞËø
+	//æ— é”æŸ¥æ‰¾ï¼Œåœ¨å¤–å±‚å·²ç»æœ‰é”
 	CNetRevcBase_ptr GetNetRevcBaseClientNoLock(NETHANDLE CltHandle);
 	bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 	bool                                  DeleteMediaStreamSource(char* szURL);
 	bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 	;
-	// »ñÈ¡Ïß³Ì³ØÊµÀı
+	// è·å–çº¿ç¨‹æ± å®ä¾‹
 	static CGlobalManager& getInstance();
 private:
 
@@ -58,9 +58,9 @@ private:
 	std::mutex                                                       ABL_CNetRevcBase_ptrMapLock;
 	CNetRevcBase_ptrMap                                              xh_ABLNetRevcBaseMap;
 
-	CMediaFifo                                                       pDisconnectBaseNetFifo;             //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-	CMediaFifo                                                       pReConnectStreamProxyFifo;          //ĞèÒªÖØĞÂÁ¬½Ó´úÀíID 
-	CMediaFifo                                                       pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+	CMediaFifo                                                       pDisconnectBaseNetFifo;             //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+	CMediaFifo                                                       pReConnectStreamProxyFifo;          //éœ€è¦é‡æ–°è¿æ¥ä»£ç†ID 
+	CMediaFifo                                                       pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 
 };
 

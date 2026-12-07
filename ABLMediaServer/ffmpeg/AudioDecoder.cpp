@@ -1,7 +1,7 @@
 #include "AudioDecoder.h"
 #include "spdloghead.h"
 
-// ½«FFmpegµÄ´íÎóÂë×ª»»Îª×Ö·û´®
+// å°†FFmpegçš„é”™è¯¯ç è½¬æ¢ä¸ºå­—ç¬¦ä¸²
 std::string ffmpegErrorToString(int errorCode) {
 	char errorString[AV_ERROR_MAX_STRING_SIZE] = { 0 };
 	av_make_error_string(errorString, AV_ERROR_MAX_STRING_SIZE, errorCode);
@@ -25,7 +25,7 @@ AudioDecoder::AudioDecoder(std::string par, std::function <void(uint8_t** data, 
 AudioDecoder::AudioDecoder(const std::map<std::string, std::string>& opts)
 	: m_success(false), m_codec_context(nullptr) {
 
-	// ´ÓÑ¡ÏîÖĞ»ñÈ¡ÒôÆµÁ÷ĞÅÏ¢
+	// ä»é€‰é¡¹ä¸­è·å–éŸ³é¢‘æµä¿¡æ¯
 	auto streamInfo = opts;
 	m_format = atoi(streamInfo["format"].c_str());
 	m_sample_rate = atoi(streamInfo["sample_rate"].c_str());
@@ -35,14 +35,14 @@ AudioDecoder::AudioDecoder(const std::map<std::string, std::string>& opts)
 	auto strName = streamInfo["audiocodecname"];
 
 
-	// Êä³öÒôÆµÁ÷ĞÅÏ¢
+	// è¾“å‡ºéŸ³é¢‘æµä¿¡æ¯
 	SPDLOG_LOGGER_INFO(spdlogptr, "m_format={}, m_sample_rate={}, m_nb_channels={}, m_codec_id={}, m_bit_rate={}",
 		m_format, m_sample_rate, m_nb_channels, (int)m_codec_id, m_bit_rate);
 
 	const AVCodec* input_codec;
 	if (m_codec_id == 0)
 	{
-		// ²éÕÒÒôÆµ½âÂëÆ÷
+		// æŸ¥æ‰¾éŸ³é¢‘è§£ç å™¨
 		 input_codec = avcodec_find_decoder_by_name(strName.c_str());
 		if (!input_codec) {
 			SPDLOG_LOGGER_ERROR(spdlogptr, "avcodec_find_decoder Error for id:{}", (int)m_codec_id);
@@ -51,7 +51,7 @@ AudioDecoder::AudioDecoder(const std::map<std::string, std::string>& opts)
 	}
 	else
 	{
-		// ²éÕÒÒôÆµ½âÂëÆ÷
+		// æŸ¥æ‰¾éŸ³é¢‘è§£ç å™¨
 		 input_codec = avcodec_find_decoder((AVCodecID)m_codec_id);
 		if (!input_codec) {
 			SPDLOG_LOGGER_ERROR(spdlogptr, "avcodec_find_decoder Error for id:{}", (int)m_codec_id);
@@ -60,19 +60,19 @@ AudioDecoder::AudioDecoder(const std::map<std::string, std::string>& opts)
 	}
 
 
-	// ·ÖÅä½âÂëÆ÷ÉÏÏÂÎÄ
+	// åˆ†é…è§£ç å™¨ä¸Šä¸‹æ–‡
 	m_codec_context = avcodec_alloc_context3(input_codec);
 	if (!m_codec_context) {
 		SPDLOG_LOGGER_ERROR(spdlogptr, "avcodec_alloc_context3 Error for id: {}", (int)m_codec_id);
 		return;
 	}
-	// ÉèÖÃ½âÂëÆ÷²ÎÊı
+	// è®¾ç½®è§£ç å™¨å‚æ•°
 	//m_codec_context->bit_rate = m_bit_rate;
 	m_codec_context->sample_rate = m_sample_rate;
 	av_channel_layout_default(&(m_codec_context->ch_layout), m_nb_channels);
 	m_codec_context->sample_fmt = static_cast<AVSampleFormat>(m_format);
 
-	// ´ò¿ª½âÂëÆ÷
+	// æ‰“å¼€è§£ç å™¨
 	int ret = avcodec_open2(m_codec_context, input_codec, nullptr);
 	if (ret < 0) {
 		SPDLOG_LOGGER_ERROR(spdlogptr, "avcodec_open2 Error for id: {} error: {}", (int)m_codec_id, ffmpegErrorToString(ret));
@@ -115,11 +115,11 @@ bool AudioDecoder::DecodeData(uint8_t* inData, int inSize, uint8_t* outData[AV_N
 		return false;
 	}
 
-	// ÉèÖÃAVPacketµÄÊı¾İºÍ´óĞ¡
+	// è®¾ç½®AVPacketçš„æ•°æ®å’Œå¤§å°
 	packet->data = inData;
 	packet->size = inSize;
 
-	// ½«Êı¾İ°ü·¢ËÍµ½½âÂëÆ÷
+	// å°†æ•°æ®åŒ…å‘é€åˆ°è§£ç å™¨
 	int ret = avcodec_send_packet(m_codec_context, packet);
 	if (ret < 0)
 	{	
@@ -130,7 +130,7 @@ bool AudioDecoder::DecodeData(uint8_t* inData, int inSize, uint8_t* outData[AV_N
 	}
 
 
-	// ´Ó½âÂëÆ÷½ÓÊÕ½âÂëºóµÄÖ¡
+	// ä»è§£ç å™¨æ¥æ”¶è§£ç åçš„å¸§
 	ret = avcodec_receive_frame(m_codec_context, frame);
 
 	if (ret < 0) {
@@ -149,7 +149,7 @@ bool AudioDecoder::DecodeData(uint8_t* inData, int inSize, uint8_t* outData[AV_N
 				outData[i] = new uint8_t[frame->linesize[0]];
 			}
 			if (frame->data[i] != NULL) 
-			{	// ¸´ÖÆÒôÆµÖ¡µÄÊı¾İµ½ outData Êı×éÖĞ
+			{	// å¤åˆ¶éŸ³é¢‘å¸§çš„æ•°æ®åˆ° outData æ•°ç»„ä¸­
 				memcpy(outData[i], frame->data[i], frame->linesize[0]);
 			}
 		}
@@ -195,7 +195,7 @@ bool AudioDecoder::PushAudioPacket(AVPacket* packet, AVFrame* frame)
 		return false;
 	}
 
-	// ½«Êı¾İ°ü·¢ËÍµ½½âÂëÆ÷
+	// å°†æ•°æ®åŒ…å‘é€åˆ°è§£ç å™¨
 	int ret = avcodec_send_packet(m_codec_context, packet);
 	if (ret < 0)
 	{
@@ -206,7 +206,7 @@ bool AudioDecoder::PushAudioPacket(AVPacket* packet, AVFrame* frame)
 	}
 
 
-	// ´Ó½âÂëÆ÷½ÓÊÕ½âÂëºóµÄÖ¡
+	// ä»è§£ç å™¨æ¥æ”¶è§£ç åçš„å¸§
 	ret = avcodec_receive_frame(m_codec_context, frame);
 	if (ret < 0) {
 		SPDLOG_LOGGER_ERROR(spdlogptr, "DecodeAudio: avcodec_receive_frame error: {}", ffmpegErrorToString(ret));

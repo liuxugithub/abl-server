@@ -33,13 +33,13 @@ typedef std::function<void(uint8_t* yuv, int nWidth, int nHeight, int strideY, i
 
 typedef std::function<void(unsigned char* aPcm, int size, int64_t nTimeStamp)> LocalPcmCallBackFunc;
 
-// »Øµ÷º¯ÊıÀàĞÍ
+// å›è°ƒå‡½æ•°ç±»å‹
 using DecodedFrameCallback = std::function<void(uint8_t* buffer, int bufferSize, int fmt, int width, int height)>;
 
 
 
 
-// Ã½ÌåÖ¡ĞÅÏ¢¶¨Òå
+// åª’ä½“å¸§ä¿¡æ¯å®šä¹‰
 class FrameInfo
 {
 public:
@@ -49,27 +49,27 @@ public:
 	~FrameInfo() {};
 
 public:
-	// ÊÓÆµ±àÂë¸ñÊ½
+	// è§†é¢‘ç¼–ç æ ¼å¼
 	FFmpeg_CodecType VCodec= CAREYE_CODEC_NONE;
-	// ÒôÆµ½âÂë¸ñÊ½£¬ÎŞÒôÆµÔòÖÃÎªCAREYE_CODEC_NONE
+	// éŸ³é¢‘è§£ç æ ¼å¼ï¼Œæ— éŸ³é¢‘åˆ™ç½®ä¸ºCAREYE_CODEC_NONE
 	FFmpeg_CodecType ACodec= CAREYE_CODEC_NONE;
-	//±à½âÂë¸ñÊ½ 
+	//ç¼–è§£ç æ ¼å¼ 
 	DecodeType    DecType= DecodeType::kDecodeSoft;
-	// ÊÓÆµÖ¡ÂÊ(FPS)
+	// è§†é¢‘å¸§ç‡(FPS)
 	unsigned char	FramesPerSecond;
-	// ÊÓÆµ¿í¶ÈÏñËØ
+	// è§†é¢‘å®½åº¦åƒç´ 
 	unsigned short	Width=0;
-	// ÊÓÆµµÄ¸ß¶ÈÏñËØ
+	// è§†é¢‘çš„é«˜åº¦åƒç´ 
 	unsigned short  Height=0;
-	// ÊÓÆµÂëÂÊ£¬Ô½¸ßÊÓÆµÔ½Çå³ş£¬ÏàÓ¦Ìå»ıÒ²Ô½´ó Èç£º4000000
+	// è§†é¢‘ç ç‡ï¼Œè¶Šé«˜è§†é¢‘è¶Šæ¸…æ¥šï¼Œç›¸åº”ä½“ç§¯ä¹Ÿè¶Šå¤§ å¦‚ï¼š4000000
 	unsigned int	VideoBitrate=0;
-	// ÒôÆµ²ÉÑùÂÊ
+	// éŸ³é¢‘é‡‡æ ·ç‡
 	unsigned int	SampleRate=0;
-	// ÒôÆµÉùµÀÊı
+	// éŸ³é¢‘å£°é“æ•°
 	unsigned int	Channels=0;
-	// ÒôÆµ²ÉÑù¾«¶È 16Î» 8Î»µÈ£¬¿âÄÚ²¿¹Ì¶¨Îª16Î»
+	// éŸ³é¢‘é‡‡æ ·ç²¾åº¦ 16ä½ 8ä½ç­‰ï¼Œåº“å†…éƒ¨å›ºå®šä¸º16ä½
 	unsigned int	BitsPerSample=16;
-	// ÒôÆµ±ÈÌØÂÊ Èç£º64000£¬Ô½¸ßÉùÒôÔ½Çå³ş£¬ÏàÓ¦Ìå»ıÒ²Ô½´ó
+	// éŸ³é¢‘æ¯”ç‰¹ç‡ å¦‚ï¼š64000ï¼Œè¶Šé«˜å£°éŸ³è¶Šæ¸…æ¥šï¼Œç›¸åº”ä½“ç§¯ä¹Ÿè¶Šå¤§
 	unsigned int	AudioBitrate=0;
 
 	unsigned int    bits_per_coded_sample;
@@ -147,17 +147,17 @@ public:
 	virtual void Start()=0;
 
 	/*
-	* Comments: ´´½¨Ò»¸ö½âÂëÆ÷¶ÔÏó
-	* Param aInfo: Òª½âÂëµÄÃ½ÌåĞÅÏ¢
-	* @Return ³É¹¦·µ»Øtrue£¬·ñÔò·µ»ØNULL
+	* Comments: åˆ›å»ºä¸€ä¸ªè§£ç å™¨å¯¹è±¡
+	* Param aInfo: è¦è§£ç çš„åª’ä½“ä¿¡æ¯
+	* @Return æˆåŠŸè¿”å›trueï¼Œå¦åˆ™è¿”å›NULL
 	*/
 	virtual bool createDecoder(FrameInfo pFrameInfo)=0;
 
 	virtual bool createDecoder(char* szCodecName, int nWidth, int nHeight)=0;
 
 	/*
-	* Comments: ÊÍ·Å½âÂëÆ÷×ÊÔ´
-	* Param aDecoder: ÒªÊÍ·ÅµÄ½âÂëÆ÷
+	* Comments: é‡Šæ”¾è§£ç å™¨èµ„æº
+	* Param aDecoder: è¦é‡Šæ”¾çš„è§£ç å™¨
 	* @Return None
 	*/
 	virtual void stopDecode()=0;
@@ -171,55 +171,55 @@ public:
 	virtual void PostFrame(unsigned char* aBytes, int aSize, bool bKey, uint64_t ts) = 0;
 
 	/*
-	* Comments: ½«ÊäÈëÊÓÆµ½âÂëÎªYUV420¸ñÊ½Êı¾İÊä³ö
-	* Param aBytes: Òª½øĞĞ½âÂëµÄÊÓÆµÁ÷
-	* Param aSize: Òª½âÂëÊÓÆµÁ÷×Ö½ÚÊı
-	* Param aYuv: [Êä³ö] ½âÂë³É¹¦ºóÊä³öµÄYUV420Êı¾İ
-	* @Return int < 0½âÂëÊ§°Ü£¬> 0Îª½âÂëºóYUV420µÄ×Ö½Ú¸öÊı ==0±íÊ¾²ÎÊıÎŞĞ§
+	* Comments: å°†è¾“å…¥è§†é¢‘è§£ç ä¸ºYUV420æ ¼å¼æ•°æ®è¾“å‡º
+	* Param aBytes: è¦è¿›è¡Œè§£ç çš„è§†é¢‘æµ
+	* Param aSize: è¦è§£ç è§†é¢‘æµå­—èŠ‚æ•°
+	* Param aYuv: [è¾“å‡º] è§£ç æˆåŠŸåè¾“å‡ºçš„YUV420æ•°æ®
+	* @Return int < 0è§£ç å¤±è´¥ï¼Œ> 0ä¸ºè§£ç åYUV420çš„å­—èŠ‚ä¸ªæ•° ==0è¡¨ç¤ºå‚æ•°æ— æ•ˆ
 	*/
 	virtual int DecoderYUV420(unsigned char* aBytes, int aSize, unsigned char* aYuv)=0;
 
 	/*
-* Comments: ½«ÊäÈëÒôÆµ½âÂëÎªPCM¸ñÊ½Êı¾İÊä³ö
-* Param aDecoder: ÉêÇëµ½µÄÓĞĞ§½âÂëÆ÷
-* Param aBytes: Òª½øĞĞ½âÂëµÄÒôÆµÁ÷
-* Param aSize: Òª½âÂëÒôÆµÁ÷×Ö½ÚÊı
-* Param aYuv: [Êä³ö] ½âÂë³É¹¦ºóÊä³öµÄPCMÊı¾İ
-* @Return int < 0½âÂëÊ§°Ü£¬> 0Îª½âÂëºóPCMµÄ×Ö½Ú¸öÊı ==0±íÊ¾²ÎÊıÎŞĞ§
+* Comments: å°†è¾“å…¥éŸ³é¢‘è§£ç ä¸ºPCMæ ¼å¼æ•°æ®è¾“å‡º
+* Param aDecoder: ç”³è¯·åˆ°çš„æœ‰æ•ˆè§£ç å™¨
+* Param aBytes: è¦è¿›è¡Œè§£ç çš„éŸ³é¢‘æµ
+* Param aSize: è¦è§£ç éŸ³é¢‘æµå­—èŠ‚æ•°
+* Param aYuv: [è¾“å‡º] è§£ç æˆåŠŸåè¾“å‡ºçš„PCMæ•°æ®
+* @Return int < 0è§£ç å¤±è´¥ï¼Œ> 0ä¸ºè§£ç åPCMçš„å­—èŠ‚ä¸ªæ•° ==0è¡¨ç¤ºå‚æ•°æ— æ•ˆ
 */
 	virtual int DecoderPCM(unsigned char* aBytes, int aSize, unsigned char* aPcm, int& nb_samples)=0;
 
 	virtual bool FFMPEGGetWidthHeight(unsigned char* videooutdata, int videooutdatasize, char* videoName, int* outwidth, int* outheight)=0;
-	// ×¢²á»Øµ÷
+	// æ³¨å†Œå›è°ƒ
 	void RegisterDecodeCallback(FrameCallBackFunc callbackfuc)
 	{
 		m_callbackfuc = callbackfuc;
 	};
 
-	// ×¢²á»Øµ÷
+	// æ³¨å†Œå›è°ƒ
 	void RegisterDecodeCallback(LocalYuvCallBackFunc callbackfuc)
 	{
 		m_yuvcallbackfuc = callbackfuc;
 	};
-	// ×¢²á»Øµ÷
+	// æ³¨å†Œå›è°ƒ
 	void RegisterDecodeCallback(LocalPcmCallBackFunc callbackfuc)
 	{
 		m_pcmcallbackfuc = callbackfuc;
 	};
-	// ×¢²á»Øµ÷
+	// æ³¨å†Œå›è°ƒ
 	void RegisterDecodeCallback(DecodedFrameCallback callbackfuc)
 	{
 		m_DecodedFrameCallback = callbackfuc;
 	};
 
 
-	FrameCallBackFunc m_callbackfuc = nullptr; //±¾µØ²¥·Å»Øµ÷
+	FrameCallBackFunc m_callbackfuc = nullptr; //æœ¬åœ°æ’­æ”¾å›è°ƒ
 
-	LocalYuvCallBackFunc   m_yuvcallbackfuc = nullptr;//±¾µØ²¥·Å»Øµ÷
+	LocalYuvCallBackFunc   m_yuvcallbackfuc = nullptr;//æœ¬åœ°æ’­æ”¾å›è°ƒ
 
 	LocalPcmCallBackFunc    m_pcmcallbackfuc = nullptr;
 
-	// È«¾Ö»Øµ÷º¯Êı¶ÔÏó
+	// å…¨å±€å›è°ƒå‡½æ•°å¯¹è±¡
 	DecodedFrameCallback m_DecodedFrameCallback=nullptr;
 	//unsigned char* m_pPcm = NULL;
 

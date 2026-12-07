@@ -1,7 +1,7 @@
 /*
-¹¦ÄÜ£º Frame×ª»»Æ÷
+åŠŸèƒ½ï¼š Frameè½¬æ¢å™¨
 
-Author ÂŞ¼ÒĞÖµÜ
+Author ç½—å®¶å…„å¼Ÿ
 Date   2017-12-16
 QQ     79941308
 E-mail luoshizhen2003@gmail.com
@@ -19,7 +19,7 @@ CAVFrameSWS::CAVFrameSWS(void)
 	pFrameDest = NULL;
 	szSrcData = NULL ;
 	pFrameSrc = NULL ;
- 	img_convert_ctx = NULL; //×ª»»Æ÷
+ 	img_convert_ctx = NULL; //è½¬æ¢å™¨
 #ifdef WriteAVFrameSWSYUVFlag
 	fWriteYUV = NULL ;
 	nWriteYUVCount = 0;
@@ -33,16 +33,16 @@ CAVFrameSWS::~CAVFrameSWS(void)
 }
 
 /*
-¹¦ÄÜ£º ´´½¨×ª»»Æ÷
-²ÎÊı£º
-    bool          bCreeateSrcFrame  ÊÇ·ñĞèÒª´´½¨Ô­Ê¼frame 
-    AVPixelFormat nSrcImage,     Ô­Ê¼ÏñËØ
-	int           nSrcWidth,     Ô­Ê¼¿í
-	int           nSrcHeight,    Ô­Ê¼¸ß
-	AVPixelFormat nDstImage,     Ä¿±êÏñËØ
-	int           nDstWidth,     Ä¿±ê¿í
-	int           nDestHeight,   Ä¿±ê¸ß
-	int           swsType        ×ª»»Ëõ·Å Ëã·¨
+åŠŸèƒ½ï¼š åˆ›å»ºè½¬æ¢å™¨
+å‚æ•°ï¼š
+    bool          bCreeateSrcFrame  æ˜¯å¦éœ€è¦åˆ›å»ºåŸå§‹frame 
+    AVPixelFormat nSrcImage,     åŸå§‹åƒç´ 
+	int           nSrcWidth,     åŸå§‹å®½
+	int           nSrcHeight,    åŸå§‹é«˜
+	AVPixelFormat nDstImage,     ç›®æ ‡åƒç´ 
+	int           nDstWidth,     ç›®æ ‡å®½
+	int           nDestHeight,   ç›®æ ‡é«˜
+	int           swsType        è½¬æ¢ç¼©æ”¾ ç®—æ³•
 */
 bool CAVFrameSWS::CreateAVFrameSws(bool bCreeateSrcFrame,AVPixelFormat nSrcImage, int nSrcWidth, int nSrcHeight, AVPixelFormat nDstImage, int nDstWidth, int nDestHeight, int swsType)
 {
@@ -59,7 +59,7 @@ bool CAVFrameSWS::CreateAVFrameSws(bool bCreeateSrcFrame,AVPixelFormat nSrcImage
 	m_bCreeateSrcFrame = bCreeateSrcFrame;
 
 	if (m_bCreeateSrcFrame)
-	{//cudaĞèÒªÕâÖÖ·½Ê½ 
+	{//cudaéœ€è¦è¿™ç§æ–¹å¼ 
 		numBytes1 = av_image_get_buffer_size((enum AVPixelFormat)nSrcImage, m_nWidth, m_nHeight, 1);
 		pFrameSrc = av_frame_alloc();
 		szSrcData = new unsigned char[numBytes1];
@@ -71,15 +71,15 @@ bool CAVFrameSWS::CreateAVFrameSws(bool bCreeateSrcFrame,AVPixelFormat nSrcImage
  	szDestData = new unsigned char[numBytes2];
 	av_image_fill_arrays(pFrameDest->data, pFrameDest->linesize, szDestData, nDstImage, nDstWidth, nDestHeight, 1);
 
-	img_convert_ctx = sws_getContext(nSrcWidth, nSrcHeight,  //³¤¡¢¿í£¨Ô­Ê¼µÄ£©
-		nSrcImage,                //Ô­ÏñËØ¸ñÊ½
-		nDstWidth, nDestHeight,    //³¤¡¢¿í (Ä¿±êµÄ)
-		(enum AVPixelFormat)nDstImage, //Ä¿±êÏñËØ
+	img_convert_ctx = sws_getContext(nSrcWidth, nSrcHeight,  //é•¿ã€å®½ï¼ˆåŸå§‹çš„ï¼‰
+		nSrcImage,                //åŸåƒç´ æ ¼å¼
+		nDstWidth, nDestHeight,    //é•¿ã€å®½ (ç›®æ ‡çš„)
+		(enum AVPixelFormat)nDstImage, //ç›®æ ‡åƒç´ 
 		swsType, NULL, NULL, NULL);//SWS_BICUBIC
 
 	pFrameDest->width = nDstWidth;
 	pFrameDest->height = nDestHeight;
-	pFrameDest->format = nDstImage ;//Ö¸¶¨ÎªÊä³ö¸ñÊ½
+	pFrameDest->format = nDstImage ;//æŒ‡å®šä¸ºè¾“å‡ºæ ¼å¼
 
 	bInitFlag = true;
 	return true;
@@ -139,7 +139,7 @@ bool CAVFrameSWS::DeleteAVFrameSws()
 		SAFE_ARRAY_DELETE(szDestData);
 
 		if (m_bCreeateSrcFrame)
-		{//Ö§³Öcuda
+		{//æ”¯æŒcuda
 			if (pFrameSrc != NULL)
 			{
 				av_frame_free(&pFrameSrc); 

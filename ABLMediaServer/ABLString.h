@@ -18,7 +18,7 @@ namespace ABL {
 
 	std::string& trim(std::string& s);
 
-	// É¾³ı×Ö·û´®ÖĞÖ¸¶¨µÄ×Ö·û´®
+	// åˆ é™¤å­—ç¬¦ä¸²ä¸­æŒ‡å®šçš„å­—ç¬¦ä¸²
 	int	erase_all(std::string& strBuf, const std::string& strDel);
 
 	//std::string to_lower(std::string strBuf);
@@ -27,7 +27,7 @@ namespace ABL {
 	
 	bool is_digits(const std::string& str);
 
-	// ×Ö·û´®×ªĞ¡Ğ´
+	// å­—ç¬¦ä¸²è½¬å°å†™
 	std::string 	StrToLwr(std::string  strBuf);
 
 	void to_lower(char* str);
@@ -35,7 +35,7 @@ namespace ABL {
 	void to_lower(std::string& str);
 
 
-	// ×Ö·û´®×ª´óĞ´
+	// å­—ç¬¦ä¸²è½¬å¤§å†™
 	std::string 	StrToUpr(std::string  strBuf);
 
 	void to_upper(char* str);

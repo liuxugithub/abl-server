@@ -107,11 +107,11 @@ namespace WisdomUtils
 		if (bRet)
 		{
 			ShellExecuteW(NULL,L"open",L"DebugReport.exe",NULL,NULL,SW_HIDE);
-			OutputDebugString(_T("±¾³ÌĞòÓöµ½Î´´¦ÀíµÄÒì³££¬MiniDumpÎÄ¼şÒÑ¾­Éú³ÉÔÚ³ÌĞòµÄÔËĞĞÄ¿Â¼."));
+			OutputDebugString(_T("æœ¬ç¨‹åºé‡åˆ°æœªå¤„ç†çš„å¼‚å¸¸ï¼ŒMiniDumpæ–‡ä»¶å·²ç»ç”Ÿæˆåœ¨ç¨‹åºçš„è¿è¡Œç›®å½•."));
 		}
 		else
 		{
-			OutputDebugString(_T("±¾³ÌĞòÓöµ½Î´´¦ÀíµÄÒì³££¬Éú³ÉMiniDumpÎÄ¼şÊ§°Ü¡£"));
+			OutputDebugString(_T("æœ¬ç¨‹åºé‡åˆ°æœªå¤„ç†çš„å¼‚å¸¸ï¼Œç”ŸæˆMiniDumpæ–‡ä»¶å¤±è´¥ã€‚"));
 		}
 		::CloseHandle(hDumpFile);  
 		return bRet;

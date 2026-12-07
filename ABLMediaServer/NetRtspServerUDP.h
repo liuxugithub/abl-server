@@ -25,12 +25,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
 #ifdef USE_BOOST
    boost::shared_ptr<CMediaStreamSource> pMediaSource;
@@ -71,9 +71,9 @@ public:
    char           szAudioName[64];
    int            nVideoPayload;
    int            nAudioPayload;
-   int            sample_index;//²ÉÑùÆµÂÊËù¶ÔÓ¦µÄĞòºÅ 
-   int            nChannels; //ÒôÆµÍ¨µÀÊı
-   int            nSampleRate; //ÒôÆµ²ÉÑùÆµÂÊ
+   int            sample_index;//é‡‡æ ·é¢‘ç‡æ‰€å¯¹åº”çš„åºå· 
+   int            nChannels; //éŸ³é¢‘é€šé“æ•°
+   int            nSampleRate; //éŸ³é¢‘é‡‡æ ·é¢‘ç‡
 };
 
 #endif

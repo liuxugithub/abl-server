@@ -24,7 +24,7 @@ using namespace boost;
 
 
 #define     ReadRecordFileInput_MaxPacketCount     1024*1024*3 
-//#define     WriteAACFileFlag                       1    //ÊÇ·ñ±£´æAACÎÄ¼ş
+//#define     WriteAACFileFlag                       1    //æ˜¯å¦ä¿å­˜AACæ–‡ä»¶
 
 class CNetClientReadLocalMediaFile : public CNetRevcBase
 {
@@ -35,12 +35,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    char           szReadFileError[512];
    char           szFileNameUTF8[512] ;
@@ -70,10 +70,10 @@ public:
    int                   stream_isVideo;
    int                   stream_isAudio;
    int64_t               nRangeCount;
-   unsigned char   pAACBufferADTS[2048];//Ôö¼ÓadtsÍ·µÄAACÊı¾İ 
+   unsigned char   pAACBufferADTS[2048];//å¢åŠ adtså¤´çš„AACæ•°æ® 
 
-   uint64_t             mov_readerTime;//ÉÏÒ»´Î¶ÁÈ¡Ê±¼ä
-   volatile  int        nWaitTime ;//ĞèÒªµÈ´ıµÄÊ±¼äÈ»ºó½øĞĞ¶ÁÈ¡
+   uint64_t             mov_readerTime;//ä¸Šä¸€æ¬¡è¯»å–æ—¶é—´
+   volatile  int        nWaitTime ;//éœ€è¦ç­‰å¾…çš„æ—¶é—´ç„¶åè¿›è¡Œè¯»å–
    bool                 ReaplyFileSeek(uint64_t nTimestamp);
    bool                 GetMediaShareURLFromFileName(char* szRecordFileName, char* szMediaURL);
    bool                 UpdateReplaySpeed(double dScaleValue, ABLRtspPlayerType rtspPlayerType);
@@ -92,17 +92,17 @@ public:
 
    int64_t               nReadRet;
 
-   volatile  ABLAVType   nAVType, nOldAVType;//ÉÏÒ»Ö¡Ã½ÌåÀàĞÍ 
+   volatile  ABLAVType   nAVType, nOldAVType;//ä¸Šä¸€å¸§åª’ä½“ç±»å‹ 
    uint64_t              nOldPTS;
-   volatile   int        nVidepSpeedTime;//ÊÓÆµÖ¡ËÙ¶È 
+   volatile   int        nVidepSpeedTime;//è§†é¢‘å¸§é€Ÿåº¦ 
    volatile   double     dBaseSpeed ;
-   volatile   double     m_dScaleValue;//µ±Ç°ËÙ¶È
-   volatile   uint64_t   m_nStartTimestamp;//¿ªÊ¼µÄÊ±¼ä´Á
+   volatile   double     m_dScaleValue;//å½“å‰é€Ÿåº¦
+   volatile   uint64_t   m_nStartTimestamp;//å¼€å§‹çš„æ—¶é—´æˆ³
    uint64_t              nVideoFirstPTS;
    uint64_t              nAudioFirstPTS;
 
-   volatile   bool       bRestoreVideoFrameFlag;//ÊÇ·ñĞèÒª»Ö¸´ÊÓÆµÖ¡×ÜÊı
-   volatile   bool       bRestoreAudioFrameFlag;//ÊÇ·ñĞèÒª»Ö¸´ÒôÆµÖ¡×ÜÊı
+   volatile   bool       bRestoreVideoFrameFlag;//æ˜¯å¦éœ€è¦æ¢å¤è§†é¢‘å¸§æ€»æ•°
+   volatile   bool       bRestoreAudioFrameFlag;//æ˜¯å¦éœ€è¦æ¢å¤éŸ³é¢‘å¸§æ€»æ•°
 };
 
 #endif

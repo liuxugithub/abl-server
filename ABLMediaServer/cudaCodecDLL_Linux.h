@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-// ”∆µ∏Ò Ω 
+//ËßÜÈ¢ëÊ†ºÂºè 
 typedef enum cudaCodecVideo_enum {
 	cudaCodecVideo_MPEG1 = 0,                                         /**<  MPEG1             */
 	cudaCodecVideo_MPEG2,                                           /**<  MPEG2             */
@@ -26,98 +26,98 @@ typedef enum cudaCodecVideo_enum {
 } cudaCodecVideo;
 
 /*
-π¶ƒ‹£∫
-   ≥ı ºªØ
-≤Œ ˝£∫
-   Œﬁ
+ÂäüËÉΩÔºö
+   ÂàùÂßãÂåñ
+ÂèÇÊï∞Ôºö
+   Êó†
 */
 typedef bool (*ABL_cudaCodec_Init)();
 
 /*
-π¶ƒ‹£∫
-   ªÒ»°”¢Œ∞¥Ôœ‘ø® ˝¡ø
-≤Œ ˝
-   Œﬁ
-∑µªÿ÷µ£∫
-   0   √ª”–”¢Œ∞¥Ôœ‘ø®
-   N   ”–N∏ˆ”¢Œ∞¥Ôœ‘ø®
+ÂäüËÉΩÔºö
+   Ëé∑ÂèñËã±‰ºüËææÊòæÂç°Êï∞Èáè
+ÂèÇÊï∞
+   Êó†
+ËøîÂõûÂÄºÔºö
+   0   Ê≤°ÊúâËã±‰ºüËææÊòæÂç°
+   N   ÊúâN‰∏™Ëã±‰ºüËææÊòæÂç°
 */
 typedef int (*ABL_cudaCodec_GetDeviceGetCount)();
 
 /*
-π¶ƒ‹:
-   ªÒ»°”¢Œ∞¥Ôœ‘ø®√˚≥∆
-≤Œ ˝£∫
-   int    nOrder   œ‘ø®–Ú∫≈
-   char*  szName   œ‘ø®√˚≥∆
-∑µªÿ÷µ
-   true            ªÒ»°≥…π¶
-   false           ªÒ»° ß∞‹ 
+ÂäüËÉΩ:
+   Ëé∑ÂèñËã±‰ºüËææÊòæÂç°ÂêçÁß∞
+ÂèÇÊï∞Ôºö
+   int    nOrder   ÊòæÂç°Â∫èÂè∑
+   char*  szName   ÊòæÂç°ÂêçÁß∞
+ËøîÂõûÂÄº
+   true            Ëé∑ÂèñÊàêÂäü
+   false           Ëé∑ÂèñÂ§±Ë¥• 
 */
 typedef bool (*ABL_cudaCodec_GetDeviceName) (int nOrder,char* szName);
 
 
 /*
-π¶ƒ‹:
-   ªÒ»°”¢Œ∞¥Ôœ‘ø®µƒ π”√¬ 
-≤Œ ˝£∫
-   int    nOrder   œ‘ø®–Ú∫≈
+ÂäüËÉΩ:
+   Ëé∑ÂèñËã±‰ºüËææÊòæÂç°ÁöÑ‰ΩøÁî®Áéá
+ÂèÇÊï∞Ôºö
+   int    nOrder   ÊòæÂç°Â∫èÂè∑
 
-∑µªÿ÷µ
-   œ‘ø® π”√¬  
+ËøîÂõûÂÄº
+   ÊòæÂç°‰ΩøÁî®Áéá 
 */
 typedef int  (*ABL_cudaCodec_GetDeviceUse) (int nOrder);
 
 /*
-π¶ƒ‹:
-   ¥¥Ω® ”∆µΩ‚¬Îæ‰±˙
-≤Œ ˝£∫
-   cudaCodecVideo_enum videoCodec,      ¥˝Ω‚¬Îµƒ ”∆µ∏Ò Ω cudaCodecVideo_H264 °¢ cudaCodecVideo_HEVC µ»µ» 
-   cudaCodecVideo_enum outYUVType       Ω‚¬Î∫Û÷ß≥÷ ‰≥ˆµƒYUV∏Ò Ω£¨œ÷‘⁄÷ª÷ß≥÷ ‰≥ˆ¡Ω÷÷YUV∏Ò Ω°°cudaCodecVideo_NV12°°°¢cudaCodecVideo_YV12°°
-   int                 nWidth,          ±»»Á 1920 
-   int                 nHeight,         ±»»Á 1080 
-   uint64_t&           nCudaChan        »Áπ˚≥…π¶£¨∑µªÿ¥Û”⁄0 µƒ ˝◊÷ 
+ÂäüËÉΩ:
+   ÂàõÂª∫ËßÜÈ¢ëËß£Á†ÅÂè•ÊüÑ
+ÂèÇÊï∞Ôºö
+   cudaCodecVideo_enum videoCodec,      ÂæÖËß£Á†ÅÁöÑËßÜÈ¢ëÊ†ºÂºè cudaCodecVideo_H264 „ÄÅ cudaCodecVideo_HEVC Á≠âÁ≠â 
+   cudaCodecVideo_enum outYUVType       Ëß£Á†ÅÂêéÊîØÊåÅËæìÂá∫ÁöÑYUVÊ†ºÂºèÔºåÁé∞Âú®Âè™ÊîØÊåÅËæìÂá∫‰∏§ÁßçYUVÊ†ºÂºè„ÄÄcudaCodecVideo_NV12„ÄÄ„ÄÅcudaCodecVideo_YV12„ÄÄ
+   int                 nWidth,          ÊØîÂ¶Ç 1920 
+   int                 nHeight,         ÊØîÂ¶Ç 1080 
+   uint64_t&           nCudaChan        Â¶ÇÊûúÊàêÂäüÔºåËøîÂõûÂ§ß‰∫é0 ÁöÑÊï∞Â≠ó 
 
-∑µªÿ÷µ
+ËøîÂõûÂÄº
  
 */
 typedef bool (*ABL_cudaCodec_CreateVideoDecode) (cudaCodecVideo_enum videoCodec, cudaCodecVideo_enum outYUVType, int nWidth, int nHeight, uint64_t& nCudaChan);
 
 
 /*
-π¶ƒ‹£∫
-  µ˜”√cudaΩ‚¬Î ”∆µ 
-≤Œ ˝£∫
-  uint64_t        nCudaChan           cudaÕ®µ¿∫≈
-  unsigned char*  pVideoData          Œ¥Ω‚¬Î ˝æ›
-  int             nVideoLength         ˝æ›≥§∂»
-  int             nDecodeFrameCount   Ω‚¬Î≥…π¶∫Û∑µªÿ∂‡…Ÿ÷°£¨ 1°¢4 µ»µ» 
-  int&            nOutDecodeLength    Ω‚¬Î∑µªÿ“ª÷°buffer≥§∂» 
+ÂäüËÉΩÔºö
+  Ë∞ÉÁî®cudaËß£Á†ÅËßÜÈ¢ë 
+ÂèÇÊï∞Ôºö
+  uint64_t        nCudaChan           cudaÈÄöÈÅìÂè∑
+  unsigned char*  pVideoData          Êú™Ëß£Á†ÅÊï∞ÊçÆ
+  int             nVideoLength        Êï∞ÊçÆÈïøÂ∫¶
+  int             nDecodeFrameCount   Ëß£Á†ÅÊàêÂäüÂêéËøîÂõûÂ§öÂ∞ëÂ∏ßÔºå 1„ÄÅ4 Á≠âÁ≠â 
+  int&            nOutDecodeLength    Ëß£Á†ÅËøîÂõû‰∏ÄÂ∏ßbufferÈïøÂ∫¶ 
 */
 typedef unsigned char* (*ABL_cudaCodec_CudaVideoDecode) (uint64_t nCudaChan,unsigned char* pVideoData,int nVideoLength,int& nDecodeFrameCount,int& nOutDecodeLength);
 
 /*
-π¶ƒ‹£∫
-   …æ≥˝cuda ”∆µΩ‚¬Îæ‰±˙
-≤Œ ˝£∫
-uint64_t        nCudaChan           cudaÕ®µ¿∫≈
+ÂäüËÉΩÔºö
+   Âà†Èô§cudaËßÜÈ¢ëËß£Á†ÅÂè•ÊüÑ
+ÂèÇÊï∞Ôºö
+uint64_t        nCudaChan           cudaÈÄöÈÅìÂè∑
  
 */
 typedef  bool (*ABL_cudaCodec_DeleteVideoDecode) (uint64_t nCudaChan);
 
 /*
-π¶ƒ‹£∫
-  ∑µªÿ“—æ≠∆Ù”√CUDA”≤Ω‚◊‹ ˝¡ø£¨∞¸¿®∂‡¬∑œ‘ø®”≤Ω‚
-≤Œ ˝£∫
-Œﬁ
+ÂäüËÉΩÔºö
+  ËøîÂõûÂ∑≤ÁªèÂêØÁî®CUDAÁ°¨Ëß£ÊÄªÊï∞ÈáèÔºåÂåÖÊã¨Â§öË∑ØÊòæÂç°Á°¨Ëß£
+ÂèÇÊï∞Ôºö
+Êó†
 */
 typedef  int (*ABL_cudaCodec_GetCudaDecodeCount) ();
 
 /*
-π¶ƒ‹£∫
-  ∑¥≥ı ºªØ
-≤Œ ˝£∫
-  Œﬁ
+ÂäüËÉΩÔºö
+  ÂèçÂàùÂßãÂåñ
+ÂèÇÊï∞Ôºö
+  Êó†
 */
 typedef bool (*ABL_cudaCodec_UnInit) ();
 

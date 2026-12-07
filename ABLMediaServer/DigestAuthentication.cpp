@@ -40,7 +40,7 @@ along with this library; if not, write to the Free Software Foundation, Inc.,
 #if 0 //DESCRIBE  szResponse = 0x00cff964 "c9dd7b543f920f9d0913d4de859c8360"  
 	author.setRealmAndNonce("IP Camera(54112)", "9d2bff7a199e2e62d0bd70855641b168");
 	author.setUsernameAndPassword("admin", "szga2019");
-	szResponse = (char*)author.computeDigestResponse("DESCRIBE", "rtsp://admin:szga2019@190.15.240.189:554"); //Òª×¢Òâ uri ,ÓĞÊ±ºòÃ»ÓĞ×îºóµÄ Ğ±¸Ü /
+	szResponse = (char*)author.computeDigestResponse("DESCRIBE", "rtsp://admin:szga2019@190.15.240.189:554"); //è¦æ³¨æ„ uri ,æœ‰æ—¶å€™æ²¡æœ‰æœ€åçš„ æ–œæ  /
 	author.reclaimDigestResponse(szResponse);
 #endif
 

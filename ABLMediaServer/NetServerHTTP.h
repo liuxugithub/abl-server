@@ -17,7 +17,7 @@ using namespace boost;
 #include <random>
 #endif
 
-#define Send_ResponseHttp_MaxPacketCount   1024*48  //»Ø¸´http°ü×î´ó·¢ËÍÒ»´Î×Ö½Ú
+#define Send_ResponseHttp_MaxPacketCount   1024*48  //å›å¤httpåŒ…æœ€å¤§å‘é€ä¸€æ¬¡å­—èŠ‚
 
 #define  MaxNetServerHttpBuffer      1024*1024*2 
 
@@ -33,12 +33,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    bool                    CheckPortIfUse(int nPort);
    bool                    index_api_sendJtt1078Talk();
@@ -52,7 +52,7 @@ public:
    bool                    WriteParamValue(char* szSection, char* szKey, char* szValue);
    bool                    index_api_restartServer();
    bool                    index_api_shutdownServer();
-   int                     bindRtpServerPort();//°ó¶¨¹ú±ê½ÓÊÕ¶Ë¿Ú
+   int                     bindRtpServerPort();//ç»‘å®šå›½æ ‡æ¥æ”¶ç«¯å£
    bool                    index_api_setConfigParamValue();
    bool                    index_api_setTransFilter();
    bool                    index_api_controlStreamProxy();
@@ -65,7 +65,7 @@ public:
    bool                    index_api_close_streams();
    bool                    index_api_getOutList();
 
-   //index/api/¸÷ÖÖº¯Êı 
+   //index/api/å„ç§å‡½æ•° 
    bool                    index_api_getServerConfig();
    bool                    index_api_getMediaList();
 
@@ -89,9 +89,9 @@ public:
    RequestKeyValueMap      requestKeyValueMap;
    CABLSipParse            httpParse;
    std::mutex              NetServerHTTPLock;
-   unsigned char           netDataCache[MaxNetServerHttpBuffer]; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char           netDataCache[MaxNetServerHttpBuffer]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    char                    szHttpHead[1024 * 64];
    char                    szHttpBody[1024 * 64];
    char                    szContentLength[128];

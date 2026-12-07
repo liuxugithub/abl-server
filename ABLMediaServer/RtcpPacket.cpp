@@ -71,7 +71,7 @@ void CRtcpPacketSR::DealRtpPacket(const unsigned char* pRtpPacket, unsigned int 
 {
 	if (pRtpPacket && (unPacketSize >= RTCP_MIN_RTP_LEN))
 	{
-		if (0  != (pRtpPacket[0] & 0x80))	//¼ì²éversion
+		if (0  != (pRtpPacket[0] & 0x80))	//æ£€æŸ¥version
 		{
 			unsigned int ssrc = ((pRtpPacket[8] << 24) | (pRtpPacket[9] << 16) | (pRtpPacket[10] << 8) | pRtpPacket[11]);
 			CRtcpReportBlock* pReportBlock = NULL;
@@ -87,7 +87,7 @@ void CRtcpPacketSR::DealRtpPacket(const unsigned char* pRtpPacket, unsigned int 
 				pReportBlock = new(std::nothrow) CRtcpReportBlock(ssrc);
 				if (pReportBlock)
 				{
-					m_mapReportBlock.insert(std::make_pair(ssrc, pReportBlock));	//ÐÂÉú³ÉµÄreport block¶ÔÏó´æÈëÈÝÆ÷
+					m_mapReportBlock.insert(std::make_pair(ssrc, pReportBlock));	//æ–°ç”Ÿæˆçš„report blockå¯¹è±¡å­˜å…¥å®¹å™¨
 				}
 			}
 
@@ -115,7 +115,7 @@ bool CRtcpPacketSR::BuildRtcpPacket(unsigned char* pRtcpBuff, unsigned int& unPa
 		unsigned int sender_ssrc = htonl(ssrc);
 		unsigned int report_block_used_size = 0;
 		SetRtcpPacketLength(unNeedSize);
-		//ÉèÖÃsender info
+		//è®¾ç½®sender info
 		//......
 
 
@@ -173,7 +173,7 @@ void CRtcpPacketRR::DealRtpPacket(const unsigned char* pRtpPacket, unsigned int 
 {
 	if (pRtpPacket && (unPacketSize >= RTCP_MIN_RTP_LEN))
 	{
-		if (0 != (pRtpPacket[0] & 0x80))	//¼ì²éversion
+		if (0 != (pRtpPacket[0] & 0x80))	//æ£€æŸ¥version
 		{
 			unsigned int ssrc = ((pRtpPacket[8] << 24) | (pRtpPacket[9] << 16) | (pRtpPacket[10] << 8) | pRtpPacket[11]);
 			CRtcpReportBlock* pReportBlock = NULL;
@@ -188,7 +188,7 @@ void CRtcpPacketRR::DealRtpPacket(const unsigned char* pRtpPacket, unsigned int 
 				pReportBlock = new(std::nothrow) CRtcpReportBlock(ssrc);
 				if (pReportBlock)
 				{
-					m_mapReportBlock.insert(std::make_pair(ssrc, pReportBlock));	//ÐÂÉú³ÉµÄreport block¶ÔÏó´æÈëÈÝÆ÷
+					m_mapReportBlock.insert(std::make_pair(ssrc, pReportBlock));	//æ–°ç”Ÿæˆçš„report blockå¯¹è±¡å­˜å…¥å®¹å™¨
 				}
 			}
 
@@ -354,10 +354,10 @@ void CRtcpReportBlock::DealRtpPacket(const unsigned char* pRtpPacket, unsigned i
 {
 	if (pRtpPacket && (unPacketSize > RTCP_MIN_RTP_LEN))
 	{
-		if (0 != (pRtpPacket[0] & 0x80))	//¼ì²éversion
+		if (0 != (pRtpPacket[0] & 0x80))	//æ£€æŸ¥version
 		{
 			unsigned int ssrc = ((pRtpPacket[8] << 24) | (pRtpPacket[9] << 16) | (pRtpPacket[10] << 8) | pRtpPacket[11]);
-			if (m_ssrc == ssrc)		//¼ì²éssrc
+			if (m_ssrc == ssrc)		//æ£€æŸ¥ssrc
 			{
 				unsigned short seq = ((pRtpPacket[2] << 8) | pRtpPacket[3]);
 				unsigned int timestamp = ((pRtpPacket[4] << 24) | (pRtpPacket[5] << 16) | (pRtpPacket[6] << 8) | (pRtpPacket[7]));
@@ -377,7 +377,7 @@ void CRtcpReportBlock::DealRtpPacket(const unsigned char* pRtpPacket, unsigned i
 				}
 				else
 				{
-					if (m_nextSeq < seq )	//¶ª°ü
+					if (m_nextSeq < seq )	//ä¸¢åŒ…
 					{
 						m_lossCount += (seq - m_nextSeq);
 						m_currentLossCount += (seq - m_nextSeq);
@@ -393,11 +393,11 @@ void CRtcpReportBlock::DealRtpPacket(const unsigned char* pRtpPacket, unsigned i
 					}
 					else if (m_nextSeq > seq)		
 					{
-						if ((0xffff == m_nextSeq) && (0 == seq))   //¼æÈÝ¾É°æxhÁ÷Ã½Ìå²»Ê¹ÓÃÖµÎª0xffffµÄsequence numberµÄÇé¿ö
+						if ((0xffff == m_nextSeq) && (0 == seq))   //å…¼å®¹æ—§ç‰ˆxhæµåª’ä½“ä¸ä½¿ç”¨å€¼ä¸º0xffffçš„sequence numberçš„æƒ…å†µ
 						{
 							m_nextSeq = seq + 1;
 						}
-						else if (  (m_nextSeq - seq) >= 0xfff0 )	//·­×ªÊ±¶ª°ü
+						else if (  (m_nextSeq - seq) >= 0xfff0 )	//ç¿»è½¬æ—¶ä¸¢åŒ…
 						{
 							m_lossCount += (seq - m_nextSeq);
 							m_currentLossCount += (seq - m_nextSeq);
@@ -506,9 +506,12 @@ void CRtcpReportBlock::OnBuildReportBlock()
 double CRtcpReportBlock::GetReceivedTime()
 {
 // 	struct timeval tv;
-// 	gettimeofday(&tv, 0);
-// 
-// 	double mt;
+// 	gettimeofday(&tv, 0);
+
+// 
+
+// 	double mt;
+
 // 	if (tv.tv_sec >= 0)
 // 	{
 // 		mt = (double)tv.tv_sec + 1e-6*(double)tv.tv_usec;
@@ -519,9 +522,12 @@ double CRtcpReportBlock::GetReceivedTime()
 // 
 // 		mt = (double)possec + 1e-6*(double)tv.tv_usec;
 // 		mt = -mt;
-// 	}
-// 
-// 	return mt;
+// 	}
+
+// 
+
+// 	return mt;
+
 	static int inited = 0;
 	static unsigned long long microseconds, initmicroseconds;
 	static LARGE_INTEGER performancefrequency;

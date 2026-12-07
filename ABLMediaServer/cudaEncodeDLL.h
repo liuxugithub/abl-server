@@ -13,7 +13,7 @@
 #endif
 
 
-// ”∆µ∏Ò Ω 
+//ËßÜÈ¢ëÊ†ºÂºè 
 enum cudaEncodeVideo_enum {
 	cudaEncodeVideo_MPEG1 = 0,                                         /**<  MPEG1             */
 	cudaEncodeVideo_MPEG2,                                           /**<  MPEG2             */
@@ -36,49 +36,49 @@ enum cudaEncodeVideo_enum {
 } ;
 
 /*
-π¶ƒ‹£∫
-≥ı ºªØ
-≤Œ ˝£∫
-Œﬁ
+ÂäüËÉΩÔºö
+ÂàùÂßãÂåñ
+ÂèÇÊï∞Ôºö
+Êó†
 */
 typedef bool (WINAPI* ABL_cudaEncode_Init) ();
 
 /*
-π¶ƒ‹£∫
-ªÒ»°”¢Œ∞¥Ôœ‘ø® ˝¡ø
-≤Œ ˝
-Œﬁ
-∑µªÿ÷µ£∫
-0   √ª”–”¢Œ∞¥Ôœ‘ø®
-N   ”–N∏ˆ”¢Œ∞¥Ôœ‘ø®
+ÂäüËÉΩÔºö
+Ëé∑ÂèñËã±‰ºüËææÊòæÂç°Êï∞Èáè
+ÂèÇÊï∞
+Êó†
+ËøîÂõûÂÄºÔºö
+0   Ê≤°ÊúâËã±‰ºüËææÊòæÂç°
+N   ÊúâN‰∏™Ëã±‰ºüËææÊòæÂç°
 */
 typedef int (WINAPI* ABL_cudaEncode_GetDeviceGetCount) ();
 
 /*
-π¶ƒ‹:
-ªÒ»°”¢Œ∞¥Ôœ‘ø®√˚≥∆
-≤Œ ˝£∫
-int    nOrder   œ‘ø®–Ú∫≈
-char*  szName   œ‘ø®√˚≥∆
-∑µªÿ÷µ
-true            ªÒ»°≥…π¶
-false           ªÒ»° ß∞‹
+ÂäüËÉΩ:
+Ëé∑ÂèñËã±‰ºüËææÊòæÂç°ÂêçÁß∞
+ÂèÇÊï∞Ôºö
+int    nOrder   ÊòæÂç°Â∫èÂè∑
+char*  szName   ÊòæÂç°ÂêçÁß∞
+ËøîÂõûÂÄº
+true            Ëé∑ÂèñÊàêÂäü
+false           Ëé∑ÂèñÂ§±Ë¥•
 */
 typedef bool (WINAPI* ABL_cudaEncode_GetDeviceName) (int nOrder, char* szName);
  
-//¥¥Ω®Ω‚¬Îæ‰±˙ 
+//ÂàõÂª∫Ëß£Á†ÅÂè•ÊüÑ 
 /*
-π¶ƒ‹£∫¥¥Ω®Ω‚¬Îæ‰±˙ 
-≤Œ ˝£∫
- cudaEncodeVideo_enum videoCodec,  –Ë“™“‘ ≤√¥±‡¬Î∆˜»•±‡¬ÎYUV ˝æ›£¨œ÷‘⁄÷ß≥÷H264 £®cudaEncodeVideo_H264£©°¢H265 £®cudaEncodeVideo_H265£© 
- cudaEncodeVideo_enum yuvType,      ‰»ÎYUVµƒ ˝æ›¿‡–Õ   cudaEncodeVideo_YUV420 °¢ cudaEncodeVideo_YV12 °¢cudaEncodeVideo_NV12 
- int nWidth,                       YUV  ˝æ›µƒøÌ 
- int nHeight,                      YUV  ˝æ›µƒ∏ﬂ
- uint64_t& nCudaChan               ¥¥Ω®±‡¬Î∆˜≥…π¶∫Û ∑µªÿµƒæ‰±˙ 
+ÂäüËÉΩÔºöÂàõÂª∫Ëß£Á†ÅÂè•ÊüÑ 
+ÂèÇÊï∞Ôºö
+ cudaEncodeVideo_enum videoCodec,  ÈúÄË¶Å‰ª•‰ªÄ‰πàÁºñÁ†ÅÂô®ÂéªÁºñÁ†ÅYUVÊï∞ÊçÆÔºåÁé∞Âú®ÊîØÊåÅH264 ÔºàcudaEncodeVideo_H264Ôºâ„ÄÅH265 ÔºàcudaEncodeVideo_H265Ôºâ 
+ cudaEncodeVideo_enum yuvType,     ËæìÂÖ•YUVÁöÑÊï∞ÊçÆÁ±ªÂûã   cudaEncodeVideo_YUV420 „ÄÅ cudaEncodeVideo_YV12 „ÄÅcudaEncodeVideo_NV12 
+ int nWidth,                       YUV Êï∞ÊçÆÁöÑÂÆΩ 
+ int nHeight,                      YUV Êï∞ÊçÆÁöÑÈ´ò
+ uint64_t& nCudaChan               ÂàõÂª∫ÁºñÁ†ÅÂô®ÊàêÂäüÂêé ËøîÂõûÁöÑÂè•ÊüÑ 
 */
 typedef bool (WINAPI* ABL_cudaEncode_CreateVideoEncode) (cudaEncodeVideo_enum videoCodec, cudaEncodeVideo_enum yuvType, int nWidth, int nHeight, uint64_t& nCudaChan);
 
-//…æ≥˝Ω‚¬Îæ‰±˙
+//Âà†Èô§Ëß£Á†ÅÂè•ÊüÑ
 typedef bool (WINAPI* ABL_cudaEncode_DeleteVideoEncode) (uint64_t nCudaChan);
 
 typedef int  (WINAPI* ABL_cudaEncode_CudaVideoEncode) (uint64_t nCudaChan, unsigned char* pYUVData, int nYUVLength, char* pOutEncodeData);

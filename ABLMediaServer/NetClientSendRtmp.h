@@ -21,9 +21,9 @@ using namespace boost;
 #endif
 
 
-//#define  WriteFlvFileByDebug   1 //ÓÃÓÚ¶¨ÒåÊÇ·ñĞ´FLVÎÄ¼ş 
+//#define  WriteFlvFileByDebug   1 //ç”¨äºå®šä¹‰æ˜¯å¦å†™FLVæ–‡ä»¶ 
 
-//#define    WriteFlvToEsFileFlagSend  1 //ÓÃÓÚĞ´FLV½â°üºóµÄESÁ÷£¬²âÊÔflv½â°üÊÓÆµ¡¢ÒôÆµÊÇ·ñÕıÈ· 
+//#define    WriteFlvToEsFileFlagSend  1 //ç”¨äºå†™FLVè§£åŒ…åçš„ESæµï¼Œæµ‹è¯•flvè§£åŒ…è§†é¢‘ã€éŸ³é¢‘æ˜¯å¦æ­£ç¡® 
 
 class CNetClientSendRtmp : public CNetRevcBase
 {
@@ -40,12 +40,12 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    struct rtmp_client_handler_t handler;
    rtmp_client_t*               rtmp;
@@ -56,11 +56,11 @@ public:
    flv_muxer_t*                 flvMuxer;
    char                         szURL[string_length_2048];
 
-   volatile bool                bDeleteRtmpPushH265Flag; //ÒòÎªÍÆrtmp265±»É¾³ı±êÖ¾ 
+   volatile bool                bDeleteRtmpPushH265Flag; //å› ä¸ºæ¨rtmp265è¢«åˆ é™¤æ ‡å¿— 
 
-   volatile bool                bAddMediaSourceFlag;//ÊÇ·ñ¼ÓÈëÃ½Ìå¿â
-   int                          nRtmpState;        //rtmp×´Ì¬ 
-   int                          nRtmpState3Count; //×´Ì¬3µÄ´ÎÊı 
+   volatile bool                bAddMediaSourceFlag;//æ˜¯å¦åŠ å…¥åª’ä½“åº“
+   int                          nRtmpState;        //rtmpçŠ¶æ€ 
+   int                          nRtmpState3Count; //çŠ¶æ€3çš„æ¬¡æ•° 
 
 #ifdef  WriteFlvFileByDebug
    void*                        s_flv;

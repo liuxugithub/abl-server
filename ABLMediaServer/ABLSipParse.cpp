@@ -8,7 +8,7 @@ CABLSipParse::CABLSipParse()
 	nOrder = 1;
 }
 
-//ÊÍ·Åsip×Ö·û´®ÄÚ´æ 
+//é‡Šæ”¾sipå­—ç¬¦ä¸²å†…å­˜ 
 bool CABLSipParse::FreeSipString()
 {
  	for (SipFieldStructMap::iterator iterator1 = sipFieldValueMap.begin(); iterator1 != sipFieldValueMap.end(); ++iterator1)
@@ -30,7 +30,7 @@ CABLSipParse::~CABLSipParse()
  	FreeSipString();
 }
 	
-//°ÑsipÍ·È«²¿×°ÈëmapÀïÃæ£¬¾¡¿ÉÄÜÕÒ³öÏêÏ¸µÄÏîÊı¾İ
+//æŠŠsipå¤´å…¨éƒ¨è£…å…¥mapé‡Œé¢ï¼Œå°½å¯èƒ½æ‰¾å‡ºè¯¦ç»†çš„é¡¹æ•°æ®
 bool CABLSipParse::ParseSipString(char* szSipString)
 {
 	std::lock_guard<std::mutex> lock(sipLock);
@@ -45,11 +45,11 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 	string           strSipStringFull = szSipString;
 	int              nPosBody;
 
-	//²éÕÒ³öbodyÊı¾İ
+	//æŸ¥æ‰¾å‡ºbodyæ•°æ®
 	memset(szSipBodyContent, 0x00, sizeof(szSipBodyContent));
 	nPosBody = strSipStringFull.find("\r\n\r\n", 0);
 	if (nPosBody > 0 && nPosBody != string::npos && strlen(szSipString) - (nPosBody + 4) > 0 && strlen(szSipString) - (nPosBody + 4) < MaxSipBodyContentLength)
-	{//°Ñbody¿½±´³öÀ´
+	{//æŠŠbodyæ‹·è´å‡ºæ¥
 		memcpy(szSipBodyContent, szSipString + nPosBody + 4, strlen(szSipString) - (nPosBody + 4));
 		szSipString[nPosBody + 4] = 0x00;
 	}
@@ -98,7 +98,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 					memcpy(sipKey->szKey, szLineString, nPos3);
 					memcpy(sipKey->szValue, szLineString + nPos3 + 1, strlen(szLineString) - (nPos3 + 1));
 #if 1
-					//µ÷ÓÃboost:string trim º¯ÊıÈ¥µô¿Õ¸ñ
+					//è°ƒç”¨boost:string trim å‡½æ•°å»æ‰ç©ºæ ¼
 					string strTrimLeft = sipKey->szValue;
 			
 #ifdef USE_BOOST
@@ -115,7 +115,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 			{
 				InsertToMap(sipKey);
 
-				//°Ñ·½·¨×÷ÎªÒ»¸ö¹Ø¼ü×Ö£¬KEY£¬´æ´¢ÏÂÀ´
+				//æŠŠæ–¹æ³•ä½œä¸ºä¸€ä¸ªå…³é”®å­—ï¼ŒKEYï¼Œå­˜å‚¨ä¸‹æ¥
 				if (nLineCount == 0)
 				{
  					sipKey2 = new SipFieldStruct;
@@ -125,14 +125,14 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 					InsertToMap(sipKey2);
 				}
 
-				//²éÕÒ×ÓÏî
+				//æŸ¥æ‰¾å­é¡¹
 				int  nPos4=0, nPos5,nPos6;
 				char             subKeyValue[32*1024] = { 0 };
 				string           strSubKeyValue;
 
 				strFieldValue = sipKey->szValue;
 				for (int i = 0; i < 2; i++)
-				{//Ñ­»·²éÕÒ2´Î£¬Ò»´Î ;£¬Ò»´Î ,
+				{//å¾ªç¯æŸ¥æ‰¾2æ¬¡ï¼Œä¸€æ¬¡ ;ï¼Œä¸€æ¬¡ ,
 
 					while (true)
 					{
@@ -152,7 +152,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 								memcpy(sipKey2->szValue, subKeyValue + nPos6 + 1, strlen(subKeyValue) - (nPos6 + 1));
 
 #if 1
-								//µ÷ÓÃboost:string trim º¯ÊıÈ¥µô¿Õ¸ñ
+								//è°ƒç”¨boost:string trim å‡½æ•°å»æ‰ç©ºæ ¼
 								string strTrimLeft = sipKey2->szKey;
 
 #ifdef USE_BOOST
@@ -162,7 +162,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 #endif
 								strcpy(sipKey2->szKey, strTrimLeft.c_str());
 
-								//É¾³ıË«ÒıºÅ
+								//åˆ é™¤åŒå¼•å·
 								strTrimLeft = sipKey2->szValue;
 							
 #ifdef USE_BOOST
@@ -194,7 +194,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 									memcpy(sipKey2->szValue, subKeyValue + nPos6 + 1, strlen(subKeyValue) - (nPos6 + 1));
 
 #if 1
-									//µ÷ÓÃboost:string trim º¯ÊıÈ¥µô¿Õ¸ñ
+									//è°ƒç”¨boost:string trim å‡½æ•°å»æ‰ç©ºæ ¼
 									string strTrimLeft = sipKey2->szKey;
 #ifdef USE_BOOST
 
@@ -205,7 +205,7 @@ bool CABLSipParse::ParseSipString(char* szSipString)
 #endif
 									strcpy(sipKey2->szKey, strTrimLeft.c_str());
 
-									//É¾³ıË«ÒıºÅ
+									//åˆ é™¤åŒå¼•å·
 									strTrimLeft = sipKey2->szValue;
 								
 #ifdef USE_BOOST

@@ -54,19 +54,19 @@ bool CGlobalManager::DeleteNetRevcBaseClient(NETHANDLE CltHandle)
 		if (((*iterator1).second->netBaseNetType == NetBaseNetType_RtspClientPush || (*iterator1).second->netBaseNetType == NetBaseNetType_RtmpClientPush ||
 			(*iterator1).second->netBaseNetType == NetBaseNetType_RtspClientRecv || (*iterator1).second->netBaseNetType == NetBaseNetType_RtmpClientRecv)
 			&& (*iterator1).second->bProxySuccessFlag == false)
-		{//rtsp\rtmp ´úÀíÀ­Á÷£¬rtsp \ rtmp ´úÀíÍÆÁ÷
-			//Èç¹ûÃ»ÓĞ³É¹¦¹ıÔòĞèÒªÉ¾³ı¸¸Àà 
+		{//rtsp\rtmp ä»£ç†æ‹‰æµï¼Œrtsp \ rtmp ä»£ç†æ¨æµ
+			//å¦‚æœæ²¡æœ‰æˆåŠŸè¿‡åˆ™éœ€è¦åˆ é™¤çˆ¶ç±» 
 			auto  pParentPtr = GetNetRevcBaseClientNoLock((*iterator1).second->hParent);
 			if (pParentPtr && pParentPtr->bProxySuccessFlag == false || (*iterator1).second->m_nXHRtspURLType == XHRtspURLType_RecordPlay)
 				pDisconnectBaseNetFifo.push((unsigned char*)&(*iterator1).second->hParent, sizeof((*iterator1).second->hParent));
 		}
 
-		//¹Ø±Õ¹ú±ê¼àÌı 
+		//å…³é—­å›½æ ‡ç›‘å¬ 
 		if ((*iterator1).second->netBaseNetType == NetBaseNetType_NetGB28181RtpServerListen)
 		{
 			XHNetSDK_Unlisten((*iterator1).second->nClient);
 			if ((*iterator1).second->nMediaClient == 0)
-			{//ÂëÁ÷Ã»ÓĞ´ïµ½Í¨Öª
+			{//ç æµæ²¡æœ‰è¾¾åˆ°é€šçŸ¥
 				if (ABL_MediaServerPort.hook_enable == 1 && ABL_MediaServerPort.nClientNotArrive > 0 && (*iterator1).second->bUpdateVideoFrameSpeedFlag == false)
 				{
 					MessageNoticeStruct msgNotice;
@@ -83,7 +83,7 @@ bool CGlobalManager::DeleteNetRevcBaseClient(NETHANDLE CltHandle)
 			XHNetSDK_Unlisten((*iterator1).second->nClient);
 			WriteLog(Log_Debug, " XHNetSDK_Unlisten() , nMediaClient = %llu  ", (*iterator1).second->nClient);
 		}
-		else //ÔÚ´Ë´¦¹Ø±Õ£¬È·±£boost:asio µ¥Ïß³Ì×´Ì¬ÏÂ close(pSocket) ;
+		else //åœ¨æ­¤å¤„å…³é—­ï¼Œç¡®ä¿boost:asio å•çº¿ç¨‹çŠ¶æ€ä¸‹ close(pSocket) ;
 			XHNetSDK_Disconnect((*iterator1).second->nClient);
 
 		xh_ABLNetRevcBaseMap.erase(iterator1);
@@ -95,7 +95,7 @@ bool CGlobalManager::DeleteNetRevcBaseClient(NETHANDLE CltHandle)
 	}
 }
 
-//ÎŞËø²éÕÒ£¬ÔÚÍâ²ãÒÑ¾­ÓĞËø
+//æ— é”æŸ¥æ‰¾ï¼Œåœ¨å¤–å±‚å·²ç»æœ‰é”
 CNetRevcBase_ptr CGlobalManager::GetNetRevcBaseClientNoLock(NETHANDLE CltHandle)
 {
 

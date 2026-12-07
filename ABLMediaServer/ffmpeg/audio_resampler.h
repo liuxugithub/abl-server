@@ -49,7 +49,7 @@ public:
 			av_freep(&dst_data[0]);
 		av_freep(&dst_data);
 
-		// ²»ÔÙÊÖ¶¯ÊÍ·Å SwrContext£¬std::unique_ptr »á×Ô¶¯´¦Àí
+		// ä¸å†æ‰‹åŠ¨é‡Šæ”¾ SwrContextï¼Œstd::unique_ptr ä¼šè‡ªåŠ¨å¤„ç†
 
 #if DUMP_AUDIO
 		if (decode_file) {
@@ -105,9 +105,9 @@ private:
 	int m_src_nb_samples = 1024, dst_nb_samples, max_dst_nb_samples;
 
 	int m_out_frame_size;
-	bool m_convert;  //ÊÇ·ñÆô¶¯×ªÂë
+	bool m_convert;  //æ˜¯å¦å¯åŠ¨è½¬ç 
 	AVAudioFifo* m_pcm_fifo; 
-	int m_current_max_fifo_size;// Ä¬ÈÏ»º´æ1sµÄÊı¾İ´óĞ¡£¬×î´ó²»³¬¹ı5s		
+	int m_current_max_fifo_size;// é»˜è®¤ç¼“å­˜1sçš„æ•°æ®å¤§å°ï¼Œæœ€å¤§ä¸è¶…è¿‡5s		
 #ifdef DUMP_AUDIO
 	FILE* decode_file;
 	char  szFileName[256];
@@ -126,12 +126,12 @@ private:
 //		AVSampleFormat output_format, int32_t output_sample_rate, int32_t output_channel_num
 //	);
 //
-//	// Îö¹¹º¯Êı
+//	// ææ„å‡½æ•°
 //	virtual ~AudioResampler() {
 //		if (dst_data)
 //			av_freep(&dst_data[0]);
 //		av_freep(&dst_data);
-//		// ²»ÔÙÊÖ¶¯ÊÍ·Å SwrContext£¬std::unique_ptr »á×Ô¶¯´¦Àí
+//		// ä¸å†æ‰‹åŠ¨é‡Šæ”¾ SwrContextï¼Œstd::unique_ptr ä¼šè‡ªåŠ¨å¤„ç†
 //	}
 //
 //

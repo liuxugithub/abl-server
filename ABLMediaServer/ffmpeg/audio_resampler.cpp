@@ -63,14 +63,14 @@ int AudioResampler::ResampleInit(
 			0);
 		if (error < 0) {
 			std::cerr << "Failed to allocate SwrContext" << std::endl;
-			// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+			// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æŽªæ–½
 		}
 #endif
 		error = swr_init(m_context.get());
 		if (error < 0) {
 
 			SPDLOG_LOGGER_ERROR(spdlogptr,"Failed to initialize the resampling contex\r\n");
-			// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+			// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æŽªæ–½
 		}
 		max_dst_nb_samples = dst_nb_samples =
 			av_rescale_rnd(m_src_nb_samples, m_output_sample_rate, m_input_sample_rate, AV_ROUND_UP);
@@ -197,7 +197,7 @@ int32_t AudioResampler::Resample(uint8_t** output_buffer, int32_t * output_sampl
 	{
 		return -1;
 	}
-	// È·±£ output_data Ö¸ÏòµÄÄÚ´æÒÑ¾­±»·ÖÅä
+	// ç¡®ä¿ output_data æŒ‡å‘çš„å†…å­˜å·²ç»è¢«åˆ†é…
 	if (output_buffer != nullptr) {
 
 		if (m_output_format < AV_SAMPLE_FMT_U8P)
@@ -263,7 +263,7 @@ int AudioResampler::ResampleAudio(uint8_t** iBuffer, int iLength)
 	int ret = -1;
 	if (m_convert)
 	{
-		// Ìî³äÊäÈëÖ¡µÄÊý¾Ý
+		// å¡«å……è¾“å…¥å¸§çš„æ•°æ®
 		uint8_t** output_data = nullptr;
 	//	init_converted_samples(&output_data, m_output_channels, m_output_format, m_src_nb_samples);
 		int32_t output_samples = 0;
@@ -275,7 +275,7 @@ int AudioResampler::ResampleAudio(uint8_t** iBuffer, int iLength)
 		{
 			ret = 0;
 		}
-		// ÊÍ·Å output_data Êý×é
+		// é‡Šæ”¾ output_data æ•°ç»„
 		if (output_data)
 		{
 			for (int i = 0; i < AV_NUM_DATA_POINTERS; ++i)
@@ -288,7 +288,7 @@ int AudioResampler::ResampleAudio(uint8_t** iBuffer, int iLength)
 			
 			}
 			delete[] output_data;
-			output_data = nullptr;  // ½«Ö¸ÕëÉèÖÃÎª nullptr£¬ÒÔ±ÜÃâÐü¹ÒÖ¸Õë
+			output_data = nullptr;  // å°†æŒ‡é’ˆè®¾ç½®ä¸º nullptrï¼Œä»¥é¿å…æ‚¬æŒ‚æŒ‡é’ˆ
 		}
 	}
 	else
@@ -359,7 +359,7 @@ int AudioResampler::AddToFifo(void** data, int size)
 	int future_size = av_audio_fifo_size(m_pcm_fifo) + size;
 	if (av_audio_fifo_space(m_pcm_fifo) < size)
 	{
-		if ((av_audio_fifo_space(m_pcm_fifo) + future_size) < m_current_max_fifo_size)//À©ÈÝ
+		if ((av_audio_fifo_space(m_pcm_fifo) + future_size) < m_current_max_fifo_size)//æ‰©å®¹
 		{
 			if (av_audio_fifo_realloc(m_pcm_fifo, m_current_max_fifo_size) < 0) {
 				SPDLOG_LOGGER_WARN(spdlogptr,"Could not reallocate FIFO");
@@ -589,7 +589,7 @@ int AudioResampler::ResampleAndFifo(uint8_t* iBuffer, int iLength)
 //	//av_opt_set_int(contextPtr, "out_sample_rate", output_sample_rate, 0);
 //	//av_opt_set_sample_fmt(contextPtr, "out_sample_fmt", output_format, 0);
 //
-// // ³õÊ¼»¯ SwrContext
+// // åˆå§‹åŒ– SwrContext
 //	AVChannelLayout out_ch_layout;
 //	out_ch_layout.nb_channels = output_channel_num;
 //	out_ch_layout.u.mask = (output_channel_num == 1) ? AV_CH_LAYOUT_MONO : AV_CH_LAYOUT_STEREO;
@@ -612,13 +612,13 @@ int AudioResampler::ResampleAndFifo(uint8_t* iBuffer, int iLength)
 //		0);
 //	if (error < 0) {
 //		std::cerr << "Failed to allocate SwrContext" << std::endl;
-//		// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+//		// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æŽªæ–½
 //	}
 //
 //	error = swr_init(m_context.get());
 //	if (error < 0) {
 //		std::cerr << "Failed to initialize SwrContext" << std::endl;
-//		// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+//		// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æŽªæ–½
 //	}
 //	auto ret = av_samples_alloc_array_and_samples(&dst_data, &dst_linesize, output_channel_num,
 //		output_sample_rate, output_format, 1);
