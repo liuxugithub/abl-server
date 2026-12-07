@@ -112,10 +112,15 @@ FROM ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2faf
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libstdc++6 tini \
+    && apt-get install -y --no-install-recommends libstdc++6 tini locales \
+    && locale-gen en_US.UTF-8 \
+    && update-locale LANG=en_US.UTF-8 \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 ENV NVIDIA_VISIBLE_DEVICES=all \
+    LANG=en_US.UTF-8 \
+    LANGUAGE=en_US:en \
+    LC_ALL=en_US.UTF-8 \
     NVIDIA_DRIVER_CAPABILITIES=compute,video,utility \
     LD_LIBRARY_PATH=/opt/media/ABLMediaServer:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
 WORKDIR /opt/media/ABLMediaServer

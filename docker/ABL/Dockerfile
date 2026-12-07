@@ -90,10 +90,15 @@ FROM ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2faf
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libstdc++6 tini \
+    && apt-get install -y --no-install-recommends libstdc++6 tini locales \
+    && locale-gen en_US.UTF-8 \
+    && update-locale LANG=en_US.UTF-8 \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
-ENV LD_LIBRARY_PATH=/opt/media/ABLMediaServer
+ENV LANG=en_US.UTF-8 \
+    LANGUAGE=en_US:en \
+    LC_ALL=en_US.UTF-8 \
+    LD_LIBRARY_PATH=/opt/media/ABLMediaServer
 WORKDIR /opt/media/ABLMediaServer
 
 COPY --from=builder /runtime/ ./
@@ -107,7 +112,7 @@ COPY 3rd/faac-1.30/COPYING 3rd/faac-1.30/README.md /usr/share/doc/ablmediaserver
 
 RUN chmod 0755 /usr/local/bin/ablmediaserver ./ABLMediaServer \
     && mkdir -p /data /etc/ablmediaserver \
-    && for directory in record picture www debugFile; do \
+    && for directory in record picture www debugFile log; do \
         ln -s "/data/${directory}" "./${directory}"; \
     done
 VOLUME ["/data"]
