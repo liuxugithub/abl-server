@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ½ÓÊÕTSÁ÷£¬ĞÎ³ÉÃ½ÌåÔ´£¬ÓÃÓÚ½ÓÊÕÍÆËÍtsÁ÷
+åŠŸèƒ½ï¼š
+    æ¥æ”¶TSæµï¼Œå½¢æˆåª’ä½“æºï¼Œç”¨äºæ¥æ”¶æ¨é€tsæµ
  	 
-ÈÕÆÚ    2022-07-12
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-07-12
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -27,10 +27,10 @@ extern MediaServerPort                       ABL_MediaServerPort;
 #endif
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo;       //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256];   //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo;       //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256];   //å½“å‰è·¯å¾„
 extern int                                   avpriv_mpeg4audio_sample_rates[];
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
 
 static int on_ts_packet(void* param, int program, int stream, int avtype, int flags, int64_t pts, int64_t dts, const void* data, size_t bytes)
 {
@@ -105,7 +105,7 @@ CRtpTSStreamInput::CRtpTSStreamInput(NETHANDLE hServer, NETHANDLE hClient, char*
 	sprintf(m_addStreamProxyStruct.url, "rtp://%s:%d%s",szIP,nPort,szShareMediaURL);
 
 	memset((char*)&aacInfo, 0x00, sizeof(aacInfo));
-	WriteLog(Log_Debug, "CRtpTSStreamInput ¹¹Ôì = %X  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient,m_szShareMediaURL);
+	WriteLog(Log_Debug, "CRtpTSStreamInput æ„é€  = %X  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient,m_szShareMediaURL);
 }
 
 CRtpTSStreamInput::~CRtpTSStreamInput()
@@ -121,11 +121,11 @@ CRtpTSStreamInput::~CRtpTSStreamInput()
      }
 	 m_videoFifo.FreeFifo();
 
-	//É¾³ı·Ö·¢Ô´
+	//åˆ é™¤åˆ†å‘æº
 	if (strlen(m_szShareMediaURL) > 0)
 		pDisconnectMediaSource.push((unsigned char*)m_szShareMediaURL, strlen(m_szShareMediaURL));
 
-	WriteLog(Log_Debug, "CRtpTSStreamInput Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CRtpTSStreamInput ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -157,7 +157,7 @@ int CRtpTSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 	std::lock_guard<std::mutex> lock(tsRecvLock);
 
 	if (nDataLength < 12 || (nDataLength - 12) % 188 != 0 || !bRunFlag.load())
-		return -1;//Êı¾İ³¤¶È·Ç·¨
+		return -1;//æ•°æ®é•¿åº¦éæ³•
 
 	nRecvDataTimerBySecond = 0;
 
@@ -167,11 +167,11 @@ int CRtpTSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 		if (pMediaSource == NULL)
 		{
 			bRunFlag.exchange(false);
-			WriteLog(Log_Debug, "CRtpTSStreamInput ¹¹Ôì = %X ´´½¨Ã½ÌåÔ´Ê§°Ü  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient, m_szShareMediaURL);
+			WriteLog(Log_Debug, "CRtpTSStreamInput æ„é€  = %X åˆ›å»ºåª’ä½“æºå¤±è´¥  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient, m_szShareMediaURL);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1 ;
 		}
-		pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPTSStreamInput;//Ö¸¶¨ÎªTSÁ÷½ÓÈë
+		pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPTSStreamInput;//æŒ‡å®šä¸ºTSæµæ¥å…¥
 	}
 	else if (pMediaSource)
 	{
@@ -181,7 +181,7 @@ int CRtpTSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 			if (nSpeed > 0)
 			{
 				pMediaSource->UpdateVideoFrameSpeed(nSpeed, netBaseNetType);
-				WriteLog(Log_Debug, "CRtpTSStreamInput = %X  nClient = %llu , m_szShareMediaURL = %s,¸üĞÂÊÓÆµÖ¡ËÙ¶È = %d", this, nClient, m_szShareMediaURL, nSpeed);
+				WriteLog(Log_Debug, "CRtpTSStreamInput = %X  nClient = %llu , m_szShareMediaURL = %s,æ›´æ–°è§†é¢‘å¸§é€Ÿåº¦ = %d", this, nClient, m_szShareMediaURL, nSpeed);
  			}
 		}
 	}
@@ -203,13 +203,13 @@ int CRtpTSStreamInput::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CRtpTSStreamInput::SendFirstRequst()
 {
   	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CRtpTSStreamInput::RequestM3u8File()
 {
 	return true;

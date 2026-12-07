@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ¸ºÔğ°ÑÂëÁ÷±£´æÎªmp4(ts¸ñÊ½) 
+åŠŸèƒ½ï¼š
+    è´Ÿè´£æŠŠç æµä¿å­˜ä¸ºmp4(tsæ ¼å¼) 
 	 
-ÈÕÆÚ    2023-11-04
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2023-11-04
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -20,12 +20,12 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort;
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern boost::shared_ptr<CRecordFileSource>  GetRecordFileSource(char* szShareURL);
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 #else
 extern bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 extern std::shared_ptr<CMediaStreamSource> CreateMediaStreamSource(char* szUR, uint64_t nClient, MediaSourceType nSourceType, uint32_t nDuration, H265ConvertH264Struct  h265ConvertH264Struct);
@@ -36,12 +36,12 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort;
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern std::shared_ptr<CRecordFileSource>  GetRecordFileSource(char* szShareURL);
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 #endif
 
 
@@ -98,7 +98,7 @@ static int record_ts_write(void* param, const void* packet, size_t bytes)
 					if (handle->fTSFileWrite)
 					{
 						pRecord->AddRecordFile(handle->szFileNameOrder);
-						WriteLog(Log_Debug, "CStreamRecordTS = %X %s Ôö¼ÓÂ¼ÏñÎÄ¼ş nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", handle, handle->m_szShareMediaURL, handle->nClient, handle->nMediaClient, handle->szFileNameOrder);
+						WriteLog(Log_Debug, "CStreamRecordTS = %X %s å¢åŠ å½•åƒæ–‡ä»¶ nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", handle, handle->m_szShareMediaURL, handle->nClient, handle->nMediaClient, handle->szFileNameOrder);
 					}
 				}
 			}
@@ -109,7 +109,7 @@ static int record_ts_write(void* param, const void* packet, size_t bytes)
 				handle->nWriteRecordByteSize += bytes;
 
 				if (MaxWriteRecordCacheFFLushLength - handle->nWriteRecordCacheFFLushLength < bytes && handle->nWriteRecordCacheFFLushLength > 0)
-				{//»ıÀÛ4Õ×ÔÙ¸üĞÂµ½Ó²ÅÌ
+				{//ç§¯ç´¯4å…†å†æ›´æ–°åˆ°ç¡¬ç›˜
 					fwrite(handle->pWriteDiskRecordBuffer, 1, handle->nWriteRecordCacheFFLushLength, handle->fTSFileWrite);
 					handle->nWriteRecordCacheFFLushLength = 0;
 				}
@@ -137,7 +137,7 @@ int CStreamRecordTS::ts_stream(void* ts, int codecid)
 	return i;
 }
 
-//H264ÇĞÆ¬
+//H264åˆ‡ç‰‡
 bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength)
 {
 	if (szVideo == NULL || nLength <= 0)
@@ -163,7 +163,7 @@ bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength
 	nVideoOrder ++;
 
 	if (ABL_MediaServerPort.recordFileCutType == 1)
-	{//°´ÕÕ·şÎñÆ÷±¾µØÊ±¼ä³¤´ïµ½ fileSecond Õâ¸ö²ÎÊıµÄÃëÊıÁ¿
+	{//æŒ‰ç…§æœåŠ¡å™¨æœ¬åœ°æ—¶é—´é•¿è¾¾åˆ° fileSecond è¿™ä¸ªå‚æ•°çš„ç§’æ•°é‡
 		if ((GetTickCount64() - nRecordDateTime) / 1000 >= ABL_MediaServerPort.fileSecond)
 		{
 			bCreateNewRecordFile = true;
@@ -171,20 +171,20 @@ bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength
 		}
 	}
 	else
-	{//¸ù¾İÂ¼ÏñÎÄ¼şµÄÊÓÆµÖ¡×ÜÊıÁ¿ ºÍ ÊÓÆµÖ¡ËÙ¶È¼ÆËã³öÂ¼ÏñÊ±³¤´ïµ½ fileSecond Õâ¸ö²ÎÊıµÄÃëÊıÁ¿
+	{//æ ¹æ®å½•åƒæ–‡ä»¶çš„è§†é¢‘å¸§æ€»æ•°é‡ å’Œ è§†é¢‘å¸§é€Ÿåº¦è®¡ç®—å‡ºå½•åƒæ—¶é•¿è¾¾åˆ° fileSecond è¿™ä¸ªå‚æ•°çš„ç§’æ•°é‡
 		if (nVideoOrder % (ABL_MediaServerPort.fileSecond * mediaCodecInfo.nVideoFrameRate) == 0)
 			bCreateNewRecordFile = true; 
 	}
 
 	if (bCreateNewRecordFile == true )
-	{//1ÃëÇĞÆ¬1´Î
+	{//1ç§’åˆ‡ç‰‡1æ¬¡
 		if (nWriteRecordCacheFFLushLength > 0)
 			fwrite(pWriteDiskRecordBuffer, 1, nWriteRecordCacheFFLushLength, fTSFileWrite);
 		nWriteRecordCacheFFLushLength = 0;
 
 		if (bUpdateFlag && (nOldFileSize - nWriteRecordByteSize) > 0)
-		{//ÓĞÊ£Óà²ĞÁôÃ½ÌåÊı¾İ 
-			WriteLog(Log_Debug, "CStreamRecordTS ÓĞÊ£Óà²ĞÁôÃ½ÌåÊı¾İ %d ×Ö½Ú£¬ÏÖÔÚÖ´ĞĞÇå¿Õ£¬ nClient = %llu , szFileName = %s ", (nOldFileSize - nWriteRecordByteSize), nClient, szFileName);
+		{//æœ‰å‰©ä½™æ®‹ç•™åª’ä½“æ•°æ® 
+			WriteLog(Log_Debug, "CStreamRecordTS æœ‰å‰©ä½™æ®‹ç•™åª’ä½“æ•°æ® %d å­—èŠ‚ï¼Œç°åœ¨æ‰§è¡Œæ¸…ç©ºï¼Œ nClient = %llu , szFileName = %s ", (nOldFileSize - nWriteRecordByteSize), nClient, szFileName);
 			for (int i = 0; i < ((nOldFileSize - nWriteRecordByteSize) / sizeof(szZeroMediaData)); i++)
 			{
 			   fwrite(szZeroMediaData, 1, sizeof(szZeroMediaData), fTSFileWrite);
@@ -192,8 +192,8 @@ bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength
 			}
 		}
 		else if ((bUpdateFlag == false && nOldFileSize == 0) || (bUpdateFlag && nWriteRecordByteSize - nOldFileSize >= 0))
-		{//Ê×´Î´´½¨ÎÄ¼ş¡¢»òÕßÊÇ¸²¸ÇÎÄ¼ş£¬µ«ÊÇ¸²¸ÇµÄ³¤¶È ´óÓÚµÈÓÚ Ô­À´³¤¶È£¬ĞèÒªÀ©Õ¹,ÕâÑùÔÚÇåÀíÉÏÒ»´ÎÂ¼Ïñ²ĞÁôÊı¾İÊ±¸ü·½±ã¡¢¿ì½İ
-			WriteLog(Log_Debug, "CStreamRecordTS Ê×´Î´´½¨ÎÄ¼ş¡¢»òÕßÊÇ¸²¸ÇÎÄ¼ş£¬µ«ÊÇ¸²¸ÇµÄ³¤¶È ´óÓÚµÈÓÚ Ô­À´³¤¶È£¬ĞèÒªÀ©Õ¹ 1K ×Ö½Ú£¬ nClient = %llu , szFileName = %s ", nClient, szFileName);
+		{//é¦–æ¬¡åˆ›å»ºæ–‡ä»¶ã€æˆ–è€…æ˜¯è¦†ç›–æ–‡ä»¶ï¼Œä½†æ˜¯è¦†ç›–çš„é•¿åº¦ å¤§äºç­‰äº åŸæ¥é•¿åº¦ï¼Œéœ€è¦æ‰©å±•,è¿™æ ·åœ¨æ¸…ç†ä¸Šä¸€æ¬¡å½•åƒæ®‹ç•™æ•°æ®æ—¶æ›´æ–¹ä¾¿ã€å¿«æ·
+			WriteLog(Log_Debug, "CStreamRecordTS é¦–æ¬¡åˆ›å»ºæ–‡ä»¶ã€æˆ–è€…æ˜¯è¦†ç›–æ–‡ä»¶ï¼Œä½†æ˜¯è¦†ç›–çš„é•¿åº¦ å¤§äºç­‰äº åŸæ¥é•¿åº¦ï¼Œéœ€è¦æ‰©å±• 1K å­—èŠ‚ï¼Œ nClient = %llu , szFileName = %s ", nClient, szFileName);
  			fwrite(szZeroMediaData, 1, sizeof(szZeroMediaData), fTSFileWrite);
 			nWriteRecordByteSize += sizeof(szZeroMediaData);
 		}
@@ -202,7 +202,7 @@ bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength
 		fTSFileWrite = NULL;
 		bCreateNewRecordFile = false;
 
-		//Íê³ÉÒ»¸öfmp4ÇĞÆ¬ÎÄ¼şÍ¨Öª 
+		//å®Œæˆä¸€ä¸ªfmp4åˆ‡ç‰‡æ–‡ä»¶é€šçŸ¥ 
 		if (ABL_MediaServerPort.hook_enable == 1 )
 		{
 			MessageNoticeStruct msgNotice;
@@ -219,7 +219,7 @@ bool  CStreamRecordTS::H264H265FrameToTSFile(unsigned char* szVideo, int nLength
 CStreamRecordTS::CStreamRecordTS(NETHANDLE hServer, NETHANDLE hClient, char* szIP, unsigned short nPort,char* szShareMediaURL)
 {
 	nWriteRecordCacheFFLushLength = 0;
-	pWriteDiskRecordBuffer = new unsigned char[MaxWriteRecordCacheFFLushLength]; ;//Ğ´ÈëÓ²ÅÌÂ¼Ïñ»º´æ 
+	pWriteDiskRecordBuffer = new unsigned char[MaxWriteRecordCacheFFLushLength]; ;//å†™å…¥ç¡¬ç›˜å½•åƒç¼“å­˜ 
 
 	bCreateNewRecordFile = false;
 	nRecordDateTime = GetTickCount64();
@@ -232,8 +232,8 @@ CStreamRecordTS::CStreamRecordTS(NETHANDLE hServer, NETHANDLE hClient, char* szI
 	memset((char*)&avc, 0x00, sizeof(avc));
 	memset((char*)&hevc, 0x00, sizeof(hevc));
  
-	nCurrentVideoFrames = 0;//µ±Ç°ÊÓÆµÖ¡Êı
-	nTotalVideoFrames = 0;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
+	nCurrentVideoFrames = 0;//å½“å‰è§†é¢‘å¸§æ•°
+	nTotalVideoFrames = 0;//å½•åƒè§†é¢‘æ€»å¸§æ•°
 
 	strcpy(m_szShareMediaURL,szShareMediaURL);
  	netBaseNetType = NetBaseNetType_RecordFile_TS;
@@ -261,7 +261,7 @@ CStreamRecordTS::CStreamRecordTS(NETHANDLE hServer, NETHANDLE hClient, char* szI
 		tsPacketHandle = mpeg_ts_create(&tshandler, (void*)this);
  	}
 
-	WriteLog(Log_Debug, "CStreamRecordTS ¹¹Ôì = %X nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CStreamRecordTS æ„é€  = %X nClient = %llu ", this, nClient);
 }
 
 CStreamRecordTS::~CStreamRecordTS()
@@ -284,8 +284,8 @@ CStreamRecordTS::~CStreamRecordTS()
 			fwrite(pWriteDiskRecordBuffer, 1, nWriteRecordCacheFFLushLength, fTSFileWrite);
 
 		if (bUpdateFlag && (nOldFileSize - nWriteRecordByteSize) > 0)
-		{//ÓĞÊ£Óà²ĞÁôÃ½ÌåÊı¾İ 
-			WriteLog(Log_Debug, "CStreamRecordTS ÓĞÊ£Óà²ĞÁôÃ½ÌåÊı¾İ %d ×Ö½Ú£¬ÏÖÔÚÖ´ĞĞÇå¿Õ£¬ nClient = %llu ", (nOldFileSize - nWriteRecordByteSize), nClient);
+		{//æœ‰å‰©ä½™æ®‹ç•™åª’ä½“æ•°æ® 
+			WriteLog(Log_Debug, "CStreamRecordTS æœ‰å‰©ä½™æ®‹ç•™åª’ä½“æ•°æ® %d å­—èŠ‚ï¼Œç°åœ¨æ‰§è¡Œæ¸…ç©ºï¼Œ nClient = %llu ", (nOldFileSize - nWriteRecordByteSize), nClient);
 			for (int i = 0; i < ((nOldFileSize - nWriteRecordByteSize) / sizeof(szZeroMediaData)); i++)
 			{
 			  fwrite(szZeroMediaData, 1, sizeof(szZeroMediaData), fTSFileWrite);
@@ -293,8 +293,8 @@ CStreamRecordTS::~CStreamRecordTS()
 			}
 		}
 		else if ((bUpdateFlag == false && nOldFileSize == 0) || (bUpdateFlag && nWriteRecordByteSize - nOldFileSize >= 0))
-		{//Ê×´Î´´½¨ÎÄ¼ş¡¢»òÕßÊÇ¸²¸ÇÎÄ¼ş£¬µ«ÊÇ¸²¸ÇµÄ³¤¶È ´óÓÚµÈÓÚ Ô­À´³¤¶È£¬ĞèÒªÀ©Õ¹£¬ÕâÑùÔÚÇåÀíÉÏÒ»´ÎÂ¼Ïñ²ĞÁôÊı¾İÊ±¸ü·½±ã¡¢¿ì½İ
-			WriteLog(Log_Debug, "CStreamRecordTS Ê×´Î´´½¨ÎÄ¼ş¡¢»òÕßÊÇ¸²¸ÇÎÄ¼ş£¬µ«ÊÇ¸²¸ÇµÄ³¤¶È ´óÓÚµÈÓÚ Ô­À´³¤¶È£¬ĞèÒªÀ©Õ¹ 1K ×Ö½Ú£¬ nClient = %llu , szFileName = %s ", nClient, szFileName);
+		{//é¦–æ¬¡åˆ›å»ºæ–‡ä»¶ã€æˆ–è€…æ˜¯è¦†ç›–æ–‡ä»¶ï¼Œä½†æ˜¯è¦†ç›–çš„é•¿åº¦ å¤§äºç­‰äº åŸæ¥é•¿åº¦ï¼Œéœ€è¦æ‰©å±•ï¼Œè¿™æ ·åœ¨æ¸…ç†ä¸Šä¸€æ¬¡å½•åƒæ®‹ç•™æ•°æ®æ—¶æ›´æ–¹ä¾¿ã€å¿«æ·
+			WriteLog(Log_Debug, "CStreamRecordTS é¦–æ¬¡åˆ›å»ºæ–‡ä»¶ã€æˆ–è€…æ˜¯è¦†ç›–æ–‡ä»¶ï¼Œä½†æ˜¯è¦†ç›–çš„é•¿åº¦ å¤§äºç­‰äº åŸæ¥é•¿åº¦ï¼Œéœ€è¦æ‰©å±• 1K å­—èŠ‚ï¼Œ nClient = %llu , szFileName = %s ", nClient, szFileName);
 			fwrite(szZeroMediaData, 1, sizeof(szZeroMediaData), fTSFileWrite);
 			nWriteRecordByteSize += sizeof(szZeroMediaData);
 		}
@@ -302,7 +302,7 @@ CStreamRecordTS::~CStreamRecordTS()
  		fclose(fTSFileWrite);
 		fTSFileWrite = NULL;
 
-		//Íê³ÉÒ»¸öfmp4ÇĞÆ¬ÎÄ¼şÍ¨Öª 
+		//å®Œæˆä¸€ä¸ªfmp4åˆ‡ç‰‡æ–‡ä»¶é€šçŸ¥ 
 		if (ABL_MediaServerPort.hook_enable == 1 )
 		{
  			MessageNoticeStruct msgNotice;
@@ -313,7 +313,7 @@ CStreamRecordTS::~CStreamRecordTS()
 	}
 	SAFE_ARRAY_DELETE(pWriteDiskRecordBuffer);
 
-	WriteLog(Log_Debug, "CStreamRecordTS Îö¹¹ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CStreamRecordTS ææ„ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -323,8 +323,8 @@ int CStreamRecordTS::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* 
 	if (!bRunFlag.load())
 		return -1;
 	nRecvDataTimerBySecond = 0;
-	nCurrentVideoFrames ++;//µ±Ç°ÊÓÆµÖ¡Êı
-	nTotalVideoFrames ++ ;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
+	nCurrentVideoFrames ++;//å½“å‰è§†é¢‘å¸§æ•°
+	nTotalVideoFrames ++ ;//å½•åƒè§†é¢‘æ€»å¸§æ•°
 
 	m_videoFifo.push(pVideoData, nDataLength);
 
@@ -401,7 +401,7 @@ int CStreamRecordTS::SendAudio()
 
 		m_audioFifo.pop_front();
 
-		//Í¬²½ÒôÊÓÆµ 
+		//åŒæ­¥éŸ³è§†é¢‘ 
 		SyncVideoAudioTimestamp();
 	}
 	return 0;
@@ -418,14 +418,14 @@ int CStreamRecordTS::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CStreamRecordTS::SendFirstRequst()
 {
 
 	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CStreamRecordTS::RequestM3u8File()
 {
 	return true;

@@ -1,7 +1,7 @@
 
 /*
  *
- * ����ʹ�õ����������Ͷ�������
+ * 本库使用到的数据类型定义声明
  */
 #pragma once
 
@@ -31,7 +31,7 @@
 
 
 
-#ifdef __ANDROID__       //android�ı��������Զ�ʶ�����Ϊ�档
+#ifdef __ANDROID__       //android的编译器会自动识别到这个为真。
 
 #include <android/log.h>
 
@@ -69,55 +69,55 @@ typedef std::function<void(uint8_t* pcm, int datalen, int nSampleRate, int nChan
 typedef std::function<void(uint8_t* y, int strideY, uint8_t* u, int strideU, uint8_t* v, int strideV, int nWidth, int nHeight, int64_t nTimeStamp)> YuvCallBack;
 
 
-// ����������������
+// 编码器对象句柄定义
 #define CarEye_Encoder_Handle void*
- // ����������������
+ // 解码器对象句柄定义
 #define CarEye_Decoder_Handle void*
- // ˮӡ����������������
+ // 水印编码器对象句柄定义
 #define CarEye_OSD_Handle void*
 
- // �����Ƶ֡��С 1 second of 48khz 32bit audio
+ // 最大音频帧大小 1 second of 48khz 32bit audio
 #define MAX_AUDIO_FRAME_SIZE 192000
 
- // ý��������Ͷ��� ��FFMPEG��һһ��Ӧ��H265�����������ⶨ����Ҫת��
+ // 媒体编码类型定义 与FFMPEG中一一对应，H265定义与其他库定义需要转换
 typedef enum
 {
-	// �����б���
+	// 不进行编码
 	CAREYE_CODEC_NONE = 0,
-	// H264����
+	// H264编码
 	CAREYE_CODEC_H264 = 27,
-	// H265����
+	// H265编码
 	CAREYE_CODEC_H265 = 173,
-	// MJPEG����
+	// MJPEG编码
 	CAREYE_CODEC_MJPEG = 7,
-	// MPEG4����
+	// MPEG4编码
 	CAREYE_CODEC_MPEG4 = 12,
 
-	// G711 Ulaw���� ��ӦFFMPEG�е�AV_CODEC_ID_PCM_MULAW����
+	// G711 Ulaw编码 对应FFMPEG中的AV_CODEC_ID_PCM_MULAW定义
 	CAREYE_CODEC_G711U = 0x10006,
-	// G711 Alaw���� ��ӦFFMPEG�е�AV_CODEC_ID_PCM_ALAW����
+	// G711 Alaw编码 对应FFMPEG中的AV_CODEC_ID_PCM_ALAW定义
 	CAREYE_CODEC_G711A = 0x10007,
-	// G726���� ��ӦFFMPEG�е�AV_CODEC_ID_ADPCM_G726����
+	// G726编码 对应FFMPEG中的AV_CODEC_ID_ADPCM_G726定义
 	CAREYE_CODEC_G726 = 0x1100B,
 	CAREYE_CODEC_G726LE = 0x11804,
 
-	// AAC����
+	// AAC编码
 	CAREYE_CODEC_AAC = 0x15002,
-	// OPUS���� ��ӦFFMPEG�е�AV_CODEC_ID_OPUS����
+	// OPUS编码 对应FFMPEG中的AV_CODEC_ID_OPUS定义
 	CAREYE_CODEC_OPUS = 0x1503C
 
 
 }FFmpeg_CodecType;
 
 enum DecodeType {
-	kDecodeSoft = 0, //����
-	kNvencDecode = 1, //Ӣΰ����� 
-	kQsvDecode =2, //AMD����
-	kJestonDecode = 3 //Ӣΰ����� 
+	kDecodeSoft = 0, //软解
+	kNvencDecode = 1, //英伟达编码 
+	kQsvDecode =2, //AMD编码
+	kJestonDecode = 3 //英伟达编码 
 };
 
 
-// YUV��Ƶ����ʽ���壬��FFMPEG��һһ��Ӧ
+// YUV视频流格式定义，与FFMPEG中一一对应
 typedef enum
 {
 	CAREYE_FMT_YUV420P = 0,///< planar YUV 4:2:0, 12bpp, (1 Cr & Cb sample per 2x2 Y samples)
@@ -131,20 +131,20 @@ typedef enum
 	CAREYE_FMT_NV12 = 23
 }FFMPEG_AVFormat;
 
-// YUVý�����ṹ����
+// YUV媒体流结构定义
 typedef struct
 {
-	// Y�������ݴ洢��
+	// Y分量数据存储区
 	unsigned char* Y;
-	// Y���������ֽ���
+	// Y分量数据字节数
 	int YSize;
-	// U�������ݴ洢��
+	// U分量数据存储区
 	unsigned char* U;
-	// U���������ֽ���
+	// U分量数据字节数
 	int USize;
-	// V�������ݴ洢��
+	// V分量数据存储区
 	unsigned char* V;
-	// V���������ֽ���
+	// V分量数据字节数
 	int VSize;
 }CarEye_YUVFrame;
 
@@ -165,31 +165,31 @@ typedef enum  {
 
 #define MAX_STRING_LENGTH 1024
 #define MAX_FILE_NAME 64
-// ˮӡ�������
+// 水印结果定义
 typedef struct
 {
-	// ��Ƶ����
+	// 视频宽度
 	int Width;
-	// ��Ƶ�߶�
+	// 视频高度
 	int Height;
-	// ��Ƶ֡�ʣ�FPS��
+	// 视频帧率（FPS）
 	int FramesPerSecond;
-	// ����ˮӡ����Ƶ��ʽ
+	// 添加水印的视频格式
 	FFMPEG_AVFormat YUVType;
-	// ˮӡ��ʼX������
+	// 水印起始X轴坐标
 	int X;
-	// ˮӡ��ʼY������
+	// 水印起始Y轴坐标
 	int Y;
-	// ˮӡ�����С
+	// 水印字体大小
 	int FontSize;
-	// 16���Ƶ�RGB��ɫֵ������ɫ��0x00FF00
+	// 16进制的RGB颜色值，如绿色：0x00FF00
 	unsigned int FontColor;
-	// ˮӡ͸���� 0~1
+	// 水印透明度 0~1
 	float Transparency;
-	// ˮӡ����
+	// 水印内容
 	char SubTitle[MAX_STRING_LENGTH];
-	// �������ƣ������ļ��ŵ����ͬĿ¼�£��硰arial.ttf��
-	// Windows��ϵͳĿ¼ʹ�ø�ʽ��"C\\\\:/Windows/Fonts/msyh.ttc"
+	// 字体名称，字体文件放到库的同目录下，如“arial.ttf”
+	// Windows下系统目录使用格式："C\\\\:/Windows/Fonts/msyh.ttc"
 	char FontName[MAX_FILE_NAME];
 }CarEye_OSDParam;
 
@@ -227,11 +227,11 @@ public:
 struct  ACCHLSContext
 {
 	int64_t startReadPacktTime;
-	int timeout;//��ʱʱ��
+	int timeout;//超时时间
 };
 
 /*******************
-//1 ��ʱ 0 �����ȴ�
+//1 超时 0 继续等待
 ********************/
 #ifdef __cplusplus
 extern "C"
@@ -248,7 +248,7 @@ extern "C"
 
 
 /*
-* Comments: ʹ�ñ���֮ǰ�������һ�α�����
+* Comments: 使用本库之前必须调用一次本方法
 * Param : None
 * @Return void
 */

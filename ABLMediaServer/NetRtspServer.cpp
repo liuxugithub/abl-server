@@ -1,12 +1,12 @@
 /*
-¹¦ÄÜ£º
-       ÊµÏÖ
-	   1 ¡¢RTSP·şÎñÆ÷¶ËµÄ½ÓÊÕÂëÁ÷¡¢
-	   2 ¡¢RTSPÂëÁ÷·¢ËÍ TCP ·½Ê½·¢ËÍ rtp 
-	   3¡¢Ôö¼ÓÖ§³ÖUDP·½Ê½·¢ËÍ rtp Êı¾İ 2023-04-14
-	   4¡¢Ôö¼ÓÖ§³ÖUDP·½Ê½ÍÆÁ÷½ÓÈërtpÂëÁ÷ 2024-02-14 
-ÈÕÆÚ    2021-03-29
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+       å®ç°
+	   1 ã€RTSPæœåŠ¡å™¨ç«¯çš„æ¥æ”¶ç æµã€
+	   2 ã€RTSPç æµå‘é€ TCP æ–¹å¼å‘é€ rtp 
+	   3ã€å¢åŠ æ”¯æŒUDPæ–¹å¼å‘é€ rtp æ•°æ® 2023-04-14
+	   4ã€å¢åŠ æ”¯æŒUDPæ–¹å¼æ¨æµæ¥å…¥rtpç æµ 2024-02-14 
+æ—¥æœŸ    2021-03-29
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -25,15 +25,15 @@ extern boost::shared_ptr<CMediaStreamSource> CreateMediaStreamSource(char* szURL
 extern boost::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern size_t base64_decode(void* target, const char* source, size_t bytes);
 extern MediaServerPort                       ABL_MediaServerPort;
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 unsigned short                               CNetRtspServer::nRtpPort = 55000;
 extern void LIBNET_CALLMETHOD                onread(NETHANDLE srvhandle, NETHANDLE clihandle, uint8_t* data, uint32_t datasize, void* address);
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
-extern CMediaFifo                            pMessageNoticeFifo;  //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
+extern CMediaFifo                            pMessageNoticeFifo;  //æ¶ˆæ¯é€šçŸ¥FIFO
 
 #else
 uint64_t                                     CNetRtspServer::Session = 1000;
@@ -42,24 +42,24 @@ extern std::shared_ptr<CMediaStreamSource> CreateMediaStreamSource(char* szURL, 
 extern std::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern size_t base64_decode(void* target, const char* source, size_t bytes);
 extern MediaServerPort                       ABL_MediaServerPort;
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 unsigned short                               CNetRtspServer::nRtpPort = 55000;
 extern void LIBNET_CALLMETHOD                onread(NETHANDLE srvhandle, NETHANDLE clihandle, uint8_t* data, uint32_t datasize, void* address);
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
-extern CMediaFifo                            pMessageNoticeFifo;  //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
+extern CMediaFifo                            pMessageNoticeFifo;  //æ¶ˆæ¯é€šçŸ¥FIFO
 #endif
 
-//AAC²ÉÑùÆµÂÊĞòºÅ
+//AACé‡‡æ ·é¢‘ç‡åºå·
 int avpriv_mpeg4audio_sample_rates[] = {
 	96000, 88200, 64000, 48000, 44100, 32000,
 	24000, 22050, 16000, 12000, 11025, 8000, 7350
 };
 
-//rtp½âÂë
+//rtpè§£ç 
 void RTP_DEPACKET_CALL_METHOD rtppacket_callback(_rtp_depacket_cb* cb)
 {
 	//	int nGet = 5; ABLRtspChan
@@ -83,7 +83,7 @@ void RTP_DEPACKET_CALL_METHOD rtppacket_callback(_rtp_depacket_cb* cb)
 				 
  				pUserHandle->pMediaSource->PushVideo(cb->data, cb->datasize, pUserHandle->szVideoName);
 
-				 // WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp ½â°ü»Øµ÷ %02X %02X %02X %02X %02X, timeStamp = %d ,datasize = %d ", pUserHandle, pUserHandle->nClient, cb->data[0], cb->data[1], cb->data[2], cb->data[3], cb->data[4],cb->timestamp,cb->datasize);
+				 // WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp è§£åŒ…å›è°ƒ %02X %02X %02X %02X %02X, timeStamp = %d ,datasize = %d ", pUserHandle, pUserHandle->nClient, cb->data[0], cb->data[1], cb->data[2], cb->data[3], cb->data[4],cb->timestamp,cb->datasize);
 
 #ifdef WriteRtpDepacketFileFlag
 				  if (pUserHandle->CheckVideoIsIFrame(pUserHandle->szVideoName, cb->data, cb->datasize))
@@ -114,7 +114,7 @@ void RTP_DEPACKET_CALL_METHOD rtppacket_callback(_rtp_depacket_cb* cb)
 				   pUserHandle->SplitterMp3Buffer(cb->data, cb->datasize);
  			}
 			else
-			{// G711A ¡¢G711U
+			{// G711A ã€G711U
 				pUserHandle->pMediaSource->PushAudio(cb->data, cb->datasize, pUserHandle->szAudioName, pUserHandle->nChannels, pUserHandle->nSampleRate);
  			}
 #ifdef  WritRtspMp3FileFlag 
@@ -124,12 +124,12 @@ void RTP_DEPACKET_CALL_METHOD rtppacket_callback(_rtp_depacket_cb* cb)
 				fflush(pUserHandle->fWriteMp3File);
 			}
 #endif
-			//WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp Audio ½â°ü»Øµ÷ %02X %02X %02X %02X %02X, timeStamp = %llu ,datasize = %d ", pUserHandle, pUserHandle->nClient, cb->data[0], cb->data[1], cb->data[2], cb->data[3], cb->data[4],cb->timestamp,cb->datasize);
+			//WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp Audio è§£åŒ…å›è°ƒ %02X %02X %02X %02X %02X, timeStamp = %llu ,datasize = %d ", pUserHandle, pUserHandle->nClient, cb->data[0], cb->data[1], cb->data[2], cb->data[3], cb->data[4],cb->timestamp,cb->datasize);
 		}
 	}
 }
 
-//¶Ômp3Êı¾İ°ü½øĞĞÇĞ¸î
+//å¯¹mp3æ•°æ®åŒ…è¿›è¡Œåˆ‡å‰²
 void    CNetRtspServer::SplitterMp3Buffer(unsigned char* szMp3Buffer, int nLength)
 {
 	if (szMp3Buffer == NULL || nLength <= 0)
@@ -165,7 +165,7 @@ void    CNetRtspServer::SplitterMp3Buffer(unsigned char* szMp3Buffer, int nLengt
 		pMediaSource->PushAudio(szMp3Buffer, nLength , szAudioName, nChannels, nSampleRate);
 }
 
-//¶ÔAACµÄrtp°ü½øĞĞÇĞ¸î
+//å¯¹AACçš„rtpåŒ…è¿›è¡Œåˆ‡å‰²
 void  CNetRtspServer::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 {
 	au_header_length = (rtpAAC[0] << 8) + rtpAAC[1];
@@ -175,7 +175,7 @@ void  CNetRtspServer::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 	au_size = 2;  
 	au_numbers = au_header_length / au_size;
 
-	//³¬¹ı5Ö¡¶¼¶ªÆú£¬ÓĞĞ©ÒôÆµÂÒ´ò°ü
+	//è¶…è¿‡5å¸§éƒ½ä¸¢å¼ƒï¼Œæœ‰äº›éŸ³é¢‘ä¹±æ‰“åŒ…
     if (au_numbers > 16 )
  	 	return ;
  
@@ -189,7 +189,7 @@ void  CNetRtspServer::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 
  		if (SplitterSize[i] > nLength || SplitterSize[i] <= 0 )
 		{
-			WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp ÇĞ¸î³¤¶È ÓĞÎó ", this, nClient);
+			WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtp åˆ‡å‰²é•¿åº¦ æœ‰è¯¯ ", this, nClient);
 
 			destroy();
 			return;
@@ -201,7 +201,7 @@ void  CNetRtspServer::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 		{
 		   pMediaSource->PushAudio(aacData, SplitterSize[i] +7, szAudioName, nChannels,nSampleRate);
 
-#ifdef WriteRtpDepacketFileFlag //ÕâÀïĞ´ÈëµÄAACÒôÆµÎÄ¼şÄÜÖ±½Ó²¥·Å 
+#ifdef WriteRtpDepacketFileFlag //è¿™é‡Œå†™å…¥çš„AACéŸ³é¢‘æ–‡ä»¶èƒ½ç›´æ¥æ’­æ”¾ 
 		   fwrite(aacData, 1, SplitterSize[i] + 7, fWriteRtpAudio);
 		   fflush(fWriteRtpAudio);
 #endif
@@ -212,16 +212,16 @@ void  CNetRtspServer::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 	}
 }
 
-//×·¼ÓadtsĞÅÏ¢Í·
+//è¿½åŠ adtsä¿¡æ¯å¤´
 void  CNetRtspServer::AddADTSHeadToAAC(unsigned char* szData, int nAACLength)
 {
-	//int profile = 1;   //AAC LC£¬MediaCodecInfo.CodecProfileLevel.AACObjectLC;
+	//int profile = 1;   //AAC LCï¼ŒMediaCodecInfo.CodecProfileLevel.AACObjectLC;
 
 	/*int avpriv_mpeg4audio_sample_rates[] = {
 	96000, 88200, 64000, 48000, 44100, 32000,
 	24000, 22050, 16000, 12000, 11025, 8000, 7350
 	};
-	channel_configuration: ±íÊ¾ÉùµÀÊıchanCfg
+	channel_configuration: è¡¨ç¤ºå£°é“æ•°chanCfg
 	0: Defined in AOT Specifc Config
 	1: 1 channel: front-center
 	2: 2 channels: front-left, front-right
@@ -288,8 +288,8 @@ CNetRtspServer::CNetRtspServer(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 	hRtpAudio = 0;
 	nSendRtpVideoMediaBufferLength = nSendRtpAudioMediaBufferLength = 0;
 	nCalcAudioFrameCount = 0;
-	nStartVideoTimestamp = VideoStartTimestampFlag; //ÊÓÆµ³õÊ¼Ê±¼ä´Á 
-	nSendRtpFailCount = 0;//ÀÛ¼Æ·¢ËÍrtp°üÊ§°Ü´ÎÊı 
+	nStartVideoTimestamp = VideoStartTimestampFlag; //è§†é¢‘åˆå§‹æ—¶é—´æˆ³ 
+	nSendRtpFailCount = 0;//ç´¯è®¡å‘é€rtpåŒ…å¤±è´¥æ¬¡æ•° 
 	strcpy(m_szShareMediaURL, szShareMediaURL);
 
 	strcpy(szClientIP, szIP);
@@ -299,8 +299,8 @@ CNetRtspServer::CNetRtspServer(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 	bRunFlag.exchange(true);
 	bIsInvalidConnectFlag = false;
 
-	netDataCacheLength = 0;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-	nNetStart = nNetEnd = 0; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+	netDataCacheLength = 0;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+	nNetStart = nNetEnd = 0; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
 	MaxNetDataCacheCount = MaxNetDataCacheBufferLength ;
 	data_Length = 0;
 
@@ -347,12 +347,12 @@ CNetRtspServer::CNetRtspServer(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 	szMp3HeadFlag[0] = 0xFF;
 	szMp3HeadFlag[1] = 0xFB;
 
-	WriteLog(Log_Debug, "CNetRtspServer ¹¹Ôì nClient = %llu ,netBaseNetType = %d ", nClient, netBaseNetType);
+	WriteLog(Log_Debug, "CNetRtspServer æ„é€  nClient = %llu ,netBaseNetType = %d ", nClient, netBaseNetType);
 }
 
 CNetRtspServer::~CNetRtspServer()
 {
-	WriteLog(Log_Debug, "CNetRtspServer µÈ´ıÈÎÎñÍË³ö nTime = %llu, nClient = %llu ",GetTickCount64(), nClient);
+	WriteLog(Log_Debug, "CNetRtspServer ç­‰å¾…ä»»åŠ¡é€€å‡º nTime = %llu, nClient = %llu ",GetTickCount64(), nClient);
 	std::lock_guard<std::mutex> lock(netDataLock);
 
 	bRunFlag.exchange(false);
@@ -363,7 +363,7 @@ CNetRtspServer::~CNetRtspServer()
 			std::this_thread::sleep_for(std::chrono::milliseconds(5));
 		//	Sleep(5);
 	}
-	WriteLog(Log_Debug, "CNetRtspServer ÈÎÎñÍË³öÍê±Ï nTime = %llu, nClient = %llu ", GetTickCount64(), nClient);
+	WriteLog(Log_Debug, "CNetRtspServer ä»»åŠ¡é€€å‡ºå®Œæ¯• nTime = %llu, nClient = %llu ", GetTickCount64(), nClient);
 
 	for (int i = 0; i < MaxRtpHandleCount; i++)
 	{
@@ -422,7 +422,7 @@ CNetRtspServer::~CNetRtspServer()
 		pMessageNoticeFifo.push((unsigned char*)&msgNotice, sizeof(MessageNoticeStruct));
 	}
 
-	WriteLog(Log_Debug, "CNetRtspServer Îö¹¹ nClient = %llu \r\n", nClient);
+	WriteLog(Log_Debug, "CNetRtspServer ææ„ nClient = %llu \r\n", nClient);
 }
 int CNetRtspServer::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec)
 {
@@ -481,14 +481,14 @@ int CNetRtspServer::SendVideo()
 		inputVideo.datasize = nLength;
  
 		if (nMediaSourceType == MediaSourceType_ReplayMedia)
-		{//Èç¹ûÊÇÂ¼Ïñ»Ø·Å£¬Ç°Ãæ4¸ö×Ö½ÚÊÇÊÓÆµÖ¡ĞòºÅ£¬¸ù¾İÕâ¸öÖ¡ĞòºÅÉú³ÉÊ±¼ä´ÁÖ±½ÓËÍÈërtp´ò°ü
+		{//å¦‚æœæ˜¯å½•åƒå›æ”¾ï¼Œå‰é¢4ä¸ªå­—èŠ‚æ˜¯è§†é¢‘å¸§åºå·ï¼Œæ ¹æ®è¿™ä¸ªå¸§åºå·ç”Ÿæˆæ—¶é—´æˆ³ç›´æ¥é€å…¥rtpæ‰“åŒ…
 			inputVideo.data = pData + 4;
 			inputVideo.datasize = nLength - 4;
 			memcpy((char*)&nVdeoFrameNumber, pData, sizeof(uint32_t));
 			inputVideo.timestamp = nVdeoFrameNumber * nVideoStampAdd;
 		}
 		else
-		{//ÊµÊ±Á÷
+		{//å®æ—¶æµ
 			nVdeoFrameNumber ++;
 			inputVideo.timestamp = nVdeoFrameNumber * nVideoStampAdd;
 		}
@@ -510,7 +510,7 @@ int CNetRtspServer::SendAudio()
 		inputAudio.datasize = nLength;
 
 		if (strcmp(mediaCodecInfo.szAudioName, "MP3") == 0)
-		{//¸ømp3Ôö¼ÓÖ¡Í·
+		{//ç»™mp3å¢åŠ å¸§å¤´
 			if (!(pData[0] == 0x00 && pData[1] == 0x00 && pData[2] == 0x00 && pData[3] == 0x00))
 			{
 				memcpy(szFullMp3Buffer + 4, pData, nLength);
@@ -520,7 +520,7 @@ int CNetRtspServer::SendAudio()
 		}
 
 		if (nMediaSourceType == MediaSourceType_ReplayMedia)
-		{//Â¼Ïñ»Ø·Å
+		{//å½•åƒå›æ”¾
 			inputAudio.data = pData + 4;
 			inputAudio.datasize = nLength - 4;
 			memcpy((char*)&nAudioFrameNumber, pData, sizeof(uint32_t));
@@ -530,7 +530,7 @@ int CNetRtspServer::SendAudio()
 			  inputAudio.timestamp = nAudioFrameNumber * 320;
 		}
 		else
-		{//Êµ¿ö
+		{//å®å†µ
 			nAudioFrameNumber ++;
 			if (strcmp(mediaCodecInfo.szAudioName, "AAC") == 0)
 				inputAudio.timestamp = nAudioFrameNumber * 1024;
@@ -546,23 +546,23 @@ int CNetRtspServer::SendAudio()
 	return 0;
 }
 
-//ÍøÂçÊı¾İÆ´½Ó 
+//ç½‘ç»œæ•°æ®æ‹¼æ¥ 
 int CNetRtspServer::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address)
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
-	//ÍøÂç¶ÏÏß¼ì²â
+	//ç½‘ç»œæ–­çº¿æ£€æµ‹
 	nRecvDataTimerBySecond = 0;
 
 	if (MaxNetDataCacheCount - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0)
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
@@ -570,13 +570,13 @@ int CNetRtspServer::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
 			if (MaxNetDataCacheCount - nNetEnd < nDataLength)
 			{
 				nNetStart = nNetEnd = netDataCacheLength = 0;
-				WriteLog(Log_Debug, "CNetRtspServer = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞ¸´Î»", this, nClient);
+				WriteLog(Log_Debug, "CNetRtspServer = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œå¤ä½", this, nClient);
 				//destroy();
 				return 0;
 			}
 		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = 0;
 			nNetEnd = 0;
 			netDataCacheLength = 0;
@@ -588,7 +588,7 @@ int CNetRtspServer::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
  	return 0 ;
 }
 
-//¶ÁÈ¡ÍøÂçÊı¾İ £¬Ä£ÄâÔ­À´µ×²ãÍøÂç¿â¶ÁÈ¡º¯Êı 
+//è¯»å–ç½‘ç»œæ•°æ® ï¼Œæ¨¡æ‹ŸåŸæ¥åº•å±‚ç½‘ç»œåº“è¯»å–å‡½æ•° 
 int32_t  CNetRtspServer::XHNetSDKRead(NETHANDLE clihandle, uint8_t* buffer, uint32_t* buffsize, uint8_t blocked, uint8_t certain)
 {
 	int nWaitCount = 0;
@@ -637,13 +637,13 @@ bool   CNetRtspServer::ReadRtspEnd()
 		}
 		else
 		{
-			WriteLog(Log_Debug, "ReadRtspEnd() ,ÉĞÎ´¶ÁÈ¡µ½Êı¾İ £¡CABLRtspClient =%X ,dwClient=%llu ", this, nClient);
+			WriteLog(Log_Debug, "ReadRtspEnd() ,å°šæœªè¯»å–åˆ°æ•°æ® ï¼CABLRtspClient =%X ,dwClient=%llu ", this, nClient);
 			break;
 		}
 
 		if (data_Length >= RtspServerRecvDataLength)
 		{
-			WriteLog(Log_Debug, "ReadRtspEnd() ,ÕÒ²»µ½ rtsp ½áÊø·ûºÅ £¡CABLRtspClient =%X ,dwClient = %llu ", this, nClient);
+			WriteLog(Log_Debug, "ReadRtspEnd() ,æ‰¾ä¸åˆ° rtsp ç»“æŸç¬¦å· ï¼CABLRtspClient =%X ,dwClient = %llu ", this, nClient);
 			break;
 		}
 	}
@@ -651,7 +651,7 @@ bool   CNetRtspServer::ReadRtspEnd()
 	return bRet;
 }
 
-//²éÕÒ
+//æŸ¥æ‰¾
 int  CNetRtspServer::FindHttpHeadEndFlag()
 {
 	if (data_Length <= 0)
@@ -679,7 +679,7 @@ int  CNetRtspServer::FindKeyValueFlag(char* szData)
 	return -1;
 }
 
-//»ñÈ¡HTTP·½·¨£¬httpURL 
+//è·å–HTTPæ–¹æ³•ï¼ŒhttpURL 
 void CNetRtspServer::GetHttpModemHttpURL(char* szMedomHttpURL)
 {//"POST /getUserName?userName=admin&password=123456 HTTP/1.1"
 	if (RtspProtectArrayOrder >= MaxRtspProtectCount)
@@ -705,15 +705,15 @@ void CNetRtspServer::GetHttpModemHttpURL(char* szMedomHttpURL)
 			strTempRtsp = szTempRtsp;
 			nPos3 = strTempRtsp.find("?", 0);
 			if (nPos3 > 0)
-			{//È¥µôºóÃæµÄ
+			{//å»æ‰åé¢çš„
 				szTempRtsp[nPos3] = 0x00;
 			}
 			strTempRtsp = szTempRtsp;
 
-			//Ôö¼Ó554 ¶Ë¿Ú
+			//å¢åŠ 554 ç«¯å£
 			nPos4 = strTempRtsp.find(":", 8);
 			if (nPos4 <= 0)
-			{//Ã»ÓĞ554 ¶Ë¿Ú
+			{//æ²¡æœ‰554 ç«¯å£
 				nPos3 = strTempRtsp.find("/", 8);
 				if (nPos3 > 0)
 				{
@@ -726,7 +726,7 @@ void CNetRtspServer::GetHttpModemHttpURL(char* szMedomHttpURL)
 	}
 }
 
- //°ÑhttpÍ·Êı¾İÌî³äµ½½á¹¹ÖĞ
+ //æŠŠhttpå¤´æ•°æ®å¡«å……åˆ°ç»“æ„ä¸­
 int  CNetRtspServer::FillHttpHeadToStruct()
 {
 	RtspProtectArrayOrder = 0;
@@ -751,8 +751,8 @@ int  CNetRtspServer::FillHttpHeadToStruct()
 
 			if ((nFlagLength = FindKeyValueFlag(szTemp)) >= 0)
 			{
-				memset(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szKey, 0x00, sizeof(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szKey));//ÒªÇå¿Õ
-				memset(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue, 0x00, sizeof(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue));//ÒªÇå¿Õ 
+				memset(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szKey, 0x00, sizeof(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szKey));//è¦æ¸…ç©º
+				memset(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue, 0x00, sizeof(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue));//è¦æ¸…ç©º 
 
 				memcpy(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szKey, szTemp, nFlagLength);
 				memcpy(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue, szTemp + nFlagLength + 2, strlen(szTemp) - nFlagLength - 2);
@@ -765,12 +765,12 @@ int  CNetRtspServer::FillHttpHeadToStruct()
 				ABL::to_lower(szKey);
 #endif
 				if (strcmp(szKey, "content-length") == 0)
-				{//ÄÚÈİ³¤¶È
+				{//å†…å®¹é•¿åº¦
 					nContentLength = atoi(RtspProtectArray[RtspProtectArrayOrder].rtspField[nKeyCount].szValue);
 					RtspProtectArray[RtspProtectArrayOrder].nRtspSDPLength = nContentLength;
 				}
 
-				//°Ñ¼øÈ¨µÄ²ÎÊı¿½±´³öÀ´ 
+				//æŠŠé‰´æƒçš„å‚æ•°æ‹·è´å‡ºæ¥ 
 				if (strlen(szPlayParams) == 0)
 				{
 					string strRtspCmd = RtspProtectArray[RtspProtectArrayOrder].szRtspCmdString; 
@@ -786,12 +786,12 @@ int  CNetRtspServer::FillHttpHeadToStruct()
 
 				nKeyCount++;
 
-				//·ÀÖ¹³¬³ö·¶Î§
+				//é˜²æ­¢è¶…å‡ºèŒƒå›´
 				if (nKeyCount >= MaxRtspValueCount)
 					return true;
 			}
 			else
-			{//±£´æ http ·½·¨¡¢URL 
+			{//ä¿å­˜ http æ–¹æ³•ã€URL 
 				GetHttpModemHttpURL(szTemp);
 			} 
 
@@ -822,7 +822,7 @@ bool CNetRtspServer::GetFieldValue(char* szFieldName, char* szFieldValue)
 	return bFindFlag;
 }
 
-//Í³¼ÆrtspURL  rtsp://190.15.240.11:554/Media/Camera_00001 Â·¾¶ / µÄÊıÁ¿ 
+//ç»Ÿè®¡rtspURL  rtsp://190.15.240.11:554/Media/Camera_00001 è·¯å¾„ / çš„æ•°é‡ 
 int  CNetRtspServer::GetRtspPathCount(char* szRtspURL)
 {
 	string strCurRtspURL = szRtspURL;
@@ -830,7 +830,7 @@ int  CNetRtspServer::GetRtspPathCount(char* szRtspURL)
 	int    nPathCount = 0;
  	nPos1 = strCurRtspURL.find("//", 0);
 	if (nPos1 < 0)
-		return 0;//µØÖ··Ç·¨ 
+		return 0;//åœ°å€éæ³• 
 	nPos1 += 2;
 	while (true)
 	{
@@ -844,7 +844,7 @@ int  CNetRtspServer::GetRtspPathCount(char* szRtspURL)
 			break;
 	}
 
-	//ºÏ·¨µÄÍÆÁ÷µØÖ· £¬¼ÇÒä´úÀíÀ­Á÷µÄĞÅÏ¢
+	//åˆæ³•çš„æ¨æµåœ°å€ ï¼Œè®°å¿†ä»£ç†æ‹‰æµçš„ä¿¡æ¯
 	if (nPathCount == 2)
 	{
 	  memset((char*)&m_addStreamProxyStruct, 0x00, sizeof(m_addStreamProxyStruct));
@@ -871,7 +871,7 @@ int  CNetRtspServer::GetRtspPathCount(char* szRtspURL)
 	return nPathCount;
 }
 
-//»ñÈ¡rtspµØÖ·ÖĞµÄÃ½ÌåÎÄ¼ş £¬±ÈÈç /Media/Camera_00001
+//è·å–rtspåœ°å€ä¸­çš„åª’ä½“æ–‡ä»¶ ï¼Œæ¯”å¦‚ /Media/Camera_00001
 bool   CNetRtspServer::GetMediaURLFromRtspSDP()
 {
 	strcpy(szCurRtspURL, RtspProtectArray[RtspProtectArrayOrder].szRtspURL);
@@ -882,8 +882,8 @@ bool   CNetRtspServer::GetMediaURLFromRtspSDP()
 
 	nPathCount = GetRtspPathCount(szCurRtspURL);
 	if (nPathCount != 2)
-	{//ÏŞÖÆrtspÍÆÁ÷£¬ĞèÒªÁ½¼¶Â·¾¶
- 			WriteLog(Log_Debug, "rtspÍÆÁ÷µØÖ·²»·ûºÏÁ½¼¶µÄ±ê×¼£¬ĞèÒªÍÆËÍÀàËÆURL: rtsp://190.15.240.11:554/live/Camera_00001 ");
+	{//é™åˆ¶rtspæ¨æµï¼Œéœ€è¦ä¸¤çº§è·¯å¾„
+ 			WriteLog(Log_Debug, "rtspæ¨æµåœ°å€ä¸ç¬¦åˆä¸¤çº§çš„æ ‡å‡†ï¼Œéœ€è¦æ¨é€ç±»ä¼¼URL: rtsp://190.15.240.11:554/live/Camera_00001 ");
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return false;
  	}
@@ -901,7 +901,7 @@ bool   CNetRtspServer::GetMediaURLFromRtspSDP()
 	}
 	if (!bGetMediaSoureURL)
 	{
-		WriteLog(Log_Debug, "»ñÈ¡RTSPÃ½ÌåµØÖ·Ê§°Ü £¡ nClient = %llu",nClient);
+		WriteLog(Log_Debug, "è·å–RTSPåª’ä½“åœ°å€å¤±è´¥ ï¼ nClient = %llu",nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false ;
 	}
@@ -909,7 +909,7 @@ bool   CNetRtspServer::GetMediaURLFromRtspSDP()
 		return true;
 }
 
-//rtp´ò°ü»Øµ÷ÊÓÆµ
+//rtpæ‰“åŒ…å›è°ƒè§†é¢‘
 void Video_rtp_packet_callback_func(_rtp_packet_cb* cb)
 {
 	CNetRtspServer* pRtspClient = (CNetRtspServer*)cb->userdata;
@@ -919,7 +919,7 @@ void Video_rtp_packet_callback_func(_rtp_packet_cb* cb)
 	  XHNetSDK_Sendto(pRtspClient->nServerVideoUDP[0], cb->data, cb->datasize, (void*)&pRtspClient->addrClientVideo[0]);
 }
 
-//rtp ´ò°ü»Øµ÷ÒôÆµ
+//rtp æ‰“åŒ…å›è°ƒéŸ³é¢‘
 void Audio_rtp_packet_callback_func(_rtp_packet_cb* cb)
 {
 	CNetRtspServer* pRtspClient = (CNetRtspServer*)cb->userdata;
@@ -932,15 +932,15 @@ void Audio_rtp_packet_callback_func(_rtp_packet_cb* cb)
 void CNetRtspServer::ProcessRtpVideoData(unsigned char* pRtpVideo,int nDataLength)
 {
 	if ((MaxRtpSendVideoMediaBufferLength - nSendRtpVideoMediaBufferLength < nDataLength + 4) && nSendRtpVideoMediaBufferLength > 0 )
-	{//Ê£Óà¿Õ¼ä²»¹»´æ´¢ ,·ÀÖ¹³ö´í 
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿå­˜å‚¨ ,é˜²æ­¢å‡ºé”™ 
 		SumSendRtpMediaBuffer(szSendRtpVideoMediaBuffer, nSendRtpVideoMediaBufferLength);
  		nSendRtpVideoMediaBufferLength = 0;
 	}
 
 	memcpy((char*)&nCurrentVideoTimestamp, pRtpVideo + 4, sizeof(uint32_t));
 	if (nStartVideoTimestamp != VideoStartTimestampFlag &&  nStartVideoTimestamp != nCurrentVideoTimestamp && nSendRtpVideoMediaBufferLength > 0 )
-	{//²úÉúÒ»Ö¡ĞÂµÄÊÓÆµ 
-		//WriteLog(Log_Debug, "CNetRtspServer= %X, ·¢ËÍÒ»Ö¡ÊÓÆµ £¬Length = %d ", this, nSendRtpVideoMediaBufferLength);
+	{//äº§ç”Ÿä¸€å¸§æ–°çš„è§†é¢‘ 
+		//WriteLog(Log_Debug, "CNetRtspServer= %X, å‘é€ä¸€å¸§è§†é¢‘ ï¼ŒLength = %d ", this, nSendRtpVideoMediaBufferLength);
 		SumSendRtpMediaBuffer(szSendRtpVideoMediaBuffer, nSendRtpVideoMediaBufferLength);
 		nSendRtpVideoMediaBufferLength = 0;
 	}
@@ -959,7 +959,7 @@ void CNetRtspServer::ProcessRtpAudioData(unsigned char* pRtpAudio, int nDataLeng
 	if (hRtpVideo != 0)
 	{
 		if ((MaxRtpSendAudioMediaBufferLength - nSendRtpAudioMediaBufferLength < nDataLength + 4) && nSendRtpAudioMediaBufferLength > 0)
-		{//Ê£Óà¿Õ¼ä²»¹»´æ´¢ ,·ÀÖ¹³ö´í 
+		{//å‰©ä½™ç©ºé—´ä¸å¤Ÿå­˜å‚¨ ,é˜²æ­¢å‡ºé”™ 
 			SumSendRtpMediaBuffer(szSendRtpAudioMediaBuffer, nSendRtpAudioMediaBufferLength);
 
 			nSendRtpAudioMediaBufferLength = 0;
@@ -983,7 +983,7 @@ void CNetRtspServer::ProcessRtpAudioData(unsigned char* pRtpAudio, int nDataLeng
 		}
 	}
 	else
-	{//Ö»ÓĞÒôÆµ
+	{//åªæœ‰éŸ³é¢‘
 		nSendRtpAudioMediaBufferLength = 0;
 		szSendRtpAudioMediaBuffer[nSendRtpAudioMediaBufferLength + 0] = '$';
 		szSendRtpAudioMediaBuffer[nSendRtpAudioMediaBufferLength + 1] = 0 ;
@@ -994,7 +994,7 @@ void CNetRtspServer::ProcessRtpAudioData(unsigned char* pRtpAudio, int nDataLeng
 	}
 }
 
-//ÀÛ»ırtp°ü£¬·¢ËÍ
+//ç´¯ç§¯rtpåŒ…ï¼Œå‘é€
 void CNetRtspServer::SumSendRtpMediaBuffer(unsigned char* pRtpMedia, int nRtpLength)
 {
  	std::lock_guard<std::mutex> lock(MediaSumRtpMutex);
@@ -1005,12 +1005,12 @@ void CNetRtspServer::SumSendRtpMediaBuffer(unsigned char* pRtpMedia, int nRtpLen
 		if (nSendRet != 0)
 		{
 			nSendRtpFailCount++;
-			WriteLog(Log_Debug, "·¢ËÍrtp °üÊ§°Ü ,ÀÛ¼Æ´ÎÊı nSendRtpFailCount = %d ´Î £¬nClient = %llu , nSendRet = %d", nSendRtpFailCount, nClient, nSendRet);
+			WriteLog(Log_Debug, "å‘é€rtp åŒ…å¤±è´¥ ,ç´¯è®¡æ¬¡æ•° nSendRtpFailCount = %d æ¬¡ ï¼ŒnClient = %llu , nSendRet = %d", nSendRtpFailCount, nClient, nSendRet);
 			if (nSendRtpFailCount >= 30)
 			{
 				bRunFlag.exchange(false);
 
-				WriteLog(Log_Debug, "·¢ËÍrtp °üÊ§°Ü ,ÀÛ¼Æ´ÎÊı ÒÑ¾­´ïµ½ nSendRtpFailCount = %d ´Î£¬¼´½«É¾³ı £¬nClient = %llu ", nSendRtpFailCount, nClient);
+				WriteLog(Log_Debug, "å‘é€rtp åŒ…å¤±è´¥ ,ç´¯è®¡æ¬¡æ•° å·²ç»è¾¾åˆ° nSendRtpFailCount = %d æ¬¡ï¼Œå³å°†åˆ é™¤ ï¼ŒnClient = %llu ", nSendRtpFailCount, nClient);
 				destroy();
 			}
 		}
@@ -1019,12 +1019,12 @@ void CNetRtspServer::SumSendRtpMediaBuffer(unsigned char* pRtpMedia, int nRtpLen
 	}
 }
 
-//¸ù¾İÃ½ÌåĞÅÏ¢Æ´×° SDP ĞÅÏ¢
+//æ ¹æ®åª’ä½“ä¿¡æ¯æ‹¼è£… SDP ä¿¡æ¯
 bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpContent, bool bGetFlag)
 {
 	memset(szRtspSDPContent, 0x00, sizeof(szRtspSDPContent));
 
-	//ÊÓÆµ
+	//è§†é¢‘
 	nVideoSSRC = rand();
 	memset((char*)&optionVideo, 0x00, sizeof(optionVideo));
 	if (strcmp(pMediaSource->m_mediaCodecInfo.szVideoName,"H264") == 0)
@@ -1057,14 +1057,14 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 		int nRet = rtp_packet_start(Video_rtp_packet_callback_func, (void*)this, &hRtpVideo);
 		if (nRet != e_rtppkt_err_noerror)
 		{
-			WriteLog(Log_Debug, "CNetRtspServer = %X £¬´´½¨ÊÓÆµrtp´ò°üÊ§°Ü,nClient = %llu,  nRet = %d", this, nClient, nRet);
+			WriteLog(Log_Debug, "CNetRtspServer = %X ï¼Œåˆ›å»ºè§†é¢‘rtpæ‰“åŒ…å¤±è´¥,nClient = %llu,  nRet = %d", this, nClient, nRet);
 			return false;
 		}
 		optionVideo.handle = hRtpVideo;
 		optionVideo.ssrc = nVideoSSRC;
 		optionVideo.mediatype = e_rtppkt_mt_video;
 		optionVideo.payload = nVideoPayload;
-		optionVideo.ttincre = 90000 / mediaCodecInfo.nVideoFrameRate; //ÊÓÆµÊ±¼ä´ÁÔöÁ¿
+		optionVideo.ttincre = 90000 / mediaCodecInfo.nVideoFrameRate; //è§†é¢‘æ—¶é—´æˆ³å¢é‡
 
 		inputVideo.handle = hRtpVideo;
 		inputVideo.ssrc = optionVideo.ssrc;
@@ -1072,7 +1072,7 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 		nRet = rtp_packet_setsessionopt(&optionVideo);
 		if (nRet != e_rtppkt_err_noerror)
 		{
-			WriteLog(Log_Debug, "CRecvRtspClient = %X £¬rtp_packet_setsessionopt ÉèÖÃÊÓÆµrtp´ò°üÊ§°Ü ,nClient = %llu nRet = %d", this, nClient, nRet);
+			WriteLog(Log_Debug, "CRecvRtspClient = %X ï¼Œrtp_packet_setsessionopt è®¾ç½®è§†é¢‘rtpæ‰“åŒ…å¤±è´¥ ,nClient = %llu nRet = %d", this, nClient, nRet);
 			return false;
 		}
 	}
@@ -1081,7 +1081,7 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 	memset((char*)&optionAudio, 0x00, sizeof(optionAudio));
 	if (strcmp(pMediaSource->m_mediaCodecInfo.szAudioName, "G711_A") == 0)
 	{
-		optionAudio.ttincre = 320; //g711a µÄ ³¤¶ÈÔöÁ¿
+		optionAudio.ttincre = 320; //g711a çš„ é•¿åº¦å¢é‡
 		optionAudio.streamtype = e_rtppkt_st_g711a;
 		if (bGetFlag)
 			nAudioPayload = sdpContent.nAudioPayload;
@@ -1092,7 +1092,7 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 	}
 	else if (strcmp(pMediaSource->m_mediaCodecInfo.szAudioName, "G711_U") == 0)
 	{
-		optionAudio.ttincre = 320; //g711u µÄ ³¤¶ÈÔöÁ¿
+		optionAudio.ttincre = 320; //g711u çš„ é•¿åº¦å¢é‡
 		optionAudio.streamtype = e_rtppkt_st_g711u;
 		if (bGetFlag)
 			nAudioPayload = sdpContent.nAudioPayload;
@@ -1103,7 +1103,7 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 	}
 	else if (strcmp(pMediaSource->m_mediaCodecInfo.szAudioName, "AAC") == 0)
 	{
-		optionAudio.ttincre = 1024 ;//aac µÄ³¤¶ÈÔöÁ¿
+		optionAudio.ttincre = 1024 ;//aac çš„é•¿åº¦å¢é‡
 		optionAudio.streamtype = e_rtppkt_st_aac;
 		if (bGetFlag)
 			nAudioPayload = sdpContent.nAudioPayload;
@@ -1120,13 +1120,13 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 		sprintf(szRtspAudioSDP, "v=0\r\no=- 0 0 IN IP4 127.0.0.1\r\ns=No Name\r\nc=IN IP4 %s\r\nt=0 0\r\na=tool:libavformat 58.29.100\r\nm=audio 0 RTP/AVP %d\r\nb=AS:0\r\na=control:streamid=0\r\n", ABL_MediaServerPort.ABL_szLocalIP, nAudioPayload);
 	}
 
-	//×·¼ÓÒôÆµSDP
+	//è¿½åŠ éŸ³é¢‘SDP
 	if (strlen(szRtspAudioSDP) > 0 )
 	{
 		int32_t nRet = rtp_packet_start(Audio_rtp_packet_callback_func, (void*)this, &hRtpAudio);
 		if (nRet != e_rtppkt_err_noerror)
 		{
-			WriteLog(Log_Debug, "CNetRtspServer = %X £¬´´½¨ÒôÆµrtp´ò°üÊ§°Ü ,nClient = %llu,  nRet = %d", this,nClient, nRet);
+			WriteLog(Log_Debug, "CNetRtspServer = %X ï¼Œåˆ›å»ºéŸ³é¢‘rtpæ‰“åŒ…å¤±è´¥ ,nClient = %llu,  nRet = %d", this,nClient, nRet);
 			return false;
 		}
 		optionAudio.handle = hRtpAudio;
@@ -1147,12 +1147,12 @@ bool CNetRtspServer::GetRtspSDPFromMediaStreamSource(RtspSDPContentStruct sdpCon
 
 	if (bGetFlag)
 		strcpy(szRtspSDPContent, sdpContent.szSDPContent);
-	//WriteLog(Log_Debug, "×é×°ºÃSDP :\r\n%s", szRtspSDPContent);
+	//WriteLog(Log_Debug, "ç»„è£…å¥½SDP :\r\n%s", szRtspSDPContent);
 
 	return true;
 }
 
-//´´½¨rtp½â°ü
+//åˆ›å»ºrtpè§£åŒ…
 bool   CNetRtspServer::createTcpRtpDecode()
 {
 	if (hRtpHandle[0] != 0 || hRtpHandle[1] != 0)
@@ -1194,12 +1194,12 @@ bool   CNetRtspServer::createTcpRtpDecode()
 	return true;
 }
 
-//·¢ËÍ Play ÏûÏ¢Í¨Öª 
+//å‘é€ Play æ¶ˆæ¯é€šçŸ¥ 
 bool  CNetRtspServer::SendPlayMessage()
 {
 	if (ABL_MediaServerPort.hook_enable == 1 && strlen(ABL_MediaServerPort.on_rtsp_replay) > 0)
 	{
-		//ÊµÏÖÍÏ¶¯²¥·Å
+		//å®ç°æ‹–åŠ¨æ’­æ”¾
 		char   szRange[string_length_512] = { 0 };
 		string strRange;
 		int    nPos1 = 0, nPos2 = 0;
@@ -1214,14 +1214,14 @@ bool  CNetRtspServer::SendPlayMessage()
 			{
 				memcpy(szRangeValue, szRange + nPos1 + 4, nPos2 - nPos1 - 4);
 				if (atoi(szRangeValue) >= 0)
-				{//ÍÏ×§²¥·Å 
+				{//æ‹–æ‹½æ’­æ”¾ 
 					MessageNoticeStruct msgNotice;
 					msgNotice.nClient = NetBaseNetType_HttpClient_on_rtsp_replay;
 					sprintf(msgNotice.szMsg, "{\"eventName\":\"on_rtsp_replay\",\"app\":\"%s\",\"stream\":\"%s\",\"command\":\"seek\",\"value\":\"%s\",\"mediaServerId\":\"%s\",\"networkType\":%d,\"key\":%llu}", app, stream, szRangeValue, ABL_MediaServerPort.mediaServerID, netBaseNetType, nClient);
 					pMessageNoticeFifo.push((unsigned char*)&msgNotice, sizeof(MessageNoticeStruct));
 				}
 				else
-				{//¿ªÊ¼²¥·Å
+				{//å¼€å§‹æ’­æ”¾
  					MessageNoticeStruct msgNotice;
 					msgNotice.nClient = NetBaseNetType_HttpClient_on_rtsp_replay;
 					sprintf(msgNotice.szMsg, "{\"eventName\":\"on_rtsp_replay\",\"app\":\"%s\",\"stream\":\"%s\",\"command\":\"play\",\"value\":\"%s\",\"mediaServerId\":\"%s\",\"networkType\":%d,\"key\":%llu}", app, stream, "", ABL_MediaServerPort.mediaServerID, netBaseNetType, nClient);
@@ -1230,7 +1230,7 @@ bool  CNetRtspServer::SendPlayMessage()
 			}
 		}
 		else
-		{//±¶ËÙ²¥·Å
+		{//å€é€Ÿæ’­æ”¾
  		     char szScale[string_length_512] = { 0 };
 		     GetFieldValue("Scale", szScale);
 
@@ -1243,7 +1243,7 @@ bool  CNetRtspServer::SendPlayMessage()
 	return true;
 }
 
-//´¦ÀírtspÊı¾İ
+//å¤„ç†rtspæ•°æ®
 void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 {
 #if  0 
@@ -1265,36 +1265,36 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 	{//&& nRecvLength > 500
  		if (data_Length - nHttpHeadEndLength < nContentLength)
 		{
-			WriteLog(Log_Debug, "Êı¾İÉĞÎ´½ÓÊÕÍêÕû ");
+			WriteLog(Log_Debug, "æ•°æ®å°šæœªæ¥æ”¶å®Œæ•´ ");
  			return;
 		}
 
-		netBaseNetType = NetBaseNetType_RtspServerRecvPush; //RTSP ·şÎñÆ÷£¬½ÓÊÕ¿Í»§¶ËµÄÍÆÁ÷  
+		netBaseNetType = NetBaseNetType_RtspServerRecvPush; //RTSP æœåŠ¡å™¨ï¼Œæ¥æ”¶å®¢æˆ·ç«¯çš„æ¨æµ  
 		memset(szCSeq, 0x00, sizeof(szCSeq));
 		GetFieldValue("CSeq", szCSeq);
 
-		//¼ÇÏÂ rtspURL DESCRIBE
+		//è®°ä¸‹ rtspURL DESCRIBE
 		if (!GetMediaURLFromRtspSDP())
 			return;
 
-		//ÅĞ¶ÏÍÆÁ÷µØÖ·ÊÇ·ñ´æÔÚ
+		//åˆ¤æ–­æ¨æµåœ°å€æ˜¯å¦å­˜åœ¨
 		auto pMediaSourceTemp = GetMediaStreamSource(szMediaSourceURL,true);
 		if (pMediaSourceTemp != NULL || strstr(szMediaSourceURL, RecordFileReplaySplitter) != NULL )
 		{
 			sprintf(szResponseBuffer, "RTSP/1.0 406 Not Acceptable\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 			nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
-			WriteLog(Log_Debug, "ANNOUNCE ÍÆÁ÷µØÖ·ÒÑ¾­´æÔÚ %s ", szMediaSourceURL);
+			WriteLog(Log_Debug, "ANNOUNCE æ¨æµåœ°å€å·²ç»å­˜åœ¨ %s ", szMediaSourceURL);
 
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return;
 		}
 
-		//´´½¨Ô­Ê¼Ã½ÌåÁ÷ 
+		//åˆ›å»ºåŸå§‹åª’ä½“æµ 
 		pMediaSource = CreateMediaStreamSource(szMediaSourceURL,nClient, MediaSourceType_LiveMedia, 0, m_h265ConvertH264Struct);
 		if (pMediaSource)
 		{
 			pMediaSource->netBaseNetType = netBaseNetType;
-			//Èç¹ûÅäÖÃÍÆÁ÷Â¼Ïñ£¬Ôò¿ªÆôÂ¼Ïñ±êÖ¾
+			//å¦‚æœé…ç½®æ¨æµå½•åƒï¼Œåˆ™å¼€å¯å½•åƒæ ‡å¿—
 			if (ABL_MediaServerPort.pushEnable_mp4 == 1)
 				pMediaSource->enable_mp4 = true; 
 		}
@@ -1304,9 +1304,9 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			return ;
 		}
 		
-		bPushMediaSuccessFlag = true;//³É¹¦ÍÆÁ÷ 
+		bPushMediaSuccessFlag = true;//æˆåŠŸæ¨æµ 
 
-		//200 OK »Ø¸´
+		//200 OK å›å¤
 		sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
  		nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
 		if (nSendRet != 0)
@@ -1315,23 +1315,23 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			return ;
 		}
 
-		//¿½±´SDPĞÅÏ¢
+		//æ‹·è´SDPä¿¡æ¯
 		memset(szRtspContentSDP, 0x00, sizeof(szRtspContentSDP));
 		memcpy(szRtspContentSDP, data_ + nHttpHeadEndLength, nContentLength);
-		nContentLength = 0; //nContentLength³¤¶È Òª¸´Î»
+		nContentLength = 0; //nContentLengthé•¿åº¦ è¦å¤ä½
 
-		//´ÓSDPÖĞ»ñÈ¡ÊÓÆµ¡¢ÒôÆµ¸ñÊ½ĞÅÏ¢ 
+		//ä»SDPä¸­è·å–è§†é¢‘ã€éŸ³é¢‘æ ¼å¼ä¿¡æ¯ 
 		if (!GetMediaInfoFromRtspSDP())
 		{
 			sprintf(szResponseBuffer, "RTSP/1.0 415 Unsupport Media Type\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 			nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer),ABL_MediaServerPort.nSyncWritePacket);
 
-			WriteLog(Log_Debug, "ANNOUNCE SDP ĞÅÏ¢ÖĞÃ»ÓĞºÏ·¨µÄÃ½ÌåÊı¾İ %s ", szRtspContentSDP);
+			WriteLog(Log_Debug, "ANNOUNCE SDP ä¿¡æ¯ä¸­æ²¡æœ‰åˆæ³•çš„åª’ä½“æ•°æ® %s ", szRtspContentSDP);
  			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return ;
 		}
 
-		//°ÑRTSPµÄSDP ¿½±´¸øÃ½ÌåÔ´ 
+		//æŠŠRTSPçš„SDP æ‹·è´ç»™åª’ä½“æº 
 		strcpy(pMediaSource->rtspSDPContent.szSDPContent, szRtspContentSDP);
 
 		WriteLog(Log_Debug, "nClient = %llu SDP \r\n%s \r\n",nClient, pRecvData);
@@ -1344,11 +1344,11 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
  		}
 
 		if (strcmp(szVideoName, "H265") == 0)
-		{//»ñÈ¡h265µÄVPS¡¢SPS¡¢PPS 
+		{//è·å–h265çš„VPSã€SPSã€PPS 
 			GetH265VPSSPSPPS(szRtspContentSDP, nVideoPayload);
 		}
 
-		//È·¶¨ AAC ÒôÆµ²ÉÑùÆµÂÊµÄĞòºÅ
+		//ç¡®å®š AAC éŸ³é¢‘é‡‡æ ·é¢‘ç‡çš„åºå·
 		sample_index = 11;
 		for (int i = 0; i < 13; i++)
 		{
@@ -1359,11 +1359,11 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			}
 		}
 
-		//´¿ÒôÆµÁ÷ÍÆËÍÉÏÀ´ÊÇ¹ú±ê¡¢1078¶Ô½²ÒôÆµÁ÷£¬²»ĞèÒª×ªÂë 
+		//çº¯éŸ³é¢‘æµæ¨é€ä¸Šæ¥æ˜¯å›½æ ‡ã€1078å¯¹è®²éŸ³é¢‘æµï¼Œä¸éœ€è¦è½¬ç  
 		if (strlen(szVideoName) == 0)
 			pMediaSource->SetG711ConvertAAC(0);
 
-		//°ÑÊÓÆµ£¬ÒôÆµÏà¹ØĞÅÏ¢¿½±´¸øÃ½ÌåÔ´
+		//æŠŠè§†é¢‘ï¼ŒéŸ³é¢‘ç›¸å…³ä¿¡æ¯æ‹·è´ç»™åª’ä½“æº
 		strcpy(pMediaSource->rtspSDPContent.szVideoName, szVideoName);
 		pMediaSource->rtspSDPContent.nVidePayload = nVideoPayload;
 		strcpy(pMediaSource->rtspSDPContent.szAudioName, szAudioName);
@@ -1373,29 +1373,29 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
   	}
 	else if (memcmp(pRecvData, "DESCRIBE", 8) == 0 && strstr((char*)pRecvData, "\r\n\r\n") != NULL)
 	{
-		netBaseNetType = NetBaseNetType_RtspServerSendPush; //RTSP ·şÎñÆ÷£¬×ª·¢¿Í»§¶ËµÄÍÆÉÏÀ´µÄÂëÁ÷  
+		netBaseNetType = NetBaseNetType_RtspServerSendPush; //RTSP æœåŠ¡å™¨ï¼Œè½¬å‘å®¢æˆ·ç«¯çš„æ¨ä¸Šæ¥çš„ç æµ  
 		nVideoStampAdd = 90000 / 25;
 
 		memset(szCSeq, 0x00, sizeof(szCSeq));
 		GetFieldValue("CSeq", szCSeq);
 
-		//¼ÇÏÂ rtspURL DESCRIBE													
+		//è®°ä¸‹ rtspURL DESCRIBE													
 		if (!GetMediaURLFromRtspSDP())
 			return;
 
-		//¿½±´³öapp ¡¢ stream 
+		//æ‹·è´å‡ºapp ã€ stream 
 		SplitterAppStream(szMediaSourceURL);
 
-		//ÅĞ¶ÏÔ´Á÷Ã½ÌåÊÇ·ñ´æÔÚ
+		//åˆ¤æ–­æºæµåª’ä½“æ˜¯å¦å­˜åœ¨
 		if (strstr(szMediaSourceURL, RecordFileReplaySplitter) == NULL)
-		{//¹Û¿´Êµ¿ö
+		{//è§‚çœ‹å®å†µ
 			pMediaSource = GetMediaStreamSource(szMediaSourceURL,true);
 
 			if (pMediaSource == NULL || !(strlen(pMediaSource->m_mediaCodecInfo.szVideoName) > 0 || strlen(pMediaSource->m_mediaCodecInfo.szAudioName) > 0))
 			{
  				sprintf(szResponseBuffer, "RTSP/1.0 404 Not FOUND\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 				nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
-				WriteLog(Log_Debug, "Ã½ÌåÁ÷ %s ²»´æÔÚ ,×¼±¸É¾³ı nClient =%llu ", szMediaSourceURL, nClient);
+				WriteLog(Log_Debug, "åª’ä½“æµ %s ä¸å­˜åœ¨ ,å‡†å¤‡åˆ é™¤ nClient =%llu ", szMediaSourceURL, nClient);
 
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				return;
@@ -1403,31 +1403,31 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 
 			auto  pSourceClient =  GetNetRevcBaseClient(pMediaSource->nClient);
 			if (pSourceClient != NULL)
-			{//¼ÇÂ¼»Ø·ÅÔ´ID
+			{//è®°å½•å›æ”¾æºID
                 if(pSourceClient->netBaseNetType == ReadRecordFileInput_ReadFMP4File || pSourceClient->netBaseNetType == NetBaseNetType_NetServerReadMultRecordFile)
 				  nReplayClient = pMediaSource->nClient;
 		    }
 		}
 		else
-		{//Â¼Ïñµã²¥
+		{//å½•åƒç‚¹æ’­
 		 
-			//²éÑ¯µã²¥µÄÂ¼ÏñÊÇ·ñ´æÔÚ
+			//æŸ¥è¯¢ç‚¹æ’­çš„å½•åƒæ˜¯å¦å­˜åœ¨
 			if (QueryRecordFileIsExiting(szMediaSourceURL) == false)
 			{
 				sprintf(szResponseBuffer, "RTSP/1.0 404 Not FOUND\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 				nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
-				WriteLog(Log_Debug, "Â¼ÏñÎÄ¼ş %s ²»´æÔÚ ,×¼±¸É¾³ı nClient = %llu ", szMediaSourceURL, nClient);
+				WriteLog(Log_Debug, "å½•åƒæ–‡ä»¶ %s ä¸å­˜åœ¨ ,å‡†å¤‡åˆ é™¤ nClient = %llu ", szMediaSourceURL, nClient);
  				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				return;
 			}
 
-			//´´½¨Â¼ÏñÎÄ¼şµã²¥
+			//åˆ›å»ºå½•åƒæ–‡ä»¶ç‚¹æ’­
 			pMediaSource = CreateReplayClient(szMediaSourceURL,&nReplayClient);
 			if (pMediaSource == NULL)
 			{
 				sprintf(szResponseBuffer, "RTSP/1.0 404 Not FOUND\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 				nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
-				WriteLog(Log_Debug, "RTSP·şÎñÆ÷´´½¨Â¼ÏñÎÄ¼şµã²¥Ê§°Ü %s  nClient = %llu ", szMediaSourceURL, nClient);
+				WriteLog(Log_Debug, "RTSPæœåŠ¡å™¨åˆ›å»ºå½•åƒæ–‡ä»¶ç‚¹æ’­å¤±è´¥ %s  nClient = %llu ", szMediaSourceURL, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				return;
 			}
@@ -1435,7 +1435,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			m_nXHRtspURLType = XHRtspURLType_RecordPlay;
    		}
  
-		//¿½±´Ã½ÌåÔ´ĞÅÏ¢
+		//æ‹·è´åª’ä½“æºä¿¡æ¯
 		memcpy((char*)&mediaCodecInfo, (char*)&pMediaSource->m_mediaCodecInfo, sizeof(MediaCodecInfo));
 
 		RtspSDPContentStruct sdpContent;
@@ -1445,16 +1445,16 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 		else
 			bGetSDP = false;
 
-		//ÊÓÆµ×ªÂë
+		//è§†é¢‘è½¬ç 
 		if (pMediaSource->H265ConvertH264_enable)
 			bGetSDP = false;
 
-		//Éú²úsdp ĞÅÏ¢ 
+		//ç”Ÿäº§sdp ä¿¡æ¯ 
 		if (!GetRtspSDPFromMediaStreamSource(sdpContent,false))
 		{
 			sprintf(szResponseBuffer, "RTSP/1.0 404 Not FOUND\r\nServer: %s\r\nCSeq: %s\r\n\r\n", MediaServerVerson, szCSeq);
 			nSendRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseBuffer, strlen(szResponseBuffer), ABL_MediaServerPort.nSyncWritePacket);
-			WriteLog(Log_Debug, "Ã½ÌåÁ÷ %s ²»´æÔÚ ,×¼±¸É¾³ı nClient =%llu ", szMediaSourceURL, nClient);
+			WriteLog(Log_Debug, "åª’ä½“æµ %s ä¸å­˜åœ¨ ,å‡†å¤‡åˆ é™¤ nClient =%llu ", szMediaSourceURL, nClient);
 
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return;
@@ -1467,7 +1467,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			return;
 		}
 
-		//WriteLog(Log_Debug, "»Ø¸´SDP\r\n%s", szRtspSDPContent);
+		//WriteLog(Log_Debug, "å›å¤SDP\r\n%s", szRtspSDPContent);
  	}
 	else if (memcmp(pRecvData, "SETUP", 5) == 0 && strstr((char*)pRecvData, "\r\n\r\n") != NULL)
 	{
@@ -1482,37 +1482,37 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 		}else if ( (strlen(szTransport) > 0 && strstr(szTransport, "RTP/AVP/UDP") != NULL) || (strlen(szTransport) > 0 && strstr(szTransport, "RTP/AVP") != NULL))
 		{//UDP
 			if (netBaseNetType == NetBaseNetType_RtspServerSendPush)
-			{//udp µã²¥
+			{//udp ç‚¹æ’­
 				m_RtspNetworkType = RtspNetworkType_UDP;
 				GetAVClientPortByTranspot(szTransport);
 			}
 			else if (netBaseNetType == NetBaseNetType_RtspServerRecvPush)
-			{//udp ·½Ê½ÍÆÁ÷
+			{//udp æ–¹å¼æ¨æµ
 				m_RtspNetworkType = RtspNetworkType_UDP;
 				GetAVClientPortByTranspot(szTransport);
 			}
 		}
  
-		if (netBaseNetType == NetBaseNetType_RtspServerRecvPush)//rtsp µÄtcp¡¢udp ·½Ê½ÍÆÁ÷
+		if (netBaseNetType == NetBaseNetType_RtspServerRecvPush)//rtsp çš„tcpã€udp æ–¹å¼æ¨æµ
 		{
-			if (m_RtspNetworkType == RtspNetworkType_TCP)//tcp·½Ê½ÍÆÁ÷
+			if (m_RtspNetworkType == RtspNetworkType_TCP)//tcpæ–¹å¼æ¨æµ
 			{
 			  createTcpRtpDecode();
 		      sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\nCache-Control: no-cache\r\nSession: ABLMediaServer_%llu\r\nDate: Tue, 13 Nov 2019 02:49:48 GMT\r\nExpires: Tue, 13 Nov 2018 02:49:48 GMT\r\nTransport: %s\r\n\r\n", MediaServerVerson, szCSeq, currentSession, szTransport);
 			}
 			else if (m_RtspNetworkType = RtspNetworkType_UDP)
-			{//udp ·½Ê½ÍÆÁ÷
+			{//udp æ–¹å¼æ¨æµ
 				responseUdpSetup();
 				CNetRtspServerUDP* pNetRtspServerUDP = NULL;
 				if (nSetupOrder == 1)
 				{
 				    if(strlen(szVideoName) > 0 && nServerVideoUDP[0] > 0 )
-					{//ÓĞÊÓÆµ
+					{//æœ‰è§†é¢‘
 						auto pClientVideo = CreateNetRevcBaseClient(NetBaseNetType_RtspServerRecvPushVideo,0, nServerVideoUDP[0], "", 0, szMediaSourceURL);
 						if (pClientVideo != NULL )
 						{
 							if (m_bHaveSPSPPSFlag && m_nSpsPPSLength > 0)
-							{//¿½±´sps\pps
+							{//æ‹·è´sps\pps
 								memcpy(pClientVideo->m_pSpsPPSBuffer, m_pSpsPPSBuffer, m_nSpsPPSLength);
 								pClientVideo->m_nSpsPPSLength = m_nSpsPPSLength;
 								pClientVideo->m_bHaveSPSPPSFlag = true;
@@ -1524,7 +1524,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 						}
 					}
 					else if (strlen(szVideoName) == 0 && strlen(szAudioName) > 0 && nServerAudioUDP[0] > 0)
-					{//Ö»ÓĞÒôÆµ
+					{//åªæœ‰éŸ³é¢‘
 						auto pClientAudio = CreateNetRevcBaseClient(NetBaseNetType_RtspServerRecvPushAudio, 0, nServerAudioUDP[0], "", 0, szMediaSourceURL);
 						if (pClientAudio != NULL)
 						{
@@ -1552,7 +1552,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			}
 		}
 		else if (netBaseNetType == NetBaseNetType_RtspServerSendPush)
-		{//rtsp ²¥·Å 
+		{//rtsp æ’­æ”¾ 
 			if (m_RtspNetworkType == RtspNetworkType_TCP)
 			{
  				sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\nCache-Control: no-cache\r\nSession: ABLMediaServer_%llu\r\nDate: Tue, 13 Nov 2019 02:49:48 GMT\r\nExpires: Tue, 13 Nov 2018 02:49:48 GMT\r\nTransport: %s\r\n\r\n", MediaServerVerson, szCSeq, currentSession, szTransport);
@@ -1566,7 +1566,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 		if (nSendRet != 0)
 			destroy();
 
-		WriteLog(Log_Debug, "Setup »Ø¸´ nClient = %llu , szResponseBuffer = \r\n%s", nClient, szResponseBuffer);
+		WriteLog(Log_Debug, "Setup å›å¤ nClient = %llu , szResponseBuffer = \r\n%s", nClient, szResponseBuffer);
   	}
 	else if (memcmp(pRecvData, "RECORD", 6) == 0 && strstr((char*)pRecvData, "\r\n\r\n") != NULL)
 	{
@@ -1590,22 +1590,22 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			return;
 		}
 
-		//·¢ËÍ²¥·ÅÏûÏ¢Í¨Öª 
+		//å‘é€æ’­æ”¾æ¶ˆæ¯é€šçŸ¥ 
 		SendPlayMessage();
 
-		//Ã»ÓĞÔİÍ£
+		//æ²¡æœ‰æš‚åœ
 		m_bPauseFlag = false;
 
 		if (netBaseNetType == NetBaseNetType_RtspServerSendPush && pMediaSource != NULL)
-		{//×ª·¢rtsp Ã½ÌåÁ÷ 
+		{//è½¬å‘rtsp åª’ä½“æµ 
 			m_videoFifo.InitFifo(MaxLiveingVideoFifoBufferLength);
 			m_audioFifo.InitFifo(MaxLiveingAudioFifoBufferLength);
-			pMediaSource->AddClientToMap(nClient);//Ã½Ìå¿½±´
+			pMediaSource->AddClientToMap(nClient);//åª’ä½“æ‹·è´
 
 			if(nReplayClient > 0 )
 			{
-			  CReadRecordFileInput*          pReplayPtr1 = NULL ;//µ¥ÎÄ¼ş
-			  CNetServerReadMultRecordFile*  pReplayPtr2 = NULL;//¶àÎÄ¼ş
+			  CReadRecordFileInput*          pReplayPtr1 = NULL ;//å•æ–‡ä»¶
+			  CNetServerReadMultRecordFile*  pReplayPtr2 = NULL;//å¤šæ–‡ä»¶
 
 			  auto pBasePtr = GetNetRevcBaseClient(nReplayClient);
 			  if (pBasePtr)
@@ -1613,22 +1613,22 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 				  if (pBasePtr->netBaseNetType == ReadRecordFileInput_ReadFMP4File)
 				  {
 				    pReplayPtr1 = (CReadRecordFileInput*)pBasePtr.get();
-				    pReplayPtr1->UpdatePauseFlag(false);//¼ÌĞø²¥·Å
+				    pReplayPtr1->UpdatePauseFlag(false);//ç»§ç»­æ’­æ”¾
  				  }else if (pBasePtr->netBaseNetType == NetBaseNetType_NetServerReadMultRecordFile)
 				  {
 					  pReplayPtr2 = (CNetServerReadMultRecordFile*)pBasePtr.get();
-					  pReplayPtr2->UpdatePauseFlag(false);//¼ÌĞø²¥·Å
+					  pReplayPtr2->UpdatePauseFlag(false);//ç»§ç»­æ’­æ”¾
 				  }
 
 				nRtspPlayCount++;
 
-				//¸üĞÂµã²¥ËÙ¶È			 
+				//æ›´æ–°ç‚¹æ’­é€Ÿåº¦			 
 				char szScale[string_length_512] = { 0 };
 				GetFieldValue("Scale", szScale);
 				if (strlen(szScale) > 0)
 				{
 					m_nScale = atoi(szScale);
-					if (nRtspPlayCount == 1) //È·¶¨ÊÇÂ¼Ïñ»Ø·Å£¬»¹ÊÇÂ¼ÏñÏÂÔØ
+					if (nRtspPlayCount == 1) //ç¡®å®šæ˜¯å½•åƒå›æ”¾ï¼Œè¿˜æ˜¯å½•åƒä¸‹è½½
 						m_rtspPlayerType = RtspPlayerType_RecordDownload;
 					else
 						m_rtspPlayerType = RtspPlayerType_RecordReplay;
@@ -1645,7 +1645,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			    	}
 				}
 
-				//ÊµÏÖÍÏ¶¯²¥·Å
+				//å®ç°æ‹–åŠ¨æ’­æ”¾
 				char   szRange[string_length_512] = { 0 };
 				string strRange;
 				int    nPos1 = 0, nPos2 = 0;
@@ -1680,7 +1680,7 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 	}
 	else if (memcmp(pRecvData, "PAUSE ", 6) == 0 && strstr((char*)pRecvData, "\r\n\r\n") != NULL)
 	{
-		m_bPauseFlag = true ;//ÔİÍ£
+		m_bPauseFlag = true ;//æš‚åœ
 							 
 		if (ABL_MediaServerPort.hook_enable == 1 && strlen(ABL_MediaServerPort.on_rtsp_replay) > 0)
 		{
@@ -1695,14 +1695,14 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 		if (pBasePtr)
 		{
 			if (pBasePtr->netBaseNetType == ReadRecordFileInput_ReadFMP4File) 
-			{//¶ÁÈ¡µ¥¸ömp4ÎÄ¼ş
+			{//è¯»å–å•ä¸ªmp4æ–‡ä»¶
 			   CReadRecordFileInput* pReplayPtr = (CReadRecordFileInput*)pBasePtr.get();
-			   pReplayPtr->UpdatePauseFlag(true);//ÔİÍ£²¥·Å
+			   pReplayPtr->UpdatePauseFlag(true);//æš‚åœæ’­æ”¾
 			}
 			else if (pBasePtr->netBaseNetType == NetBaseNetType_NetServerReadMultRecordFile)
-			{//¶ÁÈ¡¶à¸ömp4ÎÄ¼ş
+			{//è¯»å–å¤šä¸ªmp4æ–‡ä»¶
 				CNetServerReadMultRecordFile* pReplayPtr = (CNetServerReadMultRecordFile*)pBasePtr.get();
-				pReplayPtr->UpdatePauseFlag(true);//ÔİÍ£²¥·Å
+				pReplayPtr->UpdatePauseFlag(true);//æš‚åœæ’­æ”¾
 			}
 		}
 		GetFieldValue("CSeq", szCSeq);
@@ -1715,11 +1715,11 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 			return;
 		}
 
-		WriteLog(Log_Debug, "ÊÕµ½ ÔİÍ£ ÃüÁî£¬Á¢¼´Ö´ĞĞÔİÍ£ nClient = %llu , nReplayClient = %llu ", nClient, nReplayClient);
+		WriteLog(Log_Debug, "æ”¶åˆ° æš‚åœ å‘½ä»¤ï¼Œç«‹å³æ‰§è¡Œæš‚åœ nClient = %llu , nReplayClient = %llu ", nClient, nReplayClient);
  	}
 	else if (memcmp(pRecvData, "TEARDOWN", 8) == 0 && strstr((char*)pRecvData, "\r\n\r\n") != NULL)
 	{
-		WriteLog(Log_Debug, "ÊÕµ½ TEARDOWN ÃüÁî£¬Á¢¼´Ö´ĞĞÉ¾³ı nClient = %llu ", nClient);
+		WriteLog(Log_Debug, "æ”¶åˆ° TEARDOWN å‘½ä»¤ï¼Œç«‹å³æ‰§è¡Œåˆ é™¤ nClient = %llu ", nClient);
 		bRunFlag.exchange(false);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 	}
@@ -1736,16 +1736,16 @@ void  CNetRtspServer::InputRtspData(unsigned char* pRecvData, int nDataLength)
 	}
 	else
 	{
-		bIsInvalidConnectFlag = true; //È·ÈÏÎª·Ç·¨Á¬½Ó 
-		WriteLog(Log_Debug, "·Ç·¨µÄrtsp ÃüÁî£¬Á¢¼´Ö´ĞĞÉ¾³ı nClient = %llu, RecvData = \r\n%s ",nClient, pRecvData);
+		bIsInvalidConnectFlag = true; //ç¡®è®¤ä¸ºéæ³•è¿æ¥ 
+		WriteLog(Log_Debug, "éæ³•çš„rtsp å‘½ä»¤ï¼Œç«‹å³æ‰§è¡Œåˆ é™¤ nClient = %llu, RecvData = \r\n%s ",nClient, pRecvData);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 	}
 }
 
-//´ÓsdpĞÅÏ¢ÖĞ»ñÈ¡ÊÓÆµ¡¢ÒôÆµ¸ñÊ½ĞÅÏ¢ ,¸ù¾İÕâĞ©ĞÅÏ¢´´½¨rtp½â°ü¡¢rtp´ò°ü 
+//ä»sdpä¿¡æ¯ä¸­è·å–è§†é¢‘ã€éŸ³é¢‘æ ¼å¼ä¿¡æ¯ ,æ ¹æ®è¿™äº›ä¿¡æ¯åˆ›å»ºrtpè§£åŒ…ã€rtpæ‰“åŒ… 
 bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 {
-	//°Ñsdp×°Èë·ÖÎöÆ÷
+	//æŠŠsdpè£…å…¥åˆ†æå™¨
 	string strSDPTemp = szRtspContentSDP;
 	char   szTemp[string_length_2048] = { 0 };
 	int    nPos1 = strSDPTemp.find("m=video", 0);
@@ -1756,7 +1756,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 	memset(szVideoName, 0x00, sizeof(szVideoName));
 	memset(szAudioName, 0x00, sizeof(szAudioName));
 	if (nPos1 >= 0 && nPos2 > 0 && nPos2 > nPos1)
-	{//ÊÓÆµSDP ÅÅÔÚÇ°Ãæ £¬ÒôÆµSDPÅÅÔÚºóÃæ
+	{//è§†é¢‘SDP æ’åœ¨å‰é¢ ï¼ŒéŸ³é¢‘SDPæ’åœ¨åé¢
 		memcpy(szVideoSDP, szRtspContentSDP + nPos1, nPos2 - nPos1);
 		memcpy(szAudioSDP, szRtspContentSDP + nPos2, strlen(szRtspContentSDP) - nPos2);
 
@@ -1764,7 +1764,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 		sipParseA.ParseSipString(szAudioSDP);
 	}
 	else if (nPos1 >= 0 && nPos2 > 0 && nPos2 < nPos1)
-	{//ÊÓÆµSDPÅÅÔÚºóÃæ£¬ÒôÆµSDPÅÅÔÚÇ°Ãæ£¬ZLMediaKit ²ÉÓÃÕâÑùµÄÅÅÁĞ·½Ê½ 
+	{//è§†é¢‘SDPæ’åœ¨åé¢ï¼ŒéŸ³é¢‘SDPæ’åœ¨å‰é¢ï¼ŒZLMediaKit é‡‡ç”¨è¿™æ ·çš„æ’åˆ—æ–¹å¼ 
 		memcpy(szVideoSDP, szRtspContentSDP + nPos1, strlen(szRtspContentSDP) - nPos1);
 		memcpy(szAudioSDP, szRtspContentSDP + nPos2, nPos1 - nPos2);
 
@@ -1772,19 +1772,19 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 		sipParseA.ParseSipString(szAudioSDP);
 	}
 	else if (nPos1 >= 0 && nPos2 < 0)
-	{//Ö»ÓĞÊÓÆµ
+	{//åªæœ‰è§†é¢‘
 		memcpy(szVideoSDP, szRtspContentSDP + nPos1, strlen(szRtspContentSDP) - nPos1);
 		sipParseV.ParseSipString(szVideoSDP);
 	}
 	else if (nPos1 < 0 && nPos2 >= 0)
-	{//Ö»ÓĞÒôÆµ 
+	{//åªæœ‰éŸ³é¢‘ 
 		memcpy(szAudioSDP, szRtspContentSDP + nPos2, strlen(szRtspContentSDP) - nPos2);
 		sipParseA.ParseSipString(szAudioSDP);
 	}
 	else
 		return false;
 
-	//»ñÈ¡ÊÓÆµ±àÂëÃû³Æ
+	//è·å–è§†é¢‘ç¼–ç åç§°
 	string strVideoName;
 	char   szTemp2[string_length_512] = { 0 };
 	char   szTemp3[string_length_512] = { 0 };
@@ -1804,7 +1804,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 			{
 				memcpy(szVideoName, szTemp + nPos1 + 1, nPos2 - nPos1 - 1);
 
-				//×ªÎª´óĞ¡
+				//è½¬ä¸ºå¤§å°
 				strVideoName = szVideoName;
 				
 
@@ -1817,11 +1817,11 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 				strcpy(szVideoName, strVideoName.c_str());
 			}
 
-			WriteLog(Log_Debug, "nClient = %llu , ÔÚSDPÖĞ£¬»ñÈ¡µ½µÄÊÓÆµ¸ñÊ½Îª %s , payload = %d £¡",nClient,szVideoName, nVideoPayload);
+			WriteLog(Log_Debug, "nClient = %llu , åœ¨SDPä¸­ï¼Œè·å–åˆ°çš„è§†é¢‘æ ¼å¼ä¸º %s , payload = %d ï¼",nClient,szVideoName, nVideoPayload);
 		}
 	}
 
-	  //»ñÈ¡ÒôÆµĞÅÏ¢
+	  //è·å–éŸ³é¢‘ä¿¡æ¯
 	  if (sipParseA.GetSize() > 0)
 	  {
 		memset(szTemp2, 0x00, sizeof(szTemp2));
@@ -1840,7 +1840,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 			{
 				memcpy(szAudioName, szTemp + nPos1 + 1, nPos2 - nPos1 - 1);
 
-				//×ªÎª´óĞ¡
+				//è½¬ä¸ºå¤§å°
 				string strName = szAudioName;
 				
 
@@ -1851,7 +1851,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 #endif
 				strcpy(szAudioName, strName.c_str());
 
-				//ÕÒ³ö²ÉÓÃÆµÂÊ¡¢Í¨µÀÊı
+				//æ‰¾å‡ºé‡‡ç”¨é¢‘ç‡ã€é€šé“æ•°
 				nPos3 = strVideoName.find("/", nPos2 + 1);
 				memset(szTemp2, 0x00, sizeof(szTemp2));
 				if (nPos3 > 0)
@@ -1860,7 +1860,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 					nSampleRate = atoi(szTemp2);
 
 					memcpy(szTemp3, szTemp + nPos3 + 1, strlen(szTemp) - nPos3 - 1);
-					nChannels = atoi(szTemp3);//Í¨µÀÊıÁ¿
+					nChannels = atoi(szTemp3);//é€šé“æ•°é‡
 				}
 				else
 				{
@@ -1869,7 +1869,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 					nChannels = 1;
 				}
 
-				//·ÀÖ¹ÒôÆµÍ¨µÀÊı³ö´í 
+				//é˜²æ­¢éŸ³é¢‘é€šé“æ•°å‡ºé”™ 
 				if (nChannels > 2)
 					nChannels = 1;
 			}
@@ -1919,7 +1919,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
 			strcpy(szAudioName, "G726LE");
 		}
 
-		WriteLog(Log_Debug, "ÔÚSDPÖĞ£¬»ñÈ¡µ½µÄÒôÆµ¸ñÊ½Îª %s ,nChannels = %d ,SampleRate = %d , payload = %d £¡", szAudioName, nChannels, nSampleRate, nAudioPayload);
+		WriteLog(Log_Debug, "åœ¨SDPä¸­ï¼Œè·å–åˆ°çš„éŸ³é¢‘æ ¼å¼ä¸º %s ,nChannels = %d ,SampleRate = %d , payload = %d ï¼", szAudioName, nChannels, nSampleRate, nAudioPayload);
 	}
 
   if (!(strlen(szVideoName) > 0 || strlen(szAudioName) > 0))
@@ -1928,7 +1928,7 @@ bool   CNetRtspServer::GetMediaInfoFromRtspSDP()
       return true;
 }
 
-//²éÕÒrtp°ü±êÖ¾ 
+//æŸ¥æ‰¾rtpåŒ…æ ‡å¿— 
 bool CNetRtspServer::FindRtpPacketFlag()
 {
 	bool bFindFlag = false;
@@ -1952,7 +1952,7 @@ bool CNetRtspServer::FindRtpPacketFlag()
 				memcpy((char*)&nFindLength, netDataCache + i + 2, sizeof(nFindLength));
 				nFindLength = ntohs(nFindLength);
 				if (nFindLength > 0 && nFindLength <= 1500)
-				{//ĞèÒªÅĞ¶Ïrtp°üÊı¾İ³¤¶È 
+				{//éœ€è¦åˆ¤æ–­rtpåŒ…æ•°æ®é•¿åº¦ 
 				  nPos = i;
 				  bFindFlag = true;
  				  break;
@@ -1961,18 +1961,18 @@ bool CNetRtspServer::FindRtpPacketFlag()
   		}
 	}
 
-	//ÕÒµ½±êÖ¾£¬ÖØĞÂ¼ÆËãÆğµã£¬¼°³¤¶È 
+	//æ‰¾åˆ°æ ‡å¿—ï¼Œé‡æ–°è®¡ç®—èµ·ç‚¹ï¼ŒåŠé•¿åº¦ 
 	if (bFindFlag)
 	{
 		nNetStart = nPos;
 		netDataCacheLength = nNetEnd - nNetStart;
-		WriteLog(Log_Debug, "CNetClientRecvRtsp = %X ,ÕÒµ½RTPÎ»ÖÃ£¬ nNetStart = %d , nNetEnd = %d , netDataCacheLength = %d ", this, nNetStart, nNetEnd, netDataCacheLength);
+		WriteLog(Log_Debug, "CNetClientRecvRtsp = %X ,æ‰¾åˆ°RTPä½ç½®ï¼Œ nNetStart = %d , nNetEnd = %d , netDataCacheLength = %d ", this, nNetStart, nNetEnd, netDataCacheLength);
 	}
 
 	return bFindFlag;
 }
 
-//´¦ÀíÍøÂçÊı¾İ
+//å¤„ç†ç½‘ç»œæ•°æ®
 int CNetRtspServer::ProcessNetData()
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
@@ -1989,13 +1989,13 @@ int CNetRtspServer::ProcessNetData()
 		if (true)
 		{
 			if (rtspHead.head == '$')
-			{//rtp Êı¾İ
+			{//rtp æ•°æ®
 				nNetStart += 4;
 				netDataCacheLength -= 4;
 				nRtpLength = nReadLength = ntohs(rtspHead.Length);
 
 				if (nRtpLength > netDataCacheLength)
-				{//Ê£Óàrtp³¤¶È²»¹»¶ÁÈ¡£¬ĞèÒªÍË³ö£¬µÈ´ıÏÂÒ»´Î¶ÁÈ¡
+				{//å‰©ä½™rtpé•¿åº¦ä¸å¤Ÿè¯»å–ï¼Œéœ€è¦é€€å‡ºï¼Œç­‰å¾…ä¸‹ä¸€æ¬¡è¯»å–
 					bExitProcessFlagArray[2] = true;
 					nNetStart -= 4;
 					netDataCacheLength += 4;
@@ -2006,47 +2006,47 @@ int CNetRtspServer::ProcessNetData()
 				{
 					if (rtspHead.chan == 0x00)
 					{
-						//Í³¼Ærtp×î´ó°ü³¤
+						//ç»Ÿè®¡rtpæœ€å¤§åŒ…é•¿
 						if (nRecvRtpPacketCount < 1000)
 						{
 							nRecvRtpPacketCount++;
 							if (nRtpLength > nMaxRtpLength)
-							{//¼ÇÂ¼rtp °ü×î´ó³¤¶È 
+							{//è®°å½•rtp åŒ…æœ€å¤§é•¿åº¦ 
 								nMaxRtpLength = nRtpLength;
-								WriteLog(Log_Debug, "CNetRtspServer = %X  nClient = %llu , »ñÈ¡µ½rtp×î´ó³¤¶È , nMaxRtpLength = %d ", this, nClient, nMaxRtpLength);
+								WriteLog(Log_Debug, "CNetRtspServer = %X  nClient = %llu , è·å–åˆ°rtpæœ€å¤§é•¿åº¦ , nMaxRtpLength = %d ", this, nClient, nMaxRtpLength);
 							}
 						}
-						//rtp °ü³¤¶ÈÕı³£²Å½øĞĞ½â°ü
+						//rtp åŒ…é•¿åº¦æ­£å¸¸æ‰è¿›è¡Œè§£åŒ…
 						if (nRtpLength <= nMaxRtpLength || nRtpLength < 1500)
 						{
-							if (hRtpHandle[0] != 0)//ÓĞÊÓÆµ
+							if (hRtpHandle[0] != 0)//æœ‰è§†é¢‘
 								rtp_depacket_input(hRtpHandle[0], netDataCache + nNetStart, nRtpLength);
-							else //Ö»ÓĞÒôÆµ
+							else //åªæœ‰éŸ³é¢‘
 								rtp_depacket_input(hRtpHandle[1], netDataCache + nNetStart, nRtpLength);
  						}
 						else
-						{//rtp °ü³¤¶ÈÒì³£
-							WriteLog(Log_Debug, "CNetRtspServer = %X rtp°üÍ·³¤¶ÈÓĞÎó  nClient = %llu ,nRtpLength = %llu , nMaxRtpLength = %d ", this, nClient, nRtpLength, nMaxRtpLength);
+						{//rtp åŒ…é•¿åº¦å¼‚å¸¸
+							WriteLog(Log_Debug, "CNetRtspServer = %X rtpåŒ…å¤´é•¿åº¦æœ‰è¯¯  nClient = %llu ,nRtpLength = %llu , nMaxRtpLength = %d ", this, nClient, nRtpLength, nMaxRtpLength);
 							destroy();
 							return -1;
 						}
 
 						if(!bUpdateVideoFrameSpeedFlag)
-						 {//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+						 {//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 							if (hRtpHandle[0] != 0)
 							{
 							   int nVideoSpeed = CalcVideoFrameSpeed(netDataCache + nNetStart, nRtpLength);
 							   if (nVideoSpeed > 0 && pMediaSource != NULL)
 							  {
 								 bUpdateVideoFrameSpeedFlag = true;
-								 WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+								 WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 								 pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, netBaseNetType);
 							   }
 							}
 							else
-							{//Ã»ÓĞÊÓÆµ
+							{//æ²¡æœ‰è§†é¢‘
 								bUpdateVideoFrameSpeedFlag = true;
-								WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,Ã»ÓĞÊÓÆµ£¬Ê¹ÓÃÄ¬ÈÏËÙ¶ÈÎª%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, 25);
+								WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ²¡æœ‰è§†é¢‘ï¼Œä½¿ç”¨é»˜è®¤é€Ÿåº¦ä¸º%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, 25);
 								pMediaSource->UpdateVideoFrameSpeed(25, netBaseNetType);
 							}
  						 } 
@@ -2055,22 +2055,22 @@ int CNetRtspServer::ProcessNetData()
 					}
 					else if (rtspHead.chan == 0x02)
 					{
-						//Í³¼Ærtp×î´ó°ü³¤
+						//ç»Ÿè®¡rtpæœ€å¤§åŒ…é•¿
 						if (nRecvRtpPacketCount < 1000)
 						{
 							nRecvRtpPacketCount++;
 							if (nRtpLength > nMaxRtpLength)
-							{//¼ÇÂ¼rtp °ü×î´ó³¤¶È 
+							{//è®°å½•rtp åŒ…æœ€å¤§é•¿åº¦ 
 								nMaxRtpLength = nRtpLength;
-								WriteLog(Log_Debug, "CNetRtspServer = %X  nClient = %llu , »ñÈ¡µ½rtp×î´ó³¤¶È , nMaxRtpLength = %d ", this, nClient, nMaxRtpLength);
+								WriteLog(Log_Debug, "CNetRtspServer = %X  nClient = %llu , è·å–åˆ°rtpæœ€å¤§é•¿åº¦ , nMaxRtpLength = %d ", this, nClient, nMaxRtpLength);
 							}
 						}
-						//rtp °ü³¤¶ÈÕı³£²Å½øĞĞ½â°ü
+						//rtp åŒ…é•¿åº¦æ­£å¸¸æ‰è¿›è¡Œè§£åŒ…
 						if (( nRtpLength <= nMaxRtpLength || nRtpLength < 1500 ) && hRtpHandle[0] != NULL)
 							rtp_depacket_input(hRtpHandle[1], netDataCache + nNetStart, nRtpLength);
 						else
-						{//rtp °ü³¤¶ÈÒì³£
-							WriteLog(Log_Debug, "CNetClientRecvRtsp = %X rtp°üÍ·³¤¶ÈÓĞÎó  nClient = %llu ,nRtpLength = %llu , nMaxRtpLength = %d ", this, nClient, nRtpLength, nMaxRtpLength);
+						{//rtp åŒ…é•¿åº¦å¼‚å¸¸
+							WriteLog(Log_Debug, "CNetClientRecvRtsp = %X rtpåŒ…å¤´é•¿åº¦æœ‰è¯¯  nClient = %llu ,nRtpLength = %llu , nMaxRtpLength = %d ", this, nClient, nRtpLength, nMaxRtpLength);
 							destroy();
 							return -1;
 						}
@@ -2081,14 +2081,14 @@ int CNetRtspServer::ProcessNetData()
 						nPrintCount ++;
 					}
 					else if (rtspHead.chan == 0x01)
-					{//ÊÕµ½RTCP°ü£¬ĞèÒª»Ø¸´rtcp±¨¸æ°ü
+					{//æ”¶åˆ°RTCPåŒ…ï¼Œéœ€è¦å›å¤rtcpæŠ¥å‘ŠåŒ…
 						SendRtcpReportData(nVideoSSRC, rtspHead.chan);
-						//WriteLog(Log_Debug, "this =%X ,ÊÕµ½ ÊÓÆµ µÄRTCP°ü£¬ĞèÒª»Ø¸´rtcp±¨¸æ°ü£¬netBaseNetType = %d  ÊÕµ½RCP°ü³¤¶È = %d ", this, netBaseNetType, nReadLength);
+						//WriteLog(Log_Debug, "this =%X ,æ”¶åˆ° è§†é¢‘ çš„RTCPåŒ…ï¼Œéœ€è¦å›å¤rtcpæŠ¥å‘ŠåŒ…ï¼ŒnetBaseNetType = %d  æ”¶åˆ°RCPåŒ…é•¿åº¦ = %d ", this, netBaseNetType, nReadLength);
 					}
 					else if (rtspHead.chan == 0x03)
-					{//ÊÕµ½RTCP°ü£¬ĞèÒª»Ø¸´rtcp±¨¸æ°ü
+					{//æ”¶åˆ°RTCPåŒ…ï¼Œéœ€è¦å›å¤rtcpæŠ¥å‘ŠåŒ…
 						SendRtcpReportData(nVideoSSRC+1, rtspHead.chan);
-						//WriteLog(Log_Debug, "this =%X ,ÊÕµ½ ÒôÆµ µÄRTCP°ü£¬ĞèÒª»Ø¸´rtcp±¨¸æ°ü£¬netBaseNetType = %d  ÊÕµ½RCP°ü³¤¶È = %d ", this, netBaseNetType, nReadLength);
+						//WriteLog(Log_Debug, "this =%X ,æ”¶åˆ° éŸ³é¢‘ çš„RTCPåŒ…ï¼Œéœ€è¦å›å¤rtcpæŠ¥å‘ŠåŒ…ï¼ŒnetBaseNetType = %d  æ”¶åˆ°RCPåŒ…é•¿åº¦ = %d ", this, netBaseNetType, nReadLength);
 					}
 
 					bExitProcessFlagArray[2] = true;
@@ -2097,28 +2097,28 @@ int CNetRtspServer::ProcessNetData()
 				}
 				else
 				{
-					WriteLog(Log_Debug, "ReadDataFunc() ,ÉĞÎ´¶ÁÈ¡µ½rtpÊı¾İ ! ABLRtspChan = %llu ", nClient);
+					WriteLog(Log_Debug, "ReadDataFunc() ,å°šæœªè¯»å–åˆ°rtpæ•°æ® ! ABLRtspChan = %llu ", nClient);
 					destroy();
 					return -1;
 				}
 			}
 			else
-			{//rtsp Êı¾İ
+			{//rtsp æ•°æ®
 				if (FindRtpPacketFlag() == true)
-				{//rtp ¶ª°ü ,ÂÒĞò
+				{//rtp ä¸¢åŒ… ,ä¹±åº
 					bExitProcessFlagArray[2] = true;
 					return 0;
 				}
 
 				if (!ReadRtspEnd())
 				{
-					WriteLog(Log_Debug, "ReadDataFunc() ,ÉĞÎ´¶ÁÈ¡µ½rtsp (1)Êı¾İ ! nClient = %llu ", nClient);
+					WriteLog(Log_Debug, "ReadDataFunc() ,å°šæœªè¯»å–åˆ°rtsp (1)æ•°æ® ! nClient = %llu ", nClient);
 					destroy();
 					return  -1;
 				}
 				else
 				{
-					//Ìî³ärtspÍ·
+					//å¡«å……rtspå¤´
 					if (FindHttpHeadEndFlag() > 0)
 						FillHttpHeadToStruct();
 
@@ -2126,20 +2126,20 @@ int CNetRtspServer::ProcessNetData()
 					{
 						nReadLength = nContentLength;
 
-						//Èç¹ûÓĞContentLength £¬ĞèÒª»ıÀÛÁËContentLengthµÄÄÚÈİÔÙ½øĞĞ¶ÁÈ¡ 
+						//å¦‚æœæœ‰ContentLength ï¼Œéœ€è¦ç§¯ç´¯äº†ContentLengthçš„å†…å®¹å†è¿›è¡Œè¯»å– 
 						if (netDataCacheLength < nContentLength)
-						{//Ê£ÏÂµÄÊı¾İ²»¹» ContentLength ,ĞèÒªÖØĞÂÒÆ¶¯ÒÑ¾­¶ÁÈ¡µÄ×Ö½ÚÊı data_Length  
+						{//å‰©ä¸‹çš„æ•°æ®ä¸å¤Ÿ ContentLength ,éœ€è¦é‡æ–°ç§»åŠ¨å·²ç»è¯»å–çš„å­—èŠ‚æ•° data_Length  
 							nNetStart           -= data_Length ;
 							netDataCacheLength  += data_Length ;
 							bExitProcessFlagArray[2] = true;
-							WriteLog(Log_Debug, "ReadDataFunc (), RTSP µÄ Content-Length µÄÊı¾İÉĞÎ´½ÓÊÕÍêÕû  nClient = %llu", nClient);
+							WriteLog(Log_Debug, "ReadDataFunc (), RTSP çš„ Content-Length çš„æ•°æ®å°šæœªæ¥æ”¶å®Œæ•´  nClient = %llu", nClient);
 							return 0;
 						}
 
 						nRet = XHNetSDKRead(nClient, data_ + data_Length, &nReadLength, true, true);
 						if (nRet != 0 || nReadLength != nContentLength)
 						{
-							WriteLog(Log_Debug, "ReadDataFunc() ,ÉĞÎ´¶ÁÈ¡µ½rtsp (2)Êı¾İ ! nClient = %llu", nClient);
+							WriteLog(Log_Debug, "ReadDataFunc() ,å°šæœªè¯»å–åˆ°rtsp (2)æ•°æ® ! nClient = %llu", nClient);
 							destroy();
 							return -1;
 						}
@@ -2156,14 +2156,14 @@ int CNetRtspServer::ProcessNetData()
 		}
 		else
 		{
-			WriteLog(Log_Debug, "CNetRtspServer= %X  , ProcessNetData() ,ÉĞÎ´¶ÁÈ¡µ½Êı¾İ ! , nClient = %llu", this, nClient);
+			WriteLog(Log_Debug, "CNetRtspServer= %X  , ProcessNetData() ,å°šæœªè¯»å–åˆ°æ•°æ® ! , nClient = %llu", this, nClient);
  			destroy();
 			return -1;
 		}
 
 		if (GetTickCount64() - tRtspProcessStartTime > 2000)
 		{
-			WriteLog(Log_Debug, "CNetRtspServer= %X  , ProcessNetData() ,RTSP ÍøÂç´¦Àí³¬Ê± ! , nClient = %llu", this, nClient);
+			WriteLog(Log_Debug, "CNetRtspServer= %X  , ProcessNetData() ,RTSP ç½‘ç»œå¤„ç†è¶…æ—¶ ! , nClient = %llu", this, nClient);
 			break;
  		}
 	}
@@ -2172,7 +2172,7 @@ int CNetRtspServer::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍrtcp ±¨¸æ°ü
+//å‘é€rtcp æŠ¥å‘ŠåŒ…
 void  CNetRtspServer::SendRtcpReportData(unsigned int nSSRC, int nChan)
 {
 	memset(szRtcpSRBuffer, 0x00, sizeof(szRtcpSRBuffer));
@@ -2181,7 +2181,7 @@ void  CNetRtspServer::SendRtcpReportData(unsigned int nSSRC, int nChan)
 	ProcessRtcpData((char*)szRtcpSRBuffer, rtcpSRBufferLength, nChan);
 }
 
-//·¢ËÍrtcp ±¨¸æ°ü ½ÓÊÕ¶Ë
+//å‘é€rtcp æŠ¥å‘ŠåŒ… æ¥æ”¶ç«¯
 void  CNetRtspServer::SendRtcpReportDataRR(unsigned int nSSRC, int nChan)
 {
 	memset(szRtcpSRBuffer, 0x00, sizeof(szRtcpSRBuffer));
@@ -2203,19 +2203,19 @@ void  CNetRtspServer::ProcessRtcpData(char* szRtcpData, int nDataLength, int nCh
 	XHNetSDK_Write(nClient, szRtcpDataOverTCP, nDataLength + 4, ABL_MediaServerPort.nSyncWritePacket);
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetRtspServer::SendFirstRequst()
 {
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetRtspServer::RequestM3u8File()
 {
 	return true;
 }
 
-//´Ó SDPÖĞ»ñÈ¡  SPS£¬PPS ĞÅÏ¢
+//ä» SDPä¸­è·å–  SPSï¼ŒPPS ä¿¡æ¯
 bool  CNetRtspServer::GetSPSPPSFromDescribeSDP()
 {
 	m_bHaveSPSPPSFlag = false;
@@ -2236,11 +2236,11 @@ bool  CNetRtspServer::GetSPSPPSFromDescribeSDP()
 
 		nPos2 = strSDPTemp.find(";", nPos1 + 1);
 		if (nPos2 > nPos1)
-		{//ºóÃæ»¹ÓĞ±ğµÄÏî
+		{//åé¢è¿˜æœ‰åˆ«çš„é¡¹
 			memcpy(m_szSPSPPSBuffer, szSprop_Parameter_Sets + nPos1 + strlen("sprop-parameter-sets="), nPos2 - nPos1 - strlen("sprop-parameter-sets="));
 		}
 		else
-		{//ºóÃæÃ»ÓĞ±ğµÄÏî
+		{//åé¢æ²¡æœ‰åˆ«çš„é¡¹
 			nPos2 = strSDPTemp.find("\r\n", nPos1 + 1);
 			if (nPos2 > nPos1)
 				memcpy(m_szSPSPPSBuffer, szSprop_Parameter_Sets + nPos1 + strlen("sprop-parameter-sets="), nPos2 - nPos1 - strlen("sprop-parameter-sets="));
@@ -2278,16 +2278,16 @@ bool  CNetRtspServer::GetAVClientPortByTranspot(char* szTransport)
 			memcpy(szPort1, szTransport + nPos1 + 12, nPos2 - nPos1 - 12);
 			memcpy(szPort2, szTransport + nPos2 + 1, strlen(szTransport) - nPos2 - 1);
 			if (nSetupOrder == 0)
-			{//µÚÒ»´ÎSetup
+			{//ç¬¬ä¸€æ¬¡Setup
   				if (strlen(szVideoName2) > 0)
-				{//ÓĞÊÓÆµ
+				{//æœ‰è§†é¢‘
 					nVideoClientPort[0] = atoi(szPort1);
 					nVideoClientPort[1] = atoi(szPort2);
 					addrClientVideo[0].sin_port = htons(nVideoClientPort[0]);
 					addrClientVideo[1].sin_port = htons(nVideoClientPort[1]);
 				}
 				else
-				{//Ö»ÓĞÒôÆµ
+				{//åªæœ‰éŸ³é¢‘
 					nAudioClientPort[0] = atoi(szPort1);
 					nAudioClientPort[1] = atoi(szPort2);
 					addrClientAudio[0].sin_port = htons(nAudioClientPort[0]);
@@ -2295,7 +2295,7 @@ bool  CNetRtspServer::GetAVClientPortByTranspot(char* szTransport)
 				}
 			}
 			else
-			{//ÓĞÒôÆµ
+			{//æœ‰éŸ³é¢‘
 				nAudioClientPort[0] = atoi(szPort1);
 				nAudioClientPort[1] = atoi(szPort2);
 				addrClientAudio[0].sin_port = htons(nAudioClientPort[0]);
@@ -2327,9 +2327,9 @@ bool  CNetRtspServer::responseUdpSetup()
 	{
 		nRtpPort += 2;
 		if (nSetupOrder == 1)
-		{//µÚÒ»´ÎSetup
+		{//ç¬¬ä¸€æ¬¡Setup
 			if (strlen(szVideoName2) > 0)
-			{//ÓĞÊÓÆµ
+			{//æœ‰è§†é¢‘
 				nRet1 = XHNetSDK_BuildUdp(NULL, nRtpPort, NULL, &nServerVideoUDP[0], onread, 1);//rtp
 				nRet2 = XHNetSDK_BuildUdp(NULL, nRtpPort + 1, NULL, &nServerVideoUDP[1], onread, 1);//rtcp
 				if (nRet1 == 0 && nRet2 == 0)
@@ -2340,7 +2340,7 @@ bool  CNetRtspServer::responseUdpSetup()
 					XHNetSDK_DestoryUdp(nServerVideoUDP[1]);
 			}
 			else
-			{//Ö»ÓĞÒôÆµ
+			{//åªæœ‰éŸ³é¢‘
 				nRet1 = XHNetSDK_BuildUdp(NULL, nRtpPort, NULL, &nServerAudioUDP[0], onread, 1);//rtp
 				nRet2 = XHNetSDK_BuildUdp(NULL, nRtpPort + 1, NULL, &nServerAudioUDP[1], onread, 1);//rtcp
 				if (nRet1 == 0 && nRet2 == 0)
@@ -2352,7 +2352,7 @@ bool  CNetRtspServer::responseUdpSetup()
 			}
 		}
 		else if (nSetupOrder == 2)
-		{//ÒôÆµ
+		{//éŸ³é¢‘
 			nRet1 = XHNetSDK_BuildUdp(NULL, nRtpPort, NULL, &nServerAudioUDP[0], onread, 1);//rtp
 			nRet2 = XHNetSDK_BuildUdp(NULL, nRtpPort + 1, NULL, &nServerAudioUDP[1], onread, 1);//rtcp
 			if (nRet1 == 0 && nRet2 == 0)
@@ -2365,35 +2365,35 @@ bool  CNetRtspServer::responseUdpSetup()
 	}
 
 	if (nSetupOrder == 1)
-	{//µÚÒ»´ÎSetup
+	{//ç¬¬ä¸€æ¬¡Setup
 		if (strlen(szVideoName2) > 0)
-		{//ÓĞÊÓÆµ
+		{//æœ‰è§†é¢‘
 			nVideoServerPort[0] = nRtpPort;
 			nVideoServerPort[1] = nRtpPort + 1;
 			sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\nCache-Control: no-cache\r\nSession: ABLMediaServer_%llu\r\nDate: Tue, 13 Nov 2019 02:49:48 GMT\r\nExpires: Tue, 13 Nov 2018 02:49:48 GMT\r\nTransport: RTP/AVP;unicast;client_port=%d-%d;server_port=%d-%d\r\n\r\n", MediaServerVerson, szCSeq, currentSession, nVideoClientPort[0], nVideoClientPort[1], nVideoServerPort[0], nVideoServerPort[1]);
 		}
 		else
-		{//Ö»ÓĞÒôÆµ 
+		{//åªæœ‰éŸ³é¢‘ 
 			nAudiServerPort[0] = nRtpPort;
 			nAudiServerPort[1] = nRtpPort + 1;
 			sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\nCache-Control: no-cache\r\nSession: ABLMediaServer_%llu\r\nDate: Tue, 13 Nov 2019 02:49:48 GMT\r\nExpires: Tue, 13 Nov 2018 02:49:48 GMT\r\nTransport: RTP/AVP;unicast;client_port=%d-%d;server_port=%d-%d\r\n\r\n", MediaServerVerson, szCSeq, currentSession, nAudioClientPort[0], nAudioClientPort[1], nAudiServerPort[0], nAudiServerPort[1]);
 		}
 	}
 	else if (nSetupOrder == 2)
-	{//ÓĞÒôÆµ
+	{//æœ‰éŸ³é¢‘
 		nAudiServerPort[0] = nRtpPort;
 		nAudiServerPort[1] = nRtpPort + 1;
 		sprintf(szResponseBuffer, "RTSP/1.0 200 OK\r\nServer: %s\r\nCSeq: %s\r\nCache-Control: no-cache\r\nSession: ABLMediaServer_%llu\r\nDate: Tue, 13 Nov 2019 02:49:48 GMT\r\nExpires: Tue, 13 Nov 2018 02:49:48 GMT\r\nTransport: RTP/AVP;unicast;client_port=%d-%d;server_port=%d-%d\r\n\r\n", MediaServerVerson, szCSeq, currentSession, nAudioClientPort[0], nAudioClientPort[1], nAudiServerPort[0], nAudiServerPort[1]);
 	}
 
-	//rtp¡¢rtcp ¶Ë¿Ú ·­×ª
+	//rtpã€rtcp ç«¯å£ ç¿»è½¬
 	if (nRtpPort >= 64000)
 		nRtpPort = 55000;
 
 	return true;
 }
 
-//×Ô¼ºÖ÷¶¯Ïú»Ù
+//è‡ªå·±ä¸»åŠ¨é”€æ¯
 bool  CNetRtspServer::destroy()
 {
 	bRunFlag.exchange(false);

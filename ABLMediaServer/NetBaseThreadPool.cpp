@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ×ÔÑĞµÄÏß³Ì³Ø¹¦ÄÜ£¬ÄÜÒÔ¶à¸öÏß³ÌÈ¥Ö´ĞĞÒ»ÀàÊµÀı£¬²»Í¬µÄÈÎÎñ
-    Õâ¸öÏß³Ì³Ø£¬µ±ÍøÂçÊı¾İ´ïµ½Ê±´¥·¢Ïß³ÌÖ´ĞĞ 	
-ÈÕÆÚ    2021-03-29
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+    è‡ªç ”çš„çº¿ç¨‹æ± åŠŸèƒ½ï¼Œèƒ½ä»¥å¤šä¸ªçº¿ç¨‹å»æ‰§è¡Œä¸€ç±»å®ä¾‹ï¼Œä¸åŒçš„ä»»åŠ¡
+    è¿™ä¸ªçº¿ç¨‹æ± ï¼Œå½“ç½‘ç»œæ•°æ®è¾¾åˆ°æ—¶è§¦å‘çº¿ç¨‹æ‰§è¡Œ 	
+æ—¥æœŸ    2021-03-29
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -42,7 +42,7 @@ CNetBaseThreadPool::CNetBaseThreadPool(int nThreadCount)
 			std::this_thread::sleep_for(std::chrono::milliseconds(5));
 			//Sleep(5);
 	}
-	WriteLog(Log_Debug, "CNetBaseThreadPool ¹¹Ôì = %X, ", this);
+	WriteLog(Log_Debug, "CNetBaseThreadPool æ„é€  = %X, ", this);
 }
 
 CNetBaseThreadPool::~CNetBaseThreadPool()
@@ -51,7 +51,7 @@ CNetBaseThreadPool::~CNetBaseThreadPool()
 	int i;
 	std::lock_guard<std::mutex> lock(threadLock);
 	for (i = 0; i < nTrueNetThreadPoolCount; i++)
-	{//Í¨ÖªËùÓĞÏß³Ì
+	{//é€šçŸ¥æ‰€æœ‰çº¿ç¨‹
  		cv[i].notify_one();
 	}
 
@@ -64,7 +64,7 @@ CNetBaseThreadPool::~CNetBaseThreadPool()
 	    CloseHandle(hProcessHandle[i]);
 #endif 
 	}
-	WriteLog(Log_Debug, "CNetBaseThreadPool Îö¹¹ = %X  \r\n", this );
+	WriteLog(Log_Debug, "CNetBaseThreadPool ææ„ = %X  \r\n", this );
 }
 
 void CNetBaseThreadPool::ProcessFunc()
@@ -73,7 +73,7 @@ void CNetBaseThreadPool::ProcessFunc()
  	bExitProcessThreadFlag[nCurrentThreadID] = false;
 	uint64_t nClientID = 0 ;
 
-	bCreateThreadFlag = true; //´´½¨Ïß³ÌÍê±Ï
+	bCreateThreadFlag = true; //åˆ›å»ºçº¿ç¨‹å®Œæ¯•
 	while (bRunFlag)
 	{
 		if ( (nClientID = PopFromTask(nCurrentThreadID) ) > 0  && bRunFlag )
@@ -81,7 +81,7 @@ void CNetBaseThreadPool::ProcessFunc()
 			auto pClient = GetNetRevcBaseClient(nClientID);
 			if (pClient != NULL)
 			{
-				pClient->ProcessNetData();//ÈÎÎñÖ´ĞĞ
+				pClient->ProcessNetData();//ä»»åŠ¡æ‰§è¡Œ
 			}
 		}
 		else
@@ -102,14 +102,14 @@ void* CNetBaseThreadPool::OnProcessThread(void* lpVoid)
 {
 	int nRet = 0 ;
 #ifndef OS_System_Windows
-	pthread_detach(pthread_self()); //ÈÃ×ÓÏß³ÌºÍÖ÷Ïß³Ì·ÖÀë£¬µ±×ÓÏß³ÌÍË³öÊ±£¬×Ô¶¯ÊÍ·Å×ÓÏß³ÌÄÚ´æ
+	pthread_detach(pthread_self()); //è®©å­çº¿ç¨‹å’Œä¸»çº¿ç¨‹åˆ†ç¦»ï¼Œå½“å­çº¿ç¨‹é€€å‡ºæ—¶ï¼Œè‡ªåŠ¨é‡Šæ”¾å­çº¿ç¨‹å†…å­˜
 #endif
 
 	CNetBaseThreadPool* pThread = (CNetBaseThreadPool*)lpVoid;
 	pThread->ProcessFunc();
 
 #ifndef OS_System_Windows
-	pthread_exit((void*)&nRet); //ÍË³öÏß³Ì
+	pthread_exit((void*)&nRet); //é€€å‡ºçº¿ç¨‹
 #endif
 	return  0;
 }
@@ -123,11 +123,11 @@ bool CNetBaseThreadPool::InsertIntoTask(uint64_t nClientID)
 
 	it = clientThreadMap.find(nClientID);
 	if (it != clientThreadMap.end())
-	{//ÕÒµ½ 
+	{//æ‰¾åˆ° 
 		nThreadThread = (*it).second;
 	}
 	else
-	{//ÉĞÎ´¼ÓÈë¹ı
+	{//å°šæœªåŠ å…¥è¿‡
 		nThreadThread = nThreadProcessCount % nTrueNetThreadPoolCount;
  		clientThreadMap.insert(ClientProcessThreadMap::value_type(nClientID, nThreadThread));
 		nThreadProcessCount  ++;
@@ -139,7 +139,7 @@ bool CNetBaseThreadPool::InsertIntoTask(uint64_t nClientID)
 	return true;
 }
 
-//´ÓÏß³Ì³ØÈ¡³öÖ´ĞĞÈÎÎñµÄ nClient 
+//ä»çº¿ç¨‹æ± å–å‡ºæ‰§è¡Œä»»åŠ¡çš„ nClient 
 uint64_t CNetBaseThreadPool::PopFromTask(int nThreadOrder)
 {
 	std::lock_guard<std::mutex> lock(threadLock);
@@ -154,7 +154,7 @@ uint64_t CNetBaseThreadPool::PopFromTask(int nThreadOrder)
 	return nGetCurClientID[nThreadOrder];
 }
 
-//´ÓÏß³Ì³Ø³¹µ×ÒÆ³ı nClient 
+//ä»çº¿ç¨‹æ± å½»åº•ç§»é™¤ nClient 
 bool CNetBaseThreadPool::DeleteFromTask(uint64_t nClientID)
 {
 	std::lock_guard<std::mutex> lock(threadLock);
@@ -163,7 +163,7 @@ bool CNetBaseThreadPool::DeleteFromTask(uint64_t nClientID)
 
 	it = clientThreadMap.find(nClientID);
 	if (it != clientThreadMap.end())
-	{//ÕÒµ½ 
+	{//æ‰¾åˆ° 
 		clientThreadMap.erase(it);
 		return true;
 	}

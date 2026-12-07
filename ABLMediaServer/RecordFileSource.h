@@ -1,18 +1,18 @@
 #ifndef _RecordFileSource_
 #define _RecordFileSource_
 
-//¼ÇÂ¼²éÑ¯²úÉúµÄm3u8ÎÄ¼ş
+//è®°å½•æŸ¥è¯¢äº§ç”Ÿçš„m3u8æ–‡ä»¶
 class m3u8FileList
 {
 public:
 	m3u8FileList(char* szName);
 	~m3u8FileList();
 
-	char      m3u8Name[string_length_512]; //Ãû×Ö
-	int64_t   lastTime;                    //×îºó¹Û¿´Ê±¼ä 
+	char      m3u8Name[string_length_512]; //åå­—
+	int64_t   lastTime;                    //æœ€åè§‚çœ‹æ—¶é—´ 
 };
 
-#define     max_hls_replay_time            (1000 * 3600) * 48  // hls²éÑ¯³öÀ´ºó£¬×îÍí48Ğ¡Ê±ÄÚ¹Û¿´£¬·ñÔòÇåÀíµô 
+#define     max_hls_replay_time            (1000 * 3600) * 48  // hlsæŸ¥è¯¢å‡ºæ¥åï¼Œæœ€æ™š48å°æ—¶å†…è§‚çœ‹ï¼Œå¦åˆ™æ¸…ç†æ‰ 
 
 #ifdef USE_BOOST
 typedef boost::shared_ptr<m3u8FileList>                    m3u8FileList_ptr;
@@ -29,7 +29,7 @@ public:
    CRecordFileSource(char* app,char* stream);
    ~CRecordFileSource();
 
-   uint64_t                fileKeepMaxTime;//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
+   uint64_t                fileKeepMaxTime;//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
    m3u8FileList_ptrMap     m_m3u8FileMap;
    std::mutex              m3u8NameMutex; 
    bool                    AddM3u8FileToMap(char* szM3u8Name);

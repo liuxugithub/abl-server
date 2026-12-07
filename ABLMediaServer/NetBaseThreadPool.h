@@ -5,12 +5,12 @@
 #include <boost/lockfree/queue.hpp>
 #include <condition_variable> 
 
-typedef boost::unordered_map<NETHANDLE, NETHANDLE>   ClientProcessThreadMap;//固定客户端的线程序号 
+typedef boost::unordered_map<NETHANDLE, NETHANDLE>   ClientProcessThreadMap;//鍥哄畾瀹㈡埛绔殑绾跨▼搴忓彿 
 #else
 #include <queue>
 #include <condition_variable> 
 
-typedef map<NETHANDLE, NETHANDLE>   ClientProcessThreadMap;//固定客户端的线程序号 
+typedef map<NETHANDLE, NETHANDLE>   ClientProcessThreadMap;//鍥哄畾瀹㈡埛绔殑绾跨▼搴忓彿 
 #endif
 
 #define    MaxNetHandleQueueCount     256 
@@ -20,7 +20,7 @@ public:
 	CNetBaseThreadPool(int nThreadCount);
    ~CNetBaseThreadPool();
 
-   //插入任务ID 
+   //鎻掑叆浠诲姟ID 
    bool       InsertIntoTask(uint64_t nClientID);
    uint64_t   PopFromTask(int nThreadOrder);
    bool       DeleteFromTask(uint64_t nClientID);

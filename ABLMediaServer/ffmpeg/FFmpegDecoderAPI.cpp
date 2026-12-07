@@ -7,7 +7,7 @@
  * Date: 2018-05-16 22:52
  * Copyright 2018
  *
- * 基于FFMPEG的音视频解码接口实现
+ * 鍩轰簬FFMPEG鐨勯煶瑙嗛瑙ｇ爜鎺ュ彛瀹炵幇
  */
 
 #include <stdio.h>

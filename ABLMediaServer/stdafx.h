@@ -5,10 +5,10 @@
 #ifndef  _Stdafx_H
 #define  _Stdafx_H
 
-//NETHANDLE¹Ì¶¨Îªuint64_t£¬·ñÔòÔÚarm»·¾³±àÒë³öÎÊÌâ£¬ÈÏÎªÊÇ uint32_t 
+//NETHANDLEå›ºå®šä¸ºuint64_tï¼Œå¦åˆ™åœ¨armç¯å¢ƒç¼–è¯‘å‡ºé—®é¢˜ï¼Œè®¤ä¸ºæ˜¯ uint32_t 
 #define NETHANDLE uint64_t
 
-//¶¨Òåµ±Ç°²Ù×÷ÏµÍ³ÎªWindows 
+//å®šä¹‰å½“å‰æ“ä½œç³»ç»Ÿä¸ºWindows 
 #if (defined _WIN32 || defined _WIN64)
  #define      OS_System_Windows        1
 #endif
@@ -77,7 +77,7 @@
 
 #endif
 
-//³£ÓÃ×Ö·û´®³¤¶È 
+//å¸¸ç”¨å­—ç¬¦ä¸²é•¿åº¦ 
 #define  string_length_256    256  
 #define  string_length_512    512 
 #define  string_length_1024   1024  
@@ -91,38 +91,38 @@ uint64_t GetCurrentSecond();
 uint64_t GetCurrentSecondByTime(char* szDateTime);
 bool     QureyRecordFileFromRecordSource(char* szShareURL, char* szFileName);
 
-//ws_socket Í¬Ñ§×´Ì¬ 
+//ws_socket åŒå­¦çŠ¶æ€ 
 enum WebSocketCommStatus
 {
-	WebSocketCommStatus_NoConnect = 0, //Ã»ÓĞÁ¬½Ó
-	WebSocketCommStatus_Connect = 1,//ÒÑ¾­Á¬½Ó
-	WebSocketCommStatus_ShakeHands = 2,//¿ªÊ¼ÎÕÊÖ
-	WebSocketCommStatus_HandsSuccess = 3 //websocket Á´½Ó³É¹¦
+	WebSocketCommStatus_NoConnect = 0, //æ²¡æœ‰è¿æ¥
+	WebSocketCommStatus_Connect = 1,//å·²ç»è¿æ¥
+	WebSocketCommStatus_ShakeHands = 2,//å¼€å§‹æ¡æ‰‹
+	WebSocketCommStatus_HandsSuccess = 3 //websocket é“¾æ¥æˆåŠŸ
 };
 
-//rtsp ²¥·ÅÀàĞÍ
+//rtsp æ’­æ”¾ç±»å‹
 enum ABLRtspPlayerType
 {
-	RtspPlayerType_Unknow = -1 ,  //Î´Öª 
-	RtspPlayerType_Liveing = 0 , //ÊµÊ±²¥·Å
-	RtspPlayerType_RecordReplay = 1 ,//Â¼Ïñ»Ø·Å
-	RtspPlayerType_RecordDownload = 2,//Â¼ÏñÏÂÔØ
+	RtspPlayerType_Unknow = -1 ,  //æœªçŸ¥ 
+	RtspPlayerType_Liveing = 0 , //å®æ—¶æ’­æ”¾
+	RtspPlayerType_RecordReplay = 1 ,//å½•åƒå›æ”¾
+	RtspPlayerType_RecordDownload = 2,//å½•åƒä¸‹è½½
 };
 
-//Ã½Ìå¸ñÊ½ĞÅÏ¢
+//åª’ä½“æ ¼å¼ä¿¡æ¯
 struct MediaCodecInfo
 {
-	char szVideoName[64]; //H264¡¢H265 
-	int  nVideoFrameRate; //ÊÓÆµÖ¡ËÙ¶È 
-	int  nWidth;          //ÊÓÆµ¿í
-	int  nHeight;         //ÊÓÆµ¸ß
-	int  nVideoBitrate;   //ÊÓÆµÂëÂÊ
+	char szVideoName[64]; //H264ã€H265 
+	int  nVideoFrameRate; //è§†é¢‘å¸§é€Ÿåº¦ 
+	int  nWidth;          //è§†é¢‘å®½
+	int  nHeight;         //è§†é¢‘é«˜
+	int  nVideoBitrate;   //è§†é¢‘ç ç‡
 
-	char szAudioName[64]; //AAC¡¢ G711A¡¢ G711U
-	int  nChannels;       //Í¨µÀÊıÁ¿ 1 ¡¢2 
-	int  nSampleRate;     //²ÉÑùÆµÂÊ 8000¡¢16000¡¢22050 ¡¢32000¡¢ 44100 ¡¢ 48000 
-	int  nBaseAddAudioTimeStamp;//Ã¿´ÎÒôÆµµİÔö
-	int  nAudioBitrate;   //ÒôÆµÂëÂÊ
+	char szAudioName[64]; //AACã€ G711Aã€ G711U
+	int  nChannels;       //é€šé“æ•°é‡ 1 ã€2 
+	int  nSampleRate;     //é‡‡æ ·é¢‘ç‡ 8000ã€16000ã€22050 ã€32000ã€ 44100 ã€ 48000 
+	int  nBaseAddAudioTimeStamp;//æ¯æ¬¡éŸ³é¢‘é€’å¢
+	int  nAudioBitrate;   //éŸ³é¢‘ç ç‡
 
 	MediaCodecInfo()
 	{
@@ -139,63 +139,63 @@ struct MediaCodecInfo
 	};
 };
 
-//Ã½Ìå·şÎñÆ÷ÔËĞĞ¶Ë¿Ú½á¹¹
+//åª’ä½“æœåŠ¡å™¨è¿è¡Œç«¯å£ç»“æ„
 struct MediaServerPort
 {
-	char secret[string_length_256];  //api²Ù×÷ÃÜÂë
-	uint64_t nServerStartTime;//·şÎñÆ÷Æô¶¯Ê±¼ä
-	bool     bNoticeStartEvent;//ÊÇ·ñÒÑ¾­Í¨ÖªÉÏÏß 
-	int  nHttpServerPort; //http·şÎñ¶Ë¿Ú
+	char secret[string_length_256];  //apiæ“ä½œå¯†ç 
+	uint64_t nServerStartTime;//æœåŠ¡å™¨å¯åŠ¨æ—¶é—´
+	bool     bNoticeStartEvent;//æ˜¯å¦å·²ç»é€šçŸ¥ä¸Šçº¿ 
+	int  nHttpServerPort; //httpæœåŠ¡ç«¯å£
 	int  nRtspPort;     //rtsp
 	int  nRtmpPort;     //rtmp
 	int  nHttpFlvPort;  //http-flv
 	int  nWSFlvPort;    //ws-flv
 	int  nHttpMp4Port;  //http-mp4
 	int  nWebRtcPort;  //webrtc 
-	int  ps_tsRecvPort; //¹ú±êµ¥¶Ë¿Ú
-	int  WsRecvPcmPort;//Ë½ÓĞĞ­Òé½ÓÊÕpcmÒôÆµ
-	int  n1078Port;//1078µ¥¶Ë¿Ú½ÓÈëÂëÁ÷
-	int  jtt1078Version;//1078µ¥¶Ë¿Ú½ÓÈëÂëÁ÷µÄ°æ±¾ºÅ
+	int  ps_tsRecvPort; //å›½æ ‡å•ç«¯å£
+	int  WsRecvPcmPort;//ç§æœ‰åè®®æ¥æ”¶pcméŸ³é¢‘
+	int  n1078Port;//1078å•ç«¯å£æ¥å…¥ç æµ
+	int  jtt1078Version;//1078å•ç«¯å£æ¥å…¥ç æµçš„ç‰ˆæœ¬å·
 
-	int  nHlsPort;     //Hls ¶Ë¿Ú 
-	int  nHlsEnable;   //HLS ÊÇ·ñ¿ªÆô 
-	int  nHLSCutType;  //HLSÇĞÆ¬·½Ê½  1 Ó²ÅÌ£¬2 ÄÚ´æ 
-	int  nH265CutType; //H265ÇĞÆ¬·½Ê½ 1  ÇĞÆ¬ÎªTS £¬2 ÇĞÆ¬Îª mp4  
-	int  hlsCutTime; //ÇĞÆ¬Ê±³¤
-	int  nMaxTsFileCount;//±£´æ×î´óTSÇĞÆ¬ÎÄ¼şÊıÁ¿
-	char wwwPath[256];//hlsÇĞÆ¬Â·¾¶
+	int  nHlsPort;     //Hls ç«¯å£ 
+	int  nHlsEnable;   //HLS æ˜¯å¦å¼€å¯ 
+	int  nHLSCutType;  //HLSåˆ‡ç‰‡æ–¹å¼  1 ç¡¬ç›˜ï¼Œ2 å†…å­˜ 
+	int  nH265CutType; //H265åˆ‡ç‰‡æ–¹å¼ 1  åˆ‡ç‰‡ä¸ºTS ï¼Œ2 åˆ‡ç‰‡ä¸º mp4  
+	int  hlsCutTime; //åˆ‡ç‰‡æ—¶é•¿
+	int  nMaxTsFileCount;//ä¿å­˜æœ€å¤§TSåˆ‡ç‰‡æ–‡ä»¶æ•°é‡
+	char wwwPath[256];//hlsåˆ‡ç‰‡è·¯å¾„
 
-	int  nRecvThreadCount;//ÓÃÓÚÍøÂçÊı¾İ½ÓÊÕÏß³ÌÊıÁ¿ 
-	int  nSendThreadCount;//ÓÃÓÚÍøÂçÊı¾İ·¢ËÍÏß³ÌÊıÁ¿
-	int  nRecordReplayThread;//ÓÃÓÚÂ¼Ïñ»Ø·Å£¬¶ÁÈ¡ÎÄ¼şµÄÏß³ÌÊıÁ¿
-	int  nGBRtpTCPHeadType;  //GB28181 TCP ·½Ê½·¢ËÍrtp(¸ºÔØPS)ÂëÁ÷Ê±£¬°üÍ·³¤¶ÈÑ¡Ôñ£¨1£º 4¸ö×Ö½Ú·½Ê½£¬2£º2¸ö×Ö½Ú·½Ê½£©
-	int  nEnableAudio;//ÊÇ·ñÆôÓÃÒôÆµ
+	int  nRecvThreadCount;//ç”¨äºç½‘ç»œæ•°æ®æ¥æ”¶çº¿ç¨‹æ•°é‡ 
+	int  nSendThreadCount;//ç”¨äºç½‘ç»œæ•°æ®å‘é€çº¿ç¨‹æ•°é‡
+	int  nRecordReplayThread;//ç”¨äºå½•åƒå›æ”¾ï¼Œè¯»å–æ–‡ä»¶çš„çº¿ç¨‹æ•°é‡
+	int  nGBRtpTCPHeadType;  //GB28181 TCP æ–¹å¼å‘é€rtp(è´Ÿè½½PS)ç æµæ—¶ï¼ŒåŒ…å¤´é•¿åº¦é€‰æ‹©ï¼ˆ1ï¼š 4ä¸ªå­—èŠ‚æ–¹å¼ï¼Œ2ï¼š2ä¸ªå­—èŠ‚æ–¹å¼ï¼‰
+	int  nEnableAudio;//æ˜¯å¦å¯ç”¨éŸ³é¢‘
 
-	int  nIOContentNumber; //ioContentÊıÁ¿
-	int  nThreadCountOfIOContent;//Ã¿¸öiocontentÉÏ´´½¨µÄÏß³ÌÊıÁ¿
-	int  nReConnectingCount;//ÖØÁ¬´ÎÊı
+	int  nIOContentNumber; //ioContentæ•°é‡
+	int  nThreadCountOfIOContent;//æ¯ä¸ªiocontentä¸Šåˆ›å»ºçš„çº¿ç¨‹æ•°é‡
+	int  nReConnectingCount;//é‡è¿æ¬¡æ•°
 
-	char recordPath[512];//Â¼Ïñ±£´æÂ·¾¶
-	int  pushEnable_mp4;//ÍÆÁ÷ÉÏÀ´ÊÇ·ñ¿ªÆôÂ¼Ïñ
-	int  fileSecond;//fmp4ÇĞ¸îÊ±³¤
-	int  videoFileFormat;//Â¼ÏñÎÄ¼ş¸ñÊ½ 1 Îª fmp4, 2 Îª mp4 
-	int  fileKeepMaxTime;//Â¼ÏñÎÄ¼ş×î´ó±£ÁôÊ±³¤£¬µ¥Î»Ğ¡Ê±
-	int  recordFileCutType; //ÇĞ¸îÒ»¸öÍêÕûÂ¼ÏñÎÄ¼şµÄ·½Ê½
-	int  enable_GetFileDuration;//²éÑ¯Â¼ÏñÁĞ±íÊÇ·ñ»ñÈ¡Â¼ÏñÎÄ¼şÕæÕıÊ±³¤
-	int  httpDownloadSpeed;//httpÂ¼ÏñÏÂÔØËÙ¶ÈÉè¶¨
-	int  fileRepeat;//MP4µã²¥(rtsp/rtmp/http-flv/ws-flv)ÊÇ·ñÑ­»·²¥·ÅÎÄ¼ş
+	char recordPath[512];//å½•åƒä¿å­˜è·¯å¾„
+	int  pushEnable_mp4;//æ¨æµä¸Šæ¥æ˜¯å¦å¼€å¯å½•åƒ
+	int  fileSecond;//fmp4åˆ‡å‰²æ—¶é•¿
+	int  videoFileFormat;//å½•åƒæ–‡ä»¶æ ¼å¼ 1 ä¸º fmp4, 2 ä¸º mp4 
+	int  fileKeepMaxTime;//å½•åƒæ–‡ä»¶æœ€å¤§ä¿ç•™æ—¶é•¿ï¼Œå•ä½å°æ—¶
+	int  recordFileCutType; //åˆ‡å‰²ä¸€ä¸ªå®Œæ•´å½•åƒæ–‡ä»¶çš„æ–¹å¼
+	int  enable_GetFileDuration;//æŸ¥è¯¢å½•åƒåˆ—è¡¨æ˜¯å¦è·å–å½•åƒæ–‡ä»¶çœŸæ­£æ—¶é•¿
+	int  httpDownloadSpeed;//httpå½•åƒä¸‹è½½é€Ÿåº¦è®¾å®š
+	int  fileRepeat;//MP4ç‚¹æ’­(rtsp/rtmp/http-flv/ws-flv)æ˜¯å¦å¾ªç¯æ’­æ”¾æ–‡ä»¶
 
-	char picturePath[256];//Í¼Æ¬×¥ÅÄ±£´æÂ·¾¶
-	int  pictureMaxCount; //Ã¿Â·Ã½ÌåÔ´×î´ó×¥ÅÄ±£ÁôÊıÁ¿
-	int  snapOutPictureWidth;//×¥ÅÄÊä³ö¿í
-	int  snapOutPictureHeight;//×¥ÅÄÊä³ö¸ß
-	int  captureReplayType; //×¥ÅÄ·µ»ØÀàĞÍ
-	int  snapObjectDestroy;//×¥ÅÄ¶ÔÏóÊÇ·ñÏú»Ù
-	int  snapObjectDuration;//×¥ÅÄ¶ÔÏó×î³¤Éú´æÊ±³¤£¬µ¥Î»Ãë
-	int  deleteSnapPicture;//ÊÇ·ñÉ¾³ı×¥ÅÄÍ¼Æ¬ 
-	int  maxSameTimeSnap;//×¥ÅÄ×î´ó²¢·¢ÊıÁ¿
-	float  maxTimeNoOneWatch;//ÎŞÈË¹Û¿´×î´óÊ±³¤ 
-	int  nG711ConvertAAC; //ÊÇ·ñ×ª»»ÎªAAC 
+	char picturePath[256];//å›¾ç‰‡æŠ“æ‹ä¿å­˜è·¯å¾„
+	int  pictureMaxCount; //æ¯è·¯åª’ä½“æºæœ€å¤§æŠ“æ‹ä¿ç•™æ•°é‡
+	int  snapOutPictureWidth;//æŠ“æ‹è¾“å‡ºå®½
+	int  snapOutPictureHeight;//æŠ“æ‹è¾“å‡ºé«˜
+	int  captureReplayType; //æŠ“æ‹è¿”å›ç±»å‹
+	int  snapObjectDestroy;//æŠ“æ‹å¯¹è±¡æ˜¯å¦é”€æ¯
+	int  snapObjectDuration;//æŠ“æ‹å¯¹è±¡æœ€é•¿ç”Ÿå­˜æ—¶é•¿ï¼Œå•ä½ç§’
+	int  deleteSnapPicture;//æ˜¯å¦åˆ é™¤æŠ“æ‹å›¾ç‰‡ 
+	int  maxSameTimeSnap;//æŠ“æ‹æœ€å¤§å¹¶å‘æ•°é‡
+	float  maxTimeNoOneWatch;//æ— äººè§‚çœ‹æœ€å¤§æ—¶é•¿ 
+	int  nG711ConvertAAC; //æ˜¯å¦è½¬æ¢ä¸ºAAC 
 	char ABL_szLocalIP[128];
 	char mediaServerID[256];
 
@@ -210,20 +210,20 @@ struct MediaServerPort
 	char filterVideoText[1280];
 	int  nFilterFontSize;
 	char  nFilterFontColor[64];
-	float nFilterFontAlpha;//Í¸Ã÷¶È
-	int  nFilterFontLeft;//x×ø±ê
-	int  nFilterFontTop;//y×ø±ê
+	float nFilterFontAlpha;//é€æ˜åº¦
+	int  nFilterFontLeft;//xåæ ‡
+	int  nFilterFontTop;//yåæ ‡
 
-	//ÊÂ¼şÍ¨ÖªÄ£¿é
-	int  hook_enable;//ÊÇ·ñ¿ªÆôÊÂ¼şÍ¨Öª
-	int  noneReaderDuration;//ÎŞÈË¹Û¿´Ê±¼ä³¤
+	//äº‹ä»¶é€šçŸ¥æ¨¡å—
+	int  hook_enable;//æ˜¯å¦å¼€å¯äº‹ä»¶é€šçŸ¥
+	int  noneReaderDuration;//æ— äººè§‚çœ‹æ—¶é—´é•¿
 	char on_stream_arrive[string_length_512];
-	char on_stream_not_arrive[string_length_512]; //ÂëÁ÷Î´µ½´ï ´úÀíÀ­Á÷£¬¹ú±ê½ÓÊÕÁ÷ÖĞÖ§³Ö 
+	char on_stream_not_arrive[string_length_512]; //ç æµæœªåˆ°è¾¾ ä»£ç†æ‹‰æµï¼Œå›½æ ‡æ¥æ”¶æµä¸­æ”¯æŒ 
 	char on_stream_none_reader[string_length_512];
 	char on_stream_disconnect[string_length_512];
 	char on_stream_not_found[string_length_512];
 	char on_record_mp4[string_length_512];
-	char on_record_progress[string_length_512];//Â¼Ïñ½ø¶È
+	char on_record_progress[string_length_512];//å½•åƒè¿›åº¦
 	char on_record_ts[string_length_512];
 	char on_server_started[string_length_512];
 	char on_server_keepalive[string_length_512];
@@ -242,38 +242,38 @@ struct MediaServerPort
 	uint64_t    nClientNotArrive;
 	uint64_t    nClientDisconnect;
 	uint64_t    nClientRecordTS;
-	uint64_t    nServerStarted;//·şÎñÆ÷Æô¶¯
-	uint64_t    nServerKeepalive;//·şÎñÆ÷±£»îÏûÏ¢ 
-	uint64_t    nPlay;//²¥·Å
-	uint64_t    nPublish;//½ÓÈë
-	uint64_t    nFrameArrive;//IÖ¡µ½´ï¡¡
-	uint64_t    nRtspReplay;//rtspÂ¼Ïñ»Ø·Å
-	int         MaxDiconnectTimeoutSecond;//×î´ó¶ÏÏß³¬Ê±¼ì²â
-	int         ForceSendingIFrame;//Ç¿ÖÆ·¢ËÍIÖ¡ 
-	uint64_t    nServerKeepaliveTime;//·şÎñÆ÷ĞÄÌøÊ±¼ä
+	uint64_t    nServerStarted;//æœåŠ¡å™¨å¯åŠ¨
+	uint64_t    nServerKeepalive;//æœåŠ¡å™¨ä¿æ´»æ¶ˆæ¯ 
+	uint64_t    nPlay;//æ’­æ”¾
+	uint64_t    nPublish;//æ¥å…¥
+	uint64_t    nFrameArrive;//Iå¸§åˆ°è¾¾ã€€
+	uint64_t    nRtspReplay;//rtspå½•åƒå›æ”¾
+	int         MaxDiconnectTimeoutSecond;//æœ€å¤§æ–­çº¿è¶…æ—¶æ£€æµ‹
+	int         ForceSendingIFrame;//å¼ºåˆ¶å‘é€Iå¸§ 
+	uint64_t    nServerKeepaliveTime;//æœåŠ¡å™¨å¿ƒè·³æ—¶é—´
 
-	char       debugPath[string_length_512];//µ÷ÊÔÎÄ¼ş
-	int        nSaveProxyRtspRtp;//ÊÇ·ñ±£´æ´úÀíÀ­Á÷Êı¾İ0 ²»±£´æ£¬1 ±£´æ
-	int        nSaveGB28181Rtp;//ÊÇ·ñ±£´æGB28181Êı¾İ£¬0 Î´±£´æ£¬1 ±£´æ 
+	char       debugPath[string_length_512];//è°ƒè¯•æ–‡ä»¶
+	int        nSaveProxyRtspRtp;//æ˜¯å¦ä¿å­˜ä»£ç†æ‹‰æµæ•°æ®0 ä¸ä¿å­˜ï¼Œ1 ä¿å­˜
+	int        nSaveGB28181Rtp;//æ˜¯å¦ä¿å­˜GB28181æ•°æ®ï¼Œ0 æœªä¿å­˜ï¼Œ1 ä¿å­˜ 
 
-	int        gb28181LibraryUse;//¹ú±ê´ò°ü¡¢½â°ü¿âµÄÑ¡Ôñ, 1 Ê¹ÓÃ×ÔÑĞ¿â¹ú±ê´ò°ü½â°ü¿â£¬2 Ê¹ÓÃ±±¾©ÀÏ³Â¹ú±ê´ò°ü½â°ü¿â 
-	uint64_t   iframeArriveNoticCount;//IÖ¡Í¨ÖªÊıÁ¿
-	int        httqRequstClose;//ÊÇ·ñÎª¶ÌÁ´½Ó²Ù×÷ 
-	int        keepaliveDuration; //·¢ËÍĞÄÌøÊ±¼ä¼ä¸ô
+	int        gb28181LibraryUse;//å›½æ ‡æ‰“åŒ…ã€è§£åŒ…åº“çš„é€‰æ‹©, 1 ä½¿ç”¨è‡ªç ”åº“å›½æ ‡æ‰“åŒ…è§£åŒ…åº“ï¼Œ2 ä½¿ç”¨åŒ—äº¬è€é™ˆå›½æ ‡æ‰“åŒ…è§£åŒ…åº“ 
+	uint64_t   iframeArriveNoticCount;//Iå¸§é€šçŸ¥æ•°é‡
+	int        httqRequstClose;//æ˜¯å¦ä¸ºçŸ­é“¾æ¥æ“ä½œ 
+	int        keepaliveDuration; //å‘é€å¿ƒè·³æ—¶é—´é—´éš”
 	int        flvPlayAddMute;
 	int        GB28181RtpMinPort;
 	int        GB28181RtpMaxPort;
-	int        nSyncWritePacket;//·¢ËÍÍøÂçÊı¾İ°ü·½Ê½  
+	int        nSyncWritePacket;//å‘é€ç½‘ç»œæ•°æ®åŒ…æ–¹å¼  
 
-	int         nUseWvp = 0; //ÊÇ·ñ²Î¿¼wvp-zlmµÄ½Ó¿Ú·µ»Ø  Îª1Ê±ºò·µ»Ø¸ñÊ½ºÍZLMµÄÒ»ÖÂ
-	char port_range[string_length_512]; //Ëæ»ú¶Ë¿Ú·¶Î§£¬×îÉÙÈ·±£36¸ö¶Ë¿Ú
-	char listeningip[string_length_512]; //webrtc¼àÌıÄÚÍøip
-	char externalip[string_length_512]; //webrtc¼àÌıÍâÍøip
-	int listeningport;    //webrtc¼àÌıÄÚÍø¶Ë¿Ú
-	int minport;    //UDPÖĞ¼Ì¶Ë¿Ú·¶Î§£¬ÓÃÓÚUDP×ª·¢£¬×¢Òâ°²È«×é·ÅÍ¨
-	int maxport;    //UDPÖĞ¼Ì¶Ë¿Ú·¶Î§£¬ÓÃÓÚUDP×ª·¢£¬×¢Òâ°²È«×é·ÅÍ¨
-	char realm[string_length_512]; //Ä¬ÈÏÓòRealm
-	char user[string_length_512]; //¿ì½İµÄÌí¼ÓÓÃ»§ÊÇÊ¹ÓÃuser=XXX:XXXXµÄ·½Ê½
+	int         nUseWvp = 0; //æ˜¯å¦å‚è€ƒwvp-zlmçš„æ¥å£è¿”å›  ä¸º1æ—¶å€™è¿”å›æ ¼å¼å’ŒZLMçš„ä¸€è‡´
+	char port_range[string_length_512]; //éšæœºç«¯å£èŒƒå›´ï¼Œæœ€å°‘ç¡®ä¿36ä¸ªç«¯å£
+	char listeningip[string_length_512]; //webrtcç›‘å¬å†…ç½‘ip
+	char externalip[string_length_512]; //webrtcç›‘å¬å¤–ç½‘ip
+	int listeningport;    //webrtcç›‘å¬å†…ç½‘ç«¯å£
+	int minport;    //UDPä¸­ç»§ç«¯å£èŒƒå›´ï¼Œç”¨äºUDPè½¬å‘ï¼Œæ³¨æ„å®‰å…¨ç»„æ”¾é€š
+	int maxport;    //UDPä¸­ç»§ç«¯å£èŒƒå›´ï¼Œç”¨äºUDPè½¬å‘ï¼Œæ³¨æ„å®‰å…¨ç»„æ”¾é€š
+	char realm[string_length_512]; //é»˜è®¤åŸŸRealm
+	char user[string_length_512]; //å¿«æ·çš„æ·»åŠ ç”¨æˆ·æ˜¯ä½¿ç”¨user=XXX:XXXXçš„æ–¹å¼
 
 	MediaServerPort()
 	{
@@ -351,8 +351,8 @@ struct MediaServerPort
 		nClientRecordTS = 0;
 		nServerStarted = 0;
 		nServerKeepalive = 0;
-		nPlay=0;//²¥·Å
-	    nPublish=0;//½ÓÈë
+		nPlay=0;//æ’­æ”¾
+	    nPublish=0;//æ¥å…¥
 		nFrameArrive = 0;
 
 		maxSameTimeSnap = 16;
@@ -370,9 +370,9 @@ struct MediaServerPort
 		memset(filterVideoText,0x00,sizeof(filterVideoText));
 		nFilterFontSize=12;
 		memset(nFilterFontColor,0x00,sizeof(nFilterFontColor));
-		nFilterFontAlpha = 0.6;//Í¸Ã÷¶È
-		nFilterFontLeft = 10;//x×ø±ê
-		nFilterFontTop = 10 ;//y×ø±ê
+		nFilterFontAlpha = 0.6;//é€æ˜åº¦
+		nFilterFontLeft = 10;//xåæ ‡
+		nFilterFontTop = 10 ;//yåæ ‡
 		MaxDiconnectTimeoutSecond = 16;
 		ForceSendingIFrame = 0;
 
@@ -395,11 +395,11 @@ struct MediaServerPort
  	}
 };
 
-//Õæ¶Ôµ¥¶ÀÄ³Ò»Â·ÊÓÆµ×ªÂë½á¹¹
+//çœŸå¯¹å•ç‹¬æŸä¸€è·¯è§†é¢‘è½¬ç ç»“æ„
 struct H265ConvertH264Struct
 {
-	int  H265ConvertH264_enable;//H265ÊÇ·ñ×ªÂë
-	int  H264DecodeEncode_enable;//h264ÊÇ·ñÖØĞÂ½âÂë£¬ÔÙ±àÂë 
+	int  H265ConvertH264_enable;//H265æ˜¯å¦è½¬ç 
+	int  H264DecodeEncode_enable;//h264æ˜¯å¦é‡æ–°è§£ç ï¼Œå†ç¼–ç  
  	int  convertOutWidth;
 	int	 convertOutHeight;
  	int  convertOutBitrate;
@@ -414,129 +414,129 @@ struct H265ConvertH264Struct
  	}
 };
 
-//ÍøÂç»ù±¾ÀàĞÍ
+//ç½‘ç»œåŸºæœ¬ç±»å‹
 enum NetBaseNetType
 {
-	NetBaseNetType_Unknown                 = 20 ,//Î´¶¨ÒåµÄÍøÂçÀàĞÍ
-	NetBaseNetType_RtspProtectBaseState    = 15 ,//rtspËùÓĞĞ­Òé³õÊ¼×´Ì¬ 
-	NetBaseNetType_RtspServerRecvPushVideo = 16 ,//½ÓÊÕrtspÍÆÁ÷udp·½Ê½µÄÊÓÆµ
-	NetBaseNetType_RtspServerRecvPushAudio = 17 ,//½ÓÊÕrtspÍÆÁ÷udp·½Ê½µÄÒôÆµ
-	NetBaseNetType_GB28181TcpPSInputStream = 18,//Í¨¹ı10000¶Ë¿ÚTCP·½Ê½½ÓÊÕ¹ú±êPSÁ÷½ÓÈë
-	NetBaseNetType_WebSocektRecvAudio      = 19 ,//Í¨¹ıwebsocet ½ÓÊÕÒôÆµ
-	NetBaseNetType_RtmpServerRecvPush      = 21,//RTMP ·şÎñÆ÷£¬½ÓÊÕ¿Í»§¶ËµÄÍÆÁ÷ 
-	NetBaseNetType_RtmpServerSendPush      = 22,//RTMP ·şÎñÆ÷£¬×ª·¢¿Í»§¶ËµÄÍÆÉÏÀ´µÄÂëÁ÷
-	NetBaseNetType_RtspServerRecvPush      = 23,//RTSP ·şÎñÆ÷£¬½ÓÊÕ¿Í»§¶ËµÄÍÆÁ÷ 
-	NetBaseNetType_RtspServerSendPush      = 24,//RTSP ·şÎñÆ÷£¬×ª·¢¿Í»§¶ËµÄÍÆÉÏÀ´µÄÂëÁ÷
-	NetBaseNetType_HttpFLVServerSendPush   = 25,//Http-FLV ·şÎñÆ÷£¬×ª·¢ rtsp ¡¢rtmp ¡¢GB28181µÈµÈÍÆÁ÷ÉÏÀ´µÄÂëÁ÷
-	NetBaseNetType_HttpHLSServerSendPush   = 26,//Http-HLS ·şÎñÆ÷£¬×ª·¢ rtsp ¡¢rtmp ¡¢GB28181µÈµÈÍÆÁ÷ÉÏÀ´µÄÂëÁ÷
-	NetBaseNetType_WsFLVServerSendPush     = 27,//WS-FLV ·şÎñÆ÷£¬×ª·¢ rtsp ¡¢rtmp ¡¢GB28181µÈµÈÍÆÁ÷ÉÏÀ´µÄÂëÁ÷
-	NetBaseNetType_HttpMP4ServerSendPush   = 28,//http-mp4 ·şÎñÆ÷£¬×ª·¢ rtsp ¡¢rtmp ¡¢GB28181µÈµÈÍÆÁ÷ÉÏÀ´µÄÂëÁ÷ÒÔmp4·¢ËÍ³öÈ¥
-	NetBaseNetType_WebRtcServerWhepPlayer  = 29,//WebRtc ·şÎñÆ÷£¬×ª·¢ rtsp ¡¢rtmp ¡¢GB28181µÈµÈÍÆÁ÷ÉÏÀ´µÄÂëÁ÷
+	NetBaseNetType_Unknown                 = 20 ,//æœªå®šä¹‰çš„ç½‘ç»œç±»å‹
+	NetBaseNetType_RtspProtectBaseState    = 15 ,//rtspæ‰€æœ‰åè®®åˆå§‹çŠ¶æ€ 
+	NetBaseNetType_RtspServerRecvPushVideo = 16 ,//æ¥æ”¶rtspæ¨æµudpæ–¹å¼çš„è§†é¢‘
+	NetBaseNetType_RtspServerRecvPushAudio = 17 ,//æ¥æ”¶rtspæ¨æµudpæ–¹å¼çš„éŸ³é¢‘
+	NetBaseNetType_GB28181TcpPSInputStream = 18,//é€šè¿‡10000ç«¯å£TCPæ–¹å¼æ¥æ”¶å›½æ ‡PSæµæ¥å…¥
+	NetBaseNetType_WebSocektRecvAudio      = 19 ,//é€šè¿‡websocet æ¥æ”¶éŸ³é¢‘
+	NetBaseNetType_RtmpServerRecvPush      = 21,//RTMP æœåŠ¡å™¨ï¼Œæ¥æ”¶å®¢æˆ·ç«¯çš„æ¨æµ 
+	NetBaseNetType_RtmpServerSendPush      = 22,//RTMP æœåŠ¡å™¨ï¼Œè½¬å‘å®¢æˆ·ç«¯çš„æ¨ä¸Šæ¥çš„ç æµ
+	NetBaseNetType_RtspServerRecvPush      = 23,//RTSP æœåŠ¡å™¨ï¼Œæ¥æ”¶å®¢æˆ·ç«¯çš„æ¨æµ 
+	NetBaseNetType_RtspServerSendPush      = 24,//RTSP æœåŠ¡å™¨ï¼Œè½¬å‘å®¢æˆ·ç«¯çš„æ¨ä¸Šæ¥çš„ç æµ
+	NetBaseNetType_HttpFLVServerSendPush   = 25,//Http-FLV æœåŠ¡å™¨ï¼Œè½¬å‘ rtsp ã€rtmp ã€GB28181ç­‰ç­‰æ¨æµä¸Šæ¥çš„ç æµ
+	NetBaseNetType_HttpHLSServerSendPush   = 26,//Http-HLS æœåŠ¡å™¨ï¼Œè½¬å‘ rtsp ã€rtmp ã€GB28181ç­‰ç­‰æ¨æµä¸Šæ¥çš„ç æµ
+	NetBaseNetType_WsFLVServerSendPush     = 27,//WS-FLV æœåŠ¡å™¨ï¼Œè½¬å‘ rtsp ã€rtmp ã€GB28181ç­‰ç­‰æ¨æµä¸Šæ¥çš„ç æµ
+	NetBaseNetType_HttpMP4ServerSendPush   = 28,//http-mp4 æœåŠ¡å™¨ï¼Œè½¬å‘ rtsp ã€rtmp ã€GB28181ç­‰ç­‰æ¨æµä¸Šæ¥çš„ç æµä»¥mp4å‘é€å‡ºå»
+	NetBaseNetType_WebRtcServerWhepPlayer  = 29,//WebRtc æœåŠ¡å™¨ï¼Œè½¬å‘ rtsp ã€rtmp ã€GB28181ç­‰ç­‰æ¨æµä¸Šæ¥çš„ç æµ
 
-	//Ö÷¶¯À­Á÷¶ÔÏó
-	NetBaseNetType_RtspClientRecv          = 30 ,//rtspÖ÷¶¯À­Á÷¶ÔÏó 
-	NetBaseNetType_RtmpClientRecv          = 31 ,//rtmpÖ÷¶¯À­Á÷¶ÔÏó 
-	NetBaseNetType_HttpFlvClientRecv       = 32 ,//http-flvÖ÷¶¯À­Á÷¶ÔÏó 
-	NetBaseNetType_HttpHLSClientRecv       = 33 ,//http-hlsÖ÷¶¯À­Á÷¶ÔÏó 
-	NetBaseNetType_HttClientRecvJTT1078    = 34, //½ÓÊÕ½»Í¨²¿JTT1078 
-	NetBaseNetType_ReadLocalMediaFile      = 35, //´úÀí¶ÁÈ¡±¾µØÃ½ÌåÎÄ¼şÖ÷Òª°üÀ¨mp4ÎÄ¼ş
-	NetBaseNetType_FFmpegRecvNetworkMedia  = 36,//rtsp ,rtmp ,http-flv ,http-mp4 ,http-hls µÄÂëÁ÷ 
+	//ä¸»åŠ¨æ‹‰æµå¯¹è±¡
+	NetBaseNetType_RtspClientRecv          = 30 ,//rtspä¸»åŠ¨æ‹‰æµå¯¹è±¡ 
+	NetBaseNetType_RtmpClientRecv          = 31 ,//rtmpä¸»åŠ¨æ‹‰æµå¯¹è±¡ 
+	NetBaseNetType_HttpFlvClientRecv       = 32 ,//http-flvä¸»åŠ¨æ‹‰æµå¯¹è±¡ 
+	NetBaseNetType_HttpHLSClientRecv       = 33 ,//http-hlsä¸»åŠ¨æ‹‰æµå¯¹è±¡ 
+	NetBaseNetType_HttClientRecvJTT1078    = 34, //æ¥æ”¶äº¤é€šéƒ¨JTT1078 
+	NetBaseNetType_ReadLocalMediaFile      = 35, //ä»£ç†è¯»å–æœ¬åœ°åª’ä½“æ–‡ä»¶ä¸»è¦åŒ…æ‹¬mp4æ–‡ä»¶
+	NetBaseNetType_FFmpegRecvNetworkMedia  = 36,//rtsp ,rtmp ,http-flv ,http-mp4 ,http-hls çš„ç æµ 
 
-	//Ö÷¶¯ÍÆÁ÷¶ÔÏó
-	NetBaseNetType_RtspClientPush          = 40,//rtspÖ÷¶¯ÍÆÁ÷¶ÔÏó 
-	NetBaseNetType_RtmpClientPush          = 41,//rtmpÖ÷¶¯ÍÆÁ÷¶ÔÏó 
- 	NetBaseNetType_GB28181ClientPushTCP    = 42,//GB28181Ö÷¶¯ÍÆÁ÷¶ÔÏó 
-	NetBaseNetType_GB28181ClientPushUDP    = 43,//GB28181Ö÷¶¯ÍÆÁ÷¶ÔÏó 
+	//ä¸»åŠ¨æ¨æµå¯¹è±¡
+	NetBaseNetType_RtspClientPush          = 40,//rtspä¸»åŠ¨æ¨æµå¯¹è±¡ 
+	NetBaseNetType_RtmpClientPush          = 41,//rtmpä¸»åŠ¨æ¨æµå¯¹è±¡ 
+ 	NetBaseNetType_GB28181ClientPushTCP    = 42,//GB28181ä¸»åŠ¨æ¨æµå¯¹è±¡ 
+	NetBaseNetType_GB28181ClientPushUDP    = 43,//GB28181ä¸»åŠ¨æ¨æµå¯¹è±¡ 
 
-	NetBaseNetType_addStreamProxyControl   = 50,//¿ØÖÆ´úÀírtsp\rtmp\flv\hsl À­Á÷
-	NetBaseNetType_addPushProxyControl     = 51,//¿ØÖÆ´úÀírtsp\rtmp  ÍÆÁ÷ ´úÀí
+	NetBaseNetType_addStreamProxyControl   = 50,//æ§åˆ¶ä»£ç†rtsp\rtmp\flv\hsl æ‹‰æµ
+	NetBaseNetType_addPushProxyControl     = 51,//æ§åˆ¶ä»£ç†rtsp\rtmp  æ¨æµ ä»£ç†
 
-	NetBaseNetType_NetGB28181RtpServerListen      = 56,//¹ú±êTCP·½Ê½½ÓÊÕListenÀà
-	NetBaseNetType_NetGB28181RtpSendListen        = 57,//¹ú±êTCP·½Ê½·¢ËÍListenÀà
-	NetBaseNetType_NetGB28181RtpServerTCP_Active  = 58,//¹ú±ê28181 TCP·½Ê½ ½ÓÊÕÂëÁ÷,Ö÷¶¯Á¬½Ó·½Ê½ 
-	NetBaseNetType_NetGB28181SendRtpTCP_Passive   = 59, //¹ú±ê28181 TCP·½Ê½ ·¢ËÍÂëÁ÷,±»¶¯·½Ê½ÍÆËÍÂëÁ÷
+	NetBaseNetType_NetGB28181RtpServerListen      = 56,//å›½æ ‡TCPæ–¹å¼æ¥æ”¶Listenç±»
+	NetBaseNetType_NetGB28181RtpSendListen        = 57,//å›½æ ‡TCPæ–¹å¼å‘é€Listenç±»
+	NetBaseNetType_NetGB28181RtpServerTCP_Active  = 58,//å›½æ ‡28181 TCPæ–¹å¼ æ¥æ”¶ç æµ,ä¸»åŠ¨è¿æ¥æ–¹å¼ 
+	NetBaseNetType_NetGB28181SendRtpTCP_Passive   = 59, //å›½æ ‡28181 TCPæ–¹å¼ å‘é€ç æµ,è¢«åŠ¨æ–¹å¼æ¨é€ç æµ
 
-	NetBaseNetType_NetGB28181RtpServerUDP         = 60,//¹ú±ê28181 UDP·½Ê½ ½ÓÊÕÂëÁ÷
-	NetBaseNetType_NetGB28181RtpServerTCP_Server  = 61,//¹ú±ê28181 TCP·½Ê½ ½ÓÊÕÂëÁ÷,±»¶¯Á¬½Ó·½Ê½ 
-	NetBaseNetType_NetGB28181RtpServerTCP_Client  = 62,//¹ú±ê28181 TCP·½Ê½ ½ÓÊÕÂëÁ÷,Ö÷¶¯Á¬½Ó·½Ê½ 
-	NetBaseNetType_NetGB28181RtpServerRTCP        = 63,//¹ú±ê28181 UDP·½Ê½ ½ÓÊÕÂëÁ÷ ÖĞµÄ rtcp °ü
-	NetBaseNetType_NetGB28181UDPPSStreamInput     = 64,//PSÍÆÁ÷½ÓÈë¹ú±êµ¥¶Ë¿ÚÍÆÁ÷½ÓÈë
-	NetBaseNetType_NetGB28181SendRtpUDP           = 65,//¹ú±ê28181 UDP·½Ê½ ÍÆËÍÂëÁ÷
-	NetBaseNetType_NetGB28181SendRtpTCP_Connect   = 66,//¹ú±ê28181 TCP·½Ê½ ½ÓÊÕÂëÁ÷,Ö÷¶¯Á¬½Ó·½Ê½ ÍÆËÍÂëÁ÷
-	NetBaseNetType_NetGB28181SendRtpTCP_Server    = 67,//¹ú±ê28181 TCP·½Ê½ ½ÓÊÕÂëÁ÷,±»¶¯Á¬½Ó·½Ê½ ÍÆËÍÂëÁ÷
-	NetBaseNetType_NetGB28181RecvRtpPS_TS         = 68,//¹ú±ê28181 µ¥¶Ë¿Ú½ÓÊÕPS¡¢TSÂëÁ÷
-	NetBaseNetType_NetGB28181UDPTSStreamInput     = 69,//TSÍÆÁ÷½ÓÈë
+	NetBaseNetType_NetGB28181RtpServerUDP         = 60,//å›½æ ‡28181 UDPæ–¹å¼ æ¥æ”¶ç æµ
+	NetBaseNetType_NetGB28181RtpServerTCP_Server  = 61,//å›½æ ‡28181 TCPæ–¹å¼ æ¥æ”¶ç æµ,è¢«åŠ¨è¿æ¥æ–¹å¼ 
+	NetBaseNetType_NetGB28181RtpServerTCP_Client  = 62,//å›½æ ‡28181 TCPæ–¹å¼ æ¥æ”¶ç æµ,ä¸»åŠ¨è¿æ¥æ–¹å¼ 
+	NetBaseNetType_NetGB28181RtpServerRTCP        = 63,//å›½æ ‡28181 UDPæ–¹å¼ æ¥æ”¶ç æµ ä¸­çš„ rtcp åŒ…
+	NetBaseNetType_NetGB28181UDPPSStreamInput     = 64,//PSæ¨æµæ¥å…¥å›½æ ‡å•ç«¯å£æ¨æµæ¥å…¥
+	NetBaseNetType_NetGB28181SendRtpUDP           = 65,//å›½æ ‡28181 UDPæ–¹å¼ æ¨é€ç æµ
+	NetBaseNetType_NetGB28181SendRtpTCP_Connect   = 66,//å›½æ ‡28181 TCPæ–¹å¼ æ¥æ”¶ç æµ,ä¸»åŠ¨è¿æ¥æ–¹å¼ æ¨é€ç æµ
+	NetBaseNetType_NetGB28181SendRtpTCP_Server    = 67,//å›½æ ‡28181 TCPæ–¹å¼ æ¥æ”¶ç æµ,è¢«åŠ¨è¿æ¥æ–¹å¼ æ¨é€ç æµ
+	NetBaseNetType_NetGB28181RecvRtpPS_TS         = 68,//å›½æ ‡28181 å•ç«¯å£æ¥æ”¶PSã€TSç æµ
+	NetBaseNetType_NetGB28181UDPTSStreamInput     = 69,//TSæ¨æµæ¥å…¥
 
-	NetBaseNetType_RecordFile_FMP4                = 70,//Â¼Ïñ´æ´¢Îªfmp4¸ñÊ½
-	NetBaseNetType_RecordFile_TS                  = 71,//Â¼Ïñ´æ´¢ÎªTS¸ñÊ½
-	NetBaseNetType_RecordFile_PS                  = 72,//Â¼Ïñ´æ´¢ÎªPS¸ñÊ½
-	NetBaseNetType_RecordFile_FLV                 = 73,//Â¼Ïñ´æ´¢Îªflv¸ñÊ½
-	NetBaseNetType_RecordFile_MP4                 = 74,//Â¼Ïñ´æ´¢Îªmp4¸ñÊ½
+	NetBaseNetType_RecordFile_FMP4                = 70,//å½•åƒå­˜å‚¨ä¸ºfmp4æ ¼å¼
+	NetBaseNetType_RecordFile_TS                  = 71,//å½•åƒå­˜å‚¨ä¸ºTSæ ¼å¼
+	NetBaseNetType_RecordFile_PS                  = 72,//å½•åƒå­˜å‚¨ä¸ºPSæ ¼å¼
+	NetBaseNetType_RecordFile_FLV                 = 73,//å½•åƒå­˜å‚¨ä¸ºflvæ ¼å¼
+	NetBaseNetType_RecordFile_MP4                 = 74,//å½•åƒå­˜å‚¨ä¸ºmp4æ ¼å¼
 
- 	ReadRecordFileInput_ReadFMP4File              = 80,//ÒÔ¶ÁÈ¡fmp4ÎÄ¼ş¸ñÊ½ 
-	ReadRecordFileInput_ReadTSFile                = 81,//ÒÔ¶ÁÈ¡TSÎÄ¼ş¸ñÊ½ 
-	ReadRecordFileInput_ReadPSFile                = 82,//ÒÔ¶ÁÈ¡PSÎÄ¼ş¸ñÊ½ 
-	ReadRecordFileInput_ReadFLVFile               = 83,//ÒÔ¶ÁÈ¡FLVÎÄ¼ş¸ñÊ½ 
+ 	ReadRecordFileInput_ReadFMP4File              = 80,//ä»¥è¯»å–fmp4æ–‡ä»¶æ ¼å¼ 
+	ReadRecordFileInput_ReadTSFile                = 81,//ä»¥è¯»å–TSæ–‡ä»¶æ ¼å¼ 
+	ReadRecordFileInput_ReadPSFile                = 82,//ä»¥è¯»å–PSæ–‡ä»¶æ ¼å¼ 
+	ReadRecordFileInput_ReadFLVFile               = 83,//ä»¥è¯»å–FLVæ–‡ä»¶æ ¼å¼ 
 
-	NetBaseNetType_HttpClient_None_reader           = 90,//ÎŞÈË¹Û¿´
-	NetBaseNetType_HttpClient_Not_found             = 91,//Á÷Ã»ÓĞÕÒµ½
-	NetBaseNetType_HttpClient_Record_mp4            = 92,//Íê³ÉÒ»¶ÎÂ¼Ïñ
-	NetBaseNetType_HttpClient_on_stream_arrive      = 93,//ÂëÁ÷µ½´ï
-	NetBaseNetType_HttpClient_on_stream_disconnect  = 94,//Á¬½ÓÒÑ¶Ï¿ª
-	NetBaseNetType_HttpClient_on_record_ts          = 95,//TSÇĞÆ¬Íê³É
-	NetBaseNetType_HttpClient_on_stream_not_arrive  = 96,//ÂëÁ÷Ã»ÓĞµ½´ï
-	NetBaseNetType_HttpClient_Record_Progress       = 97,//Â¼ÏñÏÂÔØ½ø¶È
-	NetBaseNetType_HttpClient_on_rtsp_replay        = 98,//rtspÂ¼Ïñ»Ø·ÅÊÂ¼şÍ¨Öª
+	NetBaseNetType_HttpClient_None_reader           = 90,//æ— äººè§‚çœ‹
+	NetBaseNetType_HttpClient_Not_found             = 91,//æµæ²¡æœ‰æ‰¾åˆ°
+	NetBaseNetType_HttpClient_Record_mp4            = 92,//å®Œæˆä¸€æ®µå½•åƒ
+	NetBaseNetType_HttpClient_on_stream_arrive      = 93,//ç æµåˆ°è¾¾
+	NetBaseNetType_HttpClient_on_stream_disconnect  = 94,//è¿æ¥å·²æ–­å¼€
+	NetBaseNetType_HttpClient_on_record_ts          = 95,//TSåˆ‡ç‰‡å®Œæˆ
+	NetBaseNetType_HttpClient_on_stream_not_arrive  = 96,//ç æµæ²¡æœ‰åˆ°è¾¾
+	NetBaseNetType_HttpClient_Record_Progress       = 97,//å½•åƒä¸‹è½½è¿›åº¦
+	NetBaseNetType_HttpClient_on_rtsp_replay        = 98,//rtspå½•åƒå›æ”¾äº‹ä»¶é€šçŸ¥
 
-	NetBaseNetType_SnapPicture_JPEG               =100,//×¥ÅÄÎªJPG 
-	NetBaseNetType_SnapPicture_PNG                =101,//×¥ÅÄÎªPNG
+	NetBaseNetType_SnapPicture_JPEG               =100,//æŠ“æ‹ä¸ºJPG 
+	NetBaseNetType_SnapPicture_PNG                =101,//æŠ“æ‹ä¸ºPNG
 
-	NetBaseNetType_NetServerHTTP                  =110,//http ²Ù×÷ÇëÇó 
+	NetBaseNetType_NetServerHTTP                  =110,//http æ“ä½œè¯·æ±‚ 
 
-	NetBaseNetType_HttpClient_ServerStarted       = 120,//·şÎñÆ÷Æô¶¯
-	NetBaseNetType_HttpClient_ServerKeepalive     = 121,//·şÎñÆ÷ĞÄÌø
-	NetBaseNetType_HttpClient_DeleteRecordMp4     = 122,//¸²¸ÇÂ¼ÏñÎÄ¼ş
-	NetBaseNetType_HttpClient_on_play              = 123,//²¥·ÅÊÓÆµÊÂ¼şÍ¨Öª
-	NetBaseNetType_HttpClient_on_publish           = 124,//ÂëÁ÷½ÓÈëÍ¨Öª 
-	NetBaseNetType_HttpClient_on_iframe_arrive     = 125,//iÖ¡µ½´ïÊÂ¼ş
+	NetBaseNetType_HttpClient_ServerStarted       = 120,//æœåŠ¡å™¨å¯åŠ¨
+	NetBaseNetType_HttpClient_ServerKeepalive     = 121,//æœåŠ¡å™¨å¿ƒè·³
+	NetBaseNetType_HttpClient_DeleteRecordMp4     = 122,//è¦†ç›–å½•åƒæ–‡ä»¶
+	NetBaseNetType_HttpClient_on_play              = 123,//æ’­æ”¾è§†é¢‘äº‹ä»¶é€šçŸ¥
+	NetBaseNetType_HttpClient_on_publish           = 124,//ç æµæ¥å…¥é€šçŸ¥ 
+	NetBaseNetType_HttpClient_on_iframe_arrive     = 125,//iå¸§åˆ°è¾¾äº‹ä»¶
 
-	NetBaseNetType_NetClientWebrtcPlayer           = 130,//webrtcµÄ²¥·Å 
-	NetBaseNetType_NetServerReadMultRecordFile     = 140,//Á¬Ğø¶ÁÈ¡¶à¸öÂ¼ÏñÎÄ¼ş
+	NetBaseNetType_NetClientWebrtcPlayer           = 130,//webrtcçš„æ’­æ”¾ 
+	NetBaseNetType_NetServerReadMultRecordFile     = 140,//è¿ç»­è¯»å–å¤šä¸ªå½•åƒæ–‡ä»¶
 };
 
 #define   MediaServerVerson                 "ABLMediaServer-6.3.6(2025-06-19)"
-#define   RtspServerPublic                  "DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE, OPTIONS, ANNOUNCE, RECORD£¬GET_PARAMETER"
-#define   RecordFileReplaySplitter          "__ReplayFMP4RecordFile__"  //Êµ¿ö¡¢Â¼ÏñÇø·ÖµÄ±êÖ¾×Ö·û´®£¬ÓÃÓÚÇø·ÖÊµ¿ö£¬·ÅÖÃÔÚurlÖĞ¡£
+#define   RtspServerPublic                  "DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE, OPTIONS, ANNOUNCE, RECORDï¼ŒGET_PARAMETER"
+#define   RecordFileReplaySplitter          "__ReplayFMP4RecordFile__"  //å®å†µã€å½•åƒåŒºåˆ†çš„æ ‡å¿—å­—ç¬¦ä¸²ï¼Œç”¨äºåŒºåˆ†å®å†µï¼Œæ”¾ç½®åœ¨urlä¸­ã€‚
 
-#define  MaxNetDataCacheBufferLength        1024*1024*3   //ÍøÂç»º´æÇøÓò×Ö½Ú´óĞ¡
-#define  MaxLiveingVideoFifoBufferLength    1024*1024*3   //×î´óµÄÊÓÆµ»º´æ 
-#define  MaxLiveingAudioFifoBufferLength    1024*512      //×î´óµÄÒôÆµ»º´æ 
-#define  BaseRecvRtpSSRCNumber              0xFFFFFFFFFF  //ÓÃÓÚ½ÓÊÕTS½ÓÊÕÊ± ¼ÓÉÏ ssrc µÄÖµ×÷Îª¹Ø¼ü×Ö Key
-#define  IDRFrameMaxBufferLength            1024*1024*3   //IDRÖ¡×î´ó»º´æÇøÓò×Ö½Ú´óĞ¡
-#define  MaxClientConnectTimerout           10*1000       //Á¬½Ó·şÎñÆ÷×î´ó³¬Ê±Ê±³¤ 10 Ãë 
-#define  OpenMp4FileToReadWaitMaxMilliSecond    20        //´ò¿ªmp4ÎÄ¼ş£¬50ºÁÃëºó ²Å¿ªÊ¼¶ÁÈ¡ÎÄ¼ş 
-#define  MaxWriteRecordCacheFFLushLength    1024*1024*3   //Ã¿´Î»ıÀÛ4M×Ö½Úµİ½»Ò»´ÎÓ²ÅÌ 
+#define  MaxNetDataCacheBufferLength        1024*1024*3   //ç½‘ç»œç¼“å­˜åŒºåŸŸå­—èŠ‚å¤§å°
+#define  MaxLiveingVideoFifoBufferLength    1024*1024*3   //æœ€å¤§çš„è§†é¢‘ç¼“å­˜ 
+#define  MaxLiveingAudioFifoBufferLength    1024*512      //æœ€å¤§çš„éŸ³é¢‘ç¼“å­˜ 
+#define  BaseRecvRtpSSRCNumber              0xFFFFFFFFFF  //ç”¨äºæ¥æ”¶TSæ¥æ”¶æ—¶ åŠ ä¸Š ssrc çš„å€¼ä½œä¸ºå…³é”®å­— Key
+#define  IDRFrameMaxBufferLength            1024*1024*3   //IDRå¸§æœ€å¤§ç¼“å­˜åŒºåŸŸå­—èŠ‚å¤§å°
+#define  MaxClientConnectTimerout           10*1000       //è¿æ¥æœåŠ¡å™¨æœ€å¤§è¶…æ—¶æ—¶é•¿ 10 ç§’ 
+#define  OpenMp4FileToReadWaitMaxMilliSecond    20        //æ‰“å¼€mp4æ–‡ä»¶ï¼Œ50æ¯«ç§’å æ‰å¼€å§‹è¯»å–æ–‡ä»¶ 
+#define  MaxWriteRecordCacheFFLushLength    1024*1024*3   //æ¯æ¬¡ç§¯ç´¯4Må­—èŠ‚é€’äº¤ä¸€æ¬¡ç¡¬ç›˜ 
 
-//rtsp url µØÖ··Ö½â
+//rtsp url åœ°å€åˆ†è§£
 //rtsp://admin:szga2019@190.15.240.189:554
 //rtsp ://190.16.37.52:554/03067970000000000102?DstCode=01&ServiceType=1&ClientType=1&StreamID=1&SrcTP=2&DstTP=2&SrcPP=1&DstPP=1&MediaTransMode=0&BroadcastType=0&Token=jCqM1pVyGb6stUfpLZDvgBG92nGzNBbP&DomainCode=49b5dca295cf42b283ca1d5dd2a0f398&UserId=8&
 struct RtspURLParseStruct
 {
-	char szNoPasswordRtspUrl[string_length_1024]; //Ã»ÓĞÃÜÂëµÄurl 
-	char szSrcRtspPullUrl[string_length_1024]; //Ô­Ê¼URL
-	char szDstRtspUrl[string_length_1024];//´òËã·Ö·¢µÄRTSP url 
-	char szRequestFile[string_length_1024];//ÇëÇóµÄÎÄ¼ş ±ÈÈç http://admin:szga2019@190.15.240.189:9088/Media/Camera_00001/hls.m3u8 ÖĞµÄ /Media/Camera_00001/hls.m3u8
-	                                  // ±ÈÈç http://admin:szga2019@190.15.240.189:8088/Media/Camera_00001.flv ÖĞµÄ /Media/Camera_00001.flv
-	char szRtspURLTrim[string_length_1024];//È¥µô£¿ºóÃæµÄ×Ö·û´®µÃµ½µÄrtsp url 
+	char szNoPasswordRtspUrl[string_length_1024]; //æ²¡æœ‰å¯†ç çš„url 
+	char szSrcRtspPullUrl[string_length_1024]; //åŸå§‹URL
+	char szDstRtspUrl[string_length_1024];//æ‰“ç®—åˆ†å‘çš„RTSP url 
+	char szRequestFile[string_length_1024];//è¯·æ±‚çš„æ–‡ä»¶ æ¯”å¦‚ http://admin:szga2019@190.15.240.189:9088/Media/Camera_00001/hls.m3u8 ä¸­çš„ /Media/Camera_00001/hls.m3u8
+	                                  // æ¯”å¦‚ http://admin:szga2019@190.15.240.189:8088/Media/Camera_00001.flv ä¸­çš„ /Media/Camera_00001.flv
+	char szRtspURLTrim[string_length_1024];//å»æ‰ï¼Ÿåé¢çš„å­—ç¬¦ä¸²å¾—åˆ°çš„rtsp url 
 
-	bool bHavePassword; //ÊÇ·ñÓĞÃÜÂë
-	char szUser[128]; //ÓÃ»§Ãû
-	char szPwd[128];//ÃÜÂë
+	bool bHavePassword; //æ˜¯å¦æœ‰å¯†ç 
+	char szUser[128]; //ç”¨æˆ·å
+	char szPwd[128];//å¯†ç 
 	char szIP[128]; //IP
-	char szPort[128];//¶Ë¿Ú
+	char szPort[128];//ç«¯å£
 
-	char szRealm[128];//ÓÃÓÚÈÏÖ¤·½Ãæ
-	char szNonce[128];//ÓÃÓÚÈÏÖ¤·½Ãæ
+	char szRealm[128];//ç”¨äºè®¤è¯æ–¹é¢
+	char szNonce[128];//ç”¨äºè®¤è¯æ–¹é¢
 
 	RtspURLParseStruct()
 	{
@@ -556,29 +556,29 @@ struct RtspURLParseStruct
 	}
 };
 
-//´úÀíÀ­Á÷×ª·¢²ÎÊı½á¹¹
+//ä»£ç†æ‹‰æµè½¬å‘å‚æ•°ç»“æ„
 struct addStreamProxyStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char  url[string_length_1024];//À­Á÷µØÖ· £¬Ö§³Ö rtsp\rtmp\http-flv \ hls 
-	char  isRtspRecordURL[64];//ÊÇ·ñrtspÂ¼Ïñ»Ø·Å 
-	char  enable_mp4[64];//ÊÇ·ñÂ¼Ïñ
-	char  enable_hls[64];//ÊÇ·ñ¿ªÆôhls
-	char  convertOutWidth[64];//×ªÂëÊä³ö¿í
-	char  convertOutHeight[64];//×ªÂëÊä³ö¸ß 
-	char  H264DecodeEncode_enable[64];//H264ÊÇ·ñ½âÂëÔÙ±àÂë 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
+	char  url[string_length_1024];//æ‹‰æµåœ°å€ ï¼Œæ”¯æŒ rtsp\rtmp\http-flv \ hls 
+	char  isRtspRecordURL[64];//æ˜¯å¦rtspå½•åƒå›æ”¾ 
+	char  enable_mp4[64];//æ˜¯å¦å½•åƒ
+	char  enable_hls[64];//æ˜¯å¦å¼€å¯hls
+	char  convertOutWidth[64];//è½¬ç è¾“å‡ºå®½
+	char  convertOutHeight[64];//è½¬ç è¾“å‡ºé«˜ 
+	char  H264DecodeEncode_enable[64];//H264æ˜¯å¦è§£ç å†ç¼–ç  
 	char  RtpPayloadDataType[64]; 
-	char  disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char  disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
-	char   dst_url[string_length_256];//TCPÖ÷¶¯Ê± Ä¿±êIP 
-	char   dst_port[string_length_256];//TCPÖ÷¶¯Ê± Ä¿±ê¶Ë¿Ú 
-	char   optionsHeartbeat[64];//ÊÇ·ñ¿ªÆôoptionsÃüÁî×÷ÎªĞÄÌø°ü
-	char   fileKeepMaxTime[128];//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	char   videoFileFormat[64];//Â¼ÏñÎÄ¼ş¸ñÊ½  1  fmp4(ps), 2  mp4 , 3  ts  £¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	char   G711ConvertAAC[64];//g711a\g711u ÊÇ·ñ×ªÂëÎª aac ,Ä¬ÈÏ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡
+	char  disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char  disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
+	char   dst_url[string_length_256];//TCPä¸»åŠ¨æ—¶ ç›®æ ‡IP 
+	char   dst_port[string_length_256];//TCPä¸»åŠ¨æ—¶ ç›®æ ‡ç«¯å£ 
+	char   optionsHeartbeat[64];//æ˜¯å¦å¼€å¯optionså‘½ä»¤ä½œä¸ºå¿ƒè·³åŒ…
+	char   fileKeepMaxTime[128];//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	char   videoFileFormat[64];//å½•åƒæ–‡ä»¶æ ¼å¼  1  fmp4(ps), 2  mp4 , 3  ts  ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	char   G711ConvertAAC[64];//g711a\g711u æ˜¯å¦è½¬ç ä¸º aac ,é»˜è®¤ä»é…ç½®æ–‡ä»¶è¯»å–
 
 	addStreamProxyStruct()
 	{
@@ -606,10 +606,10 @@ struct addStreamProxyStruct
 	}
 };
 
-//ËùÒÔÉ¾³ıÇëÇó½á¹¹
+//æ‰€ä»¥åˆ é™¤è¯·æ±‚ç»“æ„
 struct delRequestStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
 	char  key[128];//key
  
 	delRequestStruct()
@@ -619,16 +619,16 @@ struct delRequestStruct
 	}
 };
 
-//´úÀíÍÆÁ÷×ª·¢²ÎÊı½á¹¹
+//ä»£ç†æ¨æµè½¬å‘å‚æ•°ç»“æ„
 struct addPushProxyStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char  url[string_length_1024];//À­Á÷µØÖ· £¬Ö§³Ö rtsp\rtmp\http-flv \ hls 
-	char  disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char  disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
+	char  url[string_length_1024];//æ‹‰æµåœ°å€ ï¼Œæ”¯æŒ rtsp\rtmp\http-flv \ hls 
+	char  disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char  disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
 
 	addPushProxyStruct()
 	{
@@ -642,37 +642,37 @@ struct addPushProxyStruct
 	}
 };
 
-//´´½¨GB28181½ÓÊÕÂëÁ÷
+//åˆ›å»ºGB28181æ¥æ”¶ç æµ
 struct openRtpServerStruct
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char   app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char   stream_id[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char   port[64] ;//GB2818¶Ë¿Ú
-	char   port2[64];//½ÓÊÕESÂëÁ÷µÚ2¶Ë¿Ú 
-	char   enable_tcp[16]; //0 UDP£¬1 TCP ±»¶¯£¬2 TCP Ö÷¶¯ 
-	char   payload[64]; //payload rtp ´ò°üµÄpayload 
-	char   dst_url[string_length_256];//TCPÖ÷¶¯Ê± Ä¿±êIP 
-	char   dst_port[string_length_256];//TCPÖ÷¶¯Ê± Ä¿±ê¶Ë¿Ú 
-	char   enable_mp4[64];//ÊÇ·ñÂ¼Ïñ
-	char   enable_hls[64];//ÊÇ·ñ¿ªÆôhls
-	char   convertOutWidth[64];//×ªÂëÊä³ö¿í
-	char   convertOutHeight[64];//×ªÂëÊä³ö¸ß 
-	char   H264DecodeEncode_enable[64];//H264ÊÇ·ñ½âÂëÔÙ±àÂë 
-	char   RtpPayloadDataType[16];//¹ú±ê½ÓÈërtp¸ºÔØµÄÊı¾İÀàĞÍ ¡¾ 1 rtp + PS ¡¿ , ¡¾ 2 rtp + ES ¡¿ ,¡¾3 £¬rtp + XHB Ò»¼Ò¹«Ë¾µÄË½ÓĞ¸ñÊ½¡¿
-	char   disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char   disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
-	char   send_app[string_length_256];//·¢ËÍ³öÈ¥
-	char   send_stream_id[string_length_512];//·¢ËÍ³öÈ¥
-	char   send_disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char   send_disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
-	char   jtt1078_version[128]; //1078°æ±¾ 2013¡¢2016¡¢2019
-	char   detectSendAppStream[64];//¼ì²â»Ø¸´µÄÂëÁ÷ÊÇ·ñ´æÔÚ
-	char   fileKeepMaxTime[128];//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	char   videoFileFormat[64];//Â¼ÏñÎÄ¼ş¸ñÊ½  1  fmp4(ps), 2  mp4 , 3  ts  £¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	char   jtt1078_KeepOpenPortType[64];//jtt1078³£¿ª¶Ë¿ÚÀàĞÍ 0 ²»ÊÇ³£¿ª¶Ë¿Ú ¡¾Ä¬ÈÏ£¬Ö»½ÓÈë1´Î£¬Éè±¸¹Ø±Õ¸Ã¶Ë¿Ú¹Ø±Õ¡¿ £¬1  ³£¿ªÎªÊµÊ±ÊÓÆµ  £¬ 2 ³£¿ªÎªÂ¼Ïñ»Ø·Å £¬ 3  ³£¿ªÎªÓïÒô¶Ô½² £¬4 Îª³£¿ª ×ÓÂëÁ÷½ÓÈë¶Ë¿Ú
-	char   G711ConvertAAC[64];//g711a\g711u ÊÇ·ñ×ªÂëÎª aac ,Ä¬ÈÏ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char   app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char   stream_id[string_length_512];//æ·»åŠ æµçš„id 
+	char   port[64] ;//GB2818ç«¯å£
+	char   port2[64];//æ¥æ”¶ESç æµç¬¬2ç«¯å£ 
+	char   enable_tcp[16]; //0 UDPï¼Œ1 TCP è¢«åŠ¨ï¼Œ2 TCP ä¸»åŠ¨ 
+	char   payload[64]; //payload rtp æ‰“åŒ…çš„payload 
+	char   dst_url[string_length_256];//TCPä¸»åŠ¨æ—¶ ç›®æ ‡IP 
+	char   dst_port[string_length_256];//TCPä¸»åŠ¨æ—¶ ç›®æ ‡ç«¯å£ 
+	char   enable_mp4[64];//æ˜¯å¦å½•åƒ
+	char   enable_hls[64];//æ˜¯å¦å¼€å¯hls
+	char   convertOutWidth[64];//è½¬ç è¾“å‡ºå®½
+	char   convertOutHeight[64];//è½¬ç è¾“å‡ºé«˜ 
+	char   H264DecodeEncode_enable[64];//H264æ˜¯å¦è§£ç å†ç¼–ç  
+	char   RtpPayloadDataType[16];//å›½æ ‡æ¥å…¥rtpè´Ÿè½½çš„æ•°æ®ç±»å‹ ã€ 1 rtp + PS ã€‘ , ã€ 2 rtp + ES ã€‘ ,ã€3 ï¼Œrtp + XHB ä¸€å®¶å…¬å¸çš„ç§æœ‰æ ¼å¼ã€‘
+	char   disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char   disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
+	char   send_app[string_length_256];//å‘é€å‡ºå»
+	char   send_stream_id[string_length_512];//å‘é€å‡ºå»
+	char   send_disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char   send_disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
+	char   jtt1078_version[128]; //1078ç‰ˆæœ¬ 2013ã€2016ã€2019
+	char   detectSendAppStream[64];//æ£€æµ‹å›å¤çš„ç æµæ˜¯å¦å­˜åœ¨
+	char   fileKeepMaxTime[128];//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	char   videoFileFormat[64];//å½•åƒæ–‡ä»¶æ ¼å¼  1  fmp4(ps), 2  mp4 , 3  ts  ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	char   jtt1078_KeepOpenPortType[64];//jtt1078å¸¸å¼€ç«¯å£ç±»å‹ 0 ä¸æ˜¯å¸¸å¼€ç«¯å£ ã€é»˜è®¤ï¼Œåªæ¥å…¥1æ¬¡ï¼Œè®¾å¤‡å…³é—­è¯¥ç«¯å£å…³é—­ã€‘ ï¼Œ1  å¸¸å¼€ä¸ºå®æ—¶è§†é¢‘  ï¼Œ 2 å¸¸å¼€ä¸ºå½•åƒå›æ”¾ ï¼Œ 3  å¸¸å¼€ä¸ºè¯­éŸ³å¯¹è®² ï¼Œ4 ä¸ºå¸¸å¼€ å­ç æµæ¥å…¥ç«¯å£
+	char   G711ConvertAAC[64];//g711a\g711u æ˜¯å¦è½¬ç ä¸º aac ,é»˜è®¤ä»é…ç½®æ–‡ä»¶è¯»å–
 
 	openRtpServerStruct()
 	{
@@ -708,30 +708,30 @@ struct openRtpServerStruct
 	}
 };
 
-//´´½¨GB28181ÂëÁ÷·¢ËÍ
+//åˆ›å»ºGB28181ç æµå‘é€
 struct startSendRtpStruct
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char   app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char   stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char   app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char   stream[string_length_512];//æ·»åŠ æµçš„id 
 	char   ssrc[128];//ssrc
-	char   src_port[64];//·¢ËÍÔ´°ó¶¨µÄ¶Ë¿ÚºÅ£¬0 ×Ô¶¯²úÉúÒ»¸ö¶Ë¿Ú£¬´óÓÚ0 Ôò°ó¶¨ÓÃ»§Ö¸¶¨µÄ¶Ë¿Ú
+	char   src_port[64];//å‘é€æºç»‘å®šçš„ç«¯å£å·ï¼Œ0 è‡ªåŠ¨äº§ç”Ÿä¸€ä¸ªç«¯å£ï¼Œå¤§äº0 åˆ™ç»‘å®šç”¨æˆ·æŒ‡å®šçš„ç«¯å£
 	char   dst_url[512];//
-	char   dst_port[64];//GB2818¶Ë¿Ú
-	char   is_udp[16]; //0 UDP£¬1 TCP 
-	char   payload[24]; //payload rtp ´ò°üµÄpayload 
-	char   RtpPayloadDataType[64];//´ò°ü¸ñÊ½ 1¡¡PS¡¢£²¡¡ES¡¢£³¡¡XHB
-	char   disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char   disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
-	char   recv_app[string_length_256];//ÓÃÓÚ½ÓÊÕ
-	char   recv_stream[string_length_512];//ÓÃÓÚ½ÓÊÕ
-	char   recv_disableVideo[16];//¹ıÂËµôÊÓÆµ 1 ¹ıÂËµôÊÓÆµ £¬0 ²»¹ıÂËÊÓÆµ £¬Ä¬ÈÏ 0 
-	char   recv_disableAudio[16];//¹ıÂËµôÒôÆµ 1 ¹ıÂËµôÒôÆµ £¬0 ²»¹ıÂËÒôÆµ £¬Ä¬ÈÏ 0 
-	char   jtt1078_version[128]; //1078°æ±¾ 2013¡¢2016¡¢2019
-	char   enable_hls[16];//½ÓÈëµÄÂëÁ÷ÊÇ·ñ¿ªÆôhls
-	char   enable_mp4[16];//½ÓÈëµÄÂëÁ÷ÊÇ·ñ±£´æMP4 
-	char   fileKeepMaxTime[128];//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
+	char   dst_port[64];//GB2818ç«¯å£
+	char   is_udp[16]; //0 UDPï¼Œ1 TCP 
+	char   payload[24]; //payload rtp æ‰“åŒ…çš„payload 
+	char   RtpPayloadDataType[64];//æ‰“åŒ…æ ¼å¼ 1ã€€PSã€ï¼’ã€€ESã€ï¼“ã€€XHB
+	char   disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char   disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
+	char   recv_app[string_length_256];//ç”¨äºæ¥æ”¶
+	char   recv_stream[string_length_512];//ç”¨äºæ¥æ”¶
+	char   recv_disableVideo[16];//è¿‡æ»¤æ‰è§†é¢‘ 1 è¿‡æ»¤æ‰è§†é¢‘ ï¼Œ0 ä¸è¿‡æ»¤è§†é¢‘ ï¼Œé»˜è®¤ 0 
+	char   recv_disableAudio[16];//è¿‡æ»¤æ‰éŸ³é¢‘ 1 è¿‡æ»¤æ‰éŸ³é¢‘ ï¼Œ0 ä¸è¿‡æ»¤éŸ³é¢‘ ï¼Œé»˜è®¤ 0 
+	char   jtt1078_version[128]; //1078ç‰ˆæœ¬ 2013ã€2016ã€2019
+	char   enable_hls[16];//æ¥å…¥çš„ç æµæ˜¯å¦å¼€å¯hls
+	char   enable_mp4[16];//æ¥å…¥çš„ç æµæ˜¯å¦ä¿å­˜MP4 
+	char   fileKeepMaxTime[128];//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
 
 	startSendRtpStruct()
 	{
@@ -758,13 +758,13 @@ struct startSendRtpStruct
 	}
 };
 
-//»ñÈ¡ÁĞ±í½á¹¹
+//è·å–åˆ—è¡¨ç»“æ„
 struct getMediaListStruct 
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char   app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char   stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char   app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char   stream[string_length_512];//æ·»åŠ æµçš„id 
 
 	getMediaListStruct()
 	{
@@ -775,11 +775,11 @@ struct getMediaListStruct
 	}
 };
 
-//»ñÈ¡ÍùÍâ·¢ËÍÃ½ÌåÁĞ±í½á¹¹
+//è·å–å¾€å¤–å‘é€åª’ä½“åˆ—è¡¨ç»“æ„
 struct getOutListStruct
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   outType[128];//Ã½ÌåÔ´ÀàĞÍ rtsp ,rtmp ,flv ,hls ,gb28181 ,webrtc  
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   outType[128];//åª’ä½“æºç±»å‹ rtsp ,rtmp ,flv ,hls ,gb28181 ,webrtc  
 	getOutListStruct()
 	{
 		memset(secret, 0x00, sizeof(secret));
@@ -787,25 +787,25 @@ struct getOutListStruct
 	}
 };
 
-//»ñÈ¡ÏµÍ³ÅäÖÃ
+//è·å–ç³»ç»Ÿé…ç½®
 struct getServerConfigStruct
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
 	getServerConfigStruct()
 	{
 		memset(secret, 0x00, sizeof(secret));
  	}
 };
 
-//¹Ø±ÕÔ´Á÷½á¹¹
+//å…³é—­æºæµç»“æ„
 struct closeStreamsStruct
 {
-	char    secret[string_length_256];//api²Ù×÷ÃÜÂë
+	char    secret[string_length_256];//apiæ“ä½œå¯†ç 
 	char    schema[string_length_256];
 	char   	vhost[string_length_256];
 	char   	app[string_length_256];
 	char   	stream[string_length_512];
-	int	    force ; //1 Ç¿ÖÆ¹Ø±Õ£¬²»¹ÜÊÇ·ñÓĞÈË¹Û¿´ £¬0 ÓĞÈËÄÜ¹Û¿´Ê±£¬²»¹Ø±Õ
+	int	    force ; //1 å¼ºåˆ¶å…³é—­ï¼Œä¸ç®¡æ˜¯å¦æœ‰äººè§‚çœ‹ ï¼Œ0 æœ‰äººèƒ½è§‚çœ‹æ—¶ï¼Œä¸å…³é—­
 	closeStreamsStruct()
 	{
 		memset(secret, 0x00, sizeof(secret));
@@ -817,13 +817,13 @@ struct closeStreamsStruct
 	}
 };
 
-//¿ªÊ¼¡¢Í£Ö¹Â¼Ïñ
+//å¼€å§‹ã€åœæ­¢å½•åƒ
 struct startStopRecordStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
 
 	startStopRecordStruct()
 	{
@@ -834,15 +834,15 @@ struct startStopRecordStruct
  	}
 };
 
-//²éÑ¯Â¼ÏñÎÄ¼şÁĞ±í
+//æŸ¥è¯¢å½•åƒæ–‡ä»¶åˆ—è¡¨
 struct queryRecordListStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char  starttime[128];//¿ªÊ¼Ê±¼ä
-	char  endtime[128];//¿ªÊ¼Ê±¼ä
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
+	char  starttime[128];//å¼€å§‹æ—¶é—´
+	char  endtime[128];//å¼€å§‹æ—¶é—´
 
 	queryRecordListStruct()
 	{
@@ -855,15 +855,15 @@ struct queryRecordListStruct
 	}
 };
 
-//ÇëÇó×¥ÅÄ
+//è¯·æ±‚æŠ“æ‹
 struct getSnapStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char  timeout_sec[128];//×¥ÅÄÍ¼Æ¬³¬Ê± £¬µ¥Î» Ãë
-	char  captureReplayType[64];//×¥ÅÄ·µ»ØÀàĞÍ
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
+	char  timeout_sec[128];//æŠ“æ‹å›¾ç‰‡è¶…æ—¶ ï¼Œå•ä½ ç§’
+	char  captureReplayType[64];//æŠ“æ‹è¿”å›ç±»å‹
 
 	getSnapStruct()
 	{
@@ -876,15 +876,15 @@ struct getSnapStruct
 	}
 };
 
-//²éÑ¯Í¼Æ¬ÎÄ¼şÁĞ±í
+//æŸ¥è¯¢å›¾ç‰‡æ–‡ä»¶åˆ—è¡¨
 struct queryPictureListStruct
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char  vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char  app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char  stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char  starttime[128];//¿ªÊ¼Ê±¼ä 
-	char  endtime[128];//¿ªÊ¼Ê±¼ä  
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char  vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char  app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char  stream[string_length_512];//æ·»åŠ æµçš„id 
+	char  starttime[128];//å¼€å§‹æ—¶é—´ 
+	char  endtime[128];//å¼€å§‹æ—¶é—´  
 
 	queryPictureListStruct()
 	{
@@ -897,13 +897,13 @@ struct queryPictureListStruct
 	}
 };
 
-//²éÑ¯Í¼Æ¬ÎÄ¼şÁĞ±í
+//æŸ¥è¯¢å›¾ç‰‡æ–‡ä»¶åˆ—è¡¨
 struct controlStreamProxy
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
 	char  key[64];//key
- 	char  command[string_length_256];//ÃüÁî 
-	char  value[string_length_256];//Öµ
+ 	char  command[string_length_256];//å‘½ä»¤ 
+	char  value[string_length_256];//å€¼
 
 	controlStreamProxy()
 	{
@@ -914,12 +914,12 @@ struct controlStreamProxy
  	}
 };
 
-//ÉèÖÃÅäÖÃ²ÎÊıÖµ
+//è®¾ç½®é…ç½®å‚æ•°å€¼
 struct SetConfigParamValue
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
 	char  key[string_length_256];//key
-	char  value[string_length_512];//Öµ
+	char  value[string_length_512];//å€¼
 
 	SetConfigParamValue()
 	{
@@ -929,13 +929,13 @@ struct SetConfigParamValue
 	}
 };
 
-//»ñÈ¡·şÎñÆ÷Õ¼ÓÃ¶Ë¿Ú½á¹¹
+//è·å–æœåŠ¡å™¨å ç”¨ç«¯å£ç»“æ„
 struct ListServerPortStruct
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char   app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char   stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char   app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char   stream[string_length_512];//æ·»åŠ æµçš„id 
 
 	ListServerPortStruct()
 	{
@@ -946,10 +946,10 @@ struct ListServerPortStruct
 	}
 };
 
-//ÇëÇó¹ú±êÔİÍ£¡¢¼ÌĞø pauseResumeRtpServer 
+//è¯·æ±‚å›½æ ‡æš‚åœã€ç»§ç»­ pauseResumeRtpServer 
 struct pauseResumeRtpServer
 {
-	char  secret[string_length_256];//api²Ù×÷ÃÜÂë 
+	char  secret[string_length_256];//apiæ“ä½œå¯†ç  
 	char  key[128];//key
 
 	pauseResumeRtpServer()
@@ -959,15 +959,15 @@ struct pauseResumeRtpServer
 	}
 };
 
-//»ñÈ¡·şÎñÆ÷Õ¼ÓÃ¶Ë¿Ú½á¹¹
+//è·å–æœåŠ¡å™¨å ç”¨ç«¯å£ç»“æ„
 struct sendJtt1078Talk
 {
-	char   secret[string_length_256];//api²Ù×÷ÃÜÂë 
-	char   vhost[string_length_256];//Ìí¼ÓÁ÷µÄĞéÄâÖ÷»ú
-	char   app[string_length_256];//Ìí¼ÓÁ÷µÄÓ¦ÓÃÃû
-	char   stream[string_length_512];//Ìí¼ÓÁ÷µÄid 
-	char   send_app[string_length_256];//¸ø1078Éè±¸·¢ËÍµÄÒôÆµµÄ app
-	char   send_stream_id[string_length_512];//¸ø1078Éè±¸·¢ËÍµÄÒôÆµµÄ stream_id
+	char   secret[string_length_256];//apiæ“ä½œå¯†ç  
+	char   vhost[string_length_256];//æ·»åŠ æµçš„è™šæ‹Ÿä¸»æœº
+	char   app[string_length_256];//æ·»åŠ æµçš„åº”ç”¨å
+	char   stream[string_length_512];//æ·»åŠ æµçš„id 
+	char   send_app[string_length_256];//ç»™1078è®¾å¤‡å‘é€çš„éŸ³é¢‘çš„ app
+	char   send_stream_id[string_length_512];//ç»™1078è®¾å¤‡å‘é€çš„éŸ³é¢‘çš„ stream_id
 
 	sendJtt1078Talk()
 	{
@@ -982,17 +982,17 @@ struct sendJtt1078Talk
 
 enum NetRevcBaseClientType
 {
-	NetRevcBaseClient_ServerAccept               = 1, //·şÎñÆ÷¶Ë¿Ú½ÓÈë £¬±ÈÈç 554,8080,8088,8089,1935 µÈµÈ¶Ë¿Úaccept½øÀ´µÄ
-	NetRevcBaseClient_addStreamProxy             = 2, //´úÀíÀ­Á÷·½Ê½
-	NetRevcBaseClient_addPushStreamProxy         = 3, //´úÀíÍÆÁ÷·½Ê½
-	NetRevcBaseClient_addStreamProxyControl      = 4, //¿ØÖÆ´úÀíÀ­Á÷
-	NetRevcBaseClient_addPushProxyControl        = 5, //¿ØÖÆ´úÀíÍÆÁ÷
-	NetRevcBaseClient__NetGB28181Proxy           = 6, //GB28181´úÀí 
-	NetRevcBaseClient_addFFmpegProxyControl      = 10 ,//ffmpeg ´úÀíÀ­Á÷¿ØÖÆ
-	NetRevcBaseClient_addFFmpegProxy             = 11, //´úÀíÀ­Á÷·½Ê½
+	NetRevcBaseClient_ServerAccept               = 1, //æœåŠ¡å™¨ç«¯å£æ¥å…¥ ï¼Œæ¯”å¦‚ 554,8080,8088,8089,1935 ç­‰ç­‰ç«¯å£acceptè¿›æ¥çš„
+	NetRevcBaseClient_addStreamProxy             = 2, //ä»£ç†æ‹‰æµæ–¹å¼
+	NetRevcBaseClient_addPushStreamProxy         = 3, //ä»£ç†æ¨æµæ–¹å¼
+	NetRevcBaseClient_addStreamProxyControl      = 4, //æ§åˆ¶ä»£ç†æ‹‰æµ
+	NetRevcBaseClient_addPushProxyControl        = 5, //æ§åˆ¶ä»£ç†æ¨æµ
+	NetRevcBaseClient__NetGB28181Proxy           = 6, //GB28181ä»£ç† 
+	NetRevcBaseClient_addFFmpegProxyControl      = 10 ,//ffmpeg ä»£ç†æ‹‰æµæ§åˆ¶
+	NetRevcBaseClient_addFFmpegProxy             = 11, //ä»£ç†æ‹‰æµæ–¹å¼
 };
 
-//httpÇëÇó²ÎÊı 
+//httpè¯·æ±‚å‚æ•° 
 struct RequestKeyValue
 {
 	char key[512];
@@ -1004,80 +1004,80 @@ struct RequestKeyValue
 	}
 };
 
-//http ²Ù×÷·µ»ØÂë
+//http æ“ä½œè¿”å›ç 
 enum HttpReponseIndexApiCode
 {
-	IndexApiCode_OK           = 0 ,     //²Ù×÷Õı³£
-	IndexApiCode_ErrorRequest = -100,   //·Ç·¨ÇëÇó
-	IndexApiCode_secretError  = -200,   //secret´íÎó
-	IndexApiCode_ParamError   = -300,   //²ÎÊı´íÎó
-	IndexApiCode_KeyNotFound  = -400,   //Key Ã»ÓĞÕÒµ½
-	IndexApiCode_SqlError     = -500,   //Sql´íÎó
-	IndexApiCode_ConnectFail  = -600,   //Á¬½ÓÊ§°Ü
-	IndexApiCode_RtspSDPError = -700,   //rtspÍÆÁ÷Ê§°Ü
-	IndexApiCode_RtmpPushError = -800,  //rtmpÍÆÁ÷Ê§°Ü
-	IndexApiCode_BindPortError = -900,  //ÍøÂç°ó¶¨Ê§°Ü
-	IndexApiCode_ConnectTimeout = -1000, //ÍøÂçÁ¬½Ó³¬Ê±
-	IndexApiCode_HttpJsonError = -1001, //http ÇëÇó json²ÎÊı·Ç·¨
-	IndexApiCode_HttpProtocolError = -1002, //http ÇëÇó Ğ­Òé´íÎó
-	IndexApiCode_MediaSourceNotFound = -1003, //¿ÉÒÔÃ½ÌåÔ´Ã»ÓĞÕÒµ½ 
-	IndexApiCode_RequestProcessFailed  = -1004 ,//Ö´ĞĞÊ§°Ü 
-	IndexApiCode_RequestFileNotFound = -1005,//ÎÄ¼şÃ»ÓĞÕÒµ½
-	IndexApiCode_ContentTypeNotSupported = -1006,//Content-Type ÀàĞÍ²»Ö§³Ö
-	IndexApiCode_OverMaxSameTimeSnap = -1007,//³¬¹ı×î´ó×¥ÅÄÊıÁ¿
-	IndexApiCode_AppStreamAlreadyUsed = -1008,//app/sream ÒÑ¾­Ê¹ÓÃÖĞ
-	IndexApiCode_PortAlreadyUsed      = -1009,//port ÒÑ¾­Ê¹ÓÃÖĞ
-	IndexApiCode_SSRClreadyUsed       = -1010,//SSRC ÒÑ¾­Ê¹ÓÃÖĞ
-	IndexApiCode_TranscodingVideoFilterNotEnable = -1011,//×ªÂë¡¢Ë®Ó¡¹¦ÄÜÉĞÎ´¿ªÆô
-	IndexApiCode_TranscodingVideoFilterTakeEffect = -1012,//×ªÂë¡¢Ë®Ó¡¹¦ÄÜÉĞÎ´ÉúĞ§
-	IndexApiCode_dst_url_dst_portUsed = -1013,//ÒÑ¾­ÍùÍ¬Ò»¸öÄ¿±êµØÖ·¡¢¶Ë¿Ú·¢ËÍ¹ı
-	IndexApiCode_RecvRtmpFailed = -1100, //»ñÈ¡rtmpÂëÁ÷Ê§°Ü
-	IndexApiCode_AppStreamHaveUsing = -1200, //app,stream ÕıÔÚÊ¹ÓÃ£¬µ«ÊÇÂëÁ÷ÉĞÎ´µ½´ï 
+	IndexApiCode_OK           = 0 ,     //æ“ä½œæ­£å¸¸
+	IndexApiCode_ErrorRequest = -100,   //éæ³•è¯·æ±‚
+	IndexApiCode_secretError  = -200,   //secreté”™è¯¯
+	IndexApiCode_ParamError   = -300,   //å‚æ•°é”™è¯¯
+	IndexApiCode_KeyNotFound  = -400,   //Key æ²¡æœ‰æ‰¾åˆ°
+	IndexApiCode_SqlError     = -500,   //Sqlé”™è¯¯
+	IndexApiCode_ConnectFail  = -600,   //è¿æ¥å¤±è´¥
+	IndexApiCode_RtspSDPError = -700,   //rtspæ¨æµå¤±è´¥
+	IndexApiCode_RtmpPushError = -800,  //rtmpæ¨æµå¤±è´¥
+	IndexApiCode_BindPortError = -900,  //ç½‘ç»œç»‘å®šå¤±è´¥
+	IndexApiCode_ConnectTimeout = -1000, //ç½‘ç»œè¿æ¥è¶…æ—¶
+	IndexApiCode_HttpJsonError = -1001, //http è¯·æ±‚ jsonå‚æ•°éæ³•
+	IndexApiCode_HttpProtocolError = -1002, //http è¯·æ±‚ åè®®é”™è¯¯
+	IndexApiCode_MediaSourceNotFound = -1003, //å¯ä»¥åª’ä½“æºæ²¡æœ‰æ‰¾åˆ° 
+	IndexApiCode_RequestProcessFailed  = -1004 ,//æ‰§è¡Œå¤±è´¥ 
+	IndexApiCode_RequestFileNotFound = -1005,//æ–‡ä»¶æ²¡æœ‰æ‰¾åˆ°
+	IndexApiCode_ContentTypeNotSupported = -1006,//Content-Type ç±»å‹ä¸æ”¯æŒ
+	IndexApiCode_OverMaxSameTimeSnap = -1007,//è¶…è¿‡æœ€å¤§æŠ“æ‹æ•°é‡
+	IndexApiCode_AppStreamAlreadyUsed = -1008,//app/sream å·²ç»ä½¿ç”¨ä¸­
+	IndexApiCode_PortAlreadyUsed      = -1009,//port å·²ç»ä½¿ç”¨ä¸­
+	IndexApiCode_SSRClreadyUsed       = -1010,//SSRC å·²ç»ä½¿ç”¨ä¸­
+	IndexApiCode_TranscodingVideoFilterNotEnable = -1011,//è½¬ç ã€æ°´å°åŠŸèƒ½å°šæœªå¼€å¯
+	IndexApiCode_TranscodingVideoFilterTakeEffect = -1012,//è½¬ç ã€æ°´å°åŠŸèƒ½å°šæœªç”Ÿæ•ˆ
+	IndexApiCode_dst_url_dst_portUsed = -1013,//å·²ç»å¾€åŒä¸€ä¸ªç›®æ ‡åœ°å€ã€ç«¯å£å‘é€è¿‡
+	IndexApiCode_RecvRtmpFailed = -1100, //è·å–rtmpç æµå¤±è´¥
+	IndexApiCode_AppStreamHaveUsing = -1200, //app,stream æ­£åœ¨ä½¿ç”¨ï¼Œä½†æ˜¯ç æµå°šæœªåˆ°è¾¾ 
 };
 
-//rtsp½»»¥¹ı³Ì DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE, OPTIONS, ANNOUNCE, RECORD
+//rtspäº¤äº’è¿‡ç¨‹ DESCRIBE, SETUP, TEARDOWN, PLAY, PAUSE, OPTIONS, ANNOUNCE, RECORD
 enum RtspProcessStep
 {
-	RtspProcessStep_Initing = 0,//rtsp ¸Õ¸Õ³õÊ¼»¯
-	RtspProcessStep_OPTIONS = 1, //½»»¥Íê±Ï OPTIONS
-	RtspProcessStep_ANNOUNCE = 2,//½»»¥Íê±Ï ANNOUNCE
-	RtspProcessStep_DESCRIBE = 3,//½»»¥Íê±Ï DESCRIBE
-	RtspProcessStep_SETUP = 4,//½»»¥Íê±Ï SETUP
-	RtspProcessStep_RECORD = 5,//½»»¥Íê±Ï RECORD 
-	RtspProcessStep_PLAY = 6,//Ö»ÊÇ·¢ËÍÁËPlayÃüÁî 
-	RtspProcessStep_PLAYSucess = 7,//½»»¥Íê±Ï PLAY
-	RtspProcessStep_PAUSE = 8,//½»»¥Íê±Ï PAUSE
-	RtspProcessStep_TEARDOWN = 9 //½»»¥Íê±Ï TEARDOWN
+	RtspProcessStep_Initing = 0,//rtsp åˆšåˆšåˆå§‹åŒ–
+	RtspProcessStep_OPTIONS = 1, //äº¤äº’å®Œæ¯• OPTIONS
+	RtspProcessStep_ANNOUNCE = 2,//äº¤äº’å®Œæ¯• ANNOUNCE
+	RtspProcessStep_DESCRIBE = 3,//äº¤äº’å®Œæ¯• DESCRIBE
+	RtspProcessStep_SETUP = 4,//äº¤äº’å®Œæ¯• SETUP
+	RtspProcessStep_RECORD = 5,//äº¤äº’å®Œæ¯• RECORD 
+	RtspProcessStep_PLAY = 6,//åªæ˜¯å‘é€äº†Playå‘½ä»¤ 
+	RtspProcessStep_PLAYSucess = 7,//äº¤äº’å®Œæ¯• PLAY
+	RtspProcessStep_PAUSE = 8,//äº¤äº’å®Œæ¯• PAUSE
+	RtspProcessStep_TEARDOWN = 9 //äº¤äº’å®Œæ¯• TEARDOWN
 };
-//rtspÑéÖ¤·½Ê½ 
+//rtspéªŒè¯æ–¹å¼ 
 enum  WWW_AuthenticateType
 {
-	WWW_Authenticate_UnKnow = -1, //ÉĞÎ´È·¶¨·½Ê½
-	WWW_Authenticate_None = 0,  //²»ÈÏÖ¤
-	WWW_Authenticate_MD5 = 1,  //MD5ÈÏÖ¤£¬ÕªÒªÑéÖ¤
-	WWW_Authenticate_Basic = 2    //base 64 »ù´¡ÈÏÖ¤
+	WWW_Authenticate_UnKnow = -1, //å°šæœªç¡®å®šæ–¹å¼
+	WWW_Authenticate_None = 0,  //ä¸è®¤è¯
+	WWW_Authenticate_MD5 = 1,  //MD5è®¤è¯ï¼Œæ‘˜è¦éªŒè¯
+	WWW_Authenticate_Basic = 2    //base 64 åŸºç¡€è®¤è¯
 };
 
-//¹ú±ê´úÀíÀàĞÍ 
+//å›½æ ‡ä»£ç†ç±»å‹ 
 enum NetGB28181ProxyType
 {
-	NetGB28181ProxyType_RecvStream = 1, //¹ú±êÊÕÁ÷
-	NetGB28181ProxyType_PushStream = 2 ,//¹ú±êÍÆÁ÷
+	NetGB28181ProxyType_RecvStream = 1, //å›½æ ‡æ”¶æµ
+	NetGB28181ProxyType_PushStream = 2 ,//å›½æ ‡æ¨æµ
 };
 
-//accept ¹ıÀ´µÄÍøÂçÀàĞÍ
+//accept è¿‡æ¥çš„ç½‘ç»œç±»å‹
 enum NetServerHandleType
 {
-	NetServerHandleType_GB28181RecvStream = 10, //tcp·½Ê½½ÓÊÕ¹ú±êÂëÁ÷
+	NetServerHandleType_GB28181RecvStream = 10, //tcpæ–¹å¼æ¥æ”¶å›½æ ‡ç æµ
 };
 
-//²ÎÊı
+//å‚æ•°
 struct NetServerHandleParam
 {
 	int      nNetServerHandleType;
-	uint64_t hParent; //ÒÀ¸½µÄ¶ÔÏó 
+	uint64_t hParent; //ä¾é™„çš„å¯¹è±¡ 
 	char     szMediaSource[256];
-	int      nAcceptNumber; //Á¬½Ó´ÎÊı 
+	int      nAcceptNumber; //è¿æ¥æ¬¡æ•° 
 	NetServerHandleParam()
 	{
 		nNetServerHandleType = 0;
@@ -1087,7 +1087,7 @@ struct NetServerHandleParam
 	}
 };
 
-//rtp°üÍ·
+//rtpåŒ…å¤´
 struct _rtp_header
 {
 	uint8_t cc : 4;
@@ -1117,23 +1117,23 @@ struct _rtsp_header
 	unsigned short Length;
 };
 
-//Ã½ÌåÔ´ÀàĞÍ
+//åª’ä½“æºç±»å‹
 enum MediaSourceType
 {
-	MediaSourceType_LiveMedia = 0,  //Êµ¿ö²¥·Å
-	MediaSourceType_ReplayMedia = 1, //Â¼Ïñµã²¥
+	MediaSourceType_LiveMedia = 0,  //å®å†µæ’­æ”¾
+	MediaSourceType_ReplayMedia = 1, //å½•åƒç‚¹æ’­
 };
 
-//rtsp À­Á÷Ê± rtp ¸ºÔØµÄÊı¾İÀàĞÍ 
+//rtsp æ‹‰æµæ—¶ rtp è´Ÿè½½çš„æ•°æ®ç±»å‹ 
 enum RtspRtpPayloadType
 {
-	RtspRtpPayloadType_Unknow = 0,  //Î´Öª
-	RtspRtpPayloadType_ES     = 1, //rtp¸ºÔØES 
-	RtspRtpPayloadType_PS     = 2, //rtp¸ºÔØPS 
-    RtspRtpPayloadType_TS     = 3, //rtp¸ºÔØTS 
+	RtspRtpPayloadType_Unknow = 0,  //æœªçŸ¥
+	RtspRtpPayloadType_ES     = 1, //rtpè´Ÿè½½ES 
+	RtspRtpPayloadType_PS     = 2, //rtpè´Ÿè½½PS 
+    RtspRtpPayloadType_TS     = 3, //rtpè´Ÿè½½TS 
 };
 
-//Í¼Æ¬ÀàĞÍ
+//å›¾ç‰‡ç±»å‹
 enum HttpImageType
 {
 	HttpImageType_jpeg = 1,  //jpeg
@@ -1141,7 +1141,7 @@ enum HttpImageType
 };
 bool          ABLDeleteFile(char* szFileName);
 
-//ÏûÏ¢Í¨Öª½á¹¹ 
+//æ¶ˆæ¯é€šçŸ¥ç»“æ„ 
 struct MessageNoticeStruct
 {
 	uint64_t nClient;
@@ -1155,17 +1155,17 @@ struct MessageNoticeStruct
 	}
 };
 
-//rtsp ÖĞ rtp ÍøÂç´«ÊäÀàĞÍ
+//rtsp ä¸­ rtp ç½‘ç»œä¼ è¾“ç±»å‹
 enum RtspNetworkType
 {
-	RtspNetworkType_Unknow = -1, //Î´Öª
+	RtspNetworkType_Unknow = -1, //æœªçŸ¥
 	RtspNetworkType_TCP = 1,//TCP
 	RtspNetworkType_UDP = 2,//UDP 
 };
 
 #define  MaxGB28181RtpSendVideoMediaBufferLength  1024*64 
-#define  Ma1078CacheBufferLength                  1024*1024*2   //1078»º´æ 
-#define  MaxOne1078PacketLength                   950           //1078×î´ó1°ü³¤¶È 
+#define  Ma1078CacheBufferLength                  1024*1024*2   //1078ç¼“å­˜ 
+#define  MaxOne1078PacketLength                   950           //1078æœ€å¤§1åŒ…é•¿åº¦ 
 
 #pragma pack(push)
 #pragma pack (1)
@@ -1371,7 +1371,7 @@ typedef struct Jt1078OtherRtpPacket2019_T {
 
 #pragma  pack(pop)
 
-//ÒôÆµaac ÒôÆµÊı¾İ [1 Í¨µÀ  £¬16000 ²ÉÑù 
+//éŸ³é¢‘aac éŸ³é¢‘æ•°æ® [1 é€šé“  ï¼Œ16000 é‡‡æ · 
 struct muteAACBufferStruct
 {
 	unsigned char    pAACBuffer[256];

@@ -7,19 +7,19 @@
 
 #define   DefaultM3u8Number                 -88888 
 #define  MaxHttp_HLSCNetCacheBufferLength   1024*128 
-#define  MaxDefaultContentBodyLength        1024*1024*3 //È±Ê¡³¤¶È
-#define  TsStreamBlockBufferLength          188         //TSÁ÷Êı¾İ¿é³¤¶È
-#define  MaxDefaultMediaFifoLength          1024*1024*12 //HLSÊÓÆµ»º´æ³¤¶È
+#define  MaxDefaultContentBodyLength        1024*1024*3 //ç¼ºçœé•¿åº¦
+#define  TsStreamBlockBufferLength          188         //TSæµæ•°æ®å—é•¿åº¦
+#define  MaxDefaultMediaFifoLength          1024*1024*12 //HLSè§†é¢‘ç¼“å­˜é•¿åº¦
 
 //#define  SaveAudioToAACFile                 1
-//#define  SaveTSBufferToFile                 1 //±£´æTSµ½ÎÄ¼ş
+//#define  SaveTSBufferToFile                 1 //ä¿å­˜TSåˆ°æ–‡ä»¶
 
 enum HLSRequestFileStatus
 {
-	HLSRequestFileStatus_NoRequsetFile   = 0, //Î´Ö´ĞĞÇëÇó
-	HLSRequestFileStatus_SendRequest     = 1,//ÒÑ¾­·¢³öÇëÇó
-	HLSRequestFileStatus_RecvHttpHead    = 2,//ÊÕµ½HttpÍ·
-	HLSRequestFileStatus_RequestSuccess  = 3,//½ÓÊÕÍêÕû
+	HLSRequestFileStatus_NoRequsetFile   = 0, //æœªæ‰§è¡Œè¯·æ±‚
+	HLSRequestFileStatus_SendRequest     = 1,//å·²ç»å‘å‡ºè¯·æ±‚
+	HLSRequestFileStatus_RecvHttpHead    = 2,//æ”¶åˆ°Httpå¤´
+	HLSRequestFileStatus_RequestSuccess  = 3,//æ¥æ”¶å®Œæ•´
 };
 
 struct HistoryM3u8
@@ -45,14 +45,14 @@ public:
     virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
 	virtual int ProcessNetData() ;
 
-	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
+	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
 
-	virtual int SendVideo() ;//·¢ËÍÊÓÆµÊı¾İ
-	virtual int SendAudio() ;//·¢ËÍÒôÆµÊı¾İ
+	virtual int SendVideo() ;//å‘é€è§†é¢‘æ•°æ®
+	virtual int SendAudio() ;//å‘é€éŸ³é¢‘æ•°æ®
 
-	virtual int  SendFirstRequst() ;//·¢ËÍµÚÒ»¸öÇëÇó
-	virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+	virtual int  SendFirstRequst() ;//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+	virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
 	void         AddAdtsToAACData(unsigned char* szData, int nAACLength);
 
@@ -81,26 +81,26 @@ private :
 	HistoryM3u8List         historyM3u8List;
 	bool                    FindTsFileAtHistoryList(char* szTsFile);
 
-	volatile   int          nHLSRequestFileStatus;//ÇëÇóÎÄ¼ş×´Ì¬
-	int64_t                 nRequestM3u8Time;//×îºóÒ»´Î·¢ËÍm3u8ÎÄ¼şÊ±¼ä
-	int64_t                 nSendTsFileTime;//×îºóÒ»´ÎÇëÇóÊÓÆµÎÄ¼şÊ±¼ä
-    volatile  bool          bCanRequestM3u8File;//ÔÊĞíÇëÇóm3u8ÎÄ¼ş 
+	volatile   int          nHLSRequestFileStatus;//è¯·æ±‚æ–‡ä»¶çŠ¶æ€
+	int64_t                 nRequestM3u8Time;//æœ€åä¸€æ¬¡å‘é€m3u8æ–‡ä»¶æ—¶é—´
+	int64_t                 nSendTsFileTime;//æœ€åä¸€æ¬¡è¯·æ±‚è§†é¢‘æ–‡ä»¶æ—¶é—´
+    volatile  bool          bCanRequestM3u8File;//å…è®¸è¯·æ±‚m3u8æ–‡ä»¶ 
 
 	bool                    AddM3u8ToFifo(char* szM3u8Data, int nDataLength);
 	CABLSipParse            httpParse;
 	std::mutex              netDataLock;
-	unsigned char           szResponseHead[string_length_2048];//httpÏìÓ¦Í·
+	unsigned char           szResponseHead[string_length_2048];//httpå“åº”å¤´
 	char                    szRequestFile[string_length_2048];
 
-	int                     nContentLength; //Êµ¼Ê³¤¶È
-	int                     nRecvContentLength;//ÒÑ¾­ÊÕµ½µÄ³¤¶È
-	volatile  bool          bRecvHttpHeadFlag;//ÒÑ¾­½ÓÊÕÍê±ÏHttp Í·
-	unsigned   char*        pContentBody;//ÄÚÈİ 
-	int                     nContentBodyLength;//ContentBody Buffer  ³¤¶È 
+	int                     nContentLength; //å®é™…é•¿åº¦
+	int                     nRecvContentLength;//å·²ç»æ”¶åˆ°çš„é•¿åº¦
+	volatile  bool          bRecvHttpHeadFlag;//å·²ç»æ¥æ”¶å®Œæ¯•Http å¤´
+	unsigned   char*        pContentBody;//å†…å®¹ 
+	int                     nContentBodyLength;//ContentBody Buffer  é•¿åº¦ 
 
-	unsigned char           netDataCache[MaxHttp_HLSCNetCacheBufferLength + 4]; //ÍøÂçÊı¾İ»º´æ
-	int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-	int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+	unsigned char           netDataCache[MaxHttp_HLSCNetCacheBufferLength + 4]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+	int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+	int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
 	int                     MaxNetDataCacheCount;
 
 	char                    szHttpURL[string_length_2048];

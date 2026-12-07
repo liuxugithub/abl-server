@@ -1,7 +1,7 @@
 /*
-¹¦ÄÜ£º  ÊµÏÖffmpeg Ó²±àÂë£¬»òÕßÈí±àÂë 
+åŠŸèƒ½ï¼š  å®ç°ffmpeg ç¡¬ç¼–ç ï¼Œæˆ–è€…è½¯ç¼–ç  
 
-Author ÂŞ¼ÒĞÖµÜ
+Author ç½—å®¶å…„å¼Ÿ
 Date   2022-02-19
 QQ     79941308
 E-mail 79941308@qq.com
@@ -22,25 +22,25 @@ CFFVideoEncode::CFFVideoEncode()
 	m_nAVPixel = AV_PIX_FMT_NV12;
 	m_bInitFlag = enableFilter = false;
 	videoFilter = NULL;
-	WriteLog(Log_Debug, "CFFVideoEncode ¹¹Ôìº¯Êı = %X ´´½¨±àÂëÆ÷³É¹¦ line= %d ", this, __LINE__);
+	WriteLog(Log_Debug, "CFFVideoEncode æ„é€ å‡½æ•° = %X åˆ›å»ºç¼–ç å™¨æˆåŠŸ line= %d ", this, __LINE__);
 }
 
 CFFVideoEncode::~CFFVideoEncode()
 {
 	StopEncode();
-	WriteLog(Log_Debug, "CFFVideoEncode Îö¹¹º¯Êı = %X ÊÍ·Å±àÂëÆ÷³É¹¦ line= %d ", this, __LINE__);
+	WriteLog(Log_Debug, "CFFVideoEncode ææ„å‡½æ•° = %X é‡Šæ”¾ç¼–ç å™¨æˆåŠŸ line= %d ", this, __LINE__);
 	malloc_trim(0);
 }
 /*
-¹¦ÄÜ£º
-³õÊ¼»¯Àà
-²ÎÊı£º
-char*          szEncodeName  ±àÂëÆ÷Ãû³Æ ±ÈÈçlibx264 , h264_qsv ,
-AVPixelFormat  nAVPixel      YUVÊäÈë¸ñÊ½    AV_PIX_FMT_YUV420P ¡¢ AV_PIX_FMT_NV12
-±ÈÈç libx264  ¶ÔÓ¦ ĞèÒª AV_PIX_FMT_YUV420P £¬h264_qsv ¶ÔÓ¦ĞèÒª AV_PIX_FMT_NV12
-int            nWidth        YUV ¿í
-int            nHeight       YUV ¸ß
-int           nFrameRate     ÊÓÆµÖ¡ËÙ¶È
+åŠŸèƒ½ï¼š
+åˆå§‹åŒ–ç±»
+å‚æ•°ï¼š
+char*          szEncodeName  ç¼–ç å™¨åç§° æ¯”å¦‚libx264 , h264_qsv ,
+AVPixelFormat  nAVPixel      YUVè¾“å…¥æ ¼å¼    AV_PIX_FMT_YUV420P ã€ AV_PIX_FMT_NV12
+æ¯”å¦‚ libx264  å¯¹åº” éœ€è¦ AV_PIX_FMT_YUV420P ï¼Œh264_qsv å¯¹åº”éœ€è¦ AV_PIX_FMT_NV12
+int            nWidth        YUV å®½
+int            nHeight       YUV é«˜
+int           nFrameRate     è§†é¢‘å¸§é€Ÿåº¦
 */
 bool CFFVideoEncode::StartEncode(char* szEncodeName, AVPixelFormat nAVPixel, int nWidth, int nHeight, int nFrameRate, int nEncodeByteRate)
 {
@@ -55,7 +55,7 @@ bool CFFVideoEncode::StartEncode(char* szEncodeName, AVPixelFormat nAVPixel, int
 
 	 AVDictionary* param = 0;
 
-	 //²éÕÒ±àÂëÆ÷
+	 //æŸ¥æ‰¾ç¼–ç å™¨
 	 pCodec = (AVCodec*)avcodec_find_encoder_by_name(szEncodeName);
 
 	 if (!pCodec) 
@@ -98,7 +98,7 @@ bool CFFVideoEncode::StartEncode(char* szEncodeName, AVPixelFormat nAVPixel, int
 		 av_dict_set(&param, "tune", "zerolatency", 0);
 	 }
 
-	 //´ò¿ª±àÂëÆ÷
+	 //æ‰“å¼€ç¼–ç å™¨
 	 if (avcodec_open2(pCodecCtx, pCodec, &param) < 0) 
 	 {
 		 printf("Failed to open encoder! \n");
@@ -117,7 +117,7 @@ bool CFFVideoEncode::StartEncode(char* szEncodeName, AVPixelFormat nAVPixel, int
 	 pFrame->width = pCodecCtx->width;
 	 pFrame->height = pCodecCtx->height;
 
-	 //Ë®Ó¡¹¦ÄÜÉèÖÃ
+	 //æ°´å°åŠŸèƒ½è®¾ç½®
 	 char szFilterUTF8[1280] = { 0 };
 #ifdef OS_System_Windows 
 	 GBK2UTF8(ABL_MediaServerPort.filterVideoText, szFilterUTF8, sizeof(szFilterUTF8));
@@ -148,7 +148,7 @@ bool  CFFVideoEncode::EncodecYUV(unsigned char* pYUVData, int nLength, unsigned 
 		memcpy(picture_buf, pYUVData, nLength);
 		nFrameNumber ++;
 
-		//Ö´ĞĞË®Ó¡²Ù×÷
+		//æ‰§è¡Œæ°´å°æ“ä½œ
 		AVFrame *srcFrame = pFrame;
 		if (enableFilter)
 		{
@@ -190,7 +190,7 @@ bool  CFFVideoEncode::EncodecAVFrame(AVFrame* inAVFrame, unsigned char* pEncodec
 	std::lock_guard<std::mutex> lock(enable_Lock);
 	if (m_bInitFlag)
 	{
-		//Ö´ĞĞË®Ó¡²Ù×÷
+		//æ‰§è¡Œæ°´å°æ“ä½œ
 		AVFrame *srcFrame = inAVFrame;
 		if (enableFilter)
 		{
@@ -238,7 +238,7 @@ bool CFFVideoEncode::ChangeVideoFilter(char *filterText, int fontSize, char *fon
 	enableFilter = false;
 	std::string tmpText(filterText);
 
-	//´ËÊ±²»¿¼ÂÇÈ«¾ÖË®Ó¡ÊÇ·ñÆôÓÃ
+	//æ­¤æ—¶ä¸è€ƒè™‘å…¨å±€æ°´å°æ˜¯å¦å¯ç”¨
 	if (tmpText.empty())
 		return false;
 
@@ -296,9 +296,9 @@ CFFVideoFilter::CFFVideoFilter()
 	filterFrame = NULL;
 	nFilterFontSize = ABL_MediaServerPort.nFilterFontSize;
 	strcpy(nFilterFontColor, ABL_MediaServerPort.nFilterFontColor);
-	nFilterFontAlpha = ABL_MediaServerPort.nFilterFontAlpha;;//Í¸Ã÷¶È
-	nFilterFontLeft = ABL_MediaServerPort.nFilterFontLeft;;//x×ø±ê
-	nFilterFontTop = ABL_MediaServerPort.nFilterFontTop;;//y×ø±ê
+	nFilterFontAlpha = ABL_MediaServerPort.nFilterFontAlpha;;//é€æ˜åº¦
+	nFilterFontLeft = ABL_MediaServerPort.nFilterFontLeft;;//xåæ ‡
+	nFilterFontTop = ABL_MediaServerPort.nFilterFontTop;;//yåæ ‡
 }
 
 CFFVideoFilter::~CFFVideoFilter()
@@ -315,7 +315,7 @@ bool CFFVideoFilter::StartFilter(AVPixelFormat nAVPixel, int nWidth, int nHeight
 	m_nWidth  = nWidth ;
 	m_nHeight = nHeight ;
 	
-	//ÎÄ±¾Ë®Ó¡
+	//æ–‡æœ¬æ°´å°
 	char szFilter[2048] = { 0 };
 	sprintf(szFilter, "drawtext=fontfile=./simhei.ttf:fontsize=%d:fontcolor=%s:alpha=%.1f:x=%d:y=%d:text=", nFontSize,  FontColor, FontAlpha, FontLeft, FontTop);
 	WriteLog(Log_Debug, "StartFilter  szFilter = %s  ", szFilter);
@@ -323,7 +323,7 @@ bool CFFVideoFilter::StartFilter(AVPixelFormat nAVPixel, int nWidth, int nHeight
 	std::string filters_descr = szFilter ;
 	filters_descr += waterMarkText;
 
-	//Í¼Æ¬Ë®Ó¡
+	//å›¾ç‰‡æ°´å°
 	//std::string filters_descr = "movie=./watermark/logo.png[watermark];[in][watermark]overlay=10:10[out]";
 
 	enum AVPixelFormat pix_fmts[] = {nAVPixel, AV_PIX_FMT_NONE};
@@ -432,17 +432,17 @@ bool CFFVideoFilter::FilteringFrame(AVFrame * srcFrame)
 	if(!bRunFlag)
 		return false ;
 	
-	//ÊÍ·ÅÒÑ´æÔÚµÄÊı¾İ
+	//é‡Šæ”¾å·²å­˜åœ¨çš„æ•°æ®
 	av_frame_unref(filterFrame);
 
-	//½âÂëºóµÄframeÌí¼ÓÖÁfiltergraph
+	//è§£ç åçš„frameæ·»åŠ è‡³filtergraph
 	if (av_buffersrc_add_frame(buffersrc_ctx, srcFrame) < 0)
 	{
 		fprintf(stderr, "Error while feeding the filtergraph\n");
 		return false;
 	}
 
-	//filtergraphÖĞÈ¡³ö´¦ÀíºÃµÄframe
+	//filtergraphä¸­å–å‡ºå¤„ç†å¥½çš„frame
 	if (av_buffersink_get_frame(buffersink_ctx, filterFrame) < 0)
 	{
 		fprintf(stderr, "av_buffersink_get_frame error\n");

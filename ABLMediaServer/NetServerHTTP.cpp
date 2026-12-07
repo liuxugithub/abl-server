@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ÊµÏÖhttp·şÎñÆ÷£¬ÏìÓ¦¿Í»§¶ËµÄ¸÷ÖÖ²Ù×÷ÇëÇó 
+åŠŸèƒ½ï¼š
+    å®ç°httpæœåŠ¡å™¨ï¼Œå“åº”å®¢æˆ·ç«¯çš„å„ç§æ“ä½œè¯·æ±‚ 
 	 
-ÈÕÆÚ    2021-07-25
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-07-25
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -25,7 +25,7 @@ extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltH
 extern bool                                  QueryMediaSource(char* pushURL);
 extern int                                   GetPushRtspClientToJson(char* szMediaSourceInfo);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                       ABL_MediaServerPort;
 extern int                                   GetAllMediaStreamSource(char* szMediaSourceInfo, getMediaListStruct mediaListStruct);
 extern int                                   GetAllOutList(char* szMediaSourceInfo, char* szOutType);
@@ -72,7 +72,7 @@ extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHan
 extern bool                                  QueryMediaSource(char* pushURL);
 extern int                                   GetPushRtspClientToJson(char* szMediaSourceInfo);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                       ABL_MediaServerPort;
 extern int                                   GetAllMediaStreamSource(char* szMediaSourceInfo, getMediaListStruct mediaListStruct);
 extern int                                   GetAllOutList(char* szMediaSourceInfo, char* szOutType);
@@ -123,7 +123,7 @@ CNetServerHTTP::CNetServerHTTP(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 	nNetStart = nNetEnd = netDataCacheLength = 0;
 	strcpy(m_szShareMediaURL, szShareMediaURL);
 
-	WriteLog(Log_Debug, "CNetServerHTTP ¹¹Ôì = %X  nClient = %llu ",this, nClient);
+	WriteLog(Log_Debug, "CNetServerHTTP æ„é€  = %X  nClient = %llu ",this, nClient);
 }
 
 CNetServerHTTP::~CNetServerHTTP()
@@ -132,7 +132,7 @@ CNetServerHTTP::~CNetServerHTTP()
 	std::lock_guard<std::mutex> lock(NetServerHTTPLock);
 
 	DeleteAllHttpKeyValue();
-	WriteLog(Log_Debug, "CNetServerHTTP Îö¹¹ = %X  nClient = %llu \r\n", this, nClient);
+	WriteLog(Log_Debug, "CNetServerHTTP ææ„ = %X  nClient = %llu \r\n", this, nClient);
 	malloc_trim(0);
 }
 
@@ -163,20 +163,20 @@ int CNetServerHTTP::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
 		return -1;
 
 	if (MaxNetServerHttpBuffer - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0)
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
 
-			//°Ñ¿ÕÓàµÄbufferÇå¿Õ 
+			//æŠŠç©ºä½™çš„bufferæ¸…ç©º 
 			memset(netDataCache + nNetEnd, 0x00, MaxNetServerHttpBuffer - nNetEnd); 
 
 			if (MaxNetServerHttpBuffer - nNetEnd < nDataLength)
@@ -184,13 +184,13 @@ int CNetServerHTTP::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
 				bRunFlag.exchange(false);
 				nNetStart = nNetEnd = netDataCacheLength = 0;
 				memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
-				WriteLog(Log_Debug, "CNetServerHTTP = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞÉ¾³ı", this, nClient);
+				WriteLog(Log_Debug, "CNetServerHTTP = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œåˆ é™¤", this, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 				return 0;
 			}
 		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = nNetEnd = netDataCacheLength = 0;
 			memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
  		}
@@ -202,7 +202,7 @@ int CNetServerHTTP::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
 	return 0;
 }
 
-//¼ì²âhttpÍ·ÊÇ·ñ½ÓÊÕÍêÕû
+//æ£€æµ‹httpå¤´æ˜¯å¦æ¥æ”¶å®Œæ•´
 int   CNetServerHTTP::CheckHttpHeadEnd()
 {
 	int       nHttpHeadEndPos = -1;
@@ -226,7 +226,7 @@ int CNetServerHTTP::ProcessNetData()
 
 	if (netDataCacheLength > 4096 )
 	{
-		WriteLog(Log_Debug, "CNetServerHTTP = %X , nClient = %llu ,netDataCacheLength = %d, ·¢ËÍ¹ıÀ´µÄurlÊı¾İ³¤¶È·Ç·¨ ,Á¢¼´É¾³ı ", this, nClient, netDataCacheLength);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X , nClient = %llu ,netDataCacheLength = %d, å‘é€è¿‡æ¥çš„urlæ•°æ®é•¿åº¦éæ³• ,ç«‹å³åˆ é™¤ ", this, nClient, netDataCacheLength);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return -1;
 	}
@@ -235,7 +235,7 @@ int CNetServerHTTP::ProcessNetData()
 
 	if ( !(memcmp(netDataCache, "GET ", 4) == 0 || memcmp(netDataCache, "POST ", 5) == 0))
 	{
-		WriteLog(Log_Debug, "CNetServerHTTP = %X , nClient = %llu , ½ÓÊÕµÄÊı¾İ·Ç·¨ ", this, nClient);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X , nClient = %llu , æ¥æ”¶çš„æ•°æ®éæ³• ", this, nClient);
         sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Not find GET or POST method in body content . \",\"key\":%d}", IndexApiCode_HttpProtocolError, 0);
 		ResponseSuccess(szResponseBody);
 		bRunFlag.exchange(false);
@@ -246,7 +246,7 @@ int CNetServerHTTP::ProcessNetData()
 	if (nHttpHeadEndPos < 0 )
 		return -1;
 
-	//¸üĞÂ×îºóÒ»´ÎÇëÇóÊ±¼ä
+	//æ›´æ–°æœ€åä¸€æ¬¡è¯·æ±‚æ—¶é—´
 	bResponseHttpFlag = false;
 	nCreateDateTime = GetTickCount64();
 
@@ -261,41 +261,41 @@ int CNetServerHTTP::ProcessNetData()
 		nContent_Length = atoi(szContentLength);
 
 		if (nContent_Length <= 0)
-		{//Èç¹ûÎªpost ·½Ê½£¬±ØĞëÌîĞ´bodyÄÚÈİ
- 			WriteLog(Log_Debug, "CNetServerHTTP =%X Ğ­Òé´íÎó1 nClient = %llu ", this, nClient);
+		{//å¦‚æœä¸ºpost æ–¹å¼ï¼Œå¿…é¡»å¡«å†™bodyå†…å®¹
+ 			WriteLog(Log_Debug, "CNetServerHTTP =%X åè®®é”™è¯¯1 nClient = %llu ", this, nClient);
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"body content Not Found \",\"key\":%d}", IndexApiCode_HttpProtocolError, 0);
 			ResponseSuccess(szResponseBody);
 
-			//È«²¿Çå¿Õ
+			//å…¨éƒ¨æ¸…ç©º
 			nNetStart = nNetEnd = netDataCacheLength = 0;
 			memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
 			return -1;
  		}
  
 		if (netDataCacheLength - (nHttpHeadEndPos + 4) < nContent_Length  )
- 			return -2;//Êı¾İÉĞÎ´½ÓÊÕÍêÕû 
+ 			return -2;//æ•°æ®å°šæœªæ¥æ”¶å®Œæ•´ 
 
 		memset(szHttpPath, 0x00, sizeof(szHttpPath));
 		if (httpParse.GetFieldValue("POST", szHttpPath) == false)
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP =%X Ğ­Òé´íÎó2 nClient = %llu ", this, nClient);
+			WriteLog(Log_Debug, "CNetServerHTTP =%X åè®®é”™è¯¯2 nClient = %llu ", this, nClient);
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Http Protocol Error \",\"key\":%d}", IndexApiCode_HttpProtocolError, 0);
 			ResponseSuccess(szResponseBody);
 			
-			//È«²¿Çå¿Õ
+			//å…¨éƒ¨æ¸…ç©º
 			nNetStart = nNetEnd = netDataCacheLength = 0;
 			memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
 			return -3;
 		}
 
-		//È¥µôHTTP 1.1 
+		//å»æ‰HTTP 1.1 
 		string strHttpPath = szHttpPath;
 		int    nPos;
 		nPos = strHttpPath.find(" HTTP", 0);
 		if (nPos > 0)
 			szHttpPath[nPos] = 0x00;
 
-		//È¥µô£¿ºÅºóÃæµÄ²ÎÊı
+		//å»æ‰ï¼Ÿå·åé¢çš„å‚æ•°
 		strHttpPath = szHttpPath;
 		nPos = strHttpPath.find("?", 0);
 		if (nPos > 0)
@@ -303,7 +303,7 @@ int CNetServerHTTP::ProcessNetData()
 
 		if (nContent_Length > 1024 * 64)
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu , nContent_Length = %d ³¤¶È³¬¹ı 64K  ", this, nClient, nContent_Length);
+			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu , nContent_Length = %d é•¿åº¦è¶…è¿‡ 64K  ", this, nClient, nContent_Length);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -4;
 		}
@@ -320,23 +320,23 @@ int CNetServerHTTP::ProcessNetData()
 		
 		if (httpParse.GetFieldValue("GET", szHttpPath) == false)
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP =%X Ğ­Òé´íÎó3 nClient = %llu ", this, nClient);
+			WriteLog(Log_Debug, "CNetServerHTTP =%X åè®®é”™è¯¯3 nClient = %llu ", this, nClient);
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Http Protocol Error \",\"key\":%d}", IndexApiCode_HttpProtocolError, 0);
 			ResponseSuccess(szResponseBody);
 
- 			//È«²¿Çå¿Õ 
+ 			//å…¨éƒ¨æ¸…ç©º 
 			nNetStart = nNetEnd = netDataCacheLength = 0;
 			memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
 			return -4;
 		}
-		//È¥µôHTTP 1.1 
+		//å»æ‰HTTP 1.1 
 		string strHttpPath = szHttpPath;
 		int    nPos;
 		nPos = strHttpPath.find(" HTTP", 0);
 		if (nPos > 0)
 			szHttpPath[nPos] = 0x00;
 
-		//È¥µô£¿ºÅ,°Ñ?ºóÃæbuffer£¬×÷Îª²ÎÊı
+		//å»æ‰ï¼Ÿå·,æŠŠ?åé¢bufferï¼Œä½œä¸ºå‚æ•°
 		strHttpPath = szHttpPath;
 		nPos = strHttpPath.find("?", 0);
 		if (nPos > 0)
@@ -348,7 +348,7 @@ int CNetServerHTTP::ProcessNetData()
 		ResponseHttpRequest("GET", szHttpPath, szHttpBody);
 	}
 
-	//°ÑÊ£ÓàµÄbuffÍùÇ°ÒÆ¶¯ 
+	//æŠŠå‰©ä½™çš„buffå¾€å‰ç§»åŠ¨ 
     netDataCacheLength = netDataCacheLength - (nHttpHeadEndPos + 4 + nContent_Length);
 	if (netDataCacheLength > 0)
 	{
@@ -356,21 +356,21 @@ int CNetServerHTTP::ProcessNetData()
 		nNetStart = 0;
 		nNetEnd = netDataCacheLength;
 
-		//°ÑÊ£ÓàµÄ¿Õ¼äÇå¿Õ 
+		//æŠŠå‰©ä½™çš„ç©ºé—´æ¸…ç©º 
 		memset(netDataCache + nNetEnd , 0x00, MaxNetServerHttpBuffer - nNetEnd );
 	}
 	else
 	{
 		nNetStart = nNetEnd = netDataCacheLength = 0;
 
-		//È«²¿Çå¿Õ 
+		//å…¨éƒ¨æ¸…ç©º 
 		memset(netDataCache, 0x00, MaxNetServerHttpBuffer);
 	}
  
 	return 0;
 }
 
-//É¾³ıËùÓĞ²ÎÊı
+//åˆ é™¤æ‰€æœ‰å‚æ•°
 void CNetServerHTTP::DeleteAllHttpKeyValue()
 {
 	RequestKeyValue* pDel;
@@ -400,9 +400,9 @@ bool  CNetServerHTTP::GetKeyValue(char* key, char* value)
 		return false;
 }
 
-//¶Ôget ·½Ê½µÄ²ÎÊı½øĞĞÇĞ¸î
+//å¯¹get æ–¹å¼çš„å‚æ•°è¿›è¡Œåˆ‡å‰²
 bool CNetServerHTTP::SplitterTextParam(char* szTextParam)
-{//id=1000&name=luoshenzhen&address=¹ã¶«ÉîÛÚ&age=45
+{//id=1000&name=luoshenzhen&address=å¹¿ä¸œæ·±åœ³&age=45
 	string strTextParam = szTextParam;
 	int    nPos1=0, nPos2=0;
 	int    nFind1,nFind2;
@@ -441,13 +441,13 @@ bool CNetServerHTTP::SplitterTextParam(char* szTextParam)
 		}
 
 		if (strlen(szBlockString) > 0)
-		{//ÕÒ³ö×Ö¶Î
+		{//æ‰¾å‡ºå­—æ®µ
 	
 #ifdef USE_BOOST
-			replace_all(strBlockString, "%20", "");//È¥µô¿Õ¸ñ
+			replace_all(strBlockString, "%20", "");//å»æ‰ç©ºæ ¼
 			replace_all(strBlockString, "%26", "&");
 #else
-			ABL::replace_all(strBlockString, "%20", "");//È¥µô¿Õ¸ñ
+			ABL::replace_all(strBlockString, "%20", "");//å»æ‰ç©ºæ ¼
 			ABL::replace_all(strBlockString, "%26", "&");			
 #endif
 			memset(szBlockString, 0x00, sizeof(szBlockString));
@@ -469,7 +469,7 @@ bool CNetServerHTTP::SplitterTextParam(char* szTextParam)
  			}
 			requestKeyValueMap.insert(RequestKeyValueMap::value_type(keyValue->key, keyValue));
 			nKeyCount ++;
-			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu »ñÈ¡HTTPÇëÇó²ÎÊı  %s = %s", this, nClient, keyValue->key, keyValue->value);
+			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu è·å–HTTPè¯·æ±‚å‚æ•°  %s = %s", this, nClient, keyValue->key, keyValue->value);
 		}
 		if (breakFlag)
 			break;
@@ -479,7 +479,7 @@ bool CNetServerHTTP::SplitterTextParam(char* szTextParam)
 	return nKeyCount > 0 ? true : false;
 }
 
-//¶ÔjsonÊı¾İ½øĞĞÇĞ¸î
+//å¯¹jsonæ•°æ®è¿›è¡Œåˆ‡å‰²
 bool CNetServerHTTP::SplitterJsonParam(char* szJsonParam)
 {
 	int    nKeyCount = 0;
@@ -556,7 +556,7 @@ bool CNetServerHTTP::SplitterJsonParam(char* szJsonParam)
 				strcpy(keyValue->value, szValue);
 				requestKeyValueMap.insert(RequestKeyValueMap::value_type(keyValue->key, keyValue));
 
-				WriteLog(Log_Debug, "CNetServerHTTP =%X  nClient = %llu »ñÈ¡HTTPÇëÇó²ÎÊı  %s = %s", this, nClient, keyValue->key, keyValue->value);
+				WriteLog(Log_Debug, "CNetServerHTTP =%X  nClient = %llu è·å–HTTPè¯·æ±‚å‚æ•°  %s = %s", this, nClient, keyValue->key, keyValue->value);
 				nKeyCount ++;
 			}
 		}
@@ -565,12 +565,12 @@ bool CNetServerHTTP::SplitterJsonParam(char* szJsonParam)
 	return nKeyCount > 0 ? true : false;
 }
 
-//»Ø¸´³É¹¦ĞÅÏ¢
+//å›å¤æˆåŠŸä¿¡æ¯
 bool  CNetServerHTTP::ResponseSuccess(char* szSuccessInfo)
 {
 	std::lock_guard<std::mutex> lock(httpResponseLock);
 
-	//²åÈë resquet_uuid 
+	//æ’å…¥ resquet_uuid 
 	InsertUUIDtoJson(szSuccessInfo, request_uuid);
 
 	int nLength = strlen(szSuccessInfo);
@@ -599,11 +599,11 @@ bool  CNetServerHTTP::ResponseSuccess(char* szSuccessInfo)
 		}
 
 		if (nWriteRet != 0)
-		{//·¢ËÍ³ö´í
+		{//å‘é€å‡ºé”™
 			nSendErrorCount++;
 			if (nSendErrorCount >= 5)
 			{
-				WriteLog(Log_Debug, "CNetServerHTTP = %X nClient = %llu ·¢ËÍ´ÎÊı³¬¹ı %d ´Î £¬×¼±¸É¾³ı ", this, nClient, nSendErrorCount);
+				WriteLog(Log_Debug, "CNetServerHTTP = %X nClient = %llu å‘é€æ¬¡æ•°è¶…è¿‡ %d æ¬¡ ï¼Œå‡†å¤‡åˆ é™¤ ", this, nClient, nSendErrorCount);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 				break;
 			}
@@ -618,21 +618,21 @@ bool  CNetServerHTTP::ResponseSuccess(char* szSuccessInfo)
 	return true;
 }
 
-//ÏìÓ¦httpÇëÇó
+//å“åº”httpè¯·æ±‚
 bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* requestParam)
 {
 	if (!bRunFlag.load())
 		return false;
-	WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu  , szModem = %s £¬httpURL = %s", this, nClient, szModem, httpURL);
+	WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu  , szModem = %s ï¼ŒhttpURL = %s", this, nClient, szModem, httpURL);
 
-	//url ÇëÇóºÏ·¨ĞÔ¼òµ¥ÅĞ¶Ï,·¢ÏÖÓĞÒ»Ğ©ÂÒÆß°ËÔãµÄÇëÇó·¢¹ıÀ´  .php .asp .html .htm .jars .zip .rar .exe .tar .tar.gz .7z .dll .bat
+	//url è¯·æ±‚åˆæ³•æ€§ç®€å•åˆ¤æ–­,å‘ç°æœ‰ä¸€äº›ä¹±ä¸ƒå…«ç³Ÿçš„è¯·æ±‚å‘è¿‡æ¥  .php .asp .html .htm .jars .zip .rar .exe .tar .tar.gz .7z .dll .bat
 	if (! ((strcmp(httpURL, "/index/api/addStreamProxy") == 0) || (strcmp(httpURL, "/index/api/delStreamProxy") == 0) || (strcmp(httpURL, "/index/api/delMediaStream") == 0) ||
 		(strcmp(httpURL, "/index/api/addPushProxy") == 0) || (strcmp(httpURL, "/index/api/delPushProxy") == 0) || (strcmp(httpURL, "/index/api/openRtpServer") == 0) ||
 		(strcmp(httpURL, "/index/api/closeRtpServer") == 0) || (strcmp(httpURL, "/index/api/startSendRtp") == 0) || (strcmp(httpURL, "/index/api/stopSendRtp") == 0) ||
 		(strcmp(httpURL, "/index/api/getMediaList") == 0) || (strcmp(httpURL, "/index/api/getOutList") == 0) || (strcmp(httpURL, "/index/api/delOutList") == 0) ||
 		(strcmp(httpURL, "/index/api/getServerConfig") == 0) || (strcmp(httpURL, "/index/api/close_streams") == 0) || (strcmp(httpURL, "/index/api/startRecord") == 0) ||
-		(strcmp(httpURL, "/index/api/stopRecord") == 0) || (strcmp(httpURL, "/index/api/queryRecordList") == 0) || (strcmp(httpURL, "/index/api/getSnap") == 0) || (strstr(httpURL, ".jpg") != 0)  || //jpg ÏÂÔØĞèÒª
-		(strcmp(httpURL, "/index/hook/on_stream_none_reader") == 0 || strcmp(httpURL, "/index/hook/on_stream_not_found") == 0 || strcmp(httpURL, "/index/hook/on_record_mp4") == 0) || //²âÊÔÊÂ¼ş»Ø¸´
+		(strcmp(httpURL, "/index/api/stopRecord") == 0) || (strcmp(httpURL, "/index/api/queryRecordList") == 0) || (strcmp(httpURL, "/index/api/getSnap") == 0) || (strstr(httpURL, ".jpg") != 0)  || //jpg ä¸‹è½½éœ€è¦
+		(strcmp(httpURL, "/index/hook/on_stream_none_reader") == 0 || strcmp(httpURL, "/index/hook/on_stream_not_found") == 0 || strcmp(httpURL, "/index/hook/on_record_mp4") == 0) || //æµ‹è¯•äº‹ä»¶å›å¤
 		(strcmp(httpURL, "/index/api/queryPictureList") == 0) || (strcmp(httpURL, "/index/api/controlStreamProxy") == 0) || (strcmp(httpURL, "/index/api/setTransFilter") == 0) ||
 		(strcmp(httpURL, "/index/api/setConfigParamValue") == 0) || (strcmp(httpURL, "/index/api/shutdownServer") == 0) || (strcmp(httpURL, "/index/api/restartServer") == 0) || 
 		(strcmp(httpURL, "/stats/pushers") == 0 ) || (strcmp(httpURL, "/index/api/getTranscodingCount") == 0) || (strcmp(httpURL, "/index/api/listServerPort") == 0) || (strcmp(httpURL, "/index/api/setServerConfig") == 0) || 
@@ -641,13 +641,13 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 	{ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Http Request ( %s ) Not Supported \",\"key\":%d}", IndexApiCode_ErrorRequest, httpURL, 0);
 		ResponseSuccess(szResponseBody);
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÇëÇóÃüÁî·Ç·¨ £¬httpURL = %s", this, nClient, httpURL);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http è¯·æ±‚å‘½ä»¤éæ³• ï¼ŒhttpURL = %s", this, nClient, httpURL);
 		bRunFlag.exchange(false);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false ;
 	}
 
-	//¼ì²éÊı¾İÊÇ·ñºÏ·¨  
+	//æ£€æŸ¥æ•°æ®æ˜¯å¦åˆæ³•  
 	string strRequestParam = requestParam;
 	int    nPos1, nPos2;
 	nPos1 = strRequestParam.find("secret", 0);
@@ -656,7 +656,7 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 	{
 		if (!(strstr(httpURL, ".jpg") != NULL || strstr(httpURL, ".mp4") != NULL ))
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÇëÇó²ÎÊı·Ç·¨1 £¬requestParam = %s", this, nClient, requestParam);
+			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http è¯·æ±‚å‚æ•°éæ³•1 ï¼ŒrequestParam = %s", this, nClient, requestParam);
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret Error .\"}", IndexApiCode_secretError);
 			ResponseSuccess(szResponseBody);
 			bRunFlag.exchange(false);
@@ -665,7 +665,7 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
  		}
 	}
 	
-	//ÏÈÇå¿Õ request_uuid 
+	//å…ˆæ¸…ç©º request_uuid 
 	memset(request_uuid, 0x00, sizeof(request_uuid));
 
 	if (strcmp(szModem, "GET") == 0)
@@ -675,7 +675,7 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 		{
 			if (!(strstr(httpURL, ".jpg") != NULL || strstr(httpURL, ".mp4") != NULL))
 			{
-				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÇëÇó²ÎÊı·Ç·¨2 £¬requestParam = %s", this, nClient, requestParam);
+				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http è¯·æ±‚å‚æ•°éæ³•2 ï¼ŒrequestParam = %s", this, nClient, requestParam);
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret Error .\"}", IndexApiCode_secretError);
 				ResponseSuccess(szResponseBody);
 				bRunFlag.exchange(false);
@@ -690,12 +690,12 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 		memset(szContentType, 0x00, sizeof(szContentType));
  		httpParse.GetFieldValue("Content-Type", szContentType);
 		if (strcmp(szContentType, "application/json") == 0 || strcmp(szContentType, "application/json; charset=utf-8") == 0)
-		{//json ¸ñÊ½
+		{//json æ ¼å¼
 			if (!SplitterJsonParam(requestParam))
 			{
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"json error\",\"key\":%d}", IndexApiCode_HttpJsonError,  0);
 				ResponseSuccess(szResponseBody); 
-				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http json %s ´íÎó £¬httpURL = %s", this, nClient, requestParam, httpURL);
+				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http json %s é”™è¯¯ ï¼ŒhttpURL = %s", this, nClient, requestParam, httpURL);
 				return false;
 			}
 		}
@@ -705,7 +705,7 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 			{
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"json error\",\"key\":%d}", IndexApiCode_HttpJsonError, 0);
 				ResponseSuccess(szResponseBody);
-				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http x-www-form-urlencoded %s ´íÎó £¬httpURL = %s", this, nClient, requestParam, httpURL);
+				WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http x-www-form-urlencoded %s é”™è¯¯ ï¼ŒhttpURL = %s", this, nClient, requestParam, httpURL);
 				return false;
 			}
 		}
@@ -713,165 +713,165 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"IndexApiCode_ContentTypeNotSupported , ContentType: %s\"}", IndexApiCode_ContentTypeNotSupported, szContentType);
 			ResponseSuccess(szResponseBody);
-			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu IndexApiCode_ContentTypeNotSupported , ContentType: %s £¬httpURL = %s", this, nClient, szContentType, httpURL);
+			WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu IndexApiCode_ContentTypeNotSupported , ContentType: %s ï¼ŒhttpURL = %s", this, nClient, szContentType, httpURL);
 			return false;
 		}
  	}
 	else
 	{
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÇëÇóÃüÁî·Ç·¨ £¬httpURL = %s", this, nClient, httpURL);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http è¯·æ±‚å‘½ä»¤éæ³• ï¼ŒhttpURL = %s", this, nClient, httpURL);
 		bRunFlag.exchange(false);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false;
 	}
 
-	//¸ù¾İConnection µÄÖµ½øĞĞÊÇ·ñ¹Ø±Õ 
+	//æ ¹æ®Connection çš„å€¼è¿›è¡Œæ˜¯å¦å…³é—­ 
 	memset(szConnection, 0x00, sizeof(szConnection));
 	httpParse.GetFieldValue("Connection", szConnection);
 
 	if (strcmp(httpURL, "/index/api/addStreamProxy") == 0)
-	{//×ÔÑĞÇëÇó´úÀíÀ­Á÷(rtsp,rtmp£¬±¾µØmp4ÎÄ¼ş£©
+	{//è‡ªç ”è¯·æ±‚ä»£ç†æ‹‰æµ(rtsp,rtmpï¼Œæœ¬åœ°mp4æ–‡ä»¶ï¼‰
 		index_api_addStreamProxy(NetRevcBaseClient_addStreamProxyControl);
  	}else if (strcmp(httpURL, "/index/api/addFFmpegProxy") == 0)
-	{//µ÷ÓÃffmepgº¯ÊıÊµÏÖ´úÀíÀ­Á÷£¨rtmp,flv ,hls,http-mp4£©
+	{//è°ƒç”¨ffmepgå‡½æ•°å®ç°ä»£ç†æ‹‰æµï¼ˆrtmp,flv ,hls,http-mp4ï¼‰
 		index_api_addStreamProxy(NetRevcBaseClient_addFFmpegProxyControl);
 	}
 	else if (strcmp(httpURL, "/index/api/delStreamProxy") == 0 || strcmp(httpURL, "/index/api/delFFmpegProxy") == 0)
-	{//É¾³ı´úÀíÀ­Á÷
+	{//åˆ é™¤ä»£ç†æ‹‰æµ
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/delMediaStream") == 0)
-	{//É¾³ıÃ½ÌåÔ´
+	{//åˆ é™¤åª’ä½“æº
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/addPushProxy") == 0)
-	{//Ôö¼ÓÍÆÁ÷´úÀí
+	{//å¢åŠ æ¨æµä»£ç†
 		index_api_addPushProxy();
 	}
 	else if (strcmp(httpURL, "/index/api/delPushProxy") == 0)
-	{//É¾³ıÍÆÁ÷´úÀí
+	{//åˆ é™¤æ¨æµä»£ç†
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/openRtpServer") == 0)
-	{//´´½¨GB28181½ÓÊÕÂëÁ÷
+	{//åˆ›å»ºGB28181æ¥æ”¶ç æµ
 		index_api_openRtpServer();
 	}
 	else if (strcmp(httpURL, "/index/api/closeRtpServer") == 0)
-	{//É¾³ıGB28181½ÓÊÕÂëÁ÷
+	{//åˆ é™¤GB28181æ¥æ”¶ç æµ
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/startSendRtp") == 0)
-	{//´´½¨GB28181·¢ËÍÂëÁ÷
+	{//åˆ›å»ºGB28181å‘é€ç æµ
 		index_api_startSendRtp();
 	}
 	else if (strcmp(httpURL, "/index/api/stopSendRtp") == 0)
-	{//É¾³ıGB28181·¢ËÍÂëÁ÷
+	{//åˆ é™¤GB28181å‘é€ç æµ
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/getMediaList") == 0)
-	{//ÇëÇóÁĞ±í
+	{//è¯·æ±‚åˆ—è¡¨
 		index_api_getMediaList();
 	}
 	else if (strcmp(httpURL, "/index/api/getOutList") == 0)
-	{//ÇëÇóÍùÍâ·¢ËÍÁĞ±í
+	{//è¯·æ±‚å¾€å¤–å‘é€åˆ—è¡¨
 		index_api_getOutList();
 	}
 	else if (strcmp(httpURL, "/index/api/delOutList") == 0)
-	{//É¾³ıÍùÍâ·¢Á÷µÄÁĞ±í
+	{//åˆ é™¤å¾€å¤–å‘æµçš„åˆ—è¡¨
 		index_api_delRequest();
 	}
 	else if (strcmp(httpURL, "/index/api/getServerConfig") == 0)
-	{//»ñÈ¡ÏµÍ³ÅäÖÃ²ÎÊı  
+	{//è·å–ç³»ç»Ÿé…ç½®å‚æ•°  
 		index_api_getServerConfig();
 	}
 	else if (strcmp(httpURL, "/index/api/close_streams") == 0)
-	{//¸ù¾İapp¡¢stream À´É¾³ıÃ½ÌåÔ´   
+	{//æ ¹æ®appã€stream æ¥åˆ é™¤åª’ä½“æº   
 		index_api_close_streams();
 	}
 	else if (strcmp(httpURL, "/index/api/startRecord") == 0 )
-	{//¿ªÊ¼Â¼Ïñ
+	{//å¼€å§‹å½•åƒ
 		index_api_startStopRecord(true);
 	}
 	else if (strcmp(httpURL, "/index/api/stopRecord") == 0)
-	{//Í£Ö¹Â¼Ïñ
+	{//åœæ­¢å½•åƒ
 		index_api_startStopRecord(false);
 	}
 	else if (strcmp(httpURL, "/index/api/queryRecordList") == 0)
-	{//²éÑ¯Â¼ÏñÁĞ±í
+	{//æŸ¥è¯¢å½•åƒåˆ—è¡¨
 		index_api_queryRecordList();
 	}
 	else if (strcmp(httpURL, "/index/api/sendJtt1078Talk") == 0)
-	{//·¢ËÍ1078ÓïÒô¶Ô½²
+	{//å‘é€1078è¯­éŸ³å¯¹è®²
 		index_api_sendJtt1078Talk();
 	}
 	else if (strcmp(httpURL, "/index/hook/on_stream_none_reader") == 0 || strcmp(httpURL, "/index/hook/on_stream_not_found") == 0 || strcmp(httpURL, "/index/hook/on_record_mp4") == 0)
-	{//ÌáÊ¾ÊÕµ½Í¨ÖªÊÂ¼ş
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÊÕµ½Í¨ÖªÊÂ¼ş \r\nhttpURL = %s\r\n%s\r\n", this, nClient, httpURL, requestParam);
+	{//æç¤ºæ”¶åˆ°é€šçŸ¥äº‹ä»¶
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http æ”¶åˆ°é€šçŸ¥äº‹ä»¶ \r\nhttpURL = %s\r\n%s\r\n", this, nClient, httpURL, requestParam);
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Http Request ( %s ) Success \",\"key\":%llu}", IndexApiCode_OK, httpURL, nClient);
 		ResponseSuccess(szResponseBody);
 		return true;
 	}
 	else if (strcmp(httpURL, "/index/api/getSnap") == 0)
-	{//ÇëÇó×¥ÅÄ index_api_queryPictureList()
+	{//è¯·æ±‚æŠ“æ‹ index_api_queryPictureList()
 		index_api_getSnap();
 	}
 	else if (strcmp(httpURL, "/index/api/queryPictureList") == 0)
-	{//²éÑ¯Í¼Æ¬
+	{//æŸ¥è¯¢å›¾ç‰‡
 		index_api_queryPictureList();
 	}
 	else if (strstr(httpURL, ".jpg") != 0)
-	{//ÏÂÔØhttpÍ¼Æ¬
+	{//ä¸‹è½½httpå›¾ç‰‡
 		index_api_downloadImage(httpURL);
 	}
 	else if (strcmp(httpURL, "/index/api/controlStreamProxy") == 0)
-	{//´úÀíÀ­Á÷¿ØÖÆ 
+	{//ä»£ç†æ‹‰æµæ§åˆ¶ 
 		index_api_controlStreamProxy();
 	}
 	else if (strcmp(httpURL, "/index/api/setTransFilter") == 0)
-	{//Ë®Ó¡×ªÂë¿ØÖÆ 
+	{//æ°´å°è½¬ç æ§åˆ¶ 
 		index_api_setTransFilter();
 	}
 	else if (strcmp(httpURL, "/index/api/setConfigParamValue") == 0)
-	{//ĞŞ¸ÄÅäÖÃ²ÎÊı
+	{//ä¿®æ”¹é…ç½®å‚æ•°
 		index_api_setConfigParamValue();
 	}
 	else if (strcmp(httpURL, "/index/api/shutdownServer") == 0)
-	{//ÍË³ö·şÎñÆ÷
+	{//é€€å‡ºæœåŠ¡å™¨
 		index_api_shutdownServer();
 	}
 	else if (strcmp(httpURL, "/index/api/restartServer") == 0)
-	{//ÖØÆô·şÎñÆ÷
+	{//é‡å¯æœåŠ¡å™¨
 		index_api_restartServer();
 	}
 	else if (strcmp(httpURL, "/index/api/getTranscodingCount") == 0)
-	{//»ñÈ¡µ±Ç°×ªÂëÊıÁ¿
+	{//è·å–å½“å‰è½¬ç æ•°é‡
 		index_api_getTranscodingCount();
 	}
 	else if (strcmp(httpURL, "/index/api/listServerPort") == 0)
-	{//»ñÈ¡·şÎñÆ÷Õ¼ÓÃ¶Ë¿Ú
+	{//è·å–æœåŠ¡å™¨å ç”¨ç«¯å£
 		index_api_listServerPort();
 	}
 	else if (strcmp(httpURL, "/index/api/setServerConfig") == 0)
-	{//ÅúÁ¿ÉèÖÃ·şÎñÆ÷²ÎÊı
+	{//æ‰¹é‡è®¾ç½®æœåŠ¡å™¨å‚æ•°
 		index_api_setServerConfig();
 	}
 	else if (strcmp(httpURL, "/index/api/pauseRtpServer") == 0)
-	{//¹ú±ê½ÓÊÕÔİÍ£
+	{//å›½æ ‡æ¥æ”¶æš‚åœ
 		index_api_pauseRtpServer();
 	}
 	else if (strcmp(httpURL, "/index/api/resumeRtpServer") == 0)
-	{//¹ú±ê½ÓÊÕ¼ÌĞø
+	{//å›½æ ‡æ¥æ”¶ç»§ç»­
 		index_api_resumeRtpServer();
 	}
 	else if (strcmp(httpURL, "/index/api/controlRecordPlay") == 0)
-	{//Â¼Ïñ»Ø·Å¿ØÖÆ 
+	{//å½•åƒå›æ”¾æ§åˆ¶ 
 		index_api_controlRecordPlay();
 	}
 	else
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Http Request ( %s ) error\",\"key\":%d}", IndexApiCode_ErrorRequest, httpURL, 0);
 		ResponseSuccess(szResponseBody);
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http ÇëÇóÃüÁî·Ç·¨ £¬httpURL = %s", this, nClient, httpURL);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu http è¯·æ±‚å‘½ä»¤éæ³• ï¼ŒhttpURL = %s", this, nClient, httpURL);
 		bRunFlag.exchange(false);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false;
@@ -889,7 +889,7 @@ bool CNetServerHTTP::ResponseHttpRequest(char* szModem, char* httpURL, char* req
 	return true;
 }
 
-//Ö´ĞĞÇëÇóÀ­Á÷
+//æ‰§è¡Œè¯·æ±‚æ‹‰æµ
 bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 {
 	char szShareMediaURL[string_length_2048] = { 0 };
@@ -928,11 +928,11 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 	GetKeyValue("url",szRtspURLTemp);
 	DecodeUrl(szRtspURLTemp, m_addStreamProxyStruct.url, sizeof(szRtspURLTemp)) ;
 
-	//·ÀÖ¹Íü¼ÇÉèÖÃÎªÂ¼Ïñ»Ø·Å
+	//é˜²æ­¢å¿˜è®°è®¾ç½®ä¸ºå½•åƒå›æ”¾
 	if (strstr(m_addStreamProxyStruct.url, RecordFileReplaySplitter) != NULL)
 		strcpy(m_addStreamProxyStruct.isRtspRecordURL, "1");
 
-	//¼ì²âÒ»Ğ©±ØÌî²ÎÊı
+	//æ£€æµ‹ä¸€äº›å¿…å¡«å‚æ•°
 	if (strlen(m_addStreamProxyStruct.secret) == 0 || strlen(m_addStreamProxyStruct.app) == 0 || strlen(m_addStreamProxyStruct.stream) == 0 || strlen(m_addStreamProxyStruct.url) == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret,app,stream,url required \"}", IndexApiCode_secretError);
@@ -941,13 +941,13 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 	}
 
 	if (strcmp(m_addStreamProxyStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\",\"key\":%d}", IndexApiCode_secretError, 0);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_addStreamProxyStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -961,7 +961,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		return false;
 	}
 
-	//¼ì²âapp stream ÀïÃæÊÇ·ñÓĞ RecordFileReplaySplitter 
+	//æ£€æµ‹app stream é‡Œé¢æ˜¯å¦æœ‰ RecordFileReplaySplitter 
 	if (strstr(m_addStreamProxyStruct.app, RecordFileReplaySplitter) != NULL || strstr(m_addStreamProxyStruct.stream, RecordFileReplaySplitter) != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app , stream parameter error,Forbidden %s \",\"key\":%d}", IndexApiCode_ParamError, RecordFileReplaySplitter, 0);
@@ -969,7 +969,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		return false;
 	}
 
-	//¼ì²âenable_mp4 µÄÖµ
+	//æ£€æµ‹enable_mp4 çš„å€¼
 	if (strlen(m_addStreamProxyStruct.enable_mp4) > 0 && !(strcmp(m_addStreamProxyStruct.enable_mp4,"1") == 0 || strcmp(m_addStreamProxyStruct.enable_mp4, "0") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"enable_mp4 parameter error , enable_mp4 must (1 , 0 )\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -984,7 +984,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		return false;
 	}
 
-	//¼ì²â×ªÂëµÄ¿í¡¢¸ßÊÇ·ñºÏ·¨
+	//æ£€æµ‹è½¬ç çš„å®½ã€é«˜æ˜¯å¦åˆæ³•
 	if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
 	{
 		int nWidth  = atoi(m_addStreamProxyStruct.convertOutWidth);
@@ -998,7 +998,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		}
 	}
 
-	//¼ì²âH264DecodeEncode_enable µÄÖµ
+	//æ£€æµ‹H264DecodeEncode_enable çš„å€¼
 	if (strlen(m_addStreamProxyStruct.H264DecodeEncode_enable) > 0 && !(strcmp(m_addStreamProxyStruct.H264DecodeEncode_enable, "1") == 0 || strcmp(m_addStreamProxyStruct.H264DecodeEncode_enable, "0") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"H264DecodeEncode_enable parameter error , H264DecodeEncode_enable must is (0 , 1 )\"}", IndexApiCode_ParamError);
@@ -1006,7 +1006,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		return false;
 	}
 	
-	//¼ì²â disableVideo disableAudio 
+	//æ£€æµ‹ disableVideo disableAudio 
 	if ( strcmp(m_addStreamProxyStruct.disableVideo,"1") == 0  && strcmp(m_addStreamProxyStruct.disableAudio, "1") == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"disableVideo , disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
@@ -1016,12 +1016,12 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 
 	if (strlen(m_addStreamProxyStruct.app) > 0 && strlen(m_addStreamProxyStruct.stream) > 0 && strlen(m_addStreamProxyStruct.url) > 0)
 	{
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream);
 
-		//¼ì²âÊÇ·ñÕ¼ÓÃ
+		//æ£€æµ‹æ˜¯å¦å ç”¨
 		if (CheckAppStreamExisting(szShareMediaURL) == true)
-		{//app,stream ÕıÔÚÊ¹ÓÃ£¬µ«ÊÇÂëÁ÷ÉĞÎ´µ½´ï 
+		{//app,stream æ­£åœ¨ä½¿ç”¨ï¼Œä½†æ˜¯ç æµå°šæœªåˆ°è¾¾ 
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"MediaSource: %s is Using.  \",\"key\":%d}", IndexApiCode_AppStreamHaveUsing, szShareMediaURL, 0);
 			ResponseSuccess(szResponseBody);
 			return false;
@@ -1031,7 +1031,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 		if (tmpMediaSource != NULL)
 		{
 			DeleteMediaStreamSource(szShareMediaURL);
-			WriteLog(Log_Debug, "Ã½ÌåÔ´ %s ÒÑ¾­Òì³££¬ÏÖÔÚÖ´ĞĞÉ¾³ı ", szShareMediaURL);
+			WriteLog(Log_Debug, "åª’ä½“æº %s å·²ç»å¼‚å¸¸ï¼Œç°åœ¨æ‰§è¡Œåˆ é™¤ ", szShareMediaURL);
 		}
 
 		auto pClient = CreateNetRevcBaseClient(nType, 0, 0, m_addStreamProxyStruct.url, 0, szShareMediaURL);
@@ -1041,7 +1041,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 			strcpy(pClient->stream, m_addStreamProxyStruct.stream);
 			memcpy((char*)&pClient->m_addStreamProxyStruct, (char*)&m_addStreamProxyStruct, sizeof(addStreamProxyStruct));
 			if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
-			{//°Ñ¿í¡¢¸ß¸³Öµ¸ø×ªÂë½á¹¹
+			{//æŠŠå®½ã€é«˜èµ‹å€¼ç»™è½¬ç ç»“æ„
 				pClient->m_h265ConvertH264Struct.convertOutWidth = atoi(m_addStreamProxyStruct.convertOutWidth);
 				pClient->m_h265ConvertH264Struct.convertOutHeight = atoi(m_addStreamProxyStruct.convertOutHeight);
 			}
@@ -1049,13 +1049,13 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 				pClient->m_h265ConvertH264Struct.H264DecodeEncode_enable = atoi(m_addStreamProxyStruct.H264DecodeEncode_enable);
 
 			WriteLog(Log_Debug, "\"rtsp://%s:%d/%s/%s\",", ABL_MediaServerPort.ABL_szLocalIP,ABL_MediaServerPort.nRtspPort,m_addStreamProxyStruct.app,m_addStreamProxyStruct.stream);
-            pClient->nClient_http = nClient ; //¸³Öµ¸øhttpÇëÇóÁ¬½Ó 
-			WriteLog(Log_Debug, "´úÀíÀ­Á÷ nClient_http = %d ",nClient );
-			pClient->SendFirstRequst();//Ö´ĞĞµÚÒ»¸öÃüÁî
+            pClient->nClient_http = nClient ; //èµ‹å€¼ç»™httpè¯·æ±‚è¿æ¥ 
+			WriteLog(Log_Debug, "ä»£ç†æ‹‰æµ nClient_http = %d ",nClient );
+			pClient->SendFirstRequst();//æ‰§è¡Œç¬¬ä¸€ä¸ªå‘½ä»¤
 		}
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\",\"key\":0}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -1064,7 +1064,7 @@ bool  CNetServerHTTP::index_api_addStreamProxy(NetRevcBaseClientType nType)
 	return true;
 }
 
-//É¾³ıËùÓĞHTTPÇëÇó 
+//åˆ é™¤æ‰€æœ‰HTTPè¯·æ±‚ 
 bool  CNetServerHTTP::index_api_delRequest()
 {
 	char szShareMediaURL[string_length_512] = { 0 };
@@ -1074,13 +1074,13 @@ bool  CNetServerHTTP::index_api_delRequest()
 	GetKeyValue("key", m_delRequestStruct.key);
 
 	if (strcmp(m_delRequestStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²âKey µÄÖµ
+	//æ£€æµ‹Key çš„å€¼
 	if (strlen(m_delRequestStruct.key) == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"key parameter error\"}", IndexApiCode_ParamError);
@@ -1098,10 +1098,10 @@ bool  CNetServerHTTP::index_api_delRequest()
 	else
 	{
 		auto pFindMediaSource = GetMediaStreamSourceByClientID(atoi(m_delRequestStruct.key));
-		if(pFindMediaSource)//ÉèÖÃÎªÓÃ»§Ö÷¶¯¶Ï¿ª 
+		if(pFindMediaSource)//è®¾ç½®ä¸ºç”¨æˆ·ä¸»åŠ¨æ–­å¼€ 
 		   pFindMediaSource->initiative = true ;
 		
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu É¾³ıKey %s ³É¹¦ ", this, nClient, m_delRequestStruct.key);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu åˆ é™¤Key %s æˆåŠŸ ", this, nClient, m_delRequestStruct.key);
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"success\"}", IndexApiCode_OK);
 
 		nDelKey = atoi(m_delRequestStruct.key);
@@ -1113,7 +1113,7 @@ bool  CNetServerHTTP::index_api_delRequest()
 	}
 }
 
-//Ôö¼Ó´úÀírtsp\rtmp ÍÆÁ÷ 
+//å¢åŠ ä»£ç†rtsp\rtmp æ¨æµ 
 bool CNetServerHTTP::index_api_addPushProxy()
 {
 	char szShareMediaURL[string_length_512] = { 0 };
@@ -1129,7 +1129,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 	GetKeyValue("disableVideo", m_addPushProxyStruct.disableVideo);
 	GetKeyValue("disableAudio", m_addPushProxyStruct.disableAudio);
 
-	//¼ì²âÒ»Ğ©±ØÌî²ÎÊı
+	//æ£€æµ‹ä¸€äº›å¿…å¡«å‚æ•°
 	if (strlen(m_addPushProxyStruct.secret) == 0 || strlen(m_addPushProxyStruct.app) == 0 || strlen(m_addPushProxyStruct.stream) == 0 || strlen(m_addPushProxyStruct.url) == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret,app,stream,url required \"}", IndexApiCode_secretError);
@@ -1138,13 +1138,13 @@ bool CNetServerHTTP::index_api_addPushProxy()
 	}
 
 	if (strcmp(m_addPushProxyStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\",\"key\":%d}", IndexApiCode_secretError, 0);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_addPushProxyStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -1158,7 +1158,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 		return false;
 	}
 
-	//Ö»Ö§³Ö2¼¶
+	//åªæ”¯æŒ2çº§
 	string strURL = m_addPushProxyStruct.url;
 	int    nSubPathCount = 0, nPos = 10;
 	while (true)
@@ -1173,7 +1173,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 			break;
 	}
 
-	//¼ì²â disableVideo disableAudio 
+	//æ£€æµ‹ disableVideo disableAudio 
 	if (strcmp(m_addPushProxyStruct.disableVideo, "1") == 0 && strcmp(m_addPushProxyStruct.disableAudio, "1") == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"disableVideo , disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
@@ -1190,7 +1190,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 
 	if (strlen(m_addPushProxyStruct.app) > 0 && strlen(m_addPushProxyStruct.stream) > 0 && strlen(m_addPushProxyStruct.url) > 0)
 	{
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_addPushProxyStruct.app, m_addPushProxyStruct.stream);
 		auto tmpMediaSource = GetMediaStreamSource(szShareMediaURL);
 		if (tmpMediaSource == NULL)
@@ -1200,7 +1200,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 			return false;
 		}
 
-		//ÅĞ¶ÏÊÇ·ñÒÑ¾­ÍÆÁ÷¹ı
+		//åˆ¤æ–­æ˜¯å¦å·²ç»æ¨æµè¿‡
 		if (QueryMediaSource(m_addPushProxyStruct.url))
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"url: %s Already exists \",\"key\":%d}", IndexApiCode_ParamError, m_addPushProxyStruct.url, 0);
@@ -1213,14 +1213,14 @@ bool CNetServerHTTP::index_api_addPushProxy()
 		{
 			memcpy((char*)&pClient->m_addPushProxyStruct, (char*)&m_addPushProxyStruct, sizeof(m_addPushProxyStruct));
 
-			pClient->nClient_http = nClient; //¸³Öµ¸øhttpÇëÇóÁ¬½Ó 
-			WriteLog(Log_Debug, "´úÀíÍÆÁ÷ nClient_http = %d ", nClient);
+			pClient->nClient_http = nClient; //èµ‹å€¼ç»™httpè¯·æ±‚è¿æ¥ 
+			WriteLog(Log_Debug, "ä»£ç†æ¨æµ nClient_http = %d ", nClient);
 
-			pClient->SendFirstRequst();//Ö´ĞĞµÚÒ»¸öÃüÁî
+			pClient->SendFirstRequst();//æ‰§è¡Œç¬¬ä¸€ä¸ªå‘½ä»¤
  		}
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\",\"key\":0}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -1228,7 +1228,7 @@ bool CNetServerHTTP::index_api_addPushProxy()
 	return true;
 }
 
-//´´½¨GB28181,½ÓÊÕÂëÁ÷
+//åˆ›å»ºGB28181,æ¥æ”¶ç æµ
 bool  CNetServerHTTP::index_api_openRtpServer()
 {
 	char szShareMediaURL[string_length_512] = { 0 };
@@ -1287,13 +1287,13 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 	}
 
 	if (strcmp(m_openRtpServerStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\",\"key\":%d}", IndexApiCode_secretError, 0);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_openRtpServerStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -1308,7 +1308,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²âstream_id ÀïÃæÊÇ·ñÓĞ RecordFileReplaySplitter 
+	//æ£€æµ‹stream_id é‡Œé¢æ˜¯å¦æœ‰ RecordFileReplaySplitter 
 	if (strstr(m_openRtpServerStruct.stream_id, RecordFileReplaySplitter) != NULL || strstr(m_openRtpServerStruct.app, RecordFileReplaySplitter) != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app , stream_id parameter error,Forbidden %s \",\"key\":%d}", IndexApiCode_ParamError, RecordFileReplaySplitter, 0);
@@ -1331,7 +1331,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²âenable_mp4 µÄÖµ
+	//æ£€æµ‹enable_mp4 çš„å€¼
 	if (strlen(m_openRtpServerStruct.enable_mp4) > 0 && !(strcmp(m_openRtpServerStruct.enable_mp4, "1") == 0 || strcmp(m_openRtpServerStruct.enable_mp4, "0") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"enable_mp4 parameter error , enable_mp4 must (1 , 0 )\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -1339,7 +1339,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²âH264DecodeEncode_enable µÄÖµ
+	//æ£€æµ‹H264DecodeEncode_enable çš„å€¼
 	if (strlen(m_openRtpServerStruct.H264DecodeEncode_enable) > 0 && !(strcmp(m_openRtpServerStruct.H264DecodeEncode_enable, "1") == 0 || strcmp(m_openRtpServerStruct.H264DecodeEncode_enable, "0") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"H264DecodeEncode_enable parameter error , H264DecodeEncode_enable must is (0 , 1 )\"}", IndexApiCode_ParamError);
@@ -1347,7 +1347,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²â×ªÂëµÄ¿í¡¢¸ßÊÇ·ñºÏ·¨
+	//æ£€æµ‹è½¬ç çš„å®½ã€é«˜æ˜¯å¦åˆæ³•
 	if (strlen(m_openRtpServerStruct.convertOutWidth) > 0 && strlen(m_openRtpServerStruct.convertOutHeight) > 0)
 	{
 		int nWidth = atoi(m_openRtpServerStruct.convertOutWidth);
@@ -1360,7 +1360,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		}
 	}
 
-	//¼ì²â  enable_tcp == 2 TCPÖ÷¶¯Ê± £¬dst_ur ,dst_port ²»ÄÜÎª¿Õ 
+	//æ£€æµ‹  enable_tcp == 2 TCPä¸»åŠ¨æ—¶ ï¼Œdst_ur ,dst_port ä¸èƒ½ä¸ºç©º 
 	if (strcmp(m_openRtpServerStruct.enable_tcp, "2") == 0 )
 	{
 		if (strlen(m_openRtpServerStruct.dst_url) == 0 || strlen(m_openRtpServerStruct.dst_port) == 0)
@@ -1371,7 +1371,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
  		}
 	}
 
-	//¼ì²â disableVideo disableAudio 
+	//æ£€æµ‹ disableVideo disableAudio 
 	if (strcmp(m_openRtpServerStruct.disableVideo, "1") == 0 && strcmp(m_openRtpServerStruct.disableAudio, "1") == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"disableVideo , disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
@@ -1379,7 +1379,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²â send_disableVideo send_disableAudio 
+	//æ£€æµ‹ send_disableVideo send_disableAudio 
 	if (strcmp(m_openRtpServerStruct.send_disableVideo, "1") == 0 && strcmp(m_openRtpServerStruct.send_disableAudio, "1") == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"send_disableVideo , send_disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
@@ -1387,7 +1387,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²â·¢ËÍapp,stream ±ØĞëÍ¬Ê±ÉèÖÃ
+	//æ£€æµ‹å‘é€app,stream å¿…é¡»åŒæ—¶è®¾ç½®
 	if ((strlen(m_openRtpServerStruct.send_app) > 0 && strlen(m_openRtpServerStruct.send_stream_id) == 0 ) || strlen(m_openRtpServerStruct.send_app) == 0 && strlen(m_openRtpServerStruct.send_stream_id) > 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"send_app , send_stream_id Must be set both \"}", IndexApiCode_ParamError);
@@ -1395,7 +1395,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
 	}
 
-	//¼ì²â·¢ËÍapp,stream 
+	//æ£€æµ‹å‘é€app,stream 
 	if (strlen(m_openRtpServerStruct.send_app) > 0 && strlen(m_openRtpServerStruct.send_stream_id) > 0)
 	{
 		if (m_openRtpServerStruct.detectSendAppStream[0] == 0x31)
@@ -1411,7 +1411,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		}
 	}
 
-	//¼ì²â RtpPayloadDataType µÄÈ¡Öµ·¶Î§ 
+	//æ£€æµ‹ RtpPayloadDataType çš„å–å€¼èŒƒå›´ 
  	if (!(atoi(m_openRtpServerStruct.RtpPayloadDataType) >= 1 && atoi(m_openRtpServerStruct.RtpPayloadDataType) <= 4) )
 	{
  		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Param RtpPayloadDataType  must at ( 1  2  3  4 ) \"}", IndexApiCode_ParamError);
@@ -1419,7 +1419,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		return false;
  	}
 
-	//Èç¹û RtpPayloadDataType == 4 ĞèÒªÖ¸¶¨°æ±¾ºÅ
+	//å¦‚æœ RtpPayloadDataType == 4 éœ€è¦æŒ‡å®šç‰ˆæœ¬å·
 	if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 4 && !(strcmp(m_openRtpServerStruct.jtt1078_version,"2013") == 0 || strcmp(m_openRtpServerStruct.jtt1078_version, "2016") == 0 || strcmp(m_openRtpServerStruct.jtt1078_version, "2019") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"It is necessary to set jtt1078_version equals 2013, 2016, 2019 \"}", IndexApiCode_ParamError);
@@ -1428,7 +1428,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 	}
 
 	if (atoi(m_openRtpServerStruct.port) > 0)
-	{//¼ì²â°ó¶¨µÄ¶Ë¿ÚÔÚÅäÖÃÎÄ¼şÖĞÊÇ·ñÊ¹ÓÃ
+	{//æ£€æµ‹ç»‘å®šçš„ç«¯å£åœ¨é…ç½®æ–‡ä»¶ä¸­æ˜¯å¦ä½¿ç”¨
  		if (CheckPortIfUse(atoi(m_openRtpServerStruct.port)))
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"port = %d The bound port is already in use in the configuration file\"}", IndexApiCode_ParamError,atoi(m_openRtpServerStruct.port));
@@ -1437,30 +1437,30 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		}
 	}
 
-	//¼ì²éÉèÖÃ³£¿ª¶Ë¿Ú²ÎÊı
+	//æ£€æŸ¥è®¾ç½®å¸¸å¼€ç«¯å£å‚æ•°
 	if (atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) >= 1 )
 	{
 		if (!(atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) >= 1 && atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) <= 4))
-		{//jtt1078 ³£¿ª¶Ë¿ÚÀàĞÍ±ØĞëÔÚ 1 ÖÁ 4 Ö®¼ä
+		{//jtt1078 å¸¸å¼€ç«¯å£ç±»å‹å¿…é¡»åœ¨ 1 è‡³ 4 ä¹‹é—´
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"jtt1078 The normally open port type must be between 1 and 4 directly \"}", IndexApiCode_ParamError);
 			ResponseSuccess(szResponseBody);
 			return false;
 		}
 
 		if (atoi(m_openRtpServerStruct.RtpPayloadDataType) != 4)
-		{//Ö»ÓĞjtt1078²ÅÖ§³Ö³£¿ª¶Ë¿ÚÉèÖÃ
+		{//åªæœ‰jtt1078æ‰æ”¯æŒå¸¸å¼€ç«¯å£è®¾ç½®
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Only jtt1078 supports normally open port settings \"}", IndexApiCode_ParamError);
 			ResponseSuccess(szResponseBody);
 			return false;
 		}
 		if (atoi(m_openRtpServerStruct.enable_tcp) != 1)
-		{//Ö»ÓĞtcp±»¶¯²ÅÖ§³Ö³£¿ª¶Ë¿ÚÉèÖÃ
+		{//åªæœ‰tcpè¢«åŠ¨æ‰æ”¯æŒå¸¸å¼€ç«¯å£è®¾ç½®
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Only TCP passive supports normally open port settings \"}", IndexApiCode_ParamError);
 			ResponseSuccess(szResponseBody);
 			return false;
 		}
 		if (atoi(m_openRtpServerStruct.port) == 0)
-		{//jtt1078³£¿ª¶Ë¿Ú±ØĞëÉ«ÉèÖÃ±¾µØ¶Ë¿Ú
+		{//jtt1078å¸¸å¼€ç«¯å£å¿…é¡»è‰²è®¾ç½®æœ¬åœ°ç«¯å£
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Jtt1078 normally open port must be set to a local port \"}", IndexApiCode_ParamError);
 			ResponseSuccess(szResponseBody);
 			return false;
@@ -1469,10 +1469,10 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 
 	if (strlen(m_openRtpServerStruct.app) > 0 && strlen(m_openRtpServerStruct.stream_id) > 0 )
 	{
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_openRtpServerStruct.app, m_openRtpServerStruct.stream_id);
 
-		//¼ì²é¶Ë¿ÚÊÇ·ñÊ¹ÓÃ
+		//æ£€æŸ¥ç«¯å£æ˜¯å¦ä½¿ç”¨
 		if (atoi(m_openRtpServerStruct.port) != 0 && CheckPortAlreadyUsed(atoi(m_openRtpServerStruct.port),1, true) == true)
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"port error: %s Already used .\",\"key\":%d}", IndexApiCode_PortAlreadyUsed, m_openRtpServerStruct.port, 0);
@@ -1480,7 +1480,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 			return false;
 		}
 
-		//¼ì²é /app/stream ÊÇ·ñÒÑ¾­Ê¹ÓÃ 
+		//æ£€æŸ¥ /app/stream æ˜¯å¦å·²ç»ä½¿ç”¨ 
 		if (CheckAppStreamExisting(szShareMediaURL) == true && atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) == 0 )
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error: /%s/%s Already used .\",\"key\":%d}", IndexApiCode_AppStreamAlreadyUsed, m_openRtpServerStruct.app, m_openRtpServerStruct.stream_id, 0);
@@ -1492,13 +1492,13 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 		if (tmpMediaSource != NULL && atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) == 0)
 		{
 			DeleteMediaStreamSource(szShareMediaURL);
-			WriteLog(Log_Debug, "Ã½ÌåÔ´ %s ÒÑ¾­Òì³££¬ÏÖÔÚÖ´ĞĞÉ¾³ı ", szShareMediaURL);
+			WriteLog(Log_Debug, "åª’ä½“æº %s å·²ç»å¼‚å¸¸ï¼Œç°åœ¨æ‰§è¡Œåˆ é™¤ ", szShareMediaURL);
  		}
 
 		int nRet = bindRtpServerPort();
  	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\",\"key\":0}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -1507,7 +1507,7 @@ bool  CNetServerHTTP::index_api_openRtpServer()
 	return true;
 }
 
-//°ó¶¨¹ú±ê½ÓÊÕ¶Ë¿Ú
+//ç»‘å®šå›½æ ‡æ¥æ”¶ç«¯å£
 int   CNetServerHTTP::bindRtpServerPort()
 {
 	nTcp_Switch = atoi(m_openRtpServerStruct.enable_tcp);
@@ -1516,7 +1516,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 	char szTemp[string_length_2048] = { 0 };
 	char szTemp2[string_length_2048] = { 0 };
 
-	//Èç¹ûÉèÖÃjtt1078µÄ³£¿ª¶Ë¿Ú£¬ĞèÒªÉèÖÃ app¡¢stream_id Îª¿Õ£¬·ñÔò»á±»ÅĞ¶ÏÎª /app/stream_id ÕıÔÚ½ÓÈë 
+	//å¦‚æœè®¾ç½®jtt1078çš„å¸¸å¼€ç«¯å£ï¼Œéœ€è¦è®¾ç½® appã€stream_id ä¸ºç©ºï¼Œå¦åˆ™ä¼šè¢«åˆ¤æ–­ä¸º /app/stream_id æ­£åœ¨æ¥å…¥ 
 	if (atoi(m_openRtpServerStruct.enable_tcp) == 1 && atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) >= 1)
 	{
 		memset(m_openRtpServerStruct.app, 0x00, sizeof(m_openRtpServerStruct.app));
@@ -1526,39 +1526,39 @@ int   CNetServerHTTP::bindRtpServerPort()
 	sprintf(szTemp, "/%s/%s", m_openRtpServerStruct.app, m_openRtpServerStruct.stream_id);
 	sprintf(m_szShareMediaURL, "/%s/%s", m_openRtpServerStruct.app, m_openRtpServerStruct.stream_id);
 
-	//¸ø´úÀíÀ­Á÷½á¹¹¿½±´app,stream ,²éÕÒÃ½ÌåÔ´Á÷ÊäÈëÊ±ĞèÒª
+	//ç»™ä»£ç†æ‹‰æµç»“æ„æ‹·è´app,stream ,æŸ¥æ‰¾åª’ä½“æºæµè¾“å…¥æ—¶éœ€è¦
 	strcpy(m_addStreamProxyStruct.app, m_openRtpServerStruct.app);
 	strcpy(m_addStreamProxyStruct.stream, m_openRtpServerStruct.stream_id);
 	sprintf(m_addStreamProxyStruct.url, "rtp://127.0.0.1:%s/%s/%s", m_openRtpServerStruct.port, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream);
-	strcpy(m_addStreamProxyStruct.enable_mp4, m_openRtpServerStruct.enable_mp4);//ÊÇ·ñÂ¼Ïñ
-	strcpy(m_addStreamProxyStruct.enable_hls, m_openRtpServerStruct.enable_hls);//ÊÇ·ñ¿ªÆôhls
-	strcpy(m_addStreamProxyStruct.convertOutWidth, m_openRtpServerStruct.convertOutWidth);//×ªÂë¿í
-	strcpy(m_addStreamProxyStruct.convertOutHeight, m_openRtpServerStruct.convertOutHeight);//×ªÂë¸ß
-	strcpy(m_addStreamProxyStruct.H264DecodeEncode_enable, m_openRtpServerStruct.H264DecodeEncode_enable);//×ªÂë¸ß
-	strcpy(m_addStreamProxyStruct.RtpPayloadDataType, m_openRtpServerStruct.RtpPayloadDataType);//Pt Êı¾İÀàĞÍ
-	strcpy(m_addStreamProxyStruct.disableVideo, m_openRtpServerStruct.disableVideo);//ÊÇ·ñ¹ıÂËÊÓÆµ
-	strcpy(m_addStreamProxyStruct.disableAudio, m_openRtpServerStruct.disableAudio);//ÊÇ·ñ¹ıÂËÒôÆµ
-	strcpy(m_addStreamProxyStruct.dst_url, m_openRtpServerStruct.dst_url);//tcpÖ÷¶¯Á¬½ÓIP 
-	strcpy(m_addStreamProxyStruct.dst_port, m_openRtpServerStruct.dst_port);//tcpÖ÷¶¯Á¬½Ó¶Ë¿Ú
-	strcpy(m_addStreamProxyStruct.fileKeepMaxTime, m_openRtpServerStruct.fileKeepMaxTime);//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	strcpy(m_addStreamProxyStruct.videoFileFormat, m_openRtpServerStruct.videoFileFormat);//Â¼ÏñÎÄ¼ş¸ñÊ½  1  fmp4(ps), 2  mp4 , 3  ts  £¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
-	strcpy(m_addStreamProxyStruct.G711ConvertAAC, m_openRtpServerStruct.G711ConvertAAC);//g711a,g711u ÊÇ·ñ×ªÂëÎª AAC  
+	strcpy(m_addStreamProxyStruct.enable_mp4, m_openRtpServerStruct.enable_mp4);//æ˜¯å¦å½•åƒ
+	strcpy(m_addStreamProxyStruct.enable_hls, m_openRtpServerStruct.enable_hls);//æ˜¯å¦å¼€å¯hls
+	strcpy(m_addStreamProxyStruct.convertOutWidth, m_openRtpServerStruct.convertOutWidth);//è½¬ç å®½
+	strcpy(m_addStreamProxyStruct.convertOutHeight, m_openRtpServerStruct.convertOutHeight);//è½¬ç é«˜
+	strcpy(m_addStreamProxyStruct.H264DecodeEncode_enable, m_openRtpServerStruct.H264DecodeEncode_enable);//è½¬ç é«˜
+	strcpy(m_addStreamProxyStruct.RtpPayloadDataType, m_openRtpServerStruct.RtpPayloadDataType);//Pt æ•°æ®ç±»å‹
+	strcpy(m_addStreamProxyStruct.disableVideo, m_openRtpServerStruct.disableVideo);//æ˜¯å¦è¿‡æ»¤è§†é¢‘
+	strcpy(m_addStreamProxyStruct.disableAudio, m_openRtpServerStruct.disableAudio);//æ˜¯å¦è¿‡æ»¤éŸ³é¢‘
+	strcpy(m_addStreamProxyStruct.dst_url, m_openRtpServerStruct.dst_url);//tcpä¸»åŠ¨è¿æ¥IP 
+	strcpy(m_addStreamProxyStruct.dst_port, m_openRtpServerStruct.dst_port);//tcpä¸»åŠ¨è¿æ¥ç«¯å£
+	strcpy(m_addStreamProxyStruct.fileKeepMaxTime, m_openRtpServerStruct.fileKeepMaxTime);//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	strcpy(m_addStreamProxyStruct.videoFileFormat, m_openRtpServerStruct.videoFileFormat);//å½•åƒæ–‡ä»¶æ ¼å¼  1  fmp4(ps), 2  mp4 , 3  ts  ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
+	strcpy(m_addStreamProxyStruct.G711ConvertAAC, m_openRtpServerStruct.G711ConvertAAC);//g711a,g711u æ˜¯å¦è½¬ç ä¸º AAC  
   
 	if (nTcp_Switch == 0)
-	{//udp·½Ê½
+	{//udpæ–¹å¼
 		if (atoi(m_openRtpServerStruct.port) == 0)
 		{
 			while(true)
 			{
 				if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 2)
-				{//½ÓÊÕESÁ÷ £¬ĞèÒª´ò¿ªÁ½¸ö¶Ë¿Ú 
- 					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port ); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+				{//æ¥æ”¶ESæµ ï¼Œéœ€è¦æ‰“å¼€ä¸¤ä¸ªç«¯å£ 
+ 					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port ); //è®°ä¸‹çœŸå®ç«¯å£ 
 
 					nRet = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port, NULL, &nMediaClient, onread, 1);//rtp
 					nRet2 = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port + 1, NULL, &nMediaClient2, onread, 1);//rtcp
   					ABL_nGB28181Port += 2;
 
- 					sprintf(m_openRtpServerStruct.port2, "%d", ABL_nGB28181Port ); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+ 					sprintf(m_openRtpServerStruct.port2, "%d", ABL_nGB28181Port ); //è®°ä¸‹çœŸå®ç«¯å£ 
 
 					nRet3 = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port, NULL, &nMediaClient3, onread, 1);//rtp
 					nRet4 = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port + 1, NULL, &nMediaClient4, onread, 1);//rtcp
@@ -1567,7 +1567,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 					if (nRet == 0 && nRet2 == 0 && nRet3 == 0 && nRet4 == 0)
 						break;
 					else
-					{//¹Ø±ÕÆäÖĞÒ»¸ö
+					{//å…³é—­å…¶ä¸­ä¸€ä¸ª
 						if (nRet == 0)
 							XHNetSDK_DestoryUdp(nMediaClient);
 						if (nRet2 == 0)
@@ -1579,8 +1579,8 @@ int   CNetServerHTTP::bindRtpServerPort()
 					}					
 				}else 
 				{
-					//×Ô¶¯²úÉú¶Ë¿Ú
-					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port ); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+					//è‡ªåŠ¨äº§ç”Ÿç«¯å£
+					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port ); //è®°ä¸‹çœŸå®ç«¯å£ 
 
 					nRet = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port, NULL, &nMediaClient, onread, 1);//rtp
 					nRet2 = XHNetSDK_BuildUdp(NULL, ABL_nGB28181Port + 1, NULL, &nMediaClient2, onread, 1);//rtcp
@@ -1588,7 +1588,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 					if (nRet == 0 && nRet2 == 0)
 						break;
 					else
-					{//¹Ø±ÕÆäÖĞÒ»¸ö
+					{//å…³é—­å…¶ä¸­ä¸€ä¸ª
 						if (nRet == 0)
 							XHNetSDK_DestoryUdp(nMediaClient);
 						if (nRet2 == 0)
@@ -1602,27 +1602,27 @@ int   CNetServerHTTP::bindRtpServerPort()
 			nRet = XHNetSDK_BuildUdp(NULL, atoi(m_openRtpServerStruct.port), NULL, &nMediaClient, onread, 1);
 			nRet2 = XHNetSDK_BuildUdp(NULL, atoi(m_openRtpServerStruct.port) + 1, NULL, &nMediaClient2, onread, 1);
 			if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 2 && atoi(m_openRtpServerStruct.port2) > 0 && atoi(m_openRtpServerStruct.port2) <= 65535 )
-			{//ES µÚ2 ¶Ë¿Ú
+			{//ES ç¬¬2 ç«¯å£
 				nRet3 = XHNetSDK_BuildUdp(NULL, atoi(m_openRtpServerStruct.port2), NULL, &nMediaClient3, onread, 1);
 				nRet4 = XHNetSDK_BuildUdp(NULL, atoi(m_openRtpServerStruct.port2) + 1, NULL, &nMediaClient4, onread, 1);
 			}
 		}
  
 		if (nRet == 0 && nRet2 == 0)
-		{//rtp ,rtcp ¶¼°ó¶¨³É¹¦
+		{//rtp ,rtcp éƒ½ç»‘å®šæˆåŠŸ
 			auto pClient = CreateNetRevcBaseClient(NetBaseNetType_NetGB28181RtpServerUDP, 0, nMediaClient, "", atoi(m_openRtpServerStruct.port), szTemp);
  			if (pClient != NULL)
 			{
 				strcpy(pClient->app, m_openRtpServerStruct.app);
 				strcpy(pClient->stream, m_openRtpServerStruct.stream_id);
-				pClient->hParent = nMediaClient;//udp·½Ê½Ã»ÓĞ¸¸Àà¶ÔÏó £¬ËùÒÔ°Ñ±¾ÉíID×÷Îª¸¸Àà¶ÔÏó£¬ÔÚÂëÁ÷µ½´ï¡¢ÂëÁ÷¶Ï¿ªÊ±Ê¹ÓÃ
+				pClient->hParent = nMediaClient;//udpæ–¹å¼æ²¡æœ‰çˆ¶ç±»å¯¹è±¡ ï¼Œæ‰€ä»¥æŠŠæœ¬èº«IDä½œä¸ºçˆ¶ç±»å¯¹è±¡ï¼Œåœ¨ç æµåˆ°è¾¾ã€ç æµæ–­å¼€æ—¶ä½¿ç”¨
 				pClient->nClientPort = atoi(m_openRtpServerStruct.port);
-				pClient->m_gbPayload = atoi(m_openRtpServerStruct.payload);//¸üĞÂÎªÕıÈ·µÄpaylad
-				pClient->nClientRtcp = nMediaClient2;//rtcp Á¬½Ó
+				pClient->m_gbPayload = atoi(m_openRtpServerStruct.payload);//æ›´æ–°ä¸ºæ­£ç¡®çš„paylad
+				pClient->nClientRtcp = nMediaClient2;//rtcp è¿æ¥
 				memcpy((char*)&pClient->m_openRtpServerStruct, (char*)&m_openRtpServerStruct, sizeof(m_openRtpServerStruct));
 				memcpy((unsigned char*)&pClient->m_addStreamProxyStruct, (unsigned char*)&m_addStreamProxyStruct, sizeof(m_addStreamProxyStruct));
 				if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
-				{//°Ñ¿í¡¢¸ß¸³Öµ¸ø×ªÂë½á¹¹
+				{//æŠŠå®½ã€é«˜èµ‹å€¼ç»™è½¬ç ç»“æ„
 					pClient->m_h265ConvertH264Struct.convertOutWidth = atoi(m_addStreamProxyStruct.convertOutWidth);
 					pClient->m_h265ConvertH264Struct.convertOutHeight = atoi(m_addStreamProxyStruct.convertOutHeight);
 				}
@@ -1630,20 +1630,20 @@ int   CNetServerHTTP::bindRtpServerPort()
 					pClient->m_h265ConvertH264Struct.H264DecodeEncode_enable = atoi(m_addStreamProxyStruct.H264DecodeEncode_enable);
 
 				if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 2 && nMediaClient3 > 0  )
-				{//½ÓÊÕESÁ÷µÚ2¶Ë¿Ú
+				{//æ¥æ”¶ESæµç¬¬2ç«¯å£
 					auto pClient2 = CreateNetRevcBaseClient(NetBaseNetType_NetGB28181RtpServerUDP, 0, nMediaClient3, "", atoi(m_openRtpServerStruct.port2), szTemp);
 					if (pClient2 != NULL)
 					{
 						strcpy(pClient2->app, m_openRtpServerStruct.app);
 						strcpy(pClient2->stream, m_openRtpServerStruct.stream_id);
-						pClient2->hParent = nMediaClient3;//udp·½Ê½Ã»ÓĞ¸¸Àà¶ÔÏó £¬ËùÒÔ°Ñ±¾ÉíID×÷Îª¸¸Àà¶ÔÏó£¬ÔÚÂëÁ÷µ½´ï¡¢ÂëÁ÷¶Ï¿ªÊ±Ê¹ÓÃ
+						pClient2->hParent = nMediaClient3;//udpæ–¹å¼æ²¡æœ‰çˆ¶ç±»å¯¹è±¡ ï¼Œæ‰€ä»¥æŠŠæœ¬èº«IDä½œä¸ºçˆ¶ç±»å¯¹è±¡ï¼Œåœ¨ç æµåˆ°è¾¾ã€ç æµæ–­å¼€æ—¶ä½¿ç”¨
 						pClient2->nClientPort = atoi(m_openRtpServerStruct.port);
-						pClient2->m_gbPayload = atoi(m_openRtpServerStruct.payload);//¸üĞÂÎªÕıÈ·µÄpaylad
-						pClient2->nClientRtcp = nMediaClient4;//rtcp Á¬½Ó
+						pClient2->m_gbPayload = atoi(m_openRtpServerStruct.payload);//æ›´æ–°ä¸ºæ­£ç¡®çš„paylad
+						pClient2->nClientRtcp = nMediaClient4;//rtcp è¿æ¥
 						memcpy((char*)&pClient2->m_openRtpServerStruct, (char*)&m_openRtpServerStruct, sizeof(m_openRtpServerStruct));
 						memcpy((unsigned char*)&pClient2->m_addStreamProxyStruct, (unsigned char*)&m_addStreamProxyStruct, sizeof(m_addStreamProxyStruct));
 						if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
-						{//°Ñ¿í¡¢¸ß¸³Öµ¸ø×ªÂë½á¹¹
+						{//æŠŠå®½ã€é«˜èµ‹å€¼ç»™è½¬ç ç»“æ„
 							pClient2->m_h265ConvertH264Struct.convertOutWidth = atoi(m_addStreamProxyStruct.convertOutWidth);
 							pClient2->m_h265ConvertH264Struct.convertOutHeight = atoi(m_addStreamProxyStruct.convertOutHeight);
 						}
@@ -1657,27 +1657,27 @@ int   CNetServerHTTP::bindRtpServerPort()
 			}
 		}
 		else
-		{//ÆÚÖĞÓĞÒ»¸ö¶Ë¿Ú°ó¶¨Ê§°Ü 
-			XHNetSDK_DestoryUdp(nMediaClient);//¹Ø±Õ rtp 
-			XHNetSDK_DestoryUdp(nMediaClient2);//¹Ø±Õ rtcp 
-			nRet = 2;//±êÊ¶Îª²»³É¹¦ 
+		{//æœŸä¸­æœ‰ä¸€ä¸ªç«¯å£ç»‘å®šå¤±è´¥ 
+			XHNetSDK_DestoryUdp(nMediaClient);//å…³é—­ rtp 
+			XHNetSDK_DestoryUdp(nMediaClient2);//å…³é—­ rtcp 
+			nRet = 2;//æ ‡è¯†ä¸ºä¸æˆåŠŸ 
 		}
 	}
 	else if (nTcp_Switch == 1)
-	{//Èç¹ûÊÇTCP
-		WriteLog(Log_Debug, "×¼±¸°ó¶¨tcp ¶Ë¿Ú ");
+	{//å¦‚æœæ˜¯TCP
+		WriteLog(Log_Debug, "å‡†å¤‡ç»‘å®štcp ç«¯å£ ");
 
 		if (atoi(m_openRtpServerStruct.port) == 0)
 		{
 			do
 			{
 				if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 2)
-				{//ES ÂëÁ÷£¬¿ªÍ¨2¸ö¶Ë¿Ú
-					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+				{//ES ç æµï¼Œå¼€é€š2ä¸ªç«¯å£
+					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port); //è®°ä¸‹çœŸå®ç«¯å£ 
 					nRet = XHNetSDK_Listen((int8_t*)("0.0.0.0"), ABL_nGB28181Port, &nMediaClient, onaccept, onread, onclose, true);
  					ABL_nGB28181Port += 2;
 
-					sprintf(m_openRtpServerStruct.port2, "%d", ABL_nGB28181Port); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+					sprintf(m_openRtpServerStruct.port2, "%d", ABL_nGB28181Port); //è®°ä¸‹çœŸå®ç«¯å£ 
 					nRet2 = XHNetSDK_Listen((int8_t*)("0.0.0.0"), ABL_nGB28181Port, &nMediaClient2, onaccept, onread, onclose, true);
 					ABL_nGB28181Port += 2;
 
@@ -1690,7 +1690,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 				}
 				else
 				{
-  					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port); //¼ÇÏÂÕæÊµ¶Ë¿Ú 
+  					sprintf(m_openRtpServerStruct.port, "%d", ABL_nGB28181Port); //è®°ä¸‹çœŸå®ç«¯å£ 
 
 					nRet = XHNetSDK_Listen((int8_t*)("0.0.0.0"), ABL_nGB28181Port, &nMediaClient, onaccept, onread, onclose, true);
 					ABL_nGB28181Port += 2;
@@ -1704,11 +1704,11 @@ int   CNetServerHTTP::bindRtpServerPort()
 				 XHNetSDK_Listen((int8_t*)("0.0.0.0"), atoi(m_openRtpServerStruct.port2), &nMediaClient2, onaccept, onread, onclose, true);
  		}
 
-		WriteLog(Log_Debug, "×¼±¸°ó¶¨tcp ¶Ë¿Ú %s ³É¹¦ , nRet = %d", m_openRtpServerStruct.port, nRet);
+		WriteLog(Log_Debug, "å‡†å¤‡ç»‘å®štcp ç«¯å£ %s æˆåŠŸ , nRet = %d", m_openRtpServerStruct.port, nRet);
 
 		if (nRet == 0)
 		{
-			WriteLog(Log_Debug, "¿ªÊ¼´´½¨¹ú±ê¼àÌı ");
+			WriteLog(Log_Debug, "å¼€å§‹åˆ›å»ºå›½æ ‡ç›‘å¬ ");
 
 			auto pClient = CreateNetRevcBaseClient(NetBaseNetType_NetGB28181RtpServerListen, 0, nMediaClient, "", atoi(m_openRtpServerStruct.port), szTemp);
 			if (pClient != NULL)
@@ -1719,7 +1719,7 @@ int   CNetServerHTTP::bindRtpServerPort()
  		      	memcpy((char*)&pClient->m_addStreamProxyStruct,(char*)&m_addStreamProxyStruct,sizeof(m_addStreamProxyStruct));
 				memcpy((char*)&pClient->m_openRtpServerStruct,(char*)&m_openRtpServerStruct,sizeof(m_openRtpServerStruct));
 				if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
-				{//°Ñ¿í¡¢¸ß¸³Öµ¸ø×ªÂë½á¹¹
+				{//æŠŠå®½ã€é«˜èµ‹å€¼ç»™è½¬ç ç»“æ„
 					pClient->m_h265ConvertH264Struct.convertOutWidth = atoi(m_addStreamProxyStruct.convertOutWidth);
 					pClient->m_h265ConvertH264Struct.convertOutHeight = atoi(m_addStreamProxyStruct.convertOutHeight);
 				}
@@ -1727,7 +1727,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 					pClient->m_h265ConvertH264Struct.H264DecodeEncode_enable = atoi(m_addStreamProxyStruct.H264DecodeEncode_enable);
 
 				if (atoi(m_openRtpServerStruct.RtpPayloadDataType) == 2 && nMediaClient2 > 0 )
-				{//½ÓÊÕESÁ÷µÚ2¶Ë¿Ú
+				{//æ¥æ”¶ESæµç¬¬2ç«¯å£
 					auto pClient2 = CreateNetRevcBaseClient(NetBaseNetType_NetGB28181RtpServerListen, 0, nMediaClient2, "", atoi(m_openRtpServerStruct.port2), szTemp);
 					if (pClient2 != NULL)
 					{
@@ -1750,14 +1750,14 @@ int   CNetServerHTTP::bindRtpServerPort()
 				  sprintf(szResponseBody, "{\"code\":0,\"memo\":\"success\",\"port\":\"%s\",\"key\":%llu}", m_openRtpServerStruct.port, nMediaClient);
 
 				if(atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType) != 0 )
-					WriteLog(Log_Debug, "³É¹¦´ò¿ª jtt1078 ³£¿ª¶Ë¿Ú %d ,³£¿ªÀàĞÍÎª jtt1078_KeepOpenPortType = %d ", atoi(m_openRtpServerStruct.port),atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType));
+					WriteLog(Log_Debug, "æˆåŠŸæ‰“å¼€ jtt1078 å¸¸å¼€ç«¯å£ %d ,å¸¸å¼€ç±»å‹ä¸º jtt1078_KeepOpenPortType = %d ", atoi(m_openRtpServerStruct.port),atoi(m_openRtpServerStruct.jtt1078_KeepOpenPortType));
 
 			}else 
-				WriteLog(Log_Debug, "¿ªÊ¼´´½¨¹ú±ê¼àÌıÊ§°Ü ");
+				WriteLog(Log_Debug, "å¼€å§‹åˆ›å»ºå›½æ ‡ç›‘å¬å¤±è´¥ ");
  		}
 	}
 	else if (nTcp_Switch == 2)
-	{//tcp Ö÷¶¯½ÓÊÕ 
+	{//tcp ä¸»åŠ¨æ¥æ”¶ 
 		sprintf(m_szShareMediaURL, "/%s/%s", m_openRtpServerStruct.app, m_openRtpServerStruct.stream_id);
 		if (atoi(m_openRtpServerStruct.port) == 0)
 		{
@@ -1785,7 +1785,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 			strcpy(pClient->m_addStreamProxyStruct.app, m_openRtpServerStruct.app);
 			strcpy(pClient->m_addStreamProxyStruct.stream, m_openRtpServerStruct.stream_id);
 
-			//¼ÇÂ¼Á¬½Ó¹ú±êµÄIP£¬¶Ë¿Ú 
+			//è®°å½•è¿æ¥å›½æ ‡çš„IPï¼Œç«¯å£ 
 			strcpy(pClient->m_rtspStruct.szIP, m_openRtpServerStruct.dst_url);
 			strcpy(pClient->m_rtspStruct.szPort, m_openRtpServerStruct.dst_port);
 			strcpy(pClient->szClientIP, m_openRtpServerStruct.dst_url);
@@ -1794,7 +1794,7 @@ int   CNetServerHTTP::bindRtpServerPort()
 			memcpy((char*)&pClient->m_addStreamProxyStruct, (char*)&m_addStreamProxyStruct, sizeof(m_addStreamProxyStruct));
 			memcpy((char*)&pClient->m_openRtpServerStruct, (char*)&m_openRtpServerStruct, sizeof(m_openRtpServerStruct));
 			if (strlen(m_addStreamProxyStruct.convertOutWidth) > 0 && strlen(m_addStreamProxyStruct.convertOutHeight) > 0)
-			{//°Ñ¿í¡¢¸ß¸³Öµ¸ø×ªÂë½á¹¹
+			{//æŠŠå®½ã€é«˜èµ‹å€¼ç»™è½¬ç ç»“æ„
 				pClient->m_h265ConvertH264Struct.convertOutWidth = atoi(m_addStreamProxyStruct.convertOutWidth);
 				pClient->m_h265ConvertH264Struct.convertOutHeight = atoi(m_addStreamProxyStruct.convertOutHeight);
 			}
@@ -1805,24 +1805,24 @@ int   CNetServerHTTP::bindRtpServerPort()
 		sprintf(szResponseBody, "{\"code\":0,\"memo\":\"success\",\"port\":\"%s\",\"key\":%llu}", m_openRtpServerStruct.port, nMediaClient);
 	}
  
-	 //»Ø¸´Http ÇëÇó
+	 //å›å¤Http è¯·æ±‚
 	if (nRet != 0)
  	   sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"bind port %s failed .\",\"port\":\"%s\",\"key\":%llu}", IndexApiCode_BindPortError, m_openRtpServerStruct.port, m_openRtpServerStruct.port, 0);
 	
-	// 0 udp ·½Ê½¡¢1 tcp ±»¶¯·½Ê½Ö±½Ó·µ»ØÏìÓ¦£¬2 tcp ±»¶¯·½Ê½ĞèÒªÁ¬½Ó³É¹¦¡¢Ê§°ÜºóÔÙ·µ»Ø
+	// 0 udp æ–¹å¼ã€1 tcp è¢«åŠ¨æ–¹å¼ç›´æ¥è¿”å›å“åº”ï¼Œ2 tcp è¢«åŠ¨æ–¹å¼éœ€è¦è¿æ¥æˆåŠŸã€å¤±è´¥åå†è¿”å›
 	if(nTcp_Switch == 0 || nTcp_Switch == 1 ) 
 	  ResponseSuccess(szResponseBody);
 
  	if (ABL_nGB28181Port >= ABL_MediaServerPort.GB28181RtpMaxPort)
-		ABL_nGB28181Port = ABL_MediaServerPort.GB28181RtpMinPort;  //¶Ë¿ÚÖØĞÂ·´×ª
+		ABL_nGB28181Port = ABL_MediaServerPort.GB28181RtpMinPort;  //ç«¯å£é‡æ–°åè½¬
 
-	//°ó¶¨¶Ë¿ÚÊ§°Ü£¬ĞèÒªÉ¾³ı
+	//ç»‘å®šç«¯å£å¤±è´¥ï¼Œéœ€è¦åˆ é™¤
 	if (nRet != 0)
 		return -1;
 	else
 		return 0;
 }
-//´´½¨GB28181,·¢ËÍrtp
+//åˆ›å»ºGB28181,å‘é€rtp
 bool  CNetServerHTTP::index_api_startSendRtp()
 {
 	char szShareMediaURL[string_length_512] = { 0 };
@@ -1832,7 +1832,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 	NETHANDLE nRtcpClient;
 
 	memset((char*)&m_startSendRtpStruct, 0x00, sizeof(m_startSendRtpStruct));
-	strcpy(m_startSendRtpStruct.RtpPayloadDataType, "1");//Ä¬ÈÏPS´ò°ü
+	strcpy(m_startSendRtpStruct.RtpPayloadDataType, "1");//é»˜è®¤PSæ‰“åŒ…
 	strcpy(m_startSendRtpStruct.disableAudio, "0");
 	strcpy(m_startSendRtpStruct.disableVideo, "0");
 	strcpy(m_startSendRtpStruct.recv_disableAudio, "0");
@@ -1880,13 +1880,13 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 	}
 
 	if (strcmp(m_startSendRtpStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\",\"key\":%d}", IndexApiCode_secretError, 0);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²âdst_port ¶Ë¿Ú
+	//æ£€æµ‹dst_port ç«¯å£
 	if (atoi(m_startSendRtpStruct.dst_port) <= 0 && (is_udp == 0 || is_udp == 1))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"dst_port: %s error ,dst_port must > 0 \",\"key\":%d}", IndexApiCode_ParamError, m_startSendRtpStruct.dst_port, 0);
@@ -1894,7 +1894,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		return false;
 	}
 
-	//¼ì²âsrc_port ¶Ë¿Ú
+	//æ£€æµ‹src_port ç«¯å£
 	if (strlen(m_startSendRtpStruct.src_port) == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"src_port parameter error\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -1902,7 +1902,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_startSendRtpStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\",\"key\":%d}", IndexApiCode_ParamError, 0);
@@ -1930,12 +1930,12 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		return false;
 	}
  
-	//ssrcÈç¹ûÌîĞ´ÁË 0 £¬¾ÍÓÉ·şÎñÆ÷·ÖÅä 
+	//ssrcå¦‚æœå¡«å†™äº† 0 ï¼Œå°±ç”±æœåŠ¡å™¨åˆ†é… 
 	if (atoi(m_startSendRtpStruct.ssrc) == 0)
 		sprintf(m_startSendRtpStruct.ssrc, "%d", ABL_nSSRC);
 	ABL_nSSRC ++;
 	if (ABL_nSSRC >= 0xFFFFFFEE)
-		ABL_nSSRC = 28888; //ssrc·­×ª
+		ABL_nSSRC = 28888; //ssrcç¿»è½¬
 
 	if ((strlen(m_startSendRtpStruct.ssrc) == 0 || atoi(m_startSendRtpStruct.ssrc) == 0) && m_startSendRtpStruct.RtpPayloadDataType[0] != 0x34 )
 	{
@@ -1945,20 +1945,20 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 	}
 
 	if (strcmp(m_startSendRtpStruct.disableVideo,"1") == 0 && strcmp(m_startSendRtpStruct.disableAudio, "1") == 0)
-	{// disableVideo , disableAudio ²»ÄÜÍ¬Ê±Îª 1
+	{// disableVideo , disableAudio ä¸èƒ½åŒæ—¶ä¸º 1
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"disableVideo , disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
 	if (strcmp(m_startSendRtpStruct.recv_disableVideo, "1") == 0 && strcmp(m_startSendRtpStruct.recv_disableAudio, "1") == 0)
-	{// disableVideo , disableAudio ²»ÄÜÍ¬Ê±Îª 1
+	{// disableVideo , disableAudio ä¸èƒ½åŒæ—¶ä¸º 1
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"recv_disableVideo , recv_disableAudio Cannot be both 1 \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²â·¢ËÍrecv_app, recv_stream ±ØĞëÍ¬Ê±ÉèÖÃ
+	//æ£€æµ‹å‘é€recv_app, recv_stream å¿…é¡»åŒæ—¶è®¾ç½®
 	if ((strlen(m_startSendRtpStruct.recv_app) > 0 && strlen(m_startSendRtpStruct.recv_stream) == 0) || strlen(m_startSendRtpStruct.recv_app) == 0 && strlen(m_startSendRtpStruct.recv_stream) > 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"recv_app , recv_stream Must be set both \"}", IndexApiCode_ParamError);
@@ -1966,7 +1966,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		return false;
 	}
 
-	//¼ì²â½ÓÊÕÁ÷ÊÇ·ñ´æÔÚ 
+	//æ£€æµ‹æ¥æ”¶æµæ˜¯å¦å­˜åœ¨ 
 	if (strlen(m_startSendRtpStruct.recv_app) > 0 && strlen(m_startSendRtpStruct.recv_stream) >  0  )
 	{
  		sprintf(szShareMediaURL, "/%s/%s", m_startSendRtpStruct.recv_app, m_startSendRtpStruct.recv_stream);
@@ -1979,7 +1979,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		}
 	}
 
-	//Èç¹û RtpPayloadDataType == 4 ĞèÒªÖ¸¶¨°æ±¾ºÅ
+	//å¦‚æœ RtpPayloadDataType == 4 éœ€è¦æŒ‡å®šç‰ˆæœ¬å·
 	if (atoi(m_startSendRtpStruct.RtpPayloadDataType) == 4 && !(strcmp(m_startSendRtpStruct.jtt1078_version, "2013") == 0 || strcmp(m_startSendRtpStruct.jtt1078_version, "2016") == 0 || strcmp(m_startSendRtpStruct.jtt1078_version, "2019") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"It is necessary to set jtt1078_version equals 2013, 2016, 2019 \"}", IndexApiCode_ParamError);
@@ -1987,7 +1987,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		return false;
 	}
 
-	//TCP±»¶¯·¢ËÍ¼ì²é°ó¶¨µÄ¶Ë¿ÚÊÇ·ñ±»ÅäÖÃÎÄ¼şÊ¹ÓÃ 
+	//TCPè¢«åŠ¨å‘é€æ£€æŸ¥ç»‘å®šçš„ç«¯å£æ˜¯å¦è¢«é…ç½®æ–‡ä»¶ä½¿ç”¨ 
 	if (atoi(m_startSendRtpStruct.src_port) > 0 && atoi(m_startSendRtpStruct.is_udp) == 2 )
 	{ 
 		if (CheckPortIfUse(atoi(m_startSendRtpStruct.src_port)))
@@ -2000,7 +2000,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 
 	if (strlen(m_startSendRtpStruct.app) > 0 && strlen(m_startSendRtpStruct.stream) > 0)
 	{
-		//¼ì²é¶Ë¿ÚÊÇ·ñÊ¹ÓÃ
+		//æ£€æŸ¥ç«¯å£æ˜¯å¦ä½¿ç”¨
 		if (atoi(m_startSendRtpStruct.src_port) != 0 && CheckPortAlreadyUsed(atoi(m_startSendRtpStruct.src_port), 2, true) == true)
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"src_port error: %s Already used .\",\"key\":%d}", IndexApiCode_PortAlreadyUsed, m_startSendRtpStruct.src_port, 0);
@@ -2008,7 +2008,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			return false;
 		}
 
-		//¼ì²âssrc ÊÇ·ñÊ¹ÓÃ
+		//æ£€æµ‹ssrc æ˜¯å¦ä½¿ç”¨
 		if (CheckSSRCAlreadyUsed(atoi(m_startSendRtpStruct.ssrc), true) == true)
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"ssrc error: %s Already used .\",\"key\":%d}", IndexApiCode_SSRClreadyUsed, m_startSendRtpStruct.ssrc, 0);
@@ -2016,7 +2016,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			return false;
 		}
 
-		/* ÔÊĞíÍùÏàÍ¬µÄIP¡¢¶Ë¿Ú·¢ËÍ¶à´ÎÁ÷£¬±ÈÈçÍù10000 ¶Ë¿Ú·¢ËÍ¹ú±êÁ÷ ¼ì²â dst_url , dst_port  ÊÇ·ñÊ¹ÓÃ
+		/* å…è®¸å¾€ç›¸åŒçš„IPã€ç«¯å£å‘é€å¤šæ¬¡æµï¼Œæ¯”å¦‚å¾€10000 ç«¯å£å‘é€å›½æ ‡æµ æ£€æµ‹ dst_url , dst_port  æ˜¯å¦ä½¿ç”¨
 		if (CheckDst_url_portAlreadyUsed(m_startSendRtpStruct.dst_url,atoi(m_startSendRtpStruct.dst_port), true) == true)
 		{
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Media stream has already been sent to the same IP and port . ip: %s , port : %s \"}", IndexApiCode_dst_url_dst_portUsed, m_startSendRtpStruct.dst_url, m_startSendRtpStruct.dst_port);
@@ -2024,7 +2024,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			return false;
 		}*/ 
 
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_startSendRtpStruct.app, m_startSendRtpStruct.stream);
 
  		auto tmpMediaSource = GetMediaStreamSource(szShareMediaURL);
@@ -2035,24 +2035,24 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			return false;
 		}
 
-		//¹ûÊÇ RtpPayloadDataType == 2
+		//æœæ˜¯ RtpPayloadDataType == 2
 		if (m_startSendRtpStruct.RtpPayloadDataType[0] == 0x32)
 		{
 			if (atoi(m_startSendRtpStruct.disableAudio) == 0 && atoi(m_startSendRtpStruct.disableVideo) == 0)
-			{//¼ì²âÈç¹ûÊÇ RtpPayloadDataType == 2 £¬±ØĞë disableVideo »òÕß disableAudio  µÈÓÚ 1 
+			{//æ£€æµ‹å¦‚æœæ˜¯ RtpPayloadDataType == 2 ï¼Œå¿…é¡» disableVideo æˆ–è€… disableAudio  ç­‰äº 1 
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\" If RtpPayloadDataType is equal to 2, disableVdieo must be equal to 1, or disableAudio must be equal to 1 \"}", IndexApiCode_ParamError);
 				ResponseSuccess(szResponseBody);
 				return false;
 			}
 
-			//Èç¹ûÖ»ÓĞÊÓÆµ£¬¾Í²»ÄÜÔÙdisable ÊÓÆµ 
+			//å¦‚æœåªæœ‰è§†é¢‘ï¼Œå°±ä¸èƒ½å†disable è§†é¢‘ 
 			if (strlen(tmpMediaSource->m_mediaCodecInfo.szVideoName) > 0 && strlen(tmpMediaSource->m_mediaCodecInfo.szAudioName) == 0 && atoi(m_startSendRtpStruct.disableVideo) == 1)
 			{
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\" This media source %s only has videos and cannot be disable Video . \"}", IndexApiCode_ParamError, tmpMediaSource->m_szURL);
 				ResponseSuccess(szResponseBody);
 				return false;
 			}
-			//Èç¹ûÖ»ÓĞÒôÆµ£¬¾Í²»ÄÜÔÙdisableÒôÆµ 
+			//å¦‚æœåªæœ‰éŸ³é¢‘ï¼Œå°±ä¸èƒ½å†disableéŸ³é¢‘ 
 			if (strlen(tmpMediaSource->m_mediaCodecInfo.szVideoName) == 0 && strlen(tmpMediaSource->m_mediaCodecInfo.szAudioName) > 0 && atoi(m_startSendRtpStruct.disableAudio) == 1)
 			{
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\" This media source %s only has audios and cannot be disable audios . \"}", IndexApiCode_ParamError, tmpMediaSource->m_szURL);
@@ -2067,7 +2067,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		std::shared_ptr<CNetRevcBase> pClient = NULL;
 #endif
 		if (is_udp == 1)
-		{//udp ·½Ê½ 
+		{//udp æ–¹å¼ 
 			if (atoi(m_startSendRtpStruct.src_port) == 0)
 			{
 				while(true)
@@ -2078,7 +2078,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 					if (nRet == 0 && nRet2 == 0)
 						break;
 					else 
-					{//¹Ø±ÕµôÆäÖĞÒ»¸ö³É¹¦µÄudp 
+					{//å…³é—­æ‰å…¶ä¸­ä¸€ä¸ªæˆåŠŸçš„udp 
 						if(nRet == 0 )
 						  XHNetSDK_DestoryUdp(nMediaClient);
 						if(nRet2 == 0)
@@ -2092,7 +2092,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 				nRet2 = XHNetSDK_BuildUdp(NULL, atoi(m_startSendRtpStruct.src_port)+1, NULL, &nRtcpClient, onread, 1);
 			}
 			if (nRet == 0 && nRet2 == 0)
-			{//±ØĞë°ó¶¨Á½¸ö¶Ë¿Ú³É¹¦ 
+			{//å¿…é¡»ç»‘å®šä¸¤ä¸ªç«¯å£æˆåŠŸ 
 				pClient = CreateNetRevcBaseClient(NetBaseNetType_NetGB28181SendRtpUDP, 0, nMediaClient, "", 0, szShareMediaURL);
 				if (pClient != NULL && nRtcpClient > 0)
 				{
@@ -2101,14 +2101,14 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 				}
 			}
 			else
-			{//Ö»ÒªÆäÖĞÒ»¸ö²»³É¹¦£¬ÔòĞèÒª¹Ø±Õ 
-				nRet = -1; //°ó¶¨¶Ë¿ÚÊ§°Ü
+			{//åªè¦å…¶ä¸­ä¸€ä¸ªä¸æˆåŠŸï¼Œåˆ™éœ€è¦å…³é—­ 
+				nRet = -1; //ç»‘å®šç«¯å£å¤±è´¥
 				XHNetSDK_DestoryUdp(nMediaClient);
 				XHNetSDK_DestoryUdp(nRtcpClient);
 			}
 		}
 		else if(is_udp == 0)
-		{//tcp Ö÷¶¯Á¬½Ó·½Ê½ 
+		{//tcp ä¸»åŠ¨è¿æ¥æ–¹å¼ 
 			if (atoi(m_startSendRtpStruct.src_port) == 0)
 			{
 				nRet = XHNetSDK_Connect((int8_t*)m_startSendRtpStruct.dst_url, atoi(m_startSendRtpStruct.dst_port), (int8_t*)(NULL), ABL_nGB28181Port, (uint64_t*)&nMediaClient, onread, onclose, onconnect, 0, MaxClientConnectTimerout, 1);
@@ -2125,19 +2125,19 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			}
 		}
 		else if (is_udp == 2)
-		{//tcp ±»¶¯Á¬½Ó 
+		{//tcp è¢«åŠ¨è¿æ¥ 
 			if(atoi(m_startSendRtpStruct.src_port) > 0 )
 			   nRet = XHNetSDK_Listen((int8_t*)("0.0.0.0"), atoi(m_startSendRtpStruct.src_port), &nMediaClient, onaccept, onread, onclose, true);
 			else
 			{
 			  while (true)
-			  {//Ò»Ö±°ó¶¨µ½³É¹¦ÎªÖ¹
+			  {//ä¸€ç›´ç»‘å®šåˆ°æˆåŠŸä¸ºæ­¢
 			    nRet = XHNetSDK_Listen((int8_t*)("0.0.0.0"), ABL_nGB28181Port, &nMediaClient, onaccept, onread, onclose, true);
 			    ABL_nGB28181Port += 2;
 				if (nRet == 0)
 					break;
  			  }
-			  sprintf(m_startSendRtpStruct.src_port, "%d", ABL_nGB28181Port - 2);//ĞŞ¸ÄÎªÊµ¼Ê°ó¶¨µÄ¶Ë¿Ú
+			  sprintf(m_startSendRtpStruct.src_port, "%d", ABL_nGB28181Port - 2);//ä¿®æ”¹ä¸ºå®é™…ç»‘å®šçš„ç«¯å£
  			}
 
 			WriteLog(Log_Debug, "XHNetSDK_Listen()  nMediaClient = %llu", nMediaClient);
@@ -2147,7 +2147,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 				if (pClient != NULL)
 				{
 					nRet = 0;
-					memcpy((char*)&pClient->m_startSendRtpStruct, (char*)&m_startSendRtpStruct, sizeof(m_startSendRtpStruct)); //°Ñhttp¶ÔÏóµÄ m_startSendRtpStruct ¿½±´¸ølisten¶ÔÏóµÄ m_startSendRtpStruct
+					memcpy((char*)&pClient->m_startSendRtpStruct, (char*)&m_startSendRtpStruct, sizeof(m_startSendRtpStruct)); //æŠŠhttpå¯¹è±¡çš„ m_startSendRtpStruct æ‹·è´ç»™listenå¯¹è±¡çš„ m_startSendRtpStruct
 				}
 			}
  		}
@@ -2157,7 +2157,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 			nReturnPort = atoi(m_startSendRtpStruct.src_port);
 
 		if (nRet != 0)
-		{//ÍøÂç×ÊÔ´Æô¶¯Ê§°Ü£¬ĞèÒªÉ¾³ı netGB28181RtpClient ¶ÔÏó
+		{//ç½‘ç»œèµ„æºå¯åŠ¨å¤±è´¥ï¼Œéœ€è¦åˆ é™¤ netGB28181RtpClient å¯¹è±¡
  		    sprintf(szResponseBody, "{\"code\":%d,\"port\":%d,\"memo\":\"bind port %d Failed .\",\"key\":%d}", IndexApiCode_BindPortError, nReturnPort, nReturnPort, 0);
  		    ResponseSuccess(szResponseBody);
  	     }
@@ -2166,15 +2166,15 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 		{
 			memcpy((char*)&pClient->m_startSendRtpStruct, (char*)&m_startSendRtpStruct, sizeof(m_startSendRtpStruct));
 
-			pClient->nClient_http = nClient; //¸³Öµ¸øhttpÇëÇóÁ¬½Ó 
-			pClient->nReturnPort = pClient->nClientPort = nReturnPort;//¹ú±ê±¾µØ·¢ËÍ¶Ë¿Ú
+			pClient->nClient_http = nClient; //èµ‹å€¼ç»™httpè¯·æ±‚è¿æ¥ 
+			pClient->nReturnPort = pClient->nClientPort = nReturnPort;//å›½æ ‡æœ¬åœ°å‘é€ç«¯å£
  
-			//¼ÇÂ¼Á¬½Ó¹ú±êµÄIP£¬¶Ë¿Ú 
+			//è®°å½•è¿æ¥å›½æ ‡çš„IPï¼Œç«¯å£ 
 			strcpy(pClient->m_rtspStruct.szIP, m_startSendRtpStruct.dst_url);
 			strcpy(pClient->m_rtspStruct.szPort, m_startSendRtpStruct.dst_port);
 
 			if (is_udp == 1 && tmpMediaSource != NULL )
-			{//×÷Îªudp Ê¹ÓÃ£¬µ±ÎªtcpÊ±£¬ ÔÚSendFirstRequst() Õâº¯Êıµ÷ÓÃ 
+			{//ä½œä¸ºudp ä½¿ç”¨ï¼Œå½“ä¸ºtcpæ—¶ï¼Œ åœ¨SendFirstRequst() è¿™å‡½æ•°è°ƒç”¨ 
   				memcpy((char*)&pClient->mediaCodecInfo, (char*)&tmpMediaSource->m_mediaCodecInfo, sizeof(MediaCodecInfo));
 
 				tmpMediaSource->AddClientToMap(pClient->nClient);
@@ -2190,24 +2190,24 @@ bool  CNetServerHTTP::index_api_startSendRtp()
  			  ResponseSuccess(szResponseBody);
  			}
 			else
-			{//tcp ĞèÒªÅĞ¶ÏÊÇ·ñÁ´½Ó³É¹¦
+			{//tcp éœ€è¦åˆ¤æ–­æ˜¯å¦é“¾æ¥æˆåŠŸ
 
 			}
 		}
 
 		if (atoi(m_startSendRtpStruct.src_port) == 0)
 		{
-			WriteLog(Log_Debug, "index_api_startSendRtp() nClient = %llu ,is_udp = %s, Ê¹ÓÃµÄ¶Ë¿ÚÎª %d ",nClient, m_startSendRtpStruct.is_udp,ABL_nGB28181Port - 2);
+			WriteLog(Log_Debug, "index_api_startSendRtp() nClient = %llu ,is_udp = %s, ä½¿ç”¨çš„ç«¯å£ä¸º %d ",nClient, m_startSendRtpStruct.is_udp,ABL_nGB28181Port - 2);
  			if (ABL_nGB28181Port >= ABL_MediaServerPort.GB28181RtpMaxPort)
-				ABL_nGB28181Port = ABL_MediaServerPort.GB28181RtpMinPort;  //¶Ë¿ÚÖØĞÂ·´×ª
+				ABL_nGB28181Port = ABL_MediaServerPort.GB28181RtpMinPort;  //ç«¯å£é‡æ–°åè½¬
 		}
 		else
 		{
-			WriteLog(Log_Debug, "index_api_startSendRtp() nClient = %llu ,is_udp = %s, Ê¹ÓÃµÄ¶Ë¿ÚÎª %s ", nClient, m_startSendRtpStruct.is_udp, m_startSendRtpStruct.src_port);
+			WriteLog(Log_Debug, "index_api_startSendRtp() nClient = %llu ,is_udp = %s, ä½¿ç”¨çš„ç«¯å£ä¸º %s ", nClient, m_startSendRtpStruct.is_udp, m_startSendRtpStruct.src_port);
 		}
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\",\"key\":0}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2216,7 +2216,7 @@ bool  CNetServerHTTP::index_api_startSendRtp()
 	return true;
 }
 
-//»ñÈ¡Ã½ÌåÁĞ±í
+//è·å–åª’ä½“åˆ—è¡¨
 bool CNetServerHTTP::index_api_getMediaList()
 {
 	memset((char*)&m_getMediaListStruct, 0x00, sizeof(m_getMediaListStruct));
@@ -2227,7 +2227,7 @@ bool CNetServerHTTP::index_api_getMediaList()
 	GetKeyValue("stream", m_getMediaListStruct.stream);
 
 	if (strcmp(m_getMediaListStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2243,7 +2243,7 @@ bool CNetServerHTTP::index_api_getMediaList()
 	return true;
 }
 
-//»ñÈ¡ÍùÍâ·¢ËÍµÄÇëÇóÁĞ±í
+//è·å–å¾€å¤–å‘é€çš„è¯·æ±‚åˆ—è¡¨
 bool CNetServerHTTP::index_api_getOutList()
 {
 	memset((char*)&m_getOutListStruct, 0x00, sizeof(m_getOutListStruct));
@@ -2252,7 +2252,7 @@ bool CNetServerHTTP::index_api_getOutList()
 	GetKeyValue("mediaType", m_getOutListStruct.outType);
 
 	if (strcmp(m_getOutListStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2268,7 +2268,7 @@ bool CNetServerHTTP::index_api_getOutList()
 	return true;
 }
 
-//»ñÈ¡ÏµÍ³ÅäÖÃ
+//è·å–ç³»ç»Ÿé…ç½®
 bool CNetServerHTTP::index_api_getServerConfig()
 {
 	memset((char*)&m_getServerConfigStruct, 0x00, sizeof(m_getServerConfigStruct));
@@ -2276,7 +2276,7 @@ bool CNetServerHTTP::index_api_getServerConfig()
 	GetKeyValue("secret", m_getServerConfigStruct.secret);
  
 	if (strcmp(m_getServerConfigStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2388,7 +2388,7 @@ bool CNetServerHTTP::index_api_getServerConfig()
 	return true;
 }
 
-//¸ù¾İapp,stream À´¹Ø±ÕÖ¸¶¨Ã½ÌåÔ´
+//æ ¹æ®app,stream æ¥å…³é—­æŒ‡å®šåª’ä½“æº
 bool  CNetServerHTTP::index_api_close_streams()
 {
 	char  szTemp2[string_length_2048] = { 0 };
@@ -2406,20 +2406,20 @@ bool  CNetServerHTTP::index_api_close_streams()
 
 	memset(szResponseBody, 0x00, sizeof(szResponseBody));
 	if (strcmp(m_closeStreamsStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 	if (strlen(szTemp2) == 0)
-	{//force ²ÎÊı¼ì²â
+	{//force å‚æ•°æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"force param need \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
 	if (!(m_closeStreamsStruct.force >= 0 && m_closeStreamsStruct.force <= 1))
-	{//force ²ÎÊı¼ì²â
+	{//force å‚æ•°æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"force value error ,( 0, 1 ) \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2436,7 +2436,7 @@ bool  CNetServerHTTP::index_api_close_streams()
 	return true;
 }
 
-//¿ªÊ¼¡¢Í£Ö¹Â¼Ïñ
+//å¼€å§‹ã€åœæ­¢å½•åƒ
 bool  CNetServerHTTP::index_api_startStopRecord(bool bFlag)
 {
 	char szShareMediaURL[string_length_2048] = { 0 };
@@ -2455,13 +2455,13 @@ bool  CNetServerHTTP::index_api_startStopRecord(bool bFlag)
 	}
 
 	if (strcmp(m_startStopRecordStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_startStopRecordStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\"}", IndexApiCode_ParamError);
@@ -2477,7 +2477,7 @@ bool  CNetServerHTTP::index_api_startStopRecord(bool bFlag)
 
 	if (strlen(m_startStopRecordStruct.app) > 0 && strlen(m_startStopRecordStruct.stream) > 0)
 	{
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_startStopRecordStruct.app, m_startStopRecordStruct.stream);
 		auto tmpMediaSource = GetMediaStreamSource(szShareMediaURL);
 		if (tmpMediaSource == NULL)
@@ -2488,35 +2488,35 @@ bool  CNetServerHTTP::index_api_startStopRecord(bool bFlag)
 		}
 
 		if (bFlag)
-		{//¿ªÊ¼Â¼Ïñ
+		{//å¼€å§‹å½•åƒ
 			if (tmpMediaSource->enable_mp4 == false && tmpMediaSource->recordMP4 == 0)
-			{//ÉĞÎ´¿ªÊ¼Â¼Ïñ
+			{//å°šæœªå¼€å§‹å½•åƒ
 			  sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"MediaSource: %s start Record .\"}", IndexApiCode_OK, szShareMediaURL);
 			  tmpMediaSource->enable_mp4 = true;
 			}
 			else
-			{//ÒÑ¾­¿ªÊ¼Â¼Ïñ
+			{//å·²ç»å¼€å§‹å½•åƒ
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"MediaSource: %s have record .\"}", IndexApiCode_RequestProcessFailed, szShareMediaURL);
 			}
 		}
 		else
 		{
 			if (tmpMediaSource->enable_mp4 == true && tmpMediaSource->recordMP4 > 0 )
-			{//ÒÑ¾­¿ªÊ¼Â¼Ïñ
+			{//å·²ç»å¼€å§‹å½•åƒ
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"MediaSource: %s stop Record .\"}", IndexApiCode_OK, szShareMediaURL);
 				tmpMediaSource->enable_mp4 = false ;
 				pDisconnectBaseNetFifo.push((unsigned char*)&tmpMediaSource->recordMP4, sizeof(tmpMediaSource->recordMP4));
 				tmpMediaSource->recordMP4 = 0;
 			}
 			else
-			{//ÉĞÎ´¿ªÊ¼Â¼Ïñ
+			{//å°šæœªå¼€å§‹å½•åƒ
 				sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"MediaSource: %s have not Record .\"}", IndexApiCode_RequestProcessFailed, szShareMediaURL);
 			}
 		}
 		ResponseSuccess(szResponseBody);
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
  	}
@@ -2524,7 +2524,7 @@ bool  CNetServerHTTP::index_api_startStopRecord(bool bFlag)
 	return true;
 }
 
-//²éÑ¯Â¼ÏñÁĞ±í
+//æŸ¥è¯¢å½•åƒåˆ—è¡¨
 bool  CNetServerHTTP::index_api_queryRecordList()
 {
 	char szShareMediaURL[string_length_2048] = { 0 };
@@ -2547,28 +2547,28 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 	}
 
 	if (strcmp(m_queryRecordListStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
 	if (strlen(m_queryRecordListStruct.starttime) != 14 || strlen(m_queryRecordListStruct.endtime) != 14)
-	{//¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼äµÄ³¤¶Ì¼ì²â 
+	{//å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´çš„é•¿çŸ­æ£€æµ‹ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) Length Error ,length must 14 \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #ifdef USE_BOOST
 	if ( boost::all(m_queryRecordListStruct.starttime, boost::is_digit()) == false || boost::all(m_queryRecordListStruct.endtime, boost::is_digit()) == false )
-	{//¼ì²â¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼ä ÊÇ·ñÊÇÊı×ÖµÄ×Ö·û´®£¨0 ~ 9£©
+	{//æ£€æµ‹å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´ æ˜¯å¦æ˜¯æ•°å­—çš„å­—ç¬¦ä¸²ï¼ˆ0 ~ 9ï¼‰
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) error , must is number \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #else
 	if (ABL::is_digits(m_queryRecordListStruct.starttime) == false || ABL::is_digits(m_queryRecordListStruct.endtime) == false)
-	{//¼ì²â¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼ä ÊÇ·ñÊÇÊı×ÖµÄ×Ö·û´®£¨0 ~ 9£©
+	{//æ£€æµ‹å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´ æ˜¯å¦æ˜¯æ•°å­—çš„å­—ç¬¦ä¸²ï¼ˆ0 ~ 9ï¼‰
 			sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) error , must is number \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2576,13 +2576,13 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 #endif
 
 	if ( atoll(m_queryRecordListStruct.endtime) < atoll(m_queryRecordListStruct.starttime))
-	{//½áÊøÊ±¼ä±ØĞë´óÓÚ¿ªÊ¼Ê±¼ä
+	{//ç»“æŸæ—¶é—´å¿…é¡»å¤§äºå¼€å§‹æ—¶é—´
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"endtime must greater than starttime \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²â½áÊøÊ±¼ä±ØĞëĞ¡ÓÚµ±Ç°Ê±¼äµÄ
+	//æ£€æµ‹ç»“æŸæ—¶é—´å¿…é¡»å°äºå½“å‰æ—¶é—´çš„
 	/*if (GetCurrentSecondByTime(m_queryRecordListStruct.endtime) > (GetCurrentSecond() - ABL_MediaServerPort.fileSecond))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"endtime must current time %llu second before \"}", IndexApiCode_ParamError, ABL_MediaServerPort.fileSecond);
@@ -2590,7 +2590,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 		return false;
 	}*/
 
-	//¼ì²â²éÑ¯Ê±¼ä¼ä¸ô²»ÄÜ³¬¹ı7Ìì
+	//æ£€æµ‹æŸ¥è¯¢æ—¶é—´é—´éš”ä¸èƒ½è¶…è¿‡7å¤©
 	if (GetCurrentSecondByTime(m_queryRecordListStruct.endtime) - GetCurrentSecondByTime(m_queryRecordListStruct.starttime)  >  (31 * 24 * 3600))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"query times No more than 31 days \"}", IndexApiCode_ParamError);
@@ -2598,7 +2598,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_queryRecordListStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\"}", IndexApiCode_ParamError);
@@ -2612,7 +2612,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 		return false;
 	}
 
-	//ÏÈ¼òµ¥ÅĞ¶ÏÊÇ·ñ´æ´¢Â¼Ïñ
+	//å…ˆç®€å•åˆ¤æ–­æ˜¯å¦å­˜å‚¨å½•åƒ
 	sprintf(szShareMediaURL, "/%s/%s", m_queryRecordListStruct.app, m_queryRecordListStruct.stream);
 	auto pRecord = GetRecordFileSource(szShareMediaURL);
 	if (pRecord == NULL)
@@ -2627,7 +2627,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 	if (nMediaCount >= 0)
 	{
 		if (nMediaCount > 0)
-		{//µÈ´ı url ³É¹¦Éú³É
+		{//ç­‰å¾… url æˆåŠŸç”Ÿæˆ
 			int64_t nStartTime = GetTickCount64();
 			while (true)
 			{
@@ -2637,7 +2637,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 				{
 					if(strlen(tmpRecordSource->m_mediaCodecInfo.szVideoName) > 0)
 					{
-					   WriteLog(Log_Debug, "ÕıÊ½²úÉúÂ¼Ïñ»Ø·ÅÁ÷ %s ", szOutRecordPlayURL);
+					   WriteLog(Log_Debug, "æ­£å¼äº§ç”Ÿå½•åƒå›æ”¾æµ %s ", szOutRecordPlayURL);
 					   break;
 					}
 				}
@@ -2651,7 +2651,7 @@ bool  CNetServerHTTP::index_api_queryRecordList()
 	return true;
 }
 
-//ÇëÇó×¥ÅÄ
+//è¯·æ±‚æŠ“æ‹
 bool  CNetServerHTTP::index_api_getSnap()
 {
 	char szShareMediaURL[string_length_2048] = { 0 };
@@ -2673,28 +2673,28 @@ bool  CNetServerHTTP::index_api_getSnap()
 	}
 
 	if (strcmp(m_getSnapStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #ifdef USE_BOOST
 	if (boost::all(m_getSnapStruct.timeout_sec, boost::is_digit()) == false)
-	{//¼ì²â³¬Ê±±ØĞëÊÇÊı×Ö
+	{//æ£€æµ‹è¶…æ—¶å¿…é¡»æ˜¯æ•°å­—
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"[timeout_sec ] error , must is number \"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #else
 	if (ABL::is_digits(m_getSnapStruct.timeout_sec) == false)
-	{//¼ì²â³¬Ê±±ØĞëÊÇÊı×Ö
+	{//æ£€æµ‹è¶…æ—¶å¿…é¡»æ˜¯æ•°å­—
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"[timeout_sec ] error , must is number \"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #endif
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_getSnapStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\"}", IndexApiCode_ParamError);
@@ -2708,19 +2708,19 @@ bool  CNetServerHTTP::index_api_getSnap()
 		return false;
 	}
 
-	//¼ì²â×¥ÅÄÊıÁ¿ÊÇ·ñ³¬¹ıÉè¶¨µÄÊıÁ¿
+	//æ£€æµ‹æŠ“æ‹æ•°é‡æ˜¯å¦è¶…è¿‡è®¾å®šçš„æ•°é‡
 	int nCount = GetNetRevcBaseClientCountByNetType(NetBaseNetType_SnapPicture_JPEG,true);
 	if (nCount > ABL_MediaServerPort.maxSameTimeSnap)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"current snap count over maxSameTimeSnap %d \"}", IndexApiCode_OverMaxSameTimeSnap, nCount);
 		ResponseSuccess(szResponseBody);
-		WriteLog(Log_Debug, "ÇëÇó×¥ÅÄ current snap count over maxSameTimeSnap %d, nClient = %llu ", nCount, nClient);
+		WriteLog(Log_Debug, "è¯·æ±‚æŠ“æ‹ current snap count over maxSameTimeSnap %d, nClient = %llu ", nCount, nClient);
 		return false;
 	}
  
 	if (strlen(m_getSnapStruct.app) > 0 && strlen(m_getSnapStruct.stream) > 0)
 	{
-		//¼ì²â app stream ÊÇ·ñ´æÔÚ
+		//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 		sprintf(szShareMediaURL, "/%s/%s", m_getSnapStruct.app, m_getSnapStruct.stream);
 		auto tmpMediaSource = GetMediaStreamSource(szShareMediaURL);
 		if (tmpMediaSource == NULL)
@@ -2733,7 +2733,7 @@ bool  CNetServerHTTP::index_api_getSnap()
 		//boost::shared_ptr<CNetRevcBase>  pClient = NULL;
 		auto pClient = GetNetRevcBaseClientByNetTypeShareMediaURL(NetBaseNetType_SnapPicture_JPEG, szShareMediaURL,true );
 		if (pClient)
-		{//¸´ÓÃÒÔÇ°¶ÔÏó
+		{//å¤ç”¨ä»¥å‰å¯¹è±¡
 			bResponseHttpFlag = false;
 			pClient->SendFirstRequst();
 		}
@@ -2743,16 +2743,16 @@ bool  CNetServerHTTP::index_api_getSnap()
 			if (pClient != NULL)
 			{
 				memcpy((char*)&pClient->m_getSnapStruct, (char*)&m_getSnapStruct, sizeof(getSnapStruct));
-				pClient->nClient_http = nClient; //¸³Öµ¸øhttpÇëÇóÁ¬½Ó 
-				pClient->timeout_sec = atoi(m_getSnapStruct.timeout_sec);//³¬Ê±
+				pClient->nClient_http = nClient; //èµ‹å€¼ç»™httpè¯·æ±‚è¿æ¥ 
+				pClient->timeout_sec = atoi(m_getSnapStruct.timeout_sec);//è¶…æ—¶
 				pClient->SendFirstRequst();
-				WriteLog(Log_Debug, "ÇëÇó×¥ÅÄ nClient_http = %llu, nClient = %llu ",nClient,pClient->nClient);
+				WriteLog(Log_Debug, "è¯·æ±‚æŠ“æ‹ nClient_http = %llu, nClient = %llu ",nClient,pClient->nClient);
 			}
 		}
 
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"parameter error\"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 	}
@@ -2760,7 +2760,7 @@ bool  CNetServerHTTP::index_api_getSnap()
 	return true;
 }
 
-//²éÑ¯Í¼Æ¬ÁĞ±í
+//æŸ¥è¯¢å›¾ç‰‡åˆ—è¡¨
 bool  CNetServerHTTP::index_api_queryPictureList()
 {
 	char szShareMediaURL[string_length_2048] = { 0 };
@@ -2782,28 +2782,28 @@ bool  CNetServerHTTP::index_api_queryPictureList()
 	}
 
 	if (strcmp(m_queryPictureListStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
 	if (strlen(m_queryPictureListStruct.starttime) != 14 || strlen(m_queryPictureListStruct.endtime) != 14)
-	{//¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼äµÄ³¤¶Ì¼ì²â 
+	{//å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´çš„é•¿çŸ­æ£€æµ‹ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) Length Error ,length must 14 \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #ifdef USE_BOOST
 	if (boost::all(m_queryPictureListStruct.starttime, boost::is_digit()) == false || boost::all(m_queryPictureListStruct.endtime, boost::is_digit()) == false)
-	{//¼ì²â¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼ä ÊÇ·ñÊÇÊı×ÖµÄ×Ö·û´®£¨0 ~ 9£©
+	{//æ£€æµ‹å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´ æ˜¯å¦æ˜¯æ•°å­—çš„å­—ç¬¦ä¸²ï¼ˆ0 ~ 9ï¼‰
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) error , must is number \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 #else
 	if (ABL::is_digits(m_queryPictureListStruct.starttime) == false || ABL::is_digits(m_queryPictureListStruct.endtime) == false)
-	{//¼ì²â¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼ä ÊÇ·ñÊÇÊı×ÖµÄ×Ö·û´®£¨0 ~ 9£©
+	{//æ£€æµ‹å¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´ æ˜¯å¦æ˜¯æ•°å­—çš„å­—ç¬¦ä¸²ï¼ˆ0 ~ 9ï¼‰
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"( starttime , endtime ) error , must is number \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -2811,13 +2811,13 @@ bool  CNetServerHTTP::index_api_queryPictureList()
 #endif
 
 	if (atoll(m_queryPictureListStruct.endtime) < atoll(m_queryPictureListStruct.starttime))
-	{//½áÊøÊ±¼ä±ØĞë´óÓÚ¿ªÊ¼Ê±¼ä
+	{//ç»“æŸæ—¶é—´å¿…é¡»å¤§äºå¼€å§‹æ—¶é—´
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"endtime must greater than starttime \"}", IndexApiCode_ParamError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²â²éÑ¯Ê±¼ä¼ä¸ô²»ÄÜ³¬¹ı3Ìì
+	//æ£€æµ‹æŸ¥è¯¢æ—¶é—´é—´éš”ä¸èƒ½è¶…è¿‡3å¤©
 	if (GetCurrentSecondByTime(m_queryPictureListStruct.endtime) - GetCurrentSecondByTime(m_queryPictureListStruct.starttime)  >  (3 * 24 * 3600))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"query times No more than 3 days \"}", IndexApiCode_ParamError, ABL_MediaServerPort.fileSecond);
@@ -2825,7 +2825,7 @@ bool  CNetServerHTTP::index_api_queryPictureList()
 		return false;
 	}
 
-	//app ,stream ÕâÁ½¸ö×Ö·û´®ÀïÃæ²»ÄÜÓĞ / 
+	//app ,stream è¿™ä¸¤ä¸ªå­—ç¬¦ä¸²é‡Œé¢ä¸èƒ½æœ‰ / 
 	if (strstr(m_queryPictureListStruct.app, "/") != NULL)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"app parameter error\"}", IndexApiCode_ParamError);
@@ -2839,7 +2839,7 @@ bool  CNetServerHTTP::index_api_queryPictureList()
 		return false;
 	}
 
-	//ÏÈ¼òµ¥ÅĞ¶ÏÊÇ·ñ´æ´¢Í¼Æ¬
+	//å…ˆç®€å•åˆ¤æ–­æ˜¯å¦å­˜å‚¨å›¾ç‰‡
 	sprintf(szShareMediaURL, "/%s/%s", m_queryPictureListStruct.app, m_queryPictureListStruct.stream);
 	auto pPicture = GetPictureFileSource(szShareMediaURL,true);
 	if (pPicture == NULL)
@@ -2859,9 +2859,9 @@ bool  CNetServerHTTP::index_api_queryPictureList()
 	return true;
 }
 
-/*ÏÂÔØÍ¼Æ¬jpg ,png ,bmp µÈµÈ 
-²ÎÊı£º
-   char* szHttpURL  Í¼Æ¬µØÖ· ±ÈÈç /Media/Camera_00001/2022031917142607.jpg
+/*ä¸‹è½½å›¾ç‰‡jpg ,png ,bmp ç­‰ç­‰ 
+å‚æ•°ï¼š
+   char* szHttpURL  å›¾ç‰‡åœ°å€ æ¯”å¦‚ /Media/Camera_00001/2022031917142607.jpg
 */
 bool  CNetServerHTTP::index_api_downloadImage(char* szHttpURL)
 {  
@@ -2938,7 +2938,7 @@ bool  CNetServerHTTP::index_api_downloadImage(char* szHttpURL)
 	return true;
 }
 
-/*  add by ZXT ¶ÔÓ¦Á÷Ë®Ó¡ÒÔ¼°×ªÂëÉèÖÃ
+/*  add by ZXT å¯¹åº”æµæ°´å°ä»¥åŠè½¬ç è®¾ç½®
 url:http://127.0.0.1:7088/index/api/setTransFilter
 parm:
 	{
@@ -2987,13 +2987,13 @@ bool CNetServerHTTP::index_api_setTransFilter()
 	}
 
 	if (strcmp(secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²â app stream ÊÇ·ñ´æÔÚ
+	//æ£€æµ‹ app stream æ˜¯å¦å­˜åœ¨
 	char szShareMediaURL[string_length_512] = { 0 };
 	sprintf(szShareMediaURL, "/%s/%s", app, stream);
 	auto tmpMediaSource = GetMediaStreamSource(szShareMediaURL);
@@ -3004,7 +3004,7 @@ bool CNetServerHTTP::index_api_setTransFilter()
 		return false;
 	}
 	
-	//¼ì²âÊÇ·ñ¿ªÆô×ªÂë¹¦ÄÜ 
+	//æ£€æµ‹æ˜¯å¦å¼€å¯è½¬ç åŠŸèƒ½ 
 	if (!(tmpMediaSource->m_h265ConvertH264Struct.H265ConvertH264_enable == 1 && ABL_MediaServerPort.filterVideo_enable == 1))
 	{ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Transcoding , VideoFilter has not been enabled . params ( H264DecodeEncode_enable , filterVideo_enable ) must be set 1 \"}", IndexApiCode_TranscodingVideoFilterNotEnable);
@@ -3012,7 +3012,7 @@ bool CNetServerHTTP::index_api_setTransFilter()
 		return false;
 	}
 
-	//¼ì²âÊÇ×ªÂë¹¦ÄÜÊÇ·ñÒÑ¾­ÉúĞ§
+	//æ£€æµ‹æ˜¯è½¬ç åŠŸèƒ½æ˜¯å¦å·²ç»ç”Ÿæ•ˆ
 	if ( !((tmpMediaSource->videoEncode.m_bInitFlag == true && tmpMediaSource->videoEncode.enableFilter == true) || tmpMediaSource->pFFVideoFilter != NULL) )
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Transcoding , VideoFilter has not take effect . \"}", IndexApiCode_TranscodingVideoFilterTakeEffect);
@@ -3020,16 +3020,16 @@ bool CNetServerHTTP::index_api_setTransFilter()
 		return false;
 	}
 
-	//ÉèÖÃ²ÎÊı
+	//è®¾ç½®å‚æ•°
 	bool transFlag = atoi(trans);
-	//×ªÂëÓÅÏÈ¼¶¸ß£¬Èç¹û¹Ø±Õ×ªÂëÔòË®Ó¡Ê§Ğ§; ×ªÂë´ò¿ª£¬Ë®Ó¡ÎÄ±¾Îª¿ÕÒ²Ë®Ó¡Ê§Ğ§
+	//è½¬ç ä¼˜å…ˆçº§é«˜ï¼Œå¦‚æœå…³é—­è½¬ç åˆ™æ°´å°å¤±æ•ˆ; è½¬ç æ‰“å¼€ï¼Œæ°´å°æ–‡æœ¬ä¸ºç©ºä¹Ÿæ°´å°å¤±æ•ˆ
 	if (transFlag)
 	{
         if(ABL_MediaServerPort.H265DecodeCpuGpuType == 0)
-		{//Èí×ªÂë
+		{//è½¯è½¬ç 
 		  tmpMediaSource->videoEncode.ChangeVideoFilter(text, atoi(size), color, atof(alpha), atoi(left), atoi(top));
 		}else  
-		{//Ó²¼ş×ªÂë 
+		{//ç¡¬ä»¶è½¬ç  
 #ifdef OS_System_Windows
 		  tmpMediaSource->videoEncode.ChangeVideoFilter(text, atoi(size), color, atof(alpha), atoi(left), atoi(top));
 #else
@@ -3043,7 +3043,7 @@ bool CNetServerHTTP::index_api_setTransFilter()
 	return true;
 }
 
-//¿ØÖÆ´úÀíÀ­Á÷²¥·Å
+//æ§åˆ¶ä»£ç†æ‹‰æµæ’­æ”¾
 bool  CNetServerHTTP::index_api_controlStreamProxy()
 {
 	memset((char*)&m_controlStreamProxy, 0x00, sizeof(m_controlStreamProxy));
@@ -3060,13 +3060,13 @@ bool  CNetServerHTTP::index_api_controlStreamProxy()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, m_controlStreamProxy.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	// command ±ØĞëÎª pause , resume ,scale ,seek  
+	// command å¿…é¡»ä¸º pause , resume ,scale ,seek  
 	if ( !(strcmp(m_controlStreamProxy.command, "pause") == 0 || strcmp(m_controlStreamProxy.command, "resume") == 0 || strcmp(m_controlStreamProxy.command, "scale") == 0 || strcmp(m_controlStreamProxy.command, "seek") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"command: %s parameter error\"}", IndexApiCode_ParamError, m_controlStreamProxy.command);
@@ -3074,7 +3074,7 @@ bool  CNetServerHTTP::index_api_controlStreamProxy()
 		return false;
 	}
 
-	//¼ì²â value ÊÇ·ñÌîĞ´
+	//æ£€æµ‹ value æ˜¯å¦å¡«å†™
 	if (strcmp(m_controlStreamProxy.command, "scale") == 0 || strcmp(m_controlStreamProxy.command, "seek") == 0)
 	{
 		if (strlen(m_controlStreamProxy.value) == 0)
@@ -3085,7 +3085,7 @@ bool  CNetServerHTTP::index_api_controlStreamProxy()
 		}
 	}
 
-	/*¼ì²â±¶ËÙ²¥·ÅµÄÖµ ±¶ËÙ²¥·ÅµÄÖµ²»ÔÙ¼ì²â  
+	/*æ£€æµ‹å€é€Ÿæ’­æ”¾çš„å€¼ å€é€Ÿæ’­æ”¾çš„å€¼ä¸å†æ£€æµ‹  
 	if (strcmp(m_controlStreamProxy.command, "scale") == 0 )
 	{
 		if (boost::all(m_controlStreamProxy.value, boost::is_digit()) == false)
@@ -3132,7 +3132,7 @@ bool  CNetServerHTTP::index_api_controlStreamProxy()
 		ResponseSuccess(szResponseBody);
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Key %s Not Found \"}", IndexApiCode_KeyNotFound, m_controlStreamProxy.key);
 		ResponseSuccess(szResponseBody);
 	}
@@ -3140,7 +3140,7 @@ bool  CNetServerHTTP::index_api_controlStreamProxy()
 	return true;
 }
 
-//ÉèÖÃÅäÖÃ²ÎÊıÖµ
+//è®¾ç½®é…ç½®å‚æ•°å€¼
 bool   CNetServerHTTP::index_api_setConfigParamValue()
 {
 	char                 szTempURL[string_length_512] = { 0 };
@@ -3158,14 +3158,14 @@ bool   CNetServerHTTP::index_api_setConfigParamValue()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, m_setConfigParamValue.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
 	if (strcmp(m_setConfigParamValue.key, "saveProxyRtspRtp") == 0 && (atoi(m_setConfigParamValue.value) == 0 || atoi(m_setConfigParamValue.value) == 1))
-	{//±£´ærtsp´úÀíÀ­Á÷µÄ²ÎÊı
+	{//ä¿å­˜rtspä»£ç†æ‹‰æµçš„å‚æ•°
 		ABL_MediaServerPort.nSaveProxyRtspRtp = atoi(m_setConfigParamValue.value);
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"%s = %s update success. \"}", IndexApiCode_OK, m_setConfigParamValue.key, m_setConfigParamValue.value);
  	}else if (strcmp(m_setConfigParamValue.key, "saveGB28181Rtp") == 0 && (atoi(m_setConfigParamValue.value) == 0 || atoi(m_setConfigParamValue.value) == 1))
@@ -3188,7 +3188,7 @@ bool   CNetServerHTTP::index_api_setConfigParamValue()
 	return true;
 }
 
-//ÅúÁ¿ÉèÖÃÅäÖÃ²ÎÊı
+//æ‰¹é‡è®¾ç½®é…ç½®å‚æ•°
 bool  CNetServerHTTP::index_api_setServerConfig()
 {
 	char                 szTempURL[string_length_512] = { 0 };
@@ -3207,7 +3207,7 @@ bool  CNetServerHTTP::index_api_setServerConfig()
 		return false;
 	}
 	if (strcmp(ABL_MediaServerPort.secret, szSecret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3230,11 +3230,11 @@ bool  CNetServerHTTP::index_api_setServerConfig()
 				strcat(szSuccessParams, pKey->key);
 				strcat(szSuccessParams," ");
 				nSuccessCount ++;
-				WriteLog(Log_Debug, "Ğ´Èë²ÎÊı %s=%s ³É¹¦  ", pKey->key, szTempURL);
+				WriteLog(Log_Debug, "å†™å…¥å‚æ•° %s=%s æˆåŠŸ  ", pKey->key, szTempURL);
 			}
 			else
 			{
-			  WriteLog(Log_Debug, "Ğ´Èë²ÎÊı %s=%s Ê§°Ü  ", pKey->key, szTempURL);
+			  WriteLog(Log_Debug, "å†™å…¥å‚æ•° %s=%s å¤±è´¥  ", pKey->key, szTempURL);
 			  nFailedCount ++;
 			  strcat(szFailedParams, pKey->key);
 			  strcat(szFailedParams, " ");
@@ -3247,7 +3247,7 @@ bool  CNetServerHTTP::index_api_setServerConfig()
 	return true;
 }
 
-//Ğ´ÅäÖÃÎÄ¼ş
+//å†™é…ç½®æ–‡ä»¶
 bool CNetServerHTTP::WriteParamValue(char* szSection, char* szKey, char* szValue)
 {
 	if (strcmp("secret", szKey) == 0)
@@ -3272,7 +3272,7 @@ bool CNetServerHTTP::WriteParamValue(char* szSection, char* szKey, char* szValue
 			strcat(szValue, "/");
 #endif 
 		strcpy(ABL_MediaServerPort.recordPath, szValue);
-	    WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu WriteParamValue() ,×·¼Óºó szValue = %s  ", this, nClient, szValue);			
+	    WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu WriteParamValue() ,è¿½åŠ å szValue = %s  ", this, nClient, szValue);			
 	}
 	else if (strcmp("picturePath", szKey) == 0)
 	{
@@ -3480,7 +3480,7 @@ bool CNetServerHTTP::WriteParamValue(char* szSection, char* szKey, char* szValue
 	} 
 }
 
-//ÍË³öÁ÷Ã½Ìå·şÎñÆ÷
+//é€€å‡ºæµåª’ä½“æœåŠ¡å™¨
 bool   CNetServerHTTP::index_api_shutdownServer()
 {
 	char  szSecret[256] = { 0 };
@@ -3494,7 +3494,7 @@ bool   CNetServerHTTP::index_api_shutdownServer()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, szSecret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3511,7 +3511,7 @@ bool   CNetServerHTTP::index_api_shutdownServer()
 	return true;
 }
 
-//ÖØÆôÁ÷Ã½Ìå·şÎñÆ÷
+//é‡å¯æµåª’ä½“æœåŠ¡å™¨
 bool   CNetServerHTTP::index_api_restartServer()
 {
 	char  szSecret[string_length_256] = { 0 };
@@ -3525,7 +3525,7 @@ bool   CNetServerHTTP::index_api_restartServer()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, szSecret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3543,7 +3543,7 @@ bool   CNetServerHTTP::index_api_restartServer()
 	return true;
 }
 
-//»ñÈ¡µ±Ç°×ªÂëÊıÁ¿
+//è·å–å½“å‰è½¬ç æ•°é‡
 bool  CNetServerHTTP::index_api_getTranscodingCount()
 {
 	char  szSecret[string_length_512] = { 0 };
@@ -3557,7 +3557,7 @@ bool  CNetServerHTTP::index_api_getTranscodingCount()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, szSecret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3571,7 +3571,7 @@ bool  CNetServerHTTP::index_api_getTranscodingCount()
 	return true;
 }
 
-//»ñÈ¡·şÎñÆ÷Õ¼ÓÃ¶Ë¿Ú
+//è·å–æœåŠ¡å™¨å ç”¨ç«¯å£
 bool CNetServerHTTP::index_api_listServerPort()
 {
 	memset((char*)&m_listServerPortStruct, 0x00, sizeof(m_listServerPortStruct));
@@ -3582,7 +3582,7 @@ bool CNetServerHTTP::index_api_listServerPort()
 	GetKeyValue("stream", m_listServerPortStruct.stream);
 
 	if (strcmp(m_listServerPortStruct.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3598,7 +3598,7 @@ bool CNetServerHTTP::index_api_listServerPort()
 	return true;
 }
 
-//¹ú±êÔİÍ£¡¢¼ÌĞø
+//å›½æ ‡æš‚åœã€ç»§ç»­
 bool  CNetServerHTTP::RequesePauseRtpServer(bool bFlag)
 {
 	memset((char*)&m_pauseResumeRtpServer, 0x00, sizeof(m_pauseResumeRtpServer));
@@ -3606,13 +3606,13 @@ bool  CNetServerHTTP::RequesePauseRtpServer(bool bFlag)
 	GetKeyValue("key", m_pauseResumeRtpServer.key);
 
 	if (strcmp(m_pauseResumeRtpServer.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	//¼ì²âKey µÄÖµ
+	//æ£€æµ‹Key çš„å€¼
 	if (strlen(m_pauseResumeRtpServer.key) == 0)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"key parameter error\"}", IndexApiCode_ParamError);
@@ -3629,7 +3629,7 @@ bool  CNetServerHTTP::RequesePauseRtpServer(bool bFlag)
 	}
 	else
 	{
-		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu  Ö´ĞĞ¹ú±ê m_bPauseFlag = %d  ", this, atoi(m_pauseResumeRtpServer.key), bFlag);
+		WriteLog(Log_Debug, "CNetServerHTTP = %X  nClient = %llu  æ‰§è¡Œå›½æ ‡ m_bPauseFlag = %d  ", this, atoi(m_pauseResumeRtpServer.key), bFlag);
 		if (pClient->netBaseNetType == NetBaseNetType_NetGB28181RtpServerUDP || pClient->netBaseNetType == NetBaseNetType_NetGB28181RtpServerTCP_Active)
 		{
 			pClient->m_bPauseFlag = bFlag;
@@ -3653,31 +3653,31 @@ bool  CNetServerHTTP::RequesePauseRtpServer(bool bFlag)
 	}
 }
 
-//¹ú±êÔİÍ£
+//å›½æ ‡æš‚åœ
 bool  CNetServerHTTP::index_api_pauseRtpServer()
 {
 	return RequesePauseRtpServer(true);
 }
 
-//¹ú±ê¼ÌĞø
+//å›½æ ‡ç»§ç»­
 bool  CNetServerHTTP::index_api_resumeRtpServer()
 {
 	return RequesePauseRtpServer(false);
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetServerHTTP::SendFirstRequst()
 {
   	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetServerHTTP::RequestM3u8File()
 {
 	return true;
 }
 
-//¿ØÖÆ´úÀíÀ­Á÷²¥·Å
+//æ§åˆ¶ä»£ç†æ‹‰æµæ’­æ”¾
 bool  CNetServerHTTP::index_api_controlRecordPlay()
 {
 	memset((char*)&m_controlStreamProxy, 0x00, sizeof(m_controlStreamProxy));
@@ -3695,13 +3695,13 @@ bool  CNetServerHTTP::index_api_controlRecordPlay()
 	}
 
 	if (strcmp(ABL_MediaServerPort.secret, m_controlStreamProxy.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
 	}
 
-	// command ±ØĞëÎª pause , resume ,scale ,seek  
+	// command å¿…é¡»ä¸º pause , resume ,scale ,seek  
 	if (!(strcmp(m_controlStreamProxy.command, "pause") == 0 || strcmp(m_controlStreamProxy.command, "resume") == 0 || strcmp(m_controlStreamProxy.command, "scale") == 0 || strcmp(m_controlStreamProxy.command, "seek") == 0))
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"command: %s parameter error\"}", IndexApiCode_ParamError, m_controlStreamProxy.command);
@@ -3709,7 +3709,7 @@ bool  CNetServerHTTP::index_api_controlRecordPlay()
 		return false;
 	}
 
-	//¼ì²â value ÊÇ·ñÌîĞ´
+	//æ£€æµ‹ value æ˜¯å¦å¡«å†™
 	if (strcmp(m_controlStreamProxy.command, "scale") == 0 || strcmp(m_controlStreamProxy.command, "seek") == 0)
 	{
 		if (strlen(m_controlStreamProxy.value) == 0)
@@ -3769,7 +3769,7 @@ bool  CNetServerHTTP::index_api_controlRecordPlay()
 		ResponseSuccess(szResponseBody);
 	}
 	else
-	{//²ÎÊı´íÎó 
+	{//å‚æ•°é”™è¯¯ 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Key %s Not Found \"}", IndexApiCode_KeyNotFound, m_controlStreamProxy.key);
 		ResponseSuccess(szResponseBody);
 	}
@@ -3777,7 +3777,7 @@ bool  CNetServerHTTP::index_api_controlRecordPlay()
 	return true;
 }
 
-//·¢ËÍ1078¶Ô½ÓÒôÆµÊı¾İ
+//å‘é€1078å¯¹æ¥éŸ³é¢‘æ•°æ®
 bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 {
 	memset((char*)&m_sendJtt1078Talk, 0x00, sizeof(m_sendJtt1078Talk));
@@ -3790,7 +3790,7 @@ bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 	GetKeyValue("send_stream_id", m_sendJtt1078Talk.send_stream_id);
 
 	if (strcmp(m_sendJtt1078Talk.secret, ABL_MediaServerPort.secret) != 0)
-	{//ÃÜÂë¼ì²â
+	{//å¯†ç æ£€æµ‹
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"secret error\"}", IndexApiCode_secretError);
 		ResponseSuccess(szResponseBody);
 		return false;
@@ -3830,7 +3830,7 @@ bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 		return false;
 	}
 
-	//¼ì²é¸Ã¶ÔÏóÊÇ·ñÎª½ÓÈë1078Éè±¸
+	//æ£€æŸ¥è¯¥å¯¹è±¡æ˜¯å¦ä¸ºæ¥å…¥1078è®¾å¤‡
 	if (pClient->m_openRtpServerStruct.RtpPayloadDataType[0] != 0x34)
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"%s The connected device is not a 1078 car mounted device \"}", IndexApiCode_ParamError, szURL);
@@ -3838,7 +3838,7 @@ bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 		return false;
 	}
 
-	//¼ì²âÊÇ·ñÒÑ¾­·¢ËÍ¹ı¶Ô½ÓÒôÆµ
+	//æ£€æµ‹æ˜¯å¦å·²ç»å‘é€è¿‡å¯¹æ¥éŸ³é¢‘
 	if (pClient->addThreadPoolFlag == true )
 	{
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Voice intercom has already been sent \"}", IndexApiCode_ParamError);
@@ -3846,7 +3846,7 @@ bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 		return false;
 	}
 
-	//·¢ËÍÓïÒô¶Ô½²
+	//å‘é€è¯­éŸ³å¯¹è®²
 	char szMediaSource[string_length_1024] = { 0 };
 	sprintf(szMediaSource, "/%s/%s", m_sendJtt1078Talk.send_app, m_sendJtt1078Talk.send_stream_id);
 	auto pSendMediaSource = GetMediaStreamSource(szMediaSource);
@@ -3869,7 +3869,7 @@ bool  CNetServerHTTP::index_api_sendJtt1078Talk()
 	return true;
 }
 
-//¼ì²é¶Ë¿ÚÊÇ·ñ±»ÅäÖÃÎÄ¼şÖĞµÄ¶Ë¿ÚÕ¼ÓÃ£¬ÊÇ·ñÖØÓÃ¶Ë¿Ú
+//æ£€æŸ¥ç«¯å£æ˜¯å¦è¢«é…ç½®æ–‡ä»¶ä¸­çš„ç«¯å£å ç”¨ï¼Œæ˜¯å¦é‡ç”¨ç«¯å£
 bool CNetServerHTTP::CheckPortIfUse(int nPort)
 {
 	if (ABL_MediaServerPort.nHttpServerPort == nPort || ABL_MediaServerPort.nRtspPort     == nPort || ABL_MediaServerPort.nRtmpPort    == nPort ||
@@ -3877,7 +3877,7 @@ bool CNetServerHTTP::CheckPortIfUse(int nPort)
 		ABL_MediaServerPort.ps_tsRecvPort   == nPort || ABL_MediaServerPort.WsRecvPcmPort == nPort || ABL_MediaServerPort.n1078Port    == nPort ||
 		ABL_MediaServerPort.nHlsPort        == nPort)
 	{
-		WriteLog(Log_Debug, "nPort = %d ,ÒÑ¾­ÔÚÅäÖÃÎÄ¼şÊ¹ÓÃ£¬Ò²¾ÍÊÇÏµÍ³·şÎñÒÑ¾­°ó¶¨¸Ã¶Ë¿Ú", nPort);
+		WriteLog(Log_Debug, "nPort = %d ,å·²ç»åœ¨é…ç½®æ–‡ä»¶ä½¿ç”¨ï¼Œä¹Ÿå°±æ˜¯ç³»ç»ŸæœåŠ¡å·²ç»ç»‘å®šè¯¥ç«¯å£", nPort);
 		return true;
 	}
 	return false;

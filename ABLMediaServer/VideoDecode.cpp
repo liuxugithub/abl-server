@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-   ÊµÏÖÊÓÆµ½âÂë ¡¢JPEGÍ¼Æ¬×¥ÅÄ
+åŠŸèƒ½ï¼š
+   å®ç°è§†é¢‘è§£ç  ã€JPEGå›¾ç‰‡æŠ“æ‹
 
-ÈÕÆÚ    2022-03-17
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-03-17
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -22,17 +22,17 @@ CVideoDecode::CVideoDecode()
    nFrameGopCount = 0;
    pDPicture = NULL;
    frameSWS = NULL;
-   WriteLog(Log_Debug, "CVideoDecode ¹¹Ôì = %X line= %d ", this, __LINE__);
+   WriteLog(Log_Debug, "CVideoDecode æ„é€  = %X line= %d ", this, __LINE__);
 }
 
 CVideoDecode::~CVideoDecode()
 {
   stopDecode() ;
   malloc_trim(0);
-  WriteLog(Log_Debug, "CVideoDecode Îö¹¹ = %X line= %d ", this, __LINE__);
+  WriteLog(Log_Debug, "CVideoDecode ææ„ = %X line= %d ", this, __LINE__);
 }
 
-//Æô¶¯½âÂëÆ÷
+//å¯åŠ¨è§£ç å™¨
 bool CVideoDecode::startDecode(char* szCodecName, int nWidth, int nHeight)
 {
 	std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -59,18 +59,18 @@ bool CVideoDecode::startDecode(char* szCodecName, int nWidth, int nHeight)
 
 	if (avcodec_open2(pDCodecCtx, pDCodec, NULL) < 0)
 	{
-		WriteLog(Log_Debug, "CVideoDecode = %X ´´½¨½âÂëÆ÷Ê§°Ü line= %d,", this, __LINE__);
+		WriteLog(Log_Debug, "CVideoDecode = %X åˆ›å»ºè§£ç å™¨å¤±è´¥ line= %d,", this, __LINE__);
 		return false  ;
 	}
 	nDecodeErrorCount = 0;
 
 	m_bInitDecode = true;
 
-	WriteLog(Log_Debug, "CVideoDecode = %X ´´½¨½âÂëÆ÷³É¹¦ line= %d ", this, __LINE__);
+	WriteLog(Log_Debug, "CVideoDecode = %X åˆ›å»ºè§£ç å™¨æˆåŠŸ line= %d ", this, __LINE__);
 	return true;
 }
 
-//Í£Ö¹½âÂëÆ÷
+//åœæ­¢è§£ç å™¨
 void CVideoDecode::stopDecode()
 {
    std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -78,15 +78,15 @@ void CVideoDecode::stopDecode()
   {
 	 m_bInitDecode = false  ;
 	 m_nWidth = m_nHeight = 0; 
- 	 WriteLog(Log_Debug, "CVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step1 ", this, __LINE__, this);
+ 	 WriteLog(Log_Debug, "CVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step1 ", this, __LINE__, this);
   	 av_frame_free(&pDPicture);
-	 WriteLog(Log_Debug, "CVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step2 ", this, __LINE__, this);
+	 WriteLog(Log_Debug, "CVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step2 ", this, __LINE__, this);
  	 av_packet_unref(packet);
 	 av_packet_free(&packet);
-	 WriteLog(Log_Debug, "CVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step3", this, __LINE__, this);
+	 WriteLog(Log_Debug, "CVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step3", this, __LINE__, this);
 	 avcodec_close(pDCodecCtx);
   	 avcodec_free_context(&pDCodecCtx);
- 	 WriteLog(Log_Debug, "CVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step4 ", this, __LINE__, this);
+ 	 WriteLog(Log_Debug, "CVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step4 ", this, __LINE__, this);
    }
    if (frameSWS)
    {
@@ -95,7 +95,7 @@ void CVideoDecode::stopDecode()
    }
 }
 
-//½âÂë
+//è§£ç 
 int CVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 {
 	std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -126,7 +126,7 @@ int CVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 		}
  
 		if (pDPicture->width > 0 && pDPicture->height >0 )
-		{//¼ÇÂ¼ÊÓÆµ¿í£¬¸ß,Èç¿í¡¢¸ßÓĞ±ä»¯£¬ĞèÒª¸Ä±ä 
+		{//è®°å½•è§†é¢‘å®½ï¼Œé«˜,å¦‚å®½ã€é«˜æœ‰å˜åŒ–ï¼Œéœ€è¦æ”¹å˜ 
 			if (m_nWidth != pDPicture->width )
 				m_nWidth = pDPicture->width ;
 			if (m_nHeight != pDPicture->height)
@@ -135,18 +135,18 @@ int CVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 		av_packet_unref(packet);
  
 		if(nGet > 0)
-		{//nGet > 0 ½âÂë³É¹¦
+		{//nGet > 0 è§£ç æˆåŠŸ
 			nDecodeErrorCount = 0;
 		}
 		else
-		{//½âÂëÊ§°Ü
+		{//è§£ç å¤±è´¥
 			nDecodeErrorCount++;
 			nGet = -1;
 		}
 
 	}catch(...)
 	{
-		nDecodeErrorCount ++ ;  //½âÂë³ö´í
+		nDecodeErrorCount ++ ;  //è§£ç å‡ºé”™
 		nGet = -1 ;
 	}
 
@@ -160,7 +160,7 @@ int CVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
        return nGet;
 }
 
-//Ö§³Ö²»ÏÔÊ¾×¥ÅÄ
+//æ”¯æŒä¸æ˜¾ç¤ºæŠ“æ‹
 bool CVideoDecode::CaptureJpegFromAVFrame(char* OutputFileName, int quality)
 {
 	std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -177,7 +177,7 @@ bool CVideoDecode::CaptureJpegFromAVFrame(char* OutputFileName, int quality)
 #else
 	AVCodec* pCodec = nullptr;
 #endif // FFMPEG6
-	AVPacket *pkt;          //±àÂëºóÊı¾İ£¬ÈçjpegµÈ
+	AVPacket *pkt;          //ç¼–ç åæ•°æ®ï¼Œå¦‚jpegç­‰
 	int     ret1;
   
 	if (pDPicture->data[0] == NULL || pDPicture->width <= 0 || pDPicture->height <= 0 || pDPicture->width > 4096 || pDPicture->height > 3000)
@@ -210,7 +210,7 @@ bool CVideoDecode::CaptureJpegFromAVFrame(char* OutputFileName, int quality)
 		}
 	}
 
-	// »ñÈ¡±à½âÂëÉÏÏÂÎÄĞÅÏ¢
+	// è·å–ç¼–è§£ç ä¸Šä¸‹æ–‡ä¿¡æ¯
 	pCodecCtx = avcodec_alloc_context3(NULL);
 
 	pCodecCtx->codec_id = pFormatCtx->oformat->video_codec;
@@ -223,7 +223,7 @@ bool CVideoDecode::CaptureJpegFromAVFrame(char* OutputFileName, int quality)
 	//pCodecCtx->bit_rate = 1024 * 1024 * 3;
 
 	pCodecCtx->bit_rate = m_outWidth * m_outHeight * 3;
-	pCodecCtx->qcompress = 1 ; //Í¼Æ¬Ñ¹ËõÖÊÁ¿ ·¶Î§£¨ 0.1 ~ 1 £©
+	pCodecCtx->qcompress = 1 ; //å›¾ç‰‡å‹ç¼©è´¨é‡ èŒƒå›´ï¼ˆ 0.1 ~ 1 ï¼‰
 	pCodecCtx->gop_size = 25 ;
 	pCodecCtx->max_b_frames = 0;
 

@@ -1,8 +1,8 @@
 /*
-¹¦ÄÜ£º
-       ÊµÏÖhttp-flv·şÎñÆ÷µÄÃ½ÌåÊı¾İ·¢ËÍ¹¦ÄÜ 
-ÈÕÆÚ    2021-03-29
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+       å®ç°http-flvæœåŠ¡å™¨çš„åª’ä½“æ•°æ®å‘é€åŠŸèƒ½ 
+æ—¥æœŸ    2021-03-29
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -14,7 +14,7 @@ E-Mail  79941308@qq.com
 extern             bool                DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 extern boost::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
 
-extern CMediaFifo                      pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                      pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern bool                            DeleteClientMediaStreamSource(uint64_t nClient);
 extern MediaServerPort                 ABL_MediaServerPort;
 extern bool                            AddClientToMapAddMutePacketList(uint64_t nClient);
@@ -25,7 +25,7 @@ extern bool                            DelClientToMapFromMutePacketList(uint64_t
 extern             bool                DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 extern std::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
 
-extern CMediaFifo                      pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                      pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern bool                            DeleteClientMediaStreamSource(uint64_t nClient);
 extern MediaServerPort                 ABL_MediaServerPort;
 extern bool                            AddClientToMapAddMutePacketList(uint64_t nClient);
@@ -34,7 +34,7 @@ extern bool                            DelClientToMapFromMutePacketList(uint64_t
 #endif//USE_BOOST
 
 
-//FLVºÏ³É»Øµ÷º¯Êı 
+//FLVåˆæˆå›è°ƒå‡½æ•° 
 static int NetServerHTTP_FLV_MuxerCB(void* flv, int type, const void* data, size_t bytes, uint32_t timestamp)
 {
 	CNetServerHTTP_FLV* pHttpFLV = (CNetServerHTTP_FLV*)flv;
@@ -62,16 +62,16 @@ int  NetServerHTTP_FLV_OnWrite_CB(void* param, const struct flv_vec_t* vec, int 
 			pHttpFLV->nWriteRet = XHNetSDK_Write(pHttpFLV->nClient,(unsigned char*)vec[i].ptr, vec[i].len, ABL_MediaServerPort.nSyncWritePacket);
 			if (pHttpFLV->nWriteRet != 0)
 			{
-				pHttpFLV->nWriteErrorCount ++;//·¢ËÍ³ö´íÀÛ¼Æ 
+				pHttpFLV->nWriteErrorCount ++;//å‘é€å‡ºé”™ç´¯è®¡ 
 				if (pHttpFLV->nWriteErrorCount >= 30)
 				{
 					pHttpFLV->bRunFlag.exchange(false);
-					WriteLog(Log_Debug, "NetServerHTTP_FLV_OnWrite_CB ·¢ËÍÊ§°Ü£¬´ÎÊı nWriteErrorCount = %d ", pHttpFLV->nWriteErrorCount);
+					WriteLog(Log_Debug, "NetServerHTTP_FLV_OnWrite_CB å‘é€å¤±è´¥ï¼Œæ¬¡æ•° nWriteErrorCount = %d ", pHttpFLV->nWriteErrorCount);
 					pDisconnectBaseNetFifo.push((unsigned char*)&pHttpFLV->nClient, sizeof(pHttpFLV->nClient));
  				}
 			}
 			else
-				pHttpFLV->nWriteErrorCount = 0;//¸´Î» 
+				pHttpFLV->nWriteErrorCount = 0;//å¤ä½ 
   		}
 	}
 	return 0;
@@ -88,7 +88,7 @@ CNetServerHTTP_FLV::CNetServerHTTP_FLV(NETHANDLE hServer, NETHANDLE hClient, cha
 	strcpy(m_szShareMediaURL, szShareMediaURL);
 
 	MaxNetDataCacheCount = MaxHttp_FlvNetCacheBufferLength;
-	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ÍøÂçÊı¾İ»º´æ´óĞ¡
+	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
 	bFindFlvNameFlag = false;
 	memset(szFlvName, 0x00, sizeof(szFlvName));
 	flvMuxer = NULL;
@@ -104,7 +104,7 @@ CNetServerHTTP_FLV::CNetServerHTTP_FLV(NETHANDLE hServer, NETHANDLE hClient, cha
 	nUseNewAddAudioTimeStamp = 0;
 	nPrintTime = GetTickCount64();
  
-	WriteLog(Log_Debug, "CNetServerHTTP_FLV ¹¹Ôì = %X, nClient = %llu ",this, nClient);
+	WriteLog(Log_Debug, "CNetServerHTTP_FLV æ„é€  = %X, nClient = %llu ",this, nClient);
 }
 
 CNetServerHTTP_FLV::~CNetServerHTTP_FLV()
@@ -133,11 +133,11 @@ CNetServerHTTP_FLV::~CNetServerHTTP_FLV()
 	m_videoFifo.FreeFifo();
 	m_audioFifo.FreeFifo();
 	
-	//´Ó¾²ÒôÁ´±íÉ¾³ı 
+	//ä»é™éŸ³é“¾è¡¨åˆ é™¤ 
 	if (bAddMuteFlag)
 	  DelClientToMapFromMutePacketList(nClient);
 	
-	WriteLog(Log_Debug, "CNetServerHTTP_FLV Îö¹¹ =%X szFlvName = %s, nClient = %llu \r\n", this, szFlvName, nClient);
+	WriteLog(Log_Debug, "CNetServerHTTP_FLV ææ„ =%X szFlvName = %s, nClient = %llu \r\n", this, szFlvName, nClient);
 	
 	malloc_trim(0);
 }
@@ -164,7 +164,7 @@ int CNetServerHTTP_FLV::PushAudio(uint8_t* pAudioData, uint32_t nDataLength, cha
 
 void  CNetServerHTTP_FLV::MuxerVideoFlV(char* codeName, unsigned char* pVideo, int nLength)
 {
-	//Ö»ÓĞÊÓÆµ£¬»òÕßÆÁ±ÎÒôÆµ
+	//åªæœ‰è§†é¢‘ï¼Œæˆ–è€…å±è”½éŸ³é¢‘
 	if(ABL_MediaServerPort.nEnableAudio == 0 )
 	   nVideoStampAdd = 1000 / mediaCodecInfo.nVideoFrameRate;
 
@@ -209,7 +209,7 @@ void  CNetServerHTTP_FLV::MuxerAudioFlV(char* codeName, unsigned char* pAudio, i
 		}
 	}
 
-	//Í¬²½ÒôÊÓÆµ 
+	//åŒæ­¥éŸ³è§†é¢‘ 
 	SyncVideoAudioTimestamp();
 }
 
@@ -219,7 +219,7 @@ int CNetServerHTTP_FLV::SendVideo()
 	
 	if (nWriteErrorCount >= 30)
 	{
-		WriteLog(Log_Debug, "·¢ËÍflv Ê§°Ü,nClient = %llu ",nClient);
+		WriteLog(Log_Debug, "å‘é€flv å¤±è´¥,nClient = %llu ",nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
  		return -1;
 	}
@@ -239,7 +239,7 @@ int CNetServerHTTP_FLV::SendVideo()
 
 	if (nWriteErrorCount >= 30)
 	{
-		WriteLog(Log_Debug, "·¢ËÍflv Ê§°Ü,nClient = %llu ", nClient);
+		WriteLog(Log_Debug, "å‘é€flv å¤±è´¥,nClient = %llu ", nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 	}
 
@@ -252,7 +252,7 @@ int CNetServerHTTP_FLV::SendAudio()
 	
 	if (nWriteErrorCount >= 30)
 	{
-		WriteLog(Log_Debug, "·¢ËÍflv Ê§°Ü,nClient = %llu ", nClient);
+		WriteLog(Log_Debug, "å‘é€flv å¤±è´¥,nClient = %llu ", nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return -1;
 	}
@@ -271,7 +271,7 @@ int CNetServerHTTP_FLV::SendAudio()
 	if (nWriteErrorCount >= 30)
 	{
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
-		WriteLog(Log_Debug, "·¢ËÍflv Ê§°Ü,nClient = %llu ", nClient);
+		WriteLog(Log_Debug, "å‘é€flv å¤±è´¥,nClient = %llu ", nClient);
 	}
 
 	return 0;
@@ -280,15 +280,15 @@ int CNetServerHTTP_FLV::SendAudio()
 int CNetServerHTTP_FLV::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address)
 {
 	if (MaxNetDataCacheCount - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0)
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
@@ -296,13 +296,13 @@ int CNetServerHTTP_FLV::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientH
 			if (MaxNetDataCacheCount - nNetEnd < nDataLength)
 			{
 				nNetStart = nNetEnd = netDataCacheLength = 0;
-				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞÉ¾³ı", this, nClient);
+				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œåˆ é™¤", this, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				return 0;
 			}
  		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = 0;
 			nNetEnd = 0;
 			netDataCacheLength = 0;
@@ -323,17 +323,17 @@ int CNetServerHTTP_FLV::ProcessNetData()
 	{
 		if (netDataCacheLength > string_length_4096)
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X , nClient = %llu ,netDataCacheLength = %d, ·¢ËÍ¹ıÀ´µÄurlÊı¾İ³¤¶È·Ç·¨ ,Á¢¼´É¾³ı ", this, nClient, netDataCacheLength);
+			WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X , nClient = %llu ,netDataCacheLength = %d, å‘é€è¿‡æ¥çš„urlæ•°æ®é•¿åº¦éæ³• ,ç«‹å³åˆ é™¤ ", this, nClient, netDataCacheLength);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		}
 
 		if (strstr((char*)netDataCache, "\r\n\r\n") == NULL)
 		{
-			WriteLog(Log_Debug, "Êı¾İÉĞÎ´½ÓÊÕÍêÕû ");
+			WriteLog(Log_Debug, "æ•°æ®å°šæœªæ¥æ”¶å®Œæ•´ ");
 			if (memcmp(netDataCache, "GET ", 4) != 0)
 			{
-				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X , nClient = %llu , ½ÓÊÕµÄÊı¾İ·Ç·¨ ", this, nClient);
+				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X , nClient = %llu , æ¥æ”¶çš„æ•°æ®éæ³• ", this, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			}
 			return -1;
@@ -344,7 +344,7 @@ int CNetServerHTTP_FLV::ProcessNetData()
 	{
 		bCheckHttpFlvFlag = true;
 
-		//°ÑÇëÇóµÄFLVÎÄ¼ş¶ÁÈ¡³öÀ´
+		//æŠŠè¯·æ±‚çš„FLVæ–‡ä»¶è¯»å–å‡ºæ¥
 		char    szTempName[string_length_2048] = { 0 };
 		string  strHttpHead = (char*)netDataCache;
 		int     nPos1, nPos2;
@@ -356,7 +356,7 @@ int CNetServerHTTP_FLV::ProcessNetData()
 			{
 				if ((nPos2 - nPos1 - 4) > string_length_2048)
 				{
-					WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X,ÇëÇóÎÄ¼şÃû³Æ³¤¶È·Ç·¨ nClient = %llu ", this, nClient);
+					WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X,è¯·æ±‚æ–‡ä»¶åç§°é•¿åº¦éæ³• nClient = %llu ", this, nClient);
 					pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 					return -1;
  				}
@@ -368,29 +368,29 @@ int CNetServerHTTP_FLV::ProcessNetData()
 				string strFlvName = szTempName;
 				nPos2 = strFlvName.find("?", 0);
 				if (nPos2 > 0)
-				{//ÓĞ£¿£¬ĞèÒªÈ¥µô£¿ºóÃæµÄ×Ö·û´® 
-					if(strlen(szPlayParams) == 0)//¿½±´¼øÈ¨²ÎÊı
+				{//æœ‰ï¼Ÿï¼Œéœ€è¦å»æ‰ï¼Ÿåé¢çš„å­—ç¬¦ä¸² 
+					if(strlen(szPlayParams) == 0)//æ‹·è´é‰´æƒå‚æ•°
 					  memcpy(szPlayParams, szTempName + (nPos2 + 1), strlen(szTempName) - nPos2 - 1);
 
 					memset(szFlvName, 0x00, sizeof(szFlvName));
 					memcpy(szFlvName, szTempName, nPos2);
 				}
-				else//Ã»ÓĞ£¿£¬Ö±½Ó¿½±´ 
+				else//æ²¡æœ‰ï¼Ÿï¼Œç›´æ¥æ‹·è´ 
 					strcpy(szFlvName, szTempName);
 
 				if(strlen(szFlvName) < 512 )
-				   WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X ,nClient = %llu ,¿½±´³öFLV ÎÄ¼şÃû×Ö %s ", this, nClient, szFlvName);
+				   WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X ,nClient = %llu ,æ‹·è´å‡ºFLV æ–‡ä»¶åå­— %s ", this, nClient, szFlvName);
 			}
 		}
 
 		if (!bFindFlvNameFlag)
 		{
-			WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, ¼ì²â³ö ·Ç·¨µÄ Http-flv Ğ­ÒéÊı¾İ°ü nClient = %llu ", this, nClient);
+			WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, æ£€æµ‹å‡º éæ³•çš„ Http-flv åè®®æ•°æ®åŒ… nClient = %llu ", this, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		}
 
-		//¸ù¾İFLVÎÄ¼ş£¬½øĞĞ¼òµ¥ÅĞ¶ÏÊÇ·ñºÏ·¨
+		//æ ¹æ®FLVæ–‡ä»¶ï¼Œè¿›è¡Œç®€å•åˆ¤æ–­æ˜¯å¦åˆæ³•
 		if (!(strstr(szFlvName, ".flv") != NULL || strstr(szFlvName, ".FLV") != NULL))
 		{
 			WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X,  nClient = %llu ", this, nClient);
@@ -398,7 +398,7 @@ int CNetServerHTTP_FLV::ProcessNetData()
 			return -1;
 		}
 
-		//¸ù¾İFLVÎÄ¼ş£¬½øĞĞ²éÕÒÍÆÁ÷¶ÔÏó 
+		//æ ¹æ®FLVæ–‡ä»¶ï¼Œè¿›è¡ŒæŸ¥æ‰¾æ¨æµå¯¹è±¡ 
 		if (strstr(szFlvName, ".flv") != NULL || strstr(szFlvName, ".FLV") != NULL)
  			szFlvName[strlen(szFlvName) - 4] = 0x00;
 
@@ -410,11 +410,11 @@ int CNetServerHTTP_FLV::ProcessNetData()
 #endif
  	
 		if (strstr(szFlvName, RecordFileReplaySplitter) == NULL)
-		{//Êµ¿öµã²¥
+		{//å®å†µç‚¹æ’­
 		     pushClient = GetMediaStreamSource(szFlvName, true);
 			if (pushClient == NULL)
 			{
-				WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, Ã»ÓĞÍÆÁ÷¶ÔÏóµÄµØÖ· %s nClient = %llu ", this, szFlvName, nClient);
+				WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, æ²¡æœ‰æ¨æµå¯¹è±¡çš„åœ°å€ %s nClient = %llu ", this, szFlvName, nClient);
 
 				sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: keep-alive\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 				nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -424,22 +424,22 @@ int CNetServerHTTP_FLV::ProcessNetData()
 			}
 		}
 		else
-		{//Â¼Ïñµã²¥
-		    //²éÑ¯µã²¥µÄÂ¼ÏñÊÇ·ñ´æÔÚ
+		{//å½•åƒç‚¹æ’­
+		    //æŸ¥è¯¢ç‚¹æ’­çš„å½•åƒæ˜¯å¦å­˜åœ¨
 			if (QueryRecordFileIsExiting(szFlvName) == false)
 			{
-				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X, Ã»ÓĞµã²¥µÄÂ¼ÏñÎÄ¼ş %s nClient = %llu ", this, szFlvName, nClient);
+				WriteLog(Log_Debug, "CNetServerHTTP_FLV = %X, æ²¡æœ‰ç‚¹æ’­çš„å½•åƒæ–‡ä»¶ %s nClient = %llu ", this, szFlvName, nClient);
  				sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: keep-alive\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 				nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				return -1;
  			}
 
-			//´´½¨Â¼ÏñÎÄ¼şµã²¥
+			//åˆ›å»ºå½•åƒæ–‡ä»¶ç‚¹æ’­
 			pushClient = CreateReplayClient(szFlvName, &nReplayClient);
 			if (pushClient == NULL)
 			{
- 				WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, ½¨Â¼ÏñÎÄ¼şµã²¥Ê§°Ü %s nClient = %llu ", this, szFlvName, nClient);
+ 				WriteLog(Log_Debug, "CNetServerHTTP_FLV=%X, å»ºå½•åƒæ–‡ä»¶ç‚¹æ’­å¤±è´¥ %s nClient = %llu ", this, szFlvName, nClient);
  				sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: keep-alive\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 				nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
@@ -447,7 +447,7 @@ int CNetServerHTTP_FLV::ProcessNetData()
 			}
 		}
 
-		//¼ÇÏÂÃ½ÌåÔ´
+		//è®°ä¸‹åª’ä½“æº
 		SplitterAppStream(szFlvName);
 		sprintf(m_addStreamProxyStruct.url, "http://%s:%d/%s/%s.flv", ABL_MediaServerPort.ABL_szLocalIP, ABL_MediaServerPort.nHttpFlvPort, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream);
  
@@ -468,42 +468,42 @@ int CNetServerHTTP_FLV::ProcessNetData()
  		flvMuxer = flv_muxer_create(NetServerHTTP_FLV_MuxerCB, this);
 		if (flvMuxer == NULL)
 		{
-			WriteLog(Log_Debug, "´´½¨ flv ´ò°üÆ÷Ê§°Ü ");
+			WriteLog(Log_Debug, "åˆ›å»º flv æ‰“åŒ…å™¨å¤±è´¥ ");
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
  		}
 
-#ifdef WriteHttp_FlvFileFlag //Ğ´ÈëFLVÎÄ¼ş
+#ifdef WriteHttp_FlvFileFlag //å†™å…¥FLVæ–‡ä»¶
 		char  szWriteFlvName[256] = { 0 };
 		sprintf(szWriteFlvName, ".\\%X_%llu.flv", this, nClient);
 		flvWrite = flv_writer_create(szWriteFlvName);
-#else //Í¨¹ıÍøÂç´«Êä 
+#else //é€šè¿‡ç½‘ç»œä¼ è¾“ 
 		if ((strcmp(pushClient->m_mediaCodecInfo.szVideoName, "H264") == 0 || strcmp(pushClient->m_mediaCodecInfo.szVideoName, "H265") == 0) &&
 			strlen(pushClient->m_mediaCodecInfo.szAudioName) > 0 && ABL_MediaServerPort.nEnableAudio == 1)
-		{//H264¡¢H265  && AAC£¬´´½¨ÒôÆµ£¬ÊÓÆµ
+		{//H264ã€H265  && AACï¼Œåˆ›å»ºéŸ³é¢‘ï¼Œè§†é¢‘
 		  flvWrite = flv_writer_create2(1, 1, NetServerHTTP_FLV_OnWrite_CB, (void*)this);
-		  WriteLog(Log_Debug, "´´½¨http-flv Êä³ö¸ñÊ½Îª£º ÊÓÆµ %s¡¢ÒôÆµ %s  nClient = %llu ", pushClient->m_mediaCodecInfo.szVideoName, pushClient->m_mediaCodecInfo.szAudioName, nClient);
+		  WriteLog(Log_Debug, "åˆ›å»ºhttp-flv è¾“å‡ºæ ¼å¼ä¸ºï¼š è§†é¢‘ %sã€éŸ³é¢‘ %s  nClient = %llu ", pushClient->m_mediaCodecInfo.szVideoName, pushClient->m_mediaCodecInfo.szAudioName, nClient);
 		}
 		else if ((strlen(pushClient->m_mediaCodecInfo.szAudioName) == 0 || ABL_MediaServerPort.nEnableAudio == 0) && ( strcmp(pushClient->m_mediaCodecInfo.szVideoName, "H264") == 0 || strcmp(pushClient->m_mediaCodecInfo.szVideoName, "H265") == 0))
-		{//H264¡¢H265 Ö»´´½¨ÊÓÆµ
+		{//H264ã€H265 åªåˆ›å»ºè§†é¢‘
  				flvWrite = flv_writer_create2(0, 1, NetServerHTTP_FLV_OnWrite_CB, (void*)this);
-				WriteLog(Log_Debug, "´´½¨http-flv Êä³ö¸ñÊ½Îª£º ÊÓÆµ %s¡¢ÒôÆµ£ºÎŞÒôÆµ  nClient = %llu ", pushClient->m_mediaCodecInfo.szVideoName, nClient);
+				WriteLog(Log_Debug, "åˆ›å»ºhttp-flv è¾“å‡ºæ ¼å¼ä¸ºï¼š è§†é¢‘ %sã€éŸ³é¢‘ï¼šæ— éŸ³é¢‘  nClient = %llu ", pushClient->m_mediaCodecInfo.szVideoName, nClient);
  		}
 		else if (strlen(pushClient->m_mediaCodecInfo.szVideoName) == 0 && strlen(pushClient->m_mediaCodecInfo.szAudioName) > 0 )
-		{//Ö»´´½¨ÒôÆµ
+		{//åªåˆ›å»ºéŸ³é¢‘
 			flvWrite = flv_writer_create2(1,0, NetServerHTTP_FLV_OnWrite_CB, (void*)this);
-			WriteLog(Log_Debug, "´´½¨http-flv Êä³ö¸ñÊ½Îª£º ÎŞÊÓÆµ ¡¢Ö»ÓĞÒôÆµ %s  nClient = %llu ", pushClient->m_mediaCodecInfo.szAudioName, nClient);
+			WriteLog(Log_Debug, "åˆ›å»ºhttp-flv è¾“å‡ºæ ¼å¼ä¸ºï¼š æ— è§†é¢‘ ã€åªæœ‰éŸ³é¢‘ %s  nClient = %llu ", pushClient->m_mediaCodecInfo.szAudioName, nClient);
 		}
 		else
 		{
-			WriteLog(Log_Debug, "ÊÓÆµ %s¡¢ÒôÆµ %s ¸ñÊ½ÓĞÎó£¬²»Ö§³Öhttp-flv Êä³ö,¼´½«É¾³ı nClient = %llu ",pushClient->m_mediaCodecInfo.szVideoName,pushClient->m_mediaCodecInfo.szAudioName,nClient);
+			WriteLog(Log_Debug, "è§†é¢‘ %sã€éŸ³é¢‘ %s æ ¼å¼æœ‰è¯¯ï¼Œä¸æ”¯æŒhttp-flv è¾“å‡º,å³å°†åˆ é™¤ nClient = %llu ",pushClient->m_mediaCodecInfo.szVideoName,pushClient->m_mediaCodecInfo.szAudioName,nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		}
 
 		if (flvWrite == NULL)
 		{
-			WriteLog(Log_Debug, "´´½¨ flv ·¢ËÍ×é¼şÊ§°Ü ");
+			WriteLog(Log_Debug, "åˆ›å»º flv å‘é€ç»„ä»¶å¤±è´¥ ");
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		}
@@ -512,7 +512,7 @@ int CNetServerHTTP_FLV::ProcessNetData()
 		m_videoFifo.InitFifo(MaxLiveingVideoFifoBufferLength);
 		m_audioFifo.InitFifo(MaxLiveingAudioFifoBufferLength);
 
-		//°Ñ¿Í»§¶Ë ¼ÓÈëÔ´Á÷Ã½Ìå¿½±´¶ÓÁĞ 
+		//æŠŠå®¢æˆ·ç«¯ åŠ å…¥æºæµåª’ä½“æ‹·è´é˜Ÿåˆ— 
 		pushClient->AddClientToMap(nClient);
 
 	}
@@ -520,13 +520,13 @@ int CNetServerHTTP_FLV::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetServerHTTP_FLV::SendFirstRequst()
 {
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetServerHTTP_FLV::RequestM3u8File()
 {
 	return true;

@@ -4,7 +4,7 @@
 #include "mediabase.h"
 
 
-// PCM音频流格式定义，与FFMPEG中一一对应
+// PCM闊抽娴佹牸寮忓畾涔夛紝涓嶧FMPEG涓竴涓�瀵瑰簲
 typedef enum
 {
 	AUDIOMIX_FMT_NONE = -1,

@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ¸ºÔğrtspÍÆÁ÷½ÓÈëudp·½Ê½µÄÊÓÆµ¡¢ÒôÆµ½â°ü
+åŠŸèƒ½ï¼š
+    è´Ÿè´£rtspæ¨æµæ¥å…¥udpæ–¹å¼çš„è§†é¢‘ã€éŸ³é¢‘è§£åŒ…
 	 
-ÈÕÆÚ    2024-02-14
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2024-02-14
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -20,8 +20,8 @@ extern bool                                  DeleteMediaStreamSource(char* szURL
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 
 #else
@@ -32,14 +32,14 @@ extern bool                                  DeleteMediaStreamSource(char* szURL
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 
 
 #endif
 
-//rtp½âÂë
+//rtpè§£ç 
 void RTP_DEPACKET_CALL_METHOD NetRtspServerUDP_rtpdepacket_callback(_rtp_depacket_cb* cb)
 {
  	CNetRtspServerUDP* pUserHandle = (CNetRtspServerUDP*)cb->userdata;
@@ -86,7 +86,7 @@ void RTP_DEPACKET_CALL_METHOD NetRtspServerUDP_rtpdepacket_callback(_rtp_depacke
 					pUserHandle->SplitterMp3Buffer(cb->data, cb->datasize);
 		    }
 			else
-			{// G711A ¡¢G711U
+			{// G711A ã€G711U
 				pUserHandle->pMediaSource->PushAudio(cb->data, cb->datasize, pUserHandle->szAudioName, pUserHandle->nChannels, pUserHandle->nSampleRate);
 			}
 #ifdef WriteRtpDecodeFile
@@ -127,7 +127,7 @@ CNetRtspServerUDP::CNetRtspServerUDP(NETHANDLE hServer, NETHANDLE hClient, char*
 	sprintf(szFileName, "%s%X_%d.g711a", ABL_MediaSeverRunPath, this,rand());
 	fWriteAudioFile = fopen(szFileName, "wb");
 #endif
-	WriteLog(Log_Debug, "CNetRtspServerUDP ¹¹Ôì = %X  nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetRtspServerUDP æ„é€  = %X  nClient = %llu ", this, nClient);
 }
 
 CNetRtspServerUDP::~CNetRtspServerUDP()
@@ -144,7 +144,7 @@ CNetRtspServerUDP::~CNetRtspServerUDP()
  	fclose(fWriteVideoFile);
  	fclose(fWriteAudioFile);
 #endif
-	WriteLog(Log_Debug, "CNetRtspServerUDP Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CNetRtspServerUDP ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 	pDisconnectBaseNetFifo.push((unsigned char*)&hParent,sizeof(hParent));
 }
@@ -178,12 +178,12 @@ int CNetRtspServerUDP::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 	if (netBaseNetType == NetBaseNetType_RtspServerRecvPushVideo)
 	{
 		if (!bUpdateVideoFrameSpeedFlag)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = CalcVideoFrameSpeed(pData, nDataLength);
 			if (nVideoSpeed > 0 && pMediaSource != NULL)
 			{
 				bUpdateVideoFrameSpeedFlag = true;
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", nClient,pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", nClient,pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, netBaseNetType);
 			}
 		}
@@ -200,13 +200,13 @@ int CNetRtspServerUDP::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetRtspServerUDP::SendFirstRequst()
 {
   	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetRtspServerUDP::RequestM3u8File()
 {
 	return true;
@@ -285,7 +285,7 @@ bool   CNetRtspServerUDP::CreateAudioRtpDecode(std::shared_ptr<CMediaStreamSourc
 	return true;
 }
 
-//×·¼ÓadtsĞÅÏ¢Í·
+//è¿½åŠ adtsä¿¡æ¯å¤´
 void  CNetRtspServerUDP::AddADTSHeadToAAC(unsigned char* szData, int nAACLength)
 {
 	int len = nAACLength + 7;
@@ -303,7 +303,7 @@ void  CNetRtspServerUDP::AddADTSHeadToAAC(unsigned char* szData, int nAACLength)
 	memcpy(aacData + 7, szData, nAACLength);
 }
 
-//¶ÔAACµÄrtp°ü½øĞĞÇĞ¸î
+//å¯¹AACçš„rtpåŒ…è¿›è¡Œåˆ‡å‰²
 void  CNetRtspServerUDP::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 {
 	au_header_length = (rtpAAC[0] << 8) + rtpAAC[1];
@@ -313,7 +313,7 @@ void  CNetRtspServerUDP::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 	au_size = 2;
 	au_numbers = au_header_length / au_size;
 
-	//³¬¹ı5Ö¡¶¼¶ªÆú£¬ÓĞĞ©ÒôÆµÂÒ´ò°ü
+	//è¶…è¿‡5å¸§éƒ½ä¸¢å¼ƒï¼Œæœ‰äº›éŸ³é¢‘ä¹±æ‰“åŒ…
 	if (au_numbers > 16)
 		return;
 
@@ -327,7 +327,7 @@ void  CNetRtspServerUDP::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 
 		if (SplitterSize[i] > nLength || SplitterSize[i] <= 0)
 		{
-			WriteLog(Log_Debug, "CNetRtspServerUDP=%X ,nClient = %llu, rtp ÇĞ¸î³¤¶È ÓĞÎó ", this, nClient);
+			WriteLog(Log_Debug, "CNetRtspServerUDP=%X ,nClient = %llu, rtp åˆ‡å‰²é•¿åº¦ æœ‰è¯¯ ", this, nClient);
 
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return;
@@ -345,7 +345,7 @@ void  CNetRtspServerUDP::SplitterRtpAACData(unsigned char* rtpAAC, int nLength)
 	}
 }
 
-//¶Ômp3Êı¾İ°ü½øĞĞÇĞ¸î
+//å¯¹mp3æ•°æ®åŒ…è¿›è¡Œåˆ‡å‰²
 void  CNetRtspServerUDP::SplitterMp3Buffer(unsigned char* szMp3Buffer, int nLength)
 {
 	if (szMp3Buffer == NULL || nLength <= 0)

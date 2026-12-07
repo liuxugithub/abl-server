@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ¸ºÔğ°ÑÂëÁ÷±£´æÎªmp4(fmp4¸ñÊ½) 
+åŠŸèƒ½ï¼š
+    è´Ÿè´£æŠŠç æµä¿å­˜ä¸ºmp4(fmp4æ ¼å¼) 
 	 
-ÈÕÆÚ    2022-01-09
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-01-09
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -20,12 +20,12 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort;
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern boost::shared_ptr<CRecordFileSource>  GetRecordFileSource(char* szShareURL);
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 
 #else
 extern bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
@@ -37,12 +37,12 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort;
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern std::shared_ptr<CRecordFileSource>  GetRecordFileSource(char* szShareURL);
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 
 #endif
 
@@ -70,8 +70,8 @@ CStreamRecordFMP4::CStreamRecordFMP4(NETHANDLE hServer, NETHANDLE hClient, char*
 	memset((char*)&avc, 0x00, sizeof(avc));
 	memset((char*)&hevc, 0x00, sizeof(hevc));
 
-	nCurrentVideoFrames = 0;//µ±Ç°ÊÓÆµÖ¡Êı
-	nTotalVideoFrames = 0;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
+	nCurrentVideoFrames = 0;//å½“å‰è§†é¢‘å¸§æ•°
+	nTotalVideoFrames = 0;//å½•åƒè§†é¢‘æ€»å¸§æ•°
 
 	strcpy(m_szShareMediaURL,szShareMediaURL);
  	netBaseNetType = NetBaseNetType_RecordFile_FMP4;
@@ -92,7 +92,7 @@ CStreamRecordFMP4::CStreamRecordFMP4(NETHANDLE hServer, NETHANDLE hClient, char*
 
 	memset(netDataCache ,0x00,sizeof(netDataCache));
 	MaxNetDataCacheCount = sizeof(netDataCache);
-	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ÍøÂçÊı¾İ»º´æ´óĞ¡
+	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
 	bFindMP4NameFlag = false;
 	memset(szMP4Name, 0x00, sizeof(szMP4Name));
 	m_videoFifo.InitFifo(MaxLiveingVideoFifoBufferLength);
@@ -101,7 +101,7 @@ CStreamRecordFMP4::CStreamRecordFMP4(NETHANDLE hServer, NETHANDLE hClient, char*
 	bCheckHttpMP4Flag = true;
 	nCreateDateTime = GetTickCount64();
 
-	WriteLog(Log_Debug, "CStreamRecordFMP4 ¹¹Ôì = %X nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CStreamRecordFMP4 æ„é€  = %X nClient = %llu ", this, nClient);
 }
 
 CStreamRecordFMP4::~CStreamRecordFMP4()
@@ -110,7 +110,7 @@ CStreamRecordFMP4::~CStreamRecordFMP4()
 	bRunFlag.exchange(false);
 	std::lock_guard<std::mutex> lock(mediaMP4MapLock);
 
-	//É¾³ıfmp4ÇĞÆ¬¾ä±ú
+	//åˆ é™¤fmp4åˆ‡ç‰‡å¥æŸ„
 	if (hlsFMP4 != NULL)
 	{
 		hls_fmp4_destroy(hlsFMP4);
@@ -129,7 +129,7 @@ CStreamRecordFMP4::~CStreamRecordFMP4()
 #else
 		truncate(szFileName, nWriteRecordByteSize);
 #endif 
-		//Íê³ÉÒ»¸öfmp4ÇĞÆ¬ÎÄ¼şÍ¨Öª 
+		//å®Œæˆä¸€ä¸ªfmp4åˆ‡ç‰‡æ–‡ä»¶é€šçŸ¥ 
 		if (ABL_MediaServerPort.hook_enable == 1 )
 		{
 			MessageNoticeStruct msgNotice;
@@ -139,7 +139,7 @@ CStreamRecordFMP4::~CStreamRecordFMP4()
 		}
 	}
 
-	WriteLog(Log_Debug, "CStreamRecordFMP4 Îö¹¹ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CStreamRecordFMP4 ææ„ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -148,8 +148,8 @@ int CStreamRecordFMP4::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char
 	if (!bRunFlag.load())
 		return -1;
 	nRecvDataTimerBySecond = 0;
-	nCurrentVideoFrames ++;//µ±Ç°ÊÓÆµÖ¡Êı
-	nTotalVideoFrames ++ ;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
+	nCurrentVideoFrames ++;//å½“å‰è§†é¢‘å¸§æ•°
+	nTotalVideoFrames ++ ;//å½•åƒè§†é¢‘æ€»å¸§æ•°
 
 	m_videoFifo.push(pVideoData, nDataLength);
 
@@ -240,7 +240,7 @@ int CStreamRecordFMP4::SendAudio()
 					}
 				}
 
-				//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÒôÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾ 
+				//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™éŸ³é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿— 
 				if (track_aac >= 0 && hls_init_segmentFlag)
 				{
 					hls_fmp4_input(hlsFMP4, track_aac, pData + 7, nLength - 7, audioDts, audioDts, 0);
@@ -260,7 +260,7 @@ int CStreamRecordFMP4::SendAudio()
 				  track_aac = hls_fmp4_add_audio(hlsFMP4, MOV_OBJECT_G711u, mediaCodecInfo.nChannels, 16, mediaCodecInfo.nSampleRate, NULL, 0);
 			}
 
-			//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÒôÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾ 
+			//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™éŸ³é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿— 
 			if (track_aac >= 0 && hls_init_segmentFlag && hlsFMP4 != NULL )
 			{
 				hls_fmp4_input(hlsFMP4, track_aac, pData, nLength , audioDts, audioDts, 0);
@@ -269,7 +269,7 @@ int CStreamRecordFMP4::SendAudio()
 			audioDts += nLength / 8 ;
 		}
 
-		//Í¬²½ÒôÊÓÆµ 
+		//åŒæ­¥éŸ³è§†é¢‘ 
 		SyncVideoAudioTimestamp();
 
 		m_audioFifo.pop_front();
@@ -288,14 +288,14 @@ int CStreamRecordFMP4::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CStreamRecordFMP4::SendFirstRequst()
 {
 
 	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CStreamRecordFMP4::RequestM3u8File()
 {
 	return true;
@@ -346,7 +346,7 @@ static int fmp4_hls_init_segment(hls_fmp4_t* hls, void* param)
 				if (pNetServerHttpMp4->fWriteMP4)
 				{
 				   pRecord->AddRecordFile(pNetServerHttpMp4->szFileNameOrder);
-				   WriteLog(Log_Debug, "CStreamRecordFMP4 = %X %s Ôö¼ÓÂ¼ÏñÎÄ¼ş nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", pNetServerHttpMp4, pNetServerHttpMp4->m_szShareMediaURL, pNetServerHttpMp4->nClient, pNetServerHttpMp4->nMediaClient, pNetServerHttpMp4->szFileNameOrder);
+				   WriteLog(Log_Debug, "CStreamRecordFMP4 = %X %s å¢åŠ å½•åƒæ–‡ä»¶ nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", pNetServerHttpMp4, pNetServerHttpMp4->m_szShareMediaURL, pNetServerHttpMp4->nClient, pNetServerHttpMp4->nMediaClient, pNetServerHttpMp4->szFileNameOrder);
  		         }
   			}
  	}
@@ -356,7 +356,7 @@ static int fmp4_hls_init_segment(hls_fmp4_t* hls, void* param)
 		fwrite(pNetServerHttpMp4->s_packet, 1, bytes, pNetServerHttpMp4->fWriteMP4);
  		pNetServerHttpMp4->nWriteRecordByteSize += bytes ;
 	}
-	//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÊÓÆµ¡¢ÒôÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾
+	//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™è§†é¢‘ã€éŸ³é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿—
 	pNetServerHttpMp4->hls_init_segmentFlag = true;
 	pNetServerHttpMp4->audioDts = 0;
 
@@ -368,7 +368,7 @@ bool  CStreamRecordFMP4::VideoFrameToFMP4File(unsigned char* szVideoData, int nL
 	if (track_video < 0 )
 	{
 		int n;
-		//vcl ¡¢ update ¶¼Òª¸³ÖµÎª 0 £¬·ñÔòÈİÒ×±ÀÀ£ 
+		//vcl ã€ update éƒ½è¦èµ‹å€¼ä¸º 0 ï¼Œå¦åˆ™å®¹æ˜“å´©æºƒ 
 		vcl = 0;
 		update = 0;        
 		if (memcmp(mediaCodecInfo.szVideoName, "H264", 4) == 0)
@@ -386,7 +386,7 @@ bool  CStreamRecordFMP4::VideoFrameToFMP4File(unsigned char* szVideoData, int nL
 		{
 			memset(szExtenVideoData, 0x00, sizeof(szExtenVideoData));
 			if (strcmp(mediaCodecInfo.szVideoName, "H264") == 0)
-			{//H264 µÈ´ı SPS¡¢PPS µÄ·½·¨ 
+			{//H264 ç­‰å¾… SPSã€PPS çš„æ–¹æ³• 
 				if (avc.nb_sps < 1 || avc.nb_pps < 1)
 				{
  					return false  ; // waiting for sps/pps
@@ -394,7 +394,7 @@ bool  CStreamRecordFMP4::VideoFrameToFMP4File(unsigned char* szVideoData, int nL
 				extra_data_size = mpeg4_avc_decoder_configuration_record_save(&avc, szExtenVideoData, sizeof(szExtenVideoData));
 			}
 			else if (strcmp(mediaCodecInfo.szVideoName, "H265") == 0)
-			{//H265 µÈ´ıSPS¡¢PPSµÄ·½·¨ 
+			{//H265 ç­‰å¾…SPSã€PPSçš„æ–¹æ³• 
 				if (hevc.numOfArrays < 1)
 				{
  					return false ; // waiting for vps/sps/pps
@@ -448,7 +448,7 @@ bool  CStreamRecordFMP4::VideoFrameToFMP4File(unsigned char* szVideoData, int nL
 		else
 			return false;
 
-		///Èç¹ûÃ»ÓĞÒôÆµ£¬Ö±½Ó¿ªÊ¼Ğ´ÊÓÆµ£¬Èç¹ûÓĞÒôÆµÔòĞèÒªµÈ´ıÒôÆµ¾ä±úÓĞĞ§
+		///å¦‚æœæ²¡æœ‰éŸ³é¢‘ï¼Œç›´æ¥å¼€å§‹å†™è§†é¢‘ï¼Œå¦‚æœæœ‰éŸ³é¢‘åˆ™éœ€è¦ç­‰å¾…éŸ³é¢‘å¥æŸ„æœ‰æ•ˆ
 		if (nMp4BufferLength > 0 && (ABL_MediaServerPort.nEnableAudio == 0 || strcmp(mediaCodecInfo.szAudioName, "AAC") != 0 || (strcmp(mediaCodecInfo.szAudioName, "AAC") == 0 && track_aac >= 0)))
 		{
 			if (hls_init_segmentFlag == false)
@@ -456,7 +456,7 @@ bool  CStreamRecordFMP4::VideoFrameToFMP4File(unsigned char* szVideoData, int nL
 				fmp4_hls_init_segment(hlsFMP4, this);
 			}
 
-			//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÊÓÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾ 
+			//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™è§†é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿— 
 			if (hls_init_segmentFlag == true)
 				hls_fmp4_input(hlsFMP4, track_video, pH265Buffer, nMp4BufferLength, videoDts, videoDts, (flags == 1) ? MOV_AV_FLAG_KEYFREAME : 0);
 		}
@@ -474,7 +474,7 @@ bool CStreamRecordFMP4::writeTSBufferToMP4File(unsigned char* pTSData, int nLeng
 		nWriteRecordByteSize += nLength;
 
 	if (ABL_MediaServerPort.recordFileCutType == 1)
-	{//°´ÕÕ·şÎñÆ÷±¾µØÊ±¼ä³¤´ïµ½ fileSecond Õâ¸ö²ÎÊıµÄÃëÊıÁ¿
+	{//æŒ‰ç…§æœåŠ¡å™¨æœ¬åœ°æ—¶é—´é•¿è¾¾åˆ° fileSecond è¿™ä¸ªå‚æ•°çš„ç§’æ•°é‡
 		if ((GetTickCount64() - nRecordDateTime) / 1000 >= ABL_MediaServerPort.fileSecond)
 		{
 			bCreateNewRecordFile = true;
@@ -482,7 +482,7 @@ bool CStreamRecordFMP4::writeTSBufferToMP4File(unsigned char* pTSData, int nLeng
 		}
 	}
 	else
-	{//¸ù¾İÂ¼ÏñÎÄ¼şµÄÊÓÆµÖ¡×ÜÊıÁ¿ ºÍ ÊÓÆµÖ¡ËÙ¶È¼ÆËã³öÂ¼ÏñÊ±³¤´ïµ½ fileSecond Õâ¸ö²ÎÊıµÄÃëÊıÁ¿
+	{//æ ¹æ®å½•åƒæ–‡ä»¶çš„è§†é¢‘å¸§æ€»æ•°é‡ å’Œ è§†é¢‘å¸§é€Ÿåº¦è®¡ç®—å‡ºå½•åƒæ—¶é•¿è¾¾åˆ° fileSecond è¿™ä¸ªå‚æ•°çš„ç§’æ•°é‡
 		if ((nCurrentVideoFrames / mediaCodecInfo.nVideoFrameRate) >= ABL_MediaServerPort.fileSecond)
 			bCreateNewRecordFile = true; 
 	}
@@ -496,7 +496,7 @@ bool CStreamRecordFMP4::writeTSBufferToMP4File(unsigned char* pTSData, int nLeng
 #else
 			truncate(szFileName, nWriteRecordByteSize);
 #endif 		
-			//Íê³ÉÒ»¸öfmp4ÇĞÆ¬ÎÄ¼şÍ¨Öª 
+			//å®Œæˆä¸€ä¸ªfmp4åˆ‡ç‰‡æ–‡ä»¶é€šçŸ¥ 
 			if (ABL_MediaServerPort.hook_enable == 1 )
 			{
 				MessageNoticeStruct msgNotice;
@@ -543,7 +543,7 @@ bool CStreamRecordFMP4::writeTSBufferToMP4File(unsigned char* pTSData, int nLeng
 					nWriteRecordByteSize += s_packetLength ;
 				}
 				pRecord->AddRecordFile(szFileNameOrder);
-				WriteLog(Log_Debug, "CStreamRecordFMP4 = %X %s Ôö¼ÓÂ¼ÏñÎÄ¼ş nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", this, m_szShareMediaURL, nClient, nMediaClient, szFileNameOrder);
+				WriteLog(Log_Debug, "CStreamRecordFMP4 = %X %s å¢åŠ å½•åƒæ–‡ä»¶ nClient = %llu ,nMediaClient = %llu szFileNameOrder %s ", this, m_szShareMediaURL, nClient, nMediaClient, szFileNameOrder);
  			}				
  
 			nCreateDateTime = GetTickCount64();

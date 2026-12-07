@@ -1,14 +1,14 @@
 /*
-¹¦ÄÜ£º
-    1¡¢×°ÈëÀÏµÄÀúÊ·Í¼Æ¬ÎÄ¼şÃû×Ö
-    2¡¢¶ÔÍ¼Æ¬ÎÄ¼şÃû×Ö½øĞĞÉıĞòÅÅÁĞ
-	3¡¢Ôö¼ÓĞÂÍ¼Æ¬ÎÄ¼şÎÄ¼ş£¬×·¼Óµ½listµÄÎ²²¿
-	4¡¢É¾³ı¹ıÆÚµÄÍ¼Æ¬ÎÄ¼ş
-	5¡¢¸ù¾İ app\ stream ¡¢Ê±¼ä¶Î ²éÕÒ³ö·ûºÏÌõ¼şµÄËùÓĞÍ¼Æ¬ÎÄ¼şÃû×Ö 
-	6¡¢¸ù¾İ app\ stream \ Ò»¸öÍ¼Æ¬Ãû×Ö £¬ÅĞ¶Ï¸ÃÎÄ¼şÊÇ·ñ´æÔÚ  
+åŠŸèƒ½ï¼š
+    1ã€è£…å…¥è€çš„å†å²å›¾ç‰‡æ–‡ä»¶åå­—
+    2ã€å¯¹å›¾ç‰‡æ–‡ä»¶åå­—è¿›è¡Œå‡åºæ’åˆ—
+	3ã€å¢åŠ æ–°å›¾ç‰‡æ–‡ä»¶æ–‡ä»¶ï¼Œè¿½åŠ åˆ°listçš„å°¾éƒ¨
+	4ã€åˆ é™¤è¿‡æœŸçš„å›¾ç‰‡æ–‡ä»¶
+	5ã€æ ¹æ® app\ stream ã€æ—¶é—´æ®µ æŸ¥æ‰¾å‡ºç¬¦åˆæ¡ä»¶çš„æ‰€æœ‰å›¾ç‰‡æ–‡ä»¶åå­— 
+	6ã€æ ¹æ® app\ stream \ ä¸€ä¸ªå›¾ç‰‡åå­— ï¼Œåˆ¤æ–­è¯¥æ–‡ä»¶æ˜¯å¦å­˜åœ¨  
 	 
-ÈÕÆÚ    2022-03-18
-×÷Õß    ÂŞ¼ÒĞÖµÜ 
+æ—¥æœŸ    2022-03-18
+ä½œè€…    ç½—å®¶å…„å¼Ÿ 
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -52,7 +52,7 @@ void CPictureFileSource::Sort()
  	fileList.sort();
 }
 
-//ĞŞ¸Ä¹ıÆÚÂ¼ÏñÎÄ¼ş
+//ä¿®æ”¹è¿‡æœŸå½•åƒæ–‡ä»¶
 bool  CPictureFileSource::UpdateExpirePictureFile(char* szNewFileName)
 {
 	std::lock_guard<std::mutex> lock(PictureFileLock);
@@ -63,7 +63,7 @@ bool  CPictureFileSource::UpdateExpirePictureFile(char* szNewFileName)
 
 	if (fileList.size() <= 0 )
 	{
-		WriteLog(Log_Debug, "UpdateExpirePictureFile %s ÉĞÎ´ÓĞÍ¼Æ¬ÎÄ¼ş ,ĞÂÃû×ÖÎª %s ", m_szShareURL, szNewFileName);
+		WriteLog(Log_Debug, "UpdateExpirePictureFile %s å°šæœªæœ‰å›¾ç‰‡æ–‡ä»¶ ,æ–°åå­—ä¸º %s ", m_szShareURL, szNewFileName);
 		return true  ; 
 	}
 
@@ -80,11 +80,11 @@ bool  CPictureFileSource::UpdateExpirePictureFile(char* szNewFileName)
 #else 
 			sprintf(szDeleteFile, "%s%s/%s/%s.jpg", ABL_MediaServerPort.picturePath, m_app, m_stream, szDateTime);
 #endif
-			//Èç¹ûĞŞ¸ÄÊ§°Ü£¬»ØÊÕÒÔºóÔÙ´ÎĞŞ¸Ä
+			//å¦‚æœä¿®æ”¹å¤±è´¥ï¼Œå›æ”¶ä»¥åå†æ¬¡ä¿®æ”¹
 			if (rename(szDeleteFile,szNewFileName) != 0 )
 			{
 				fileList.push_back(nGetFile); 
-				WriteLog(Log_Debug, "UpdateExpirePictureFile %s ĞŞ¸ÄÎÄ¼ş %llu.jpg Ê§°Ü£¬»ØÊÕÒÔºóÔÙĞŞ¸Ä ", m_szShareURL, nGetFile);
+				WriteLog(Log_Debug, "UpdateExpirePictureFile %s ä¿®æ”¹æ–‡ä»¶ %llu.jpg å¤±è´¥ï¼Œå›æ”¶ä»¥åå†ä¿®æ”¹ ", m_szShareURL, nGetFile);
 				break;
  			}
 			else
@@ -100,28 +100,28 @@ bool  CPictureFileSource::UpdateExpirePictureFile(char* szNewFileName)
 	return bUpdateFlag ;
 }
 
-//²éÑ¯Â¼ÏñÎÄ¼şÊÇ·ñ´æÔÚ 
+//æŸ¥è¯¢å½•åƒæ–‡ä»¶æ˜¯å¦å­˜åœ¨ 
 bool  CPictureFileSource::queryPictureFile(char* szPictureFileName)
 {
 	std::lock_guard<std::mutex> lock(PictureFileLock);
 
 	bool bRet = false;
-	//ÎÄ¼şÃû×Ö³¤¶ÈÓĞÎó
+	//æ–‡ä»¶åå­—é•¿åº¦æœ‰è¯¯
 	if (strlen(szPictureFileName) != 16) 
 		return false;
 
-	//È¥µôÀ©Õ¹Ãû .jpg , .bmp , .png 
+	//å»æ‰æ‰©å±•å .jpg , .bmp , .png 
 	if (strstr(szPictureFileName, ".jpg") != NULL || strstr(szPictureFileName, ".bmp") != NULL)
 		szPictureFileName[strlen(szPictureFileName) - 4] = 0x00;
 	if (strstr(szPictureFileName, ".png") != NULL )
 		szPictureFileName[strlen(szPictureFileName) - 5] = 0x00;
 
 #ifdef USE_BOOST
-	//ÅĞ¶ÏÊÇ·ñÎªÊı×Ö
+	//åˆ¤æ–­æ˜¯å¦ä¸ºæ•°å­—
 	if (!boost::all(szPictureFileName, boost::is_digit()))
 		return false;
 #else
-	//ÅĞ¶ÏÊÇ·ñÎªÊı×Ö
+	//åˆ¤æ–­æ˜¯å¦ä¸ºæ•°å­—
 	if (!ABL::is_digits(szPictureFileName))
 		return false;
 #endif

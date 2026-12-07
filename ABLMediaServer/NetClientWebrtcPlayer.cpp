@@ -1,9 +1,9 @@
 ///*
-//¹¦ÄÜ£º
-//    ¸ºÔğwebrtcµÄ²¥·ÅÇëÇó¡¢¶Ï¿ªÇëÇó 
+//åŠŸèƒ½ï¼š
+//    è´Ÿè´£webrtcçš„æ’­æ”¾è¯·æ±‚ã€æ–­å¼€è¯·æ±‚ 
 //	 
-//ÈÕÆÚ    2023-08-03
-//×÷Õß    ÂŞ¼ÒĞÖµÜ
+//æ—¥æœŸ    2023-08-03
+//ä½œè€…    ç½—å®¶å…„å¼Ÿ
 //QQ      79941308
 //E-Mail  79941308@qq.com
 //*/
@@ -25,8 +25,8 @@
 //#endif
 //
 //
-//extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-//extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+//extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+//extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 //extern MediaServerPort                       ABL_MediaServerPort;
 //
 //#include "../webrtc-streamer/inc/rtc_obj_sdk.h"
@@ -53,7 +53,7 @@
 //	pMediaSource = GetMediaStreamSource(m_szShareMediaURL);
 //	if (pMediaSource == NULL)
 //	{
-//		WriteLog(Log_Debug, "CNetClientWebrtcPlayer = %X  nClient = %llu ,²»´æÔÚÃ½ÌåÔ´ %s ,×¼±¸É¾³ı webrtc ²¥·ÅÀà", this, nClient, m_szShareMediaURL);
+//		WriteLog(Log_Debug, "CNetClientWebrtcPlayer = %X  nClient = %llu ,ä¸å­˜åœ¨åª’ä½“æº %s ,å‡†å¤‡åˆ é™¤ webrtc æ’­æ”¾ç±»", this, nClient, m_szShareMediaURL);
 //		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 //		return;
 //	}
@@ -94,7 +94,7 @@
 //	//
 //
 //	//	m_AudioDecder = FFmpegAudioDecoderAPI::CreateDecoder(streamInfo);
-//	//	// ´¦ÀíÒôÆµÊı¾İµÄÏß³Ìº¯Êı
+//	//	// å¤„ç†éŸ³é¢‘æ•°æ®çš„çº¿ç¨‹å‡½æ•°
 //	//	ABL::ThreadPool::getInstance().append([&]()
 //	//		{
 //	//			stopThread.store(false);
@@ -141,7 +141,7 @@
 //	//pMediaSource->nWebRtcPushStreamID = nClient;
 //	//SplitterAppStream(szShareMediaURL);
 //	//sprintf(m_addStreamProxyStruct.url, "http://%s:%d/webrtc-streamer.html?video=/%s/%s", ABL_MediaServerPort.ABL_szLocalIP, ABL_MediaServerPort.nWebRtcPort, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream);
-//	//WriteLog(Log_Debug, "CNetClientWebrtcPlayer ¹¹Ôì = %X  nClient = %llu ", this, nClient);
+//	//WriteLog(Log_Debug, "CNetClientWebrtcPlayer æ„é€  = %X  nClient = %llu ", this, nClient);
 //}
 //
 //CNetClientWebrtcPlayer::~CNetClientWebrtcPlayer()
@@ -163,7 +163,7 @@
 //		m_resampler = nullptr;
 //	}
 //
-//	// ÊÍ·Å×ÊÔ´
+//	// é‡Šæ”¾èµ„æº
 //	for (int i = 0; i < AV_NUM_DATA_POINTERS; ++i) {
 //		if (outData[i] != nullptr) {
 //			delete[] outData[i];
@@ -182,7 +182,7 @@
 //	if(fWriteFrameLengthFile)
 //	  fclose(fWriteFrameLengthFile);
 //#endif
-//  	WriteLog(Log_Debug, "CNetClientWebrtcPlayer Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+//  	WriteLog(Log_Debug, "CNetClientWebrtcPlayer ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 //	malloc_trim(0);
 //}
 //
@@ -270,13 +270,13 @@
 // 	return 0;
 //}
 //
-////·¢ËÍµÚÒ»¸öÇëÇó
+////å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 //int CNetClientWebrtcPlayer::SendFirstRequst()
 //{
 //	 return 0;
 //}
 //
-////ÇëÇóm3u8ÎÄ¼ş
+////è¯·æ±‚m3u8æ–‡ä»¶
 //bool  CNetClientWebrtcPlayer::RequestM3u8File()
 //{
 //	return true;

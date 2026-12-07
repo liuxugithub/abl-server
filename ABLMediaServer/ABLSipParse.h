@@ -6,7 +6,7 @@
 
 using namespace std;
 
-#define  MaxSipBodyContentLength   64*1024 //最大的body数据长度
+#define  MaxSipBodyContentLength   64*1024 //鏈�澶х殑body鏁版嵁闀垮害
 
 struct SipFieldStruct
 {
@@ -67,7 +67,7 @@ class CABLSipParse
 
 	char                 szSplitStr[2][64];
 
-	char                 szSipBodyContent[MaxSipBodyContentLength];//SipBody数据
+	char                 szSipBodyContent[MaxSipBodyContentLength];//SipBody鏁版嵁
 };
 
 #endif

@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-   ÊµÏÖÊÓÆµ½âÂë ¡¢JPEGÍ¼Æ¬×¥ÅÄ
+åŠŸèƒ½ï¼š
+   å®ç°è§†é¢‘è§£ç  ã€JPEGå›¾ç‰‡æŠ“æ‹
 
-ÈÕÆÚ    2022-03-17
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-03-17
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -23,17 +23,17 @@ CFFVideoDecode::CFFVideoDecode()
    pDPicture = NULL;
    m_nWidth = m_nHeight = 0;
    frameSWS = NULL;
-   WriteLog(Log_Debug, "CFFVideoDecode ¹¹Ôì = %X line= %d ", this, __LINE__);
+   WriteLog(Log_Debug, "CFFVideoDecode æ„é€  = %X line= %d ", this, __LINE__);
 }
 
 CFFVideoDecode::~CFFVideoDecode()
 {
   stopDecode() ;
   malloc_trim(0);
-  WriteLog(Log_Debug, "CFFVideoDecode Îö¹¹ = %X line= %d ", this, __LINE__);
+  WriteLog(Log_Debug, "CFFVideoDecode ææ„ = %X line= %d ", this, __LINE__);
 }
 
-//Æô¶¯½âÂëÆ÷
+//å¯åŠ¨è§£ç å™¨
 bool CFFVideoDecode::startDecode(char* szCodecName, int nWidth, int nHeight)
 {
 	std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -61,7 +61,7 @@ bool CFFVideoDecode::startDecode(char* szCodecName, int nWidth, int nHeight)
  
 	if (avcodec_open2(pDCodecCtx, pDCodec, NULL) < 0)
 	{
-		WriteLog(Log_Debug, "FFVideoDecode = %X ´´½¨½âÂëÆ÷Ê§°Ü line= %d,", this, __LINE__);
+		WriteLog(Log_Debug, "FFVideoDecode = %X åˆ›å»ºè§£ç å™¨å¤±è´¥ line= %d,", this, __LINE__);
 		return false  ;
 	}
 	nDecodeErrorCount = 0;
@@ -73,11 +73,11 @@ bool CFFVideoDecode::startDecode(char* szCodecName, int nWidth, int nHeight)
 	  fWriteYUV = fopen(yuvFileName, "wb");
 #endif
 
-	WriteLog(Log_Debug, "FFVideoDecode = %X ´´½¨½âÂëÆ÷³É¹¦ line= %d ", this, __LINE__);
+	WriteLog(Log_Debug, "FFVideoDecode = %X åˆ›å»ºè§£ç å™¨æˆåŠŸ line= %d ", this, __LINE__);
 	return true;
 }
 
-//Í£Ö¹½âÂëÆ÷
+//åœæ­¢è§£ç å™¨
 void CFFVideoDecode::stopDecode()
 {
    std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -85,15 +85,15 @@ void CFFVideoDecode::stopDecode()
   {
 	 m_bInitDecode = false  ;
 	 m_nWidth = m_nHeight = 0; 
- 	 WriteLog(Log_Debug, "FFVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step1 ", this, __LINE__, this);
+ 	 WriteLog(Log_Debug, "FFVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step1 ", this, __LINE__, this);
   	 av_frame_free(&pDPicture);
-	 WriteLog(Log_Debug, "FFVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step2 ", this, __LINE__, this);
+	 WriteLog(Log_Debug, "FFVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step2 ", this, __LINE__, this);
  	 av_packet_unref(packet);
 	 av_packet_free(&packet);
-	 WriteLog(Log_Debug, "FFVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step3", this, __LINE__, this);
+	 WriteLog(Log_Debug, "FFVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step3", this, __LINE__, this);
 	 avcodec_close(pDCodecCtx);
   	 avcodec_free_context(&pDCodecCtx);
- 	 WriteLog(Log_Debug, "FFVideoDecode = %X Í£Ö¹½âÂë line= %d  this= %X Step4 ", this, __LINE__, this);
+ 	 WriteLog(Log_Debug, "FFVideoDecode = %X åœæ­¢è§£ç  line= %d  this= %X Step4 ", this, __LINE__, this);
    }
    if (frameSWS)
    {
@@ -109,7 +109,7 @@ void CFFVideoDecode::stopDecode()
 #endif
 }
 
-//½âÂë
+//è§£ç 
 int CFFVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 {
 	std::lock_guard<std::mutex> lock(m_decodeLockMutex);
@@ -140,7 +140,7 @@ int CFFVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 		}
  
 		if (pDPicture->width > 0 && pDPicture->height >0 )
-		{//¼ÇÂ¼ÊÓÆµ¿í£¬¸ß,Èç¿í¡¢¸ßÓĞ±ä»¯£¬ĞèÒª¸Ä±ä 
+		{//è®°å½•è§†é¢‘å®½ï¼Œé«˜,å¦‚å®½ã€é«˜æœ‰å˜åŒ–ï¼Œéœ€è¦æ”¹å˜ 
 			if (m_nWidth != pDPicture->width )
 				m_nWidth = pDPicture->width ;
 			if (m_nHeight != pDPicture->height)
@@ -149,18 +149,18 @@ int CFFVideoDecode::DecodeYV12Image(unsigned char *szImage, int nImageLen)
 		av_packet_unref(packet);
  
 		if(nGet > 0)
-		{//nGet > 0 ½âÂë³É¹¦
+		{//nGet > 0 è§£ç æˆåŠŸ
 			nDecodeErrorCount = 0;
 		}
 		else
-		{//½âÂëÊ§°Ü
+		{//è§£ç å¤±è´¥
 			nDecodeErrorCount++;
 			nGet = -1;
 		}
 
 	}catch(...)
 	{
-		nDecodeErrorCount ++ ;  //½âÂë³ö´í
+		nDecodeErrorCount ++ ;  //è§£ç å‡ºé”™
 		nGet = -1 ;
 	}
 

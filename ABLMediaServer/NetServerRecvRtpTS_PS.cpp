@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ½ÓÊÕTSÁ÷£¬ĞÎ³ÉÃ½ÌåÔ´£¬ÓÃÓÚ½ÓÊÕÍÆËÍtsÁ÷ÎÄ¼ş
+åŠŸèƒ½ï¼š
+    æ¥æ”¶TSæµï¼Œå½¢æˆåª’ä½“æºï¼Œç”¨äºæ¥æ”¶æ¨é€tsæµæ–‡ä»¶
  	 
-ÈÕÆÚ    2022-02-16
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-02-16
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -18,8 +18,8 @@ extern bool                                  DeleteMediaStreamSource(char* szURL
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 extern MediaServerPort                       ABL_MediaServerPort;
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 extern void LIBNET_CALLMETHOD                onread(NETHANDLE srvhandle, NETHANDLE clihandle, uint8_t* data, uint32_t datasize, void* address);
@@ -32,8 +32,8 @@ extern bool                                  DeleteMediaStreamSource(char* szURL
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 extern MediaServerPort                       ABL_MediaServerPort;
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 extern void LIBNET_CALLMETHOD                onread(NETHANDLE srvhandle, NETHANDLE clihandle, uint8_t* data, uint32_t datasize, void* address);
@@ -45,14 +45,14 @@ CNetServerRecvRtpTS_PS::CNetServerRecvRtpTS_PS(NETHANDLE hServer, NETHANDLE hCli
 	netBaseNetType = NetBaseNetType_NetGB28181RecvRtpPS_TS;
  	int nRet = XHNetSDK_BuildUdp(NULL,ABL_MediaServerPort.ps_tsRecvPort, NULL, &nClient, onread, 1);
 	nClientPort = ABL_MediaServerPort.ps_tsRecvPort ;
-	WriteLog(Log_Debug, (nRet == 0) ? "°ó¶¨¶Ë¿Ú [ udp ] %d ³É¹¦(success) " : "°ó¶¨¶Ë¿Ú %d(udp) Ê§°Ü(fail) ", ABL_MediaServerPort.ps_tsRecvPort);
-	WriteLog(Log_Debug, "CNetServerRecvRtpTS_PS ¹¹Ôì = %X  nClient = %llu ,nRet = %d ", this, nClient,nRet);
+	WriteLog(Log_Debug, (nRet == 0) ? "ç»‘å®šç«¯å£ [ udp ] %d æˆåŠŸ(success) " : "ç»‘å®šç«¯å£ %d(udp) å¤±è´¥(fail) ", ABL_MediaServerPort.ps_tsRecvPort);
+	WriteLog(Log_Debug, "CNetServerRecvRtpTS_PS æ„é€  = %X  nClient = %llu ,nRet = %d ", this, nClient,nRet);
 }
 
 CNetServerRecvRtpTS_PS::~CNetServerRecvRtpTS_PS()
 {
  	XHNetSDK_DestoryUdp(nClient);
-	WriteLog(Log_Debug, "CNetServerRecvRtpTS_PS Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CNetServerRecvRtpTS_PS ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -80,12 +80,12 @@ int CNetServerRecvRtpTS_PS::SendAudio()
 int CNetServerRecvRtpTS_PS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address)
 {
 	if (nDataLength <= 12 || pData == NULL  )
-		return -1;//·Ç·¨Êı¾İ
+		return -1;//éæ³•æ•°æ®
 
 	rtpHeadPtr = (_rtp_header*)pData;
 	rtpClient = BaseRecvRtpSSRCNumber + rtpHeadPtr->ssrc;
 	if (rtpHeadPtr->v != 2)
-		return -1;//²»ÊÇrtp°ü
+		return -1;//ä¸æ˜¯rtpåŒ…
 
  	auto  rtpClientPtr = GetNetRevcBaseClient(rtpClient);
 	if (rtpClientPtr == NULL && address != NULL )
@@ -109,7 +109,7 @@ int CNetServerRecvRtpTS_PS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nCli
 	if (rtpClientPtr != NULL)
 	{
 		if (rtpClientPtr->nSSRC == 0)
-			rtpClientPtr->nSSRC = rtpHeadPtr->ssrc; //Ä¬ÈÏµÚÒ»¸össrc 
+			rtpClientPtr->nSSRC = rtpHeadPtr->ssrc; //é»˜è®¤ç¬¬ä¸€ä¸ªssrc 
 		if (rtpClientPtr->nSSRC == rtpHeadPtr->ssrc)
  			rtpClientPtr->InputNetData(nServerHandle, nClientHandle, pData, nDataLength,address);
 	}
@@ -122,13 +122,13 @@ int CNetServerRecvRtpTS_PS::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetServerRecvRtpTS_PS::SendFirstRequst()
 {
   	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetServerRecvRtpTS_PS::RequestM3u8File()
 {
 	return true;

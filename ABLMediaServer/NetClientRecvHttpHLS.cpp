@@ -1,8 +1,8 @@
 /*
-¹¦ÄÜ£º
-        ÊµÏÖhlsÀ­Á÷£¬½øĞĞm3u8ÎÄ¼ş½âÎö£¬tsÂëÁ÷½â°üÎª±ê×¼ÂëÁ÷£¬ÔÙÈûÈëÃ½ÌåÔ´£¬ÊµÏÖ¸÷ÖÖ¸ñÊ½Ã½ÌåÊä³ö 
-ÈÕÆÚ    2021-06-07
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+        å®ç°hlsæ‹‰æµï¼Œè¿›è¡Œm3u8æ–‡ä»¶è§£æï¼Œtsç æµè§£åŒ…ä¸ºæ ‡å‡†ç æµï¼Œå†å¡å…¥åª’ä½“æºï¼Œå®ç°å„ç§æ ¼å¼åª’ä½“è¾“å‡º 
+æ—¥æœŸ    2021-06-07
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -11,8 +11,8 @@ E-Mail  79941308@qq.com
 #include "NetClientRecvHttpHLS.h"
 #ifdef USE_BOOST
 extern bool                                   DeleteNetRevcBaseClient(NETHANDLE CltHandle);
-extern CMediaFifo                             pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                   ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                             pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                   ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern boost::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL);
 extern boost::shared_ptr<CMediaStreamSource>  CreateMediaStreamSource(char* szUR, uint64_t nClient, MediaSourceType nSourceType, uint32_t nDuration, H265ConvertH264Struct  h265ConvertH264Struct);
 extern bool                                   DeleteMediaStreamSource(char* szURL);
@@ -20,8 +20,8 @@ extern bool                                   DeleteMediaStreamSource(char* szUR
 
 #else
 extern bool                                   DeleteNetRevcBaseClient(NETHANDLE CltHandle);
-extern CMediaFifo                             pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                   ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                             pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                   ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern std::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL);
 extern std::shared_ptr<CMediaStreamSource>  CreateMediaStreamSource(char* szUR, uint64_t nClient, MediaSourceType nSourceType, uint32_t nDuration, H265ConvertH264Struct  h265ConvertH264Struct);
 extern bool                                   DeleteMediaStreamSource(char* szURL);
@@ -100,7 +100,7 @@ static int on_hls_ts_packet(void* param, int program, int stream, int avtype, in
  		pClient->hlsVideoFifo.push((unsigned char*)data, bytes);
 
 		if (!pClient->bUpdateVideoFrameSpeedFlag && pClient->nOldPTS != 0)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = 25;
 			if((pts - pClient->nOldPTS) != 0)
 			  nVideoSpeed =  90000 / (pts - pClient->nOldPTS );
@@ -108,7 +108,7 @@ static int on_hls_ts_packet(void* param, int program, int stream, int avtype, in
 			if (nVideoSpeed > 0 && pClient->pMediaSource != NULL)
 			{
 				pClient->bUpdateVideoFrameSpeedFlag = true;
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", pClient->nClient, pClient->pMediaSource->m_szURL, pClient->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", pClient->nClient, pClient->pMediaSource->m_szURL, pClient->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pClient->pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, pClient->netBaseNetType);
 
 				sprintf(pClient->szResponseBody, "{\"code\":0,\"memo\":\"success\",\"key\":%llu}", pClient->hParent);
@@ -192,12 +192,12 @@ CNetClientRecvHttpHLS::CNetClientRecvHttpHLS(NETHANDLE hServer, NETHANDLE hClien
 	}
 
 	nContentBodyLength = MaxDefaultContentBodyLength;
-	pContentBody = new unsigned  char[nContentBodyLength];//ÄÚÈİ 
-	nContentLength = 0; //Êµ¼Ê³¤¶È
-	nRecvContentLength = 0;//ÒÑ¾­ÊÕµ½µÄ³¤¶È
-	bRecvHttpHeadFlag = false ;//ÉĞÎ´½ÓÊÕÍê±ÏHttp Í·
+	pContentBody = new unsigned  char[nContentBodyLength];//å†…å®¹ 
+	nContentLength = 0; //å®é™…é•¿åº¦
+	nRecvContentLength = 0;//å·²ç»æ”¶åˆ°çš„é•¿åº¦
+	bRecvHttpHeadFlag = false ;//å°šæœªæ¥æ”¶å®Œæ¯•Http å¤´
 	nSendTsFileTime = GetTickCount();
-	netBaseNetType = NetBaseNetType_HttpHLSClientRecv;//HLS Ö÷¶¯À­Á÷
+	netBaseNetType = NetBaseNetType_HttpHLSClientRecv;//HLS ä¸»åŠ¨æ‹‰æµ
 	nHLSRequestFileStatus = HLSRequestFileStatus_NoRequsetFile;
 	bCanRequestM3u8File = true;
 
@@ -218,14 +218,14 @@ CNetClientRecvHttpHLS::CNetClientRecvHttpHLS(NETHANDLE hServer, NETHANDLE hClien
 #ifdef  SaveTSBufferToFile
 	 nTsFileOrder = 1 ;
 #endif
-	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, ¹¹Ôì  ,nClient = %llu £¬szRUL = %s ", this,nClient,szIP);
+	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, æ„é€   ,nClient = %llu ï¼ŒszRUL = %s ", this,nClient,szIP);
 }
 
 CNetClientRecvHttpHLS::~CNetClientRecvHttpHLS()
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
 	bRunFlag = false;
-	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, ¿ªÊ¼Ïú»ÙHLS nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, å¼€å§‹é”€æ¯HLS nClient = %llu ", this, nClient);
 	requestFileFifo.FreeFifo();
  
 	if (ts != NULL)
@@ -254,14 +254,14 @@ CNetClientRecvHttpHLS::~CNetClientRecvHttpHLS()
 	}
 	malloc_trim(0);
 
-	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, Îö¹¹ nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetClientRecvHttpHLS= %X, ææ„ nClient = %llu ", this, nClient);
 }
 
 int CNetClientRecvHttpHLS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address)
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
 
-	//ÍøÂç¶ÏÏß¼ì²â
+	//ç½‘ç»œæ–­çº¿æ£€æµ‹
 	nRecvDataTimerBySecond = 0;
 
 	if (nDataLength <= 0)
@@ -271,17 +271,17 @@ int CNetClientRecvHttpHLS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClie
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientRecvHttpHLS::RequestM3u8File()
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
 
-	//Èç¹ûÎÄ¼şFIFOÎª¿Õ£¬Ö¤Ã÷TSÎÄ¼şÈ«²¿ÇëÇóÍê±Ï£¬ĞèÒªÔö¼Óm3u8ÎÄ¼şµ½FIFO 
-	if (requestFileFifo.GetSize() == 0 && //fifo Îª¿Õ
-		nHLSRequestFileStatus     == HLSRequestFileStatus_RequestSuccess  //TSÎÄ¼ş½ÓÊÕÍê±Ï
+	//å¦‚æœæ–‡ä»¶FIFOä¸ºç©ºï¼Œè¯æ˜TSæ–‡ä»¶å…¨éƒ¨è¯·æ±‚å®Œæ¯•ï¼Œéœ€è¦å¢åŠ m3u8æ–‡ä»¶åˆ°FIFO 
+	if (requestFileFifo.GetSize() == 0 && //fifo ä¸ºç©º
+		nHLSRequestFileStatus     == HLSRequestFileStatus_RequestSuccess  //TSæ–‡ä»¶æ¥æ”¶å®Œæ¯•
 		)	
 	{
-		//²»ÔÊĞíÇëÇóm3u8ÎÄ¼ş
+		//ä¸å…è®¸è¯·æ±‚m3u8æ–‡ä»¶
 		if (!bCanRequestM3u8File || GetTickCount() - nRequestM3u8Time < 2000 )
 			return false;
 
@@ -293,8 +293,8 @@ bool  CNetClientRecvHttpHLS::RequestM3u8File()
 	{
 		if ( (GetTickCount() - nSendTsFileTime) > 1000 * 6  &&
 			nHLSRequestFileStatus !=  HLSRequestFileStatus_RequestSuccess )
-		{//½ÓÊÕTS£¬mp4ÎÄ¼ş³¬Ê±£¬ÖØĞÂÇëÇó
-			requestFileFifo.pop_front(); //É¾³ıµ±Ç°ÇëÇóÎÄ¼ş 
+		{//æ¥æ”¶TSï¼Œmp4æ–‡ä»¶è¶…æ—¶ï¼Œé‡æ–°è¯·æ±‚
+			requestFileFifo.pop_front(); //åˆ é™¤å½“å‰è¯·æ±‚æ–‡ä»¶ 
 			bCanRequestM3u8File = true;
 			nRecvContentLength = 0;
 			nSendTsFileTime = GetTickCount();
@@ -303,7 +303,7 @@ bool  CNetClientRecvHttpHLS::RequestM3u8File()
 			requestFileFifo.push((unsigned char*)szRequestM3u8File, strlen(szRequestM3u8File));
 			SendFirstRequst();
 
-			WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ½ÓÊÕTSÎÄ¼ş³¬Ê± szRequestFileName = %s , ÇëÇóÏÂÒ»¸ö , nClient = %llu \r\n", this, szRequestFile, nClient);
+			WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, æ¥æ”¶TSæ–‡ä»¶è¶…æ—¶ szRequestFileName = %s , è¯·æ±‚ä¸‹ä¸€ä¸ª , nClient = %llu \r\n", this, szRequestFile, nClient);
 			return true;
 		}
 
@@ -314,9 +314,9 @@ bool  CNetClientRecvHttpHLS::RequestM3u8File()
 
 int CNetClientRecvHttpHLS::ProcessNetData()
 {
-	//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,  ÊÕµ½Êı¾İ³¤¶È = %d, nClient = %llu ", this, nDataLength, nClient);
+	//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,  æ”¶åˆ°æ•°æ®é•¿åº¦ = %d, nClient = %llu ", this, nDataLength, nClient);
 
-	nRecvDataTimerBySecond = 0;//ÍøÂç¶ÏÏß¼ì²â
+	nRecvDataTimerBySecond = 0;//ç½‘ç»œæ–­çº¿æ£€æµ‹
 	int   nPos, i;
 	char  szContentValue[string_length_1024] = { 0 };
 	unsigned char  szReturnFlag[4] = { 0x0d,0x0a,0x0d,0x0a };
@@ -335,13 +335,13 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 		if (!bRecvHttpHeadFlag)
 		{
 			if (MaxNetDataCacheCount - nNetEnd >= nDataLength)
-			{//Ê£Óà¿Õ¼ä×ã¹»
+			{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 				memcpy(netDataCache + nNetEnd, pData, nDataLength);
 				netDataCacheLength += nDataLength;
 				nNetEnd += nDataLength;
 			}
 			netDataCache[nNetEnd] = 0x00;
-			//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,  ÊÕµ½Êı¾İ = %s, nClient = %llu ", this, netDataCache, nClient);
+			//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,  æ”¶åˆ°æ•°æ® = %s, nClient = %llu ", this, netDataCache, nClient);
 			nPos = -1;
 			for (int i = 0; i < netDataCacheLength; i++)
 			{
@@ -354,7 +354,7 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 			if (nPos == -1)
 			{
 				NetDataFifo.pop_front();
-				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, httpÍ·ÉĞÎ´½ÓÊÕÍêÕû szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
+				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, httpå¤´å°šæœªæ¥æ”¶å®Œæ•´ szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
 				return -1;
 			}
 
@@ -367,12 +367,12 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 
 			httpParse.ParseSipString((char*)szResponseHead);
 
-			//ÇëÇóµÄÎÄ¼ş²»´æÔÚ
+			//è¯·æ±‚çš„æ–‡ä»¶ä¸å­˜åœ¨
 			if (httpParse.GetFieldValue("Content-Length", szContentValue) == false)
 			{
 				nHLSRequestFileStatus = HLSRequestFileStatus_RequestSuccess;
 				nNetStart = nNetEnd = netDataCacheLength = nRecvContentLength = 0;
-				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,ÇëÇóµÄÎÄ¼ş²»´æÔÚ szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
+				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X,è¯·æ±‚çš„æ–‡ä»¶ä¸å­˜åœ¨ szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
 				NetDataFifo.pop_front();
 				return -1;
 			}
@@ -380,7 +380,7 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 			bRecvHttpHeadFlag = true;
 			nContentLength = atoi(szContentValue);
 			if (nContentLength > nContentBodyLength)
-			{//Èç¹ûÄÚÈİ´óÓÚÄ¬ÈÏÖµ£¬ĞèÒª´ÓĞÂ·ÖÅäÄÚ´æ
+			{//å¦‚æœå†…å®¹å¤§äºé»˜è®¤å€¼ï¼Œéœ€è¦ä»æ–°åˆ†é…å†…å­˜
 				delete[] pContentBody;
 				pContentBody = NULL;
 
@@ -390,7 +390,7 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 
 			nRecvContentLength = 0;
 			if (netDataCacheLength > 0)
-			{//ÓĞÊ£Óà,²¢ÇÒĞ¡ÓÚµÈÓÚ nContentLength
+			{//æœ‰å‰©ä½™,å¹¶ä¸”å°äºç­‰äº nContentLength
 				memcpy(pContentBody + nRecvContentLength, netDataCache + nNetStart, netDataCacheLength);
 
 				nRecvContentLength += netDataCacheLength;
@@ -402,21 +402,21 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 		else
 		{
 			if (nContentBodyLength - nRecvContentLength > nDataLength)
-			{//Æ´½ÓContent 
+			{//æ‹¼æ¥Content 
 				memcpy(pContentBody + nRecvContentLength, pData, nDataLength);
 
 				nRecvContentLength += nDataLength;
 			}
 		}
-		NetDataFifo.pop_front();//ÒÆ³ıµôÊ¹ÓÃ¹ıµÄÊı¾İ 
+		NetDataFifo.pop_front();//ç§»é™¤æ‰ä½¿ç”¨è¿‡çš„æ•°æ® 
 
 		if (nRecvContentLength >= nContentLength)
-		{//½ÓÊÕÍê±Ï
+		{//æ¥æ”¶å®Œæ¯•
 			pContentBody[nRecvContentLength] = 0x00;
 			if (strstr(szRequestFile, ".m3u8") != NULL)
-			{//½âÎöm3u8ÎÄ¼ş£¬°ÑTSÎÄ¼ş ¼ÓÈëfifo 
+			{//è§£æm3u8æ–‡ä»¶ï¼ŒæŠŠTSæ–‡ä»¶ åŠ å…¥fifo 
 				AddM3u8ToFifo((char*)pContentBody, strlen((char*)pContentBody));
-				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ½ÓÊÕM3U8ÎÄ¼şÍê±Ï£¬×Ö½Ú´óĞ¡Îª%d , szRequestFileName = %s, nClient = %llu \r\n", this, nContentLength, szRequestFile, nClient);
+				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, æ¥æ”¶M3U8æ–‡ä»¶å®Œæ¯•ï¼Œå­—èŠ‚å¤§å°ä¸º%d , szRequestFileName = %s, nClient = %llu \r\n", this, nContentLength, szRequestFile, nClient);
 			}
 			else
 			{//TS 
@@ -445,15 +445,15 @@ int CNetClientRecvHttpHLS::ProcessNetData()
 				}
 				nTsFileOrder++;
 #endif
-				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ½ÓÊÕTSÎÄ¼şÍê±Ï£¬×Ö½Ú´óĞ¡Îª%d , szRequestFileName = %s, nClient = %llu \r\n", this, nContentLength, szRequestFile, nClient);
+				WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, æ¥æ”¶TSæ–‡ä»¶å®Œæ¯•ï¼Œå­—èŠ‚å¤§å°ä¸º%d , szRequestFileName = %s, nClient = %llu \r\n", this, nContentLength, szRequestFile, nClient);
 			}
 
-			bRecvHttpHeadFlag = false;//ÉĞÎ´½ÓÊÕÍê±ÏHttp Í·
+			bRecvHttpHeadFlag = false;//å°šæœªæ¥æ”¶å®Œæ¯•Http å¤´
 			nHLSRequestFileStatus = HLSRequestFileStatus_RequestSuccess;
 
-			requestFileFifo.pop_front(); //ÒÆ³ıµôÒÑ¾­½ÓÊÕÍê±ÏµÄÎÄ¼ş
+			requestFileFifo.pop_front(); //ç§»é™¤æ‰å·²ç»æ¥æ”¶å®Œæ¯•çš„æ–‡ä»¶
 
-			//ÇëÇóÏÂÒ»¸öÎÄ¼ş
+			//è¯·æ±‚ä¸‹ä¸€ä¸ªæ–‡ä»¶
 			if (requestFileFifo.GetSize() > 0)
 				SendFirstRequst();
 			else
@@ -503,7 +503,7 @@ int CNetClientRecvHttpHLS::SendAudio()
 	int nLength;
 	unsigned char* pData;
 
-	//»Øµ÷ÒôÆµ
+	//å›è°ƒéŸ³é¢‘
 	nAudioSize = hlsAudioFifo.GetSize();
 	if (nAudioSize >= 3)
 	{
@@ -520,7 +520,7 @@ int CNetClientRecvHttpHLS::SendAudio()
 	return 0 ;
 }	
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientRecvHttpHLS::SendFirstRequst()
 {
 	memset(szRequestBuffer, 0x00, sizeof(szRequestBuffer));
@@ -529,15 +529,15 @@ int CNetClientRecvHttpHLS::SendFirstRequst()
 	int            nWriteRet;
 
 	nSendTsFileTime = GetTickCount();
-	nContentLength = 0; //Êµ¼Ê³¤¶È
-	nRecvContentLength = 0;//ÒÑ¾­ÊÕµ½µÄ³¤¶È
+	nContentLength = 0; //å®é™…é•¿åº¦
+	nRecvContentLength = 0;//å·²ç»æ”¶åˆ°çš„é•¿åº¦
  	nNetStart = nNetEnd = netDataCacheLength = nRecvContentLength = 0;
 	memset(netDataCache, 0x00, sizeof(netDataCache));
  
 	pData = requestFileFifo.pop(&nLength);
 	if (pData != NULL && nLength > 0)
 	{
-		//´´½¨Ã½Ìå·Ö·¢Ô´
+		//åˆ›å»ºåª’ä½“åˆ†å‘æº
 		if (strlen(m_szShareMediaURL) > 0 && pMediaSource == NULL )
 		{
 			pMediaSource = CreateMediaStreamSource(m_szShareMediaURL, nClient, MediaSourceType_LiveMedia, 0, m_h265ConvertH264Struct);
@@ -550,7 +550,7 @@ int CNetClientRecvHttpHLS::SendFirstRequst()
 			pMediaSource->enable_hls = (strcmp(m_addStreamProxyStruct.enable_hls, "1") == 0) ? true : false;
 			pMediaSource->fileKeepMaxTime = atoi(m_addStreamProxyStruct.fileKeepMaxTime);
 		}
-		bRecvHttpHeadFlag = false;//ÉĞÎ´½ÓÊÕÍê±ÏhttpÍ·
+		bRecvHttpHeadFlag = false;//å°šæœªæ¥æ”¶å®Œæ¯•httpå¤´
 	    memset(szRequestFile, 0x00, sizeof(szRequestFile));
 		memcpy(szRequestFile, (char*)pData, nLength);
 		sprintf(szRequestBuffer, "GET %s HTTP/1.1\r\nHost: 10.0.0.239:9088\r\nAccept: */*\r\nConnection: keep-alive\r\nAccept-Language: zh_CN\r\nUser-Agent: %s\r\nRange: bytes=0-\r\n\r\n",
@@ -560,7 +560,7 @@ int CNetClientRecvHttpHLS::SendFirstRequst()
 		nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)szRequestBuffer, strlen(szRequestBuffer), ABL_MediaServerPort.nSyncWritePacket);
 		if (nWriteRet != 0 )
 		{
-			WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ·¢ËÍÇëÇóÎÄ¼şÊ§°Ü szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
+			WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, å‘é€è¯·æ±‚æ–‡ä»¶å¤±è´¥ szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1;
 		}
@@ -569,7 +569,7 @@ int CNetClientRecvHttpHLS::SendFirstRequst()
 
  	    nSendTsFileTime = GetTickCount();
 
-		WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ·¢ËÍÎÄ¼şÇëÇó szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
+		WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, å‘é€æ–‡ä»¶è¯·æ±‚ szRequestFileName = %s, nClient = %llu ", this, szRequestFile, nClient);
 	}
 
 	return 0;
@@ -621,7 +621,7 @@ bool   CNetClientRecvHttpHLS::AddM3u8ToFifo(char* szM3u8Data, int nDataLength)
 				{
  					if (nOldRequestM3u8Number != nNumberTemp)
 					{
-					 // WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ĞòºÅ±È½Ï nOldRequestM3u8Number = %d, nNumberTemp = %llu ", this, nOldRequestM3u8Number, nNumberTemp);
+					 // WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, åºå·æ¯”è¾ƒ nOldRequestM3u8Number = %d, nNumberTemp = %llu ", this, nOldRequestM3u8Number, nNumberTemp);
 
 					  string strOldPath = szRequestM3u8File;
 					  nPos3 = strOldPath.rfind("/", strlen(szRequestM3u8File));
@@ -632,10 +632,10 @@ bool   CNetClientRecvHttpHLS::AddM3u8ToFifo(char* szM3u8Data, int nDataLength)
 					  }
 					  sprintf(szTemp, "%s/%s", szSubPath, szLine);
 					  if (FindTsFileAtHistoryList(szLine) == false)
-					  {//ÇëÇóµÄÎÄ¼ş²»ÄÜÖØ¸´
-						  bCanRequestM3u8File = false; //²»ÔÊĞíÇëÇóm3u8 
+					  {//è¯·æ±‚çš„æ–‡ä»¶ä¸èƒ½é‡å¤
+						  bCanRequestM3u8File = false; //ä¸å…è®¸è¯·æ±‚m3u8 
 						  requestFileFifo.push((unsigned char*)szTemp, strlen(szTemp));
-						  WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ¼ÓÈëÇëÇóTSÎÄ¼ş szLine = %s, nClient = %llu ", this, szTemp, nClient);
+						  WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, åŠ å…¥è¯·æ±‚TSæ–‡ä»¶ szLine = %s, nClient = %llu ", this, szTemp, nClient);
 					  }
 					}
 				}
@@ -643,7 +643,7 @@ bool   CNetClientRecvHttpHLS::AddM3u8ToFifo(char* szM3u8Data, int nDataLength)
 		}
 	}
 
-	//¸üĞÂm3u8ĞòºÅ
+	//æ›´æ–°m3u8åºå·
 	if (nOldRequestM3u8Number != nNumberTemp)
  	  nOldRequestM3u8Number = nNumberTemp;
 
@@ -655,7 +655,7 @@ bool   CNetClientRecvHttpHLS::AddM3u8ToFifo(char* szM3u8Data, int nDataLength)
 	return true;
 }
 
-//²éÕÒm3u8ÎÄ¼şÊÇ·ñÔÚÀúÊ·listÀïÃæ
+//æŸ¥æ‰¾m3u8æ–‡ä»¶æ˜¯å¦åœ¨å†å²listé‡Œé¢
 bool   CNetClientRecvHttpHLS::FindTsFileAtHistoryList(char* szTsFile)
 {
 	bool  bFind = false;
@@ -663,9 +663,9 @@ bool   CNetClientRecvHttpHLS::FindTsFileAtHistoryList(char* szTsFile)
 	for (it = historyM3u8List.begin(); it != historyM3u8List.end();)
 	{
 		if (strstr((*it).szM3u8Data, szTsFile) != NULL)
-		{//ÕÒµ½
+		{//æ‰¾åˆ°
 			bFind = true;
-			//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, ´æÔÚÀúÊ·ÎÄ¼ş szTsFile = %s, nClient = %llu ", this, szTsFile, nClient);
+			//WriteLog(Log_Debug, "CNetClientRecvHttpHLS=%X, å­˜åœ¨å†å²æ–‡ä»¶ szTsFile = %s, nClient = %llu ", this, szTsFile, nClient);
 			break;
 		}
 		else

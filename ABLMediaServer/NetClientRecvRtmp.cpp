@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ÊµÏÖrtmp¿Í»§¶ËµÄ½ÓÊÕÄ£¿é £¬ 
+åŠŸèƒ½ï¼š
+    å®ç°rtmpå®¢æˆ·ç«¯çš„æ¥æ”¶æ¨¡å— ï¼Œ 
 	 
-ÈÕÆÚ    2021-07-18
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-07-18
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -29,10 +29,10 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern MediaServerPort                       ABL_MediaServerPort;
 
 #endif
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern int                                   SampleRateArray[] ;
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
 
 extern void LIBNET_CALLMETHOD	onconnect(NETHANDLE clihandle,
 	uint8_t result, uint16_t nLocalPort);
@@ -58,7 +58,7 @@ static int rtmp_client_send(void* param, const void* header, size_t len, const v
 			if (pClient->nWriteRet != 0)
 			{
 				pClient->nWriteErrorCount++;
-				WriteLog(Log_Debug, "rtmp_client_send ·¢ËÍÊ§°Ü£¬´ÎÊı nWriteErrorCount = %d ", pClient->nWriteErrorCount);
+				WriteLog(Log_Debug, "rtmp_client_send å‘é€å¤±è´¥ï¼Œæ¬¡æ•° nWriteErrorCount = %d ", pClient->nWriteErrorCount);
 			}
 			else
 				pClient->nWriteErrorCount = 0;
@@ -69,7 +69,7 @@ static int rtmp_client_send(void* param, const void* header, size_t len, const v
 			if (pClient->nWriteRet != 0)
 			{
 				pClient->nWriteErrorCount ++;
-				WriteLog(Log_Debug,"rtmp_client_send ·¢ËÍÊ§°Ü£¬´ÎÊı nWriteErrorCount = %d ", pClient->nWriteErrorCount);
+				WriteLog(Log_Debug,"rtmp_client_send å‘é€å¤±è´¥ï¼Œæ¬¡æ•° nWriteErrorCount = %d ", pClient->nWriteErrorCount);
 			}
 			else
 				pClient->nWriteErrorCount = 0;
@@ -127,13 +127,13 @@ static int NetRtmpClientRecvCallBackFLV(void* param, int codec, const void* data
 			unsigned char* pAudioData = (unsigned char*)data;
 			strcpy(pClient->pMediaSource->m_mediaCodecInfo.szAudioName, "AAC");
 
-			//²ÉÑùÆµÂÊĞòºÅÖ»Õ¼4Î»£¬  8 7 6 5 4 3 2 1  ÔÚ 6 ~ 3 Î»£¬¹²4¸öÎ»¡£ËùÒÔÒªºÍ0x3c ÓëÔËËã£¬°Ñ±ğµÄÎ»È«²¿ÖÃÎª0 £¬ÔÙÍùÓÒÒÆ¶¯2Î»£¬
-			unsigned char nSampleIndex = ((pAudioData[2] & 0x3c) >> 2) & 0x0F;  //´Ó pb[2] ÖĞ»ñÈ¡²ÉÑùÆµÂÊµÄĞòºÅ
+			//é‡‡æ ·é¢‘ç‡åºå·åªå 4ä½ï¼Œ  8 7 6 5 4 3 2 1  åœ¨ 6 ~ 3 ä½ï¼Œå…±4ä¸ªä½ã€‚æ‰€ä»¥è¦å’Œ0x3c ä¸è¿ç®—ï¼ŒæŠŠåˆ«çš„ä½å…¨éƒ¨ç½®ä¸º0 ï¼Œå†å¾€å³ç§»åŠ¨2ä½ï¼Œ
+			unsigned char nSampleIndex = ((pAudioData[2] & 0x3c) >> 2) & 0x0F;  //ä» pb[2] ä¸­è·å–é‡‡æ ·é¢‘ç‡çš„åºå·
 			if (nSampleIndex <= 12)
 				pClient->pMediaSource->m_mediaCodecInfo.nSampleRate = SampleRateArray[nSampleIndex];
 
-			//Í¨µÀÊıÁ¿¼ÆËã pAVData[2]  ÖĞÓĞ2¸öÎ»£¬ÔÚ×îºó2Î»£¬¸ù 0x03 ÓëÔËËã£¬µÃµ½Á½Î»£¬×óÒÆ¶¯2Î» £¬ÔÙ »ò ÉÏ pAVData[3] µÄ×ó±ß×î¸ß2Î»
-			//pAVData[3] ×ó±ß×î¸ß2Î»»ñÈ¡·½·¨ ÏÈ ºÍ 0xc0 ÓëÔËËã£¬ÔÙÓÒÒÆ6Î»£¬ÎªÊ²Ã´ÒªÓÒÒÆ6Î»£¿ÒòÎªÕâ2Î»ÊÇÔÚ×î¸ßÎ»£¬ËùÒÔÒªÍùÓÒ±ßÒÆ¶¯6Î»
+			//é€šé“æ•°é‡è®¡ç®— pAVData[2]  ä¸­æœ‰2ä¸ªä½ï¼Œåœ¨æœ€å2ä½ï¼Œæ ¹ 0x03 ä¸è¿ç®—ï¼Œå¾—åˆ°ä¸¤ä½ï¼Œå·¦ç§»åŠ¨2ä½ ï¼Œå† æˆ– ä¸Š pAVData[3] çš„å·¦è¾¹æœ€é«˜2ä½
+			//pAVData[3] å·¦è¾¹æœ€é«˜2ä½è·å–æ–¹æ³• å…ˆ å’Œ 0xc0 ä¸è¿ç®—ï¼Œå†å³ç§»6ä½ï¼Œä¸ºä»€ä¹ˆè¦å³ç§»6ä½ï¼Ÿå› ä¸ºè¿™2ä½æ˜¯åœ¨æœ€é«˜ä½ï¼Œæ‰€ä»¥è¦å¾€å³è¾¹ç§»åŠ¨6ä½
 			pClient->pMediaSource->m_mediaCodecInfo.nChannels = ((pAudioData[2] & 0x03) << 2) | ((pAudioData[3] & 0xc0) >> 6);
 		}
 
@@ -157,12 +157,12 @@ static int NetRtmpClientRecvCallBackFLV(void* param, int codec, const void* data
 		v_dts = dts;
 
 		if (!pClient->bUpdateVideoFrameSpeedFlag)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = pClient->CalcFlvVideoFrameSpeed(pts,1000);
 			if (nVideoSpeed > 0 && pClient->pMediaSource != NULL)
 			{
 				pClient->bUpdateVideoFrameSpeedFlag = true;
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", pClient->nClient, pClient->pMediaSource->m_szURL, pClient->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", pClient->nClient, pClient->pMediaSource->m_szURL, pClient->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pClient->pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, pClient->netBaseNetType);
 
 				sprintf(pClient->szResponseBody, "{\"code\":0,\"memo\":\"success\",\"key\":%llu}", pClient->hParent);
@@ -175,7 +175,7 @@ static int NetRtmpClientRecvCallBackFLV(void* param, int codec, const void* data
 		}
 
 		if (pClient->pMediaSource && pClient->m_addStreamProxyStruct.disableVideo[0] == 0x30 )
-		{//Ö§³Ö¹ıÂËµôÊÓÆµÖ¡
+		{//æ”¯æŒè¿‡æ»¤æ‰è§†é¢‘å¸§
 			if (FLV_VIDEO_H264 == codec)
 				pClient->pMediaSource->PushVideo((unsigned char*)data, bytes, "H264");
 			else
@@ -183,7 +183,7 @@ static int NetRtmpClientRecvCallBackFLV(void* param, int codec, const void* data
 		}
 
 		//unsigned char* pVideoData = (unsigned char*)data;
-		//WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtmp ½â°ü»Øµ÷ %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X , timeStamp = %d ,datasize = %d ", pClient, pClient->nClient, (unsigned char*)pVideoData[0], pVideoData[1], pVideoData[2], pVideoData[3], pVideoData[4], pVideoData[5], pVideoData[6], pVideoData[7], pVideoData[8], pVideoData[9], pVideoData[10], pVideoData[11], pVideoData[12],dts,bytes);
+		//WriteLog(Log_Debug, "CNetRtspServer=%X ,nClient = %llu, rtmp è§£åŒ…å›è°ƒ %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X , timeStamp = %d ,datasize = %d ", pClient, pClient->nClient, (unsigned char*)pVideoData[0], pVideoData[1], pVideoData[2], pVideoData[3], pVideoData[4], pVideoData[5], pVideoData[6], pVideoData[7], pVideoData[8], pVideoData[9], pVideoData[10], pVideoData[11], pVideoData[12],dts,bytes);
 
 #ifdef  WriteFlvToEsFileFlag
 		if (pClient != NULL)
@@ -259,26 +259,26 @@ CNetClientRecvRtmp::CNetClientRecvRtmp(NETHANDLE hServer, NETHANDLE hClient, cha
 	memset(szRtmpName, 0x00, sizeof(szRtmpName));
 	netBaseNetType = NetBaseNetType_RtmpClientRecv;
 
-	WriteLog(Log_Debug, "CNetClientRecvRtmp ¹¹Ôì = %X  nClient = %llu ",this, nClient);
+	WriteLog(Log_Debug, "CNetClientRecvRtmp æ„é€  = %X  nClient = %llu ",this, nClient);
 }
 
 CNetClientRecvRtmp::~CNetClientRecvRtmp()
 {
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 1 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 1 ",this, nClient);
 	bRunFlag.exchange(false);
 	std::lock_guard<std::mutex> lock(businessProcMutex);
 
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 2 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 2 ",this, nClient);
 	 
-	//·şÎñÆ÷Òì³£¶Ï¿ª
+	//æœåŠ¡å™¨å¼‚å¸¸æ–­å¼€
 	if (bUpdateVideoFrameSpeedFlag == false)
 	{
 	  sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"faied. Abnormal didconnection \",\"key\":%llu}", IndexApiCode_RecvRtmpFailed, 0);
 	  ResponseHttp2(nClient_http,szResponseBody, false);
  	}
-     WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 3 ",this, nClient);
+     WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 3 ",this, nClient);
 
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 4 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 4 ",this, nClient);
 
 	int rtmpState = 0;
 	if (rtmp != NULL)
@@ -289,12 +289,12 @@ CNetClientRecvRtmp::~CNetClientRecvRtmp()
 
 		rtmp_client_destroy(rtmp);
 	}
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 5 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 5 ",this, nClient);
 
 	if(flvDemuxer)
 	  flv_demuxer_destroy(flvDemuxer);
 
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 6 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 6 ",this, nClient);
 
 #ifdef  WriteFlvFileByDebug
 	flv_writer_destroy(s_flv);
@@ -306,7 +306,7 @@ CNetClientRecvRtmp::~CNetClientRecvRtmp()
 
 	NetDataFifo.FreeFifo();
   	
-	//ÂëÁ÷Ã»ÓĞ´ïµ½Í¨Öª
+	//ç æµæ²¡æœ‰è¾¾åˆ°é€šçŸ¥
 	if (ABL_MediaServerPort.hook_enable == 1  && bUpdateVideoFrameSpeedFlag == false)
 	{
 		MessageNoticeStruct msgNotice;
@@ -314,17 +314,17 @@ CNetClientRecvRtmp::~CNetClientRecvRtmp()
 		sprintf(msgNotice.szMsg, "{\"eventName\":\"on_stream_not_arrive\",\"app\":\"%s\",\"stream\":\"%s\",\"sourceURL\":\"%s\",\"mediaServerId\":\"%s\",\"networkType\":%d,\"key\":%llu}", m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream,m_addStreamProxyStruct.url, ABL_MediaServerPort.mediaServerID, netBaseNetType, hParent);
 		pMessageNoticeFifo.push((unsigned char*)&msgNotice, sizeof(MessageNoticeStruct));
 	}
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 7 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 7 ",this, nClient);
 
 	malloc_trim(0);
 	
-    WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu step 8 ",this, nClient);
+    WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu step 8 ",this, nClient);
 
-	//Èç¹ûÊÇ½ÓÊÕÍÆÁ÷£¬²¢ÇÒ³É¹¦½ÓÊÕÍÆÁ÷µÄ£¬ÔòĞèÒªÉ¾³ıÃ½ÌåÊı¾İÔ´ szURL £¬±ÈÈç /Media/Camera_00001 
+	//å¦‚æœæ˜¯æ¥æ”¶æ¨æµï¼Œå¹¶ä¸”æˆåŠŸæ¥æ”¶æ¨æµçš„ï¼Œåˆ™éœ€è¦åˆ é™¤åª’ä½“æ•°æ®æº szURL ï¼Œæ¯”å¦‚ /Media/Camera_00001 
 	if(strlen(m_szShareMediaURL) > 0 && pMediaSource != NULL)
 		pDisconnectMediaSource.push((unsigned char*)m_szShareMediaURL, strlen(m_szShareMediaURL));
    
-	WriteLog(Log_Debug, "CNetClientRecvRtmp Îö¹¹ = %X  nClient = %llu app = %s ,stream = %s ,bUpdateVideoFrameSpeedFlag = %d", this, nClient, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream, bUpdateVideoFrameSpeedFlag);
+	WriteLog(Log_Debug, "CNetClientRecvRtmp ææ„ = %X  nClient = %llu app = %s ,stream = %s ,bUpdateVideoFrameSpeedFlag = %d", this, nClient, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream, bUpdateVideoFrameSpeedFlag);
 }
 
 int CNetClientRecvRtmp::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec)
@@ -374,7 +374,7 @@ int CNetClientRecvRtmp::ProcessNetData()
 	return 0;
 }
 
-//´ÓurlÀïÃæ»ñÈ¡app \ stream 
+//ä»urlé‡Œé¢è·å–app \ stream 
 bool   CNetClientRecvRtmp::GetAppStreamByURL(char* app, char* stream)
 {
 	int nPos1, nPos2;
@@ -397,15 +397,15 @@ bool   CNetClientRecvRtmp::GetAppStreamByURL(char* app, char* stream)
 	  return true;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientRecvRtmp::SendFirstRequst()
 {
 	char szApp[string_length_1024] = { 0 }, szStream[string_length_2048] = { 0 };
 	if (!GetAppStreamByURL(szApp, szStream))
 	{
-		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X »ñÈ¡rtmpÖĞµÄapp¡¢stream ÓĞÎó ,url = %s, nClient = %llu \r\n", this,szClientIP, nClient);
+		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X è·å–rtmpä¸­çš„appã€stream æœ‰è¯¯ ,url = %s, nClient = %llu \r\n", this,szClientIP, nClient);
 
-		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"%s\",\"key\":%llu}", IndexApiCode_ConnectFail," [app¡¢stream] Error", hParent);
+		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"%s\",\"key\":%llu}", IndexApiCode_ConnectFail," [appã€stream] Error", hParent);
 		ResponseHttp(nClient_http, szResponseBody, false);
 
 		pDisconnectBaseNetFifo.push((unsigned char*)&hParent, sizeof(hParent));
@@ -432,12 +432,12 @@ int CNetClientRecvRtmp::SendFirstRequst()
  	}
 	flvDemuxer = flv_demuxer_create(NetRtmpClientRecvCallBackFLV, this);
 	
-	//rtmp¿Í»§¶ËÁ¬½Ó£¬ĞèÒªÈ¥µôµÚ2¼¶Â·¾¶ 
+	//rtmpå®¢æˆ·ç«¯è¿æ¥ï¼Œéœ€è¦å»æ‰ç¬¬2çº§è·¯å¾„ 
 	string strRtmpURL = szClientIP;
 	int nPos = strRtmpURL.rfind("/", strlen(szClientIP));
 	if (nPos <= 0 && nPos != string::npos)
 	{
-		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X rtmpÖĞµÄurlÓĞÎó ,url = %s, nClient = %llu \r\n", this, szClientIP, nClient);
+		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X rtmpä¸­çš„urlæœ‰è¯¯ ,url = %s, nClient = %llu \r\n", this, szClientIP, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&hParent, sizeof(hParent));
 
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
@@ -448,7 +448,7 @@ int CNetClientRecvRtmp::SendFirstRequst()
 	rtmp = rtmp_client_create(szApp, szStream,szClientIP, this, &handler);
 	if (rtmp == NULL)
 	{
-		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X rtmpÁ¬½ÓÊ§°Ü ,url = %s, nClient = %llu \r\n", this, szClientIP, nClient);
+		WriteLog(Log_Debug, "CNetClientRecvRtmp = %X rtmpè¿æ¥å¤±è´¥ ,url = %s, nClient = %llu \r\n", this, szClientIP, nClient);
 
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"%s\",\"key\":%llu}", IndexApiCode_ConnectFail, "Connect Failed .", hParent);
 		ResponseHttp(nClient_http, szResponseBody, false);
@@ -463,7 +463,7 @@ int CNetClientRecvRtmp::SendFirstRequst()
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientRecvRtmp::RequestM3u8File()
 {
 	return true;

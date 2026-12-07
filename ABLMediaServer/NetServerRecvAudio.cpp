@@ -1,8 +1,8 @@
 /*
-¹¦ÄÜ£º
-       ÊµÏÖwebsocket·şÎñÆ÷ÒôÆµÊı¾İ½ÓÊÕ £¬½ÓÊÕä¯ÀÀÆ÷Â¼Òô×é¼ş·¢ËÍ¹ıÀ´µÄPCMÓïÒôÊı¾İ£¬È»ºóÔÙ±àÂëÎªg711a¡¢g711u¡¢aac 
-ÈÕÆÚ    2023-12-02
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+       å®ç°websocketæœåŠ¡å™¨éŸ³é¢‘æ•°æ®æ¥æ”¶ ï¼Œæ¥æ”¶æµè§ˆå™¨å½•éŸ³ç»„ä»¶å‘é€è¿‡æ¥çš„PCMè¯­éŸ³æ•°æ®ï¼Œç„¶åå†ç¼–ç ä¸ºg711aã€g711uã€aac 
+æ—¥æœŸ    2023-12-02
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -18,10 +18,10 @@ extern std::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, boo
 #endif
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern             bool                      DeleteNetRevcBaseClient(NETHANDLE CltHandle);
-extern             char                      ABL_MediaSeverRunPath[256] ; //µ±Ç°Â·¾¶
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
+extern             char                      ABL_MediaSeverRunPath[256] ; //å½“å‰è·¯å¾„
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
 extern MediaServerPort                       ABL_MediaServerPort;
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 
 CNetServerRecvAudio::CNetServerRecvAudio(NETHANDLE hServer, NETHANDLE hClient, char* szIP, unsigned short nPort, char* szShareMediaURL)
 {
@@ -54,7 +54,7 @@ CNetServerRecvAudio::CNetServerRecvAudio(NETHANDLE hServer, NETHANDLE hClient, c
 
 	netDataCache = new unsigned char[m_nMaxRecvBufferLength];
 	MaxNetDataCacheCount = m_nMaxRecvBufferLength;
-	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ÍøÂçÊı¾İ»º´æ´óĞ¡
+	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
 	bFindFlvNameFlag = false;
 	memset(szFlvName, 0x00, sizeof(szFlvName));
  
@@ -64,7 +64,7 @@ CNetServerRecvAudio::CNetServerRecvAudio(NETHANDLE hServer, NETHANDLE hClient, c
 	memset(szSec_WebSocket_Protocol, 0x00, sizeof(szSec_WebSocket_Protocol));
 	strcpy(szSec_WebSocket_Protocol, "Protocol1");
 
-	WriteLog(Log_Debug, "CNetServerRecvAudio ¹¹Ôì = %X nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetServerRecvAudio æ„é€  = %X nClient = %llu ", this, nClient);
 
 #ifdef WritePCMDaFile
 	 char szFileName[256] = { 0 };
@@ -110,7 +110,7 @@ CNetServerRecvAudio::~CNetServerRecvAudio()
 
 	aacEnc.ExitAACEncodec();
 
-	//É¾³ıÃ½ÌåÔ´
+	//åˆ é™¤åª’ä½“æº
 	if (strlen(m_szShareMediaURL) > 0 && pMediaSouce != NULL)
 		pDisconnectMediaSource.push((unsigned char*)m_szShareMediaURL, strlen(m_szShareMediaURL));
 
@@ -118,7 +118,7 @@ CNetServerRecvAudio::~CNetServerRecvAudio()
  	fclose(fWritePCMFile);
 #endif
 	malloc_trim(0);
-	WriteLog(Log_Debug, "CNetServerRecvAudio Îö¹¹ = %X nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetServerRecvAudio ææ„ = %X nClient = %llu ", this, nClient);
 }
 
 int CNetServerRecvAudio::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec)
@@ -153,15 +153,15 @@ int CNetServerRecvAudio::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClient
 		return -1;
 
 	if (MaxNetDataCacheCount - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0)
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
@@ -174,7 +174,7 @@ int CNetServerRecvAudio::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClient
 			}
  		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = 0;
 			nNetEnd = 0;
 			netDataCacheLength = 0;
@@ -200,21 +200,21 @@ int CNetServerRecvAudio::ProcessNetData()
 	unsigned char szPong[4] = { 0x8A,0x80,0x00,0x00 };
 
 	if (nWebSocketCommStatus == WebSocketCommStatus_Connect)
-	{//WebSocketĞ­ÒéÎÕÊÖ£¬¼ì²é
+	{//WebSocketåè®®æ¡æ‰‹ï¼Œæ£€æŸ¥
 		Create_WS_FLV_Handle() ;
 	}
 	else if (nWebSocketCommStatus == WebSocketCommStatus_ShakeHands)
-	{//°ÑÊı¾İ£¬Í¨¹ıÑÚÂë½øĞĞ½âÂë 
+	{//æŠŠæ•°æ®ï¼Œé€šè¿‡æ©ç è¿›è¡Œè§£ç  
 		while (netDataCacheLength > 0)
 		{
 			nCommand = 0x0F & netDataCache[0];
 			if (nCommand == 0x08)
-			{//¹Ø±ÕÃüÁî
+			{//å…³é—­å‘½ä»¤
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 				nNetStart = nNetEnd = netDataCacheLength = 0;
 			}
 			else if (nCommand == 0x09)
-			{//¿Í»§¶Ë·¢ËÍ ping ÃüÁî£¬ĞèÒª»Ø·Å 0x0A  {0x8A, 0x80} 
+			{//å®¢æˆ·ç«¯å‘é€ ping å‘½ä»¤ï¼Œéœ€è¦å›æ”¾ 0x0A  {0x8A, 0x80} 
 				XHNetSDK_Write(nClient, szPong, 2, ABL_MediaServerPort.nSyncWritePacket);
 				nNetStart = nNetEnd = netDataCacheLength = 0;
 			}
@@ -224,7 +224,7 @@ int CNetServerRecvAudio::ProcessNetData()
 				webSocket_dePackage(netDataCache, netDataCacheLength, dePacket, m_nMaxRecvBufferLength, &packageLen, &packageHeadLen);
 
 				if (netDataCacheLength >= packageLen + packageHeadLen)
-				{//Êı¾İ½ÓÊÕÍê±Ï
+				{//æ•°æ®æ¥æ”¶å®Œæ¯•
 					if (netDataCacheLength - (packageLen + packageHeadLen) > 0)
 					{
 						int nSize = netDataCacheLength - (packageLen + packageHeadLen);
@@ -245,16 +245,16 @@ int CNetServerRecvAudio::ProcessNetData()
 							memcpy(pPcmCacheBuffer + nPcmCacheBufferLength, dePacket, packageLen);
 							nPcmCacheBufferLength += packageLen;
 
-							//Ë½ÓĞÊı¾İ½âÎö´¦Àí 
+							//ç§æœ‰æ•°æ®è§£æå¤„ç† 
 							ProcessPcmCacheBuffer();
 						}
 						else
-							nPcmCacheBufferLength = 0;//·ÀÖ¹³ö´í 
+							nPcmCacheBufferLength = 0;//é˜²æ­¢å‡ºé”™ 
 					}
 				}
 				else
 				{
-					printf("Êı¾İÉĞÎ´½ÓÊÕÍê±Ï \r\n");
+					printf("æ•°æ®å°šæœªæ¥æ”¶å®Œæ¯• \r\n");
 					break;
 				}
 			}
@@ -264,23 +264,23 @@ int CNetServerRecvAudio::ProcessNetData()
 	return 0;
 }
 
-//Ë½ÓĞ¸ñÊ½µÄpcm½âÎö´¦Àí
+//ç§æœ‰æ ¼å¼çš„pcmè§£æå¤„ç†
 void   CNetServerRecvAudio::ProcessPcmCacheBuffer()
 {
 	memcpy((char*)&pcmHead, pPcmCacheBuffer, sizeof(WebSocketPCMHead));
 	nPcmLength = htons(pcmHead.nLength);
 
-	//ºÏ·¨ĞÔ¼ì²â 
+	//åˆæ³•æ€§æ£€æµ‹ 
 	if (!(pcmHead.head[0] == 0xab && pcmHead.head[1] == 0xcd && pcmHead.head[2] == 0xef && pcmHead.head[3] == 0xab))
 	{
-		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu ,pcm Êı¾İµÄ°üÍ·²»ºÏ·¨£¡ ", this, nClient);
+		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu ,pcm æ•°æ®çš„åŒ…å¤´ä¸åˆæ³•ï¼ ", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return;
 	}
 
 	if (pcmHead.nType == 0x01)
 	{
-		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu ,½ÓÊÕµ½ÒôÆµ×¢²á°ü ", this, nClient);
+		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu ,æ¥æ”¶åˆ°éŸ³é¢‘æ³¨å†ŒåŒ… ", this, nClient);
 		rapidjson::Document doc;
 		doc.Parse<0>((char*)pPcmCacheBuffer+sizeof(WebSocketPCMHead));
 		if (!doc.HasParseError())
@@ -295,37 +295,37 @@ void   CNetServerRecvAudio::ProcessPcmCacheBuffer()
 			audioRegisterStruct.sampleRate = doc["sampleRate"].GetInt64();
  		}
 
-		//¼ì²âÆÚÍûµÄ±àÂë¸ñÊ½ 
+		//æ£€æµ‹æœŸæœ›çš„ç¼–ç æ ¼å¼ 
 		if (!(strcmp(audioRegisterStruct.targetAudioCodec, "g711a") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "g711u") == 0 ||
 			  strcmp(audioRegisterStruct.targetAudioCodec, "G711A") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "G711U") == 0 ||
 			  strcmp(audioRegisterStruct.targetAudioCodec, "aac") == 0  || strcmp(audioRegisterStruct.targetAudioCodec, "AAC") == 0   ))
 		{
-			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ²»Ö§³ÖÆÚÍûµÄÒôÆµ±àÂë¸ñÊ½ %s ", this, nClient,audioRegisterStruct.targetAudioCodec);
+			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ä¸æ”¯æŒæœŸæœ›çš„éŸ³é¢‘ç¼–ç æ ¼å¼ %s ", this, nClient,audioRegisterStruct.targetAudioCodec);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return;
 		}
 
-		//¼ì²âÃ½ÌåÁ÷ÊÇ·ñ´æÔÚ 
+		//æ£€æµ‹åª’ä½“æµæ˜¯å¦å­˜åœ¨ 
 		strcpy(m_addStreamProxyStruct.app, audioRegisterStruct.app);
 		strcpy(m_addStreamProxyStruct.stream, audioRegisterStruct.stream);
 		sprintf(m_szShareMediaURL, "/%s/%s", audioRegisterStruct.app, audioRegisterStruct.stream);
 		pMediaSouce = GetMediaStreamSource(m_szShareMediaURL, false);
 		if (pMediaSouce != NULL)
 		{
-			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , Ã½ÌåÔ´ %s ÒÑ¾­´æÔÚ£¬ÖØĞÂÆôÓÃĞÂµÄÃû×Ö", this, nClient, m_szShareMediaURL);
+			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , åª’ä½“æº %s å·²ç»å­˜åœ¨ï¼Œé‡æ–°å¯ç”¨æ–°çš„åå­—", this, nClient, m_szShareMediaURL);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return;
 		}
 		pMediaSouce = CreateMediaStreamSource(m_szShareMediaURL, nClient, MediaSourceType_LiveMedia, 0, m_h265ConvertH264Struct);
 		if(pMediaSouce == NULL)
 		{
-			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ´´½¨Ã½ÌåÔ´Ê§°Ü %s ", this, nClient, m_szShareMediaURL);
+			WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , åˆ›å»ºåª’ä½“æºå¤±è´¥ %s ", this, nClient, m_szShareMediaURL);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return;
 		}
-		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ´´½¨Ã½ÌåÔ´³É¹¦  %s", this, nClient, m_szShareMediaURL);
+		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , åˆ›å»ºåª’ä½“æºæˆåŠŸ  %s", this, nClient, m_szShareMediaURL);
 
-		//È·¶¨PCMÇĞ¸î³¤¶È 
+		//ç¡®å®šPCMåˆ‡å‰²é•¿åº¦ 
 		if (strcmp(audioRegisterStruct.targetAudioCodec, "g711a") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "g711u") == 0 ||
 			  strcmp(audioRegisterStruct.targetAudioCodec, "G711A") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "G711U") == 0)
 			SplitterMaxPcmLength = SplitterMaxPcmLength_G711;
@@ -335,32 +335,32 @@ void   CNetServerRecvAudio::ProcessPcmCacheBuffer()
 			aacEnc.InitAACEncodec(64000, audioRegisterStruct.sampleRate, audioRegisterStruct.channels, &nAACEncodeLength);
 		}
 
-		//ÓïÒô¶Ô½²µÄÒôÆµÉèÖÃÎª²»ĞèÒª×ªÂë 
+		//è¯­éŸ³å¯¹è®²çš„éŸ³é¢‘è®¾ç½®ä¸ºä¸éœ€è¦è½¬ç  
 		pMediaSouce->SetG711ConvertAAC(0);
 
 	}
 	else if (pcmHead.nType == 0x02)
 	{
-		//WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ÊÕµ½ pcm Êı¾İ nPcmLength = %d ", this, nClient, nPcmLength);
+		//WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , æ”¶åˆ° pcm æ•°æ® nPcmLength = %d ", this, nClient, nPcmLength);
 		if (MaxPcmChacheBufferLength - nPcmSplitterLength >= nPcmLength)
-		{//pcmÊı¾İ½øĞĞÆ´½Ó 
+		{//pcmæ•°æ®è¿›è¡Œæ‹¼æ¥ 
 			memcpy(pPcmSplitterBuffer + nPcmSplitterLength, pPcmCacheBuffer + sizeof(WebSocketPCMHead), nPcmLength);
  		    nPcmSplitterLength += nPcmLength ;
 		}
 		else
-		{//Êı¾İÒì³£ 
+		{//æ•°æ®å¼‚å¸¸ 
 			nPcmSplitterLength = 0;
 			return;
 		}
 
-		//¶ÔPCMÊı¾İ½øĞĞÇĞ¸î £¬³¤¶ÈÎª  SplitterMaxPcmLength
+		//å¯¹PCMæ•°æ®è¿›è¡Œåˆ‡å‰² ï¼Œé•¿åº¦ä¸º  SplitterMaxPcmLength
 		nSplitterCount = 0;
 		while (nPcmSplitterLength >= SplitterMaxPcmLength)
 		{
 			if (strcmp(audioRegisterStruct.targetAudioCodec, "g711a") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "g711u") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "G711A") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "G711U") == 0)
  		        AudioPcmResamle(pPcmSplitterBuffer + (nSplitterCount * SplitterMaxPcmLength), SplitterMaxPcmLength);
 			else if (strcmp(audioRegisterStruct.targetAudioCodec, "aac") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "AAC") == 0)
-			{//AAC±àÂë
+			{//AACç¼–ç 
 				memcpy(aacEnc.pbPCMBuffer, pPcmSplitterBuffer + (nSplitterCount * SplitterMaxPcmLength), nAACEncodeLength);
 				aacEnc.EncodecAAC(&nRetunEncodeLength);
 
@@ -372,7 +372,7 @@ void   CNetServerRecvAudio::ProcessPcmCacheBuffer()
 		   nSplitterCount ++;
 		}
 
-		//°ÑÊ£ÓàÊı¾İÍùÇ°ÒÆ¶¯
+		//æŠŠå‰©ä½™æ•°æ®å¾€å‰ç§»åŠ¨
 		if (nPcmSplitterLength > 0)
 		{
 			memmove(pPcmSplitterBuffer, pPcmSplitterBuffer + (nSplitterCount * SplitterMaxPcmLength), nPcmSplitterLength);
@@ -380,32 +380,32 @@ void   CNetServerRecvAudio::ProcessPcmCacheBuffer()
 	}
 	else if (pcmHead.nType == 0x03)
 	{
-		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , ½ÓÊÕµ½ÒôÆµ×¢Ïú°ü", this, nClient);
+		WriteLog(Log_Debug, "ProcessPcmCacheBuffer() = %X  nClient = %llu , æ¥æ”¶åˆ°éŸ³é¢‘æ³¨é”€åŒ…", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return;
 	}
 
-	//ÒÆ¶¯»º´æÎ»ÖÃ
+	//ç§»åŠ¨ç¼“å­˜ä½ç½®
  	nPcmCacheBufferLength -= nPcmLength + sizeof(WebSocketPCMHead);
 	if (nPcmCacheBufferLength > 0)
-	{//ÓĞÊ£ÓàÊı¾İ £¬ĞèÒªÍùÇ°ÒÆ¶¯ 
+	{//æœ‰å‰©ä½™æ•°æ® ï¼Œéœ€è¦å¾€å‰ç§»åŠ¨ 
 
 	}
 }
 
-//ÒôÆµÊı¾İÖØ²ÉÑù
+//éŸ³é¢‘æ•°æ®é‡é‡‡æ ·
 void   CNetServerRecvAudio::AudioPcmResamle(unsigned char* inPCM, int nPcmDataLength)
 {
 	int ret;
 	int src_nb_channels;
 	if (swr_ctx == NULL)
-	{//³õÊ¼»¯×ª»»
+	{//åˆå§‹åŒ–è½¬æ¢
  		swr_ctx = swr_alloc();
 
 		if(audioRegisterStruct.channels == 1)
-		  nInChannels = AV_CH_LAYOUT_MONO; //µ¥ÉùµÀ
+		  nInChannels = AV_CH_LAYOUT_MONO; //å•å£°é“
 		else if(audioRegisterStruct.channels == 2)
-		  nInChannels = AV_CH_LAYOUT_STEREO; //Ë«ÉùµÀ
+		  nInChannels = AV_CH_LAYOUT_STEREO; //åŒå£°é“
 
 	
 
@@ -427,13 +427,13 @@ void   CNetServerRecvAudio::AudioPcmResamle(unsigned char* inPCM, int nPcmDataLe
 			nullptr);
 		if (error < 0) {
 			std::cerr << "Failed to allocate SwrContext" << std::endl;
-			// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+			// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æªæ–½
 		}
 
 		error = swr_init(swr_ctx);
 		if (error < 0) {
 			std::cerr << "Failed to initialize SwrContext" << std::endl;
-			// ´¦Àí´íÎó£¬¿ÉÒÔÅ×³öÒì³£»ò²ÉÈ¡ÆäËû´ëÊ©
+			// å¤„ç†é”™è¯¯ï¼Œå¯ä»¥æŠ›å‡ºå¼‚å¸¸æˆ–é‡‡å–å…¶ä»–æªæ–½
 		}
 #else
 		in_channel_layout = av_get_default_channel_layout(1);
@@ -454,7 +454,7 @@ void   CNetServerRecvAudio::AudioPcmResamle(unsigned char* inPCM, int nPcmDataLe
 	nResampleLength = swr_convert(swr_ctx,pcm_OutputBuffer, dst_linesize,(const uint8_t **)pcm_buffer, nPcmDataLength / 2 );
 
 	if (nResampleLength == (SplitterMaxPcmLength / 4))
-	{//¹»640 
+	{//å¤Ÿ640 
 		memset(szG711Encodec, 0x00, sizeof(szG711Encodec));
 		if (strcmp(audioRegisterStruct.targetAudioCodec, "g711a") == 0 || strcmp(audioRegisterStruct.targetAudioCodec, "G711A") == 0)
 		{
@@ -497,7 +497,7 @@ bool  CNetServerRecvAudio::Create_WS_FLV_Handle()
 	{
 		bCheckHttpFlvFlag = true;
 
-		//°ÑÇëÇóµÄFLVÎÄ¼ş¶ÁÈ¡³öÀ´¡¡
+		//æŠŠè¯·æ±‚çš„FLVæ–‡ä»¶è¯»å–å‡ºæ¥ã€€
 		string  strHttpHead = (char*)netDataCache;
 		int     nPos1, nPos2;
 		nPos1 = strHttpHead.find("GET ", 0);
@@ -563,19 +563,19 @@ bool  CNetServerRecvAudio::Create_WS_FLV_Handle()
 	return false;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetServerRecvAudio::SendFirstRequst()
 {
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetServerRecvAudio::RequestM3u8File()
 {
 	return true;
 }
 
-//flvÊı¾İÇ°ÃæÔö¼Ó websocketÍ· 
+//flvæ•°æ®å‰é¢å¢åŠ  websocketå¤´ 
 bool  CNetServerRecvAudio::SendWebSocketData(unsigned char* pData, int nDataLength)
 {
 	std::lock_guard<std::mutex> lock(NetServerWS_FLVLock);
@@ -627,19 +627,19 @@ bool  CNetServerRecvAudio::SendWebSocketData(unsigned char* pData, int nDataLeng
 }
 
 /*******************************************************************************
-* Ãû³Æ: webSocket_dePackage
-* ¹¦ÄÜ: websocketÊı¾İÊÕ·¢½×¶ÎµÄÊı¾İ½â°ü, Í¨³£client·¢serverµÄÊı¾İ¶¼ÒªisMask(ÑÚÂë)´¦Àí, ·´Ö®serverµ½clientÈ´²»ÓÃ
-* ĞÎ²Î: *data£º½â°üµÄÊı¾İ
-* dataLen : ³¤¶È
-* *package : ½â°üºó´æ´¢µØÖ·
-* packageMaxLen : ´æ´¢µØÖ·¿ÉÓÃ³¤¶È
-* *packageLen : ½â°üËùµÃ³¤¶È
-* ·µ»Ø: ½â°üÊ¶±ğµÄÊı¾İÀàĞÍ Èç : txtÊı¾İ, binÊı¾İ, ping, pongµÈ
-* ËµÃ÷: ÎŞ
+* åç§°: webSocket_dePackage
+* åŠŸèƒ½: websocketæ•°æ®æ”¶å‘é˜¶æ®µçš„æ•°æ®è§£åŒ…, é€šå¸¸clientå‘serverçš„æ•°æ®éƒ½è¦isMask(æ©ç )å¤„ç†, åä¹‹serveråˆ°clientå´ä¸ç”¨
+* å½¢å‚: *dataï¼šè§£åŒ…çš„æ•°æ®
+* dataLen : é•¿åº¦
+* *package : è§£åŒ…åå­˜å‚¨åœ°å€
+* packageMaxLen : å­˜å‚¨åœ°å€å¯ç”¨é•¿åº¦
+* *packageLen : è§£åŒ…æ‰€å¾—é•¿åº¦
+* è¿”å›: è§£åŒ…è¯†åˆ«çš„æ•°æ®ç±»å‹ å¦‚ : txtæ•°æ®, binæ•°æ®, ping, pongç­‰
+* è¯´æ˜: æ— 
 ******************************************************************************/
 int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int dataLen, unsigned char *package, unsigned int packageMaxLen, unsigned int *packageLen, unsigned int *packageHeadLen)
 {
-	unsigned char maskKey[4] = { 0 }; // ÑÚÂë
+	unsigned char maskKey[4] = { 0 }; // æ©ç 
 	unsigned char temp1, temp2;
 	char Mask = 0, type;
 	int count, ret;
@@ -688,7 +688,7 @@ int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int d
 
 		len = data[2];
  		len = (len << 8) + data[3];
- 		if (packageLen) *packageLen = len;//×ª´¢°ü³¤¶È
+ 		if (packageLen) *packageLen = len;//è½¬å‚¨åŒ…é•¿åº¦
  		if (packageHeadLen) *packageHeadLen = 4 + count;
  
 		if (dataLen < len + 4 + count)
@@ -708,7 +708,7 @@ int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int d
  	{
 		if (dataLen < 10)
  			return WDT_ERR;
- 		if (data[2] != 0 || data[3] != 0 || data[4] != 0 || data[5] != 0) //Ê¹ÓÃ8¸ö×Ö½Ú´æ´¢³¤¶ÈÊ±,Ç°4Î»±ØĞëÎª0,×°²»ÏÂÄÇÃ´¶àÊı¾İ...
+ 		if (data[2] != 0 || data[3] != 0 || data[4] != 0 || data[5] != 0) //ä½¿ç”¨8ä¸ªå­—èŠ‚å­˜å‚¨é•¿åº¦æ—¶,å‰4ä½å¿…é¡»ä¸º0,è£…ä¸ä¸‹é‚£ä¹ˆå¤šæ•°æ®...
  			return WDT_ERR;
 
 		len = data[6];
@@ -716,7 +716,7 @@ int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int d
  		len = (len << 8) + data[8];
  		len = (len << 8) + data[9];
  		if (packageLen) 
-			*packageLen = len;//×ª´¢°ü³¤¶È
+			*packageLen = len;//è½¬å‚¨åŒ…é•¿åº¦
  		if (packageHeadLen) 
 		  *packageHeadLen = 10 + count;
  		//
@@ -737,7 +737,7 @@ int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int d
  	}
  	else
  	{
-		if (packageLen) *packageLen = len;//×ª´¢°ü³¤¶È
+		if (packageLen) *packageLen = len;//è½¬å‚¨åŒ…é•¿åº¦
  		if (packageHeadLen) *packageHeadLen = 2 + count;
  
 		if (dataLen < len + 2 + count)
@@ -761,22 +761,22 @@ int CNetServerRecvAudio::webSocket_dePackage(unsigned char *data, unsigned int d
 	if (packageMaxLen < len + 1)
  		return WDT_ERR;
 
-	//¼ì²âÊı¾İÊÇ·ñ½ÓÊÕÍê±Ï 
+	//æ£€æµ‹æ•°æ®æ˜¯å¦æ¥æ”¶å®Œæ¯• 
  
-	if (Mask) // ½â°üÊı¾İÊ¹ÓÃÑÚÂëÊ±, Ê¹ÓÃÒì»ò½âÂë, maskKey[4]ÒÀ´ÎºÍÊı¾İÒì»òÔËËã, Âß¼­ÈçÏÂ
+	if (Mask) // è§£åŒ…æ•°æ®ä½¿ç”¨æ©ç æ—¶, ä½¿ç”¨å¼‚æˆ–è§£ç , maskKey[4]ä¾æ¬¡å’Œæ•°æ®å¼‚æˆ–è¿ç®—, é€»è¾‘å¦‚ä¸‹
  	{
 		for (i = 0, count = 0; i < len; i++)
  		{
 			temp1 = maskKey[count];
  			temp2 = data[i + dataStart];
- 			*package++ = (char)(((~temp1)&temp2) | (temp1&(~temp2))); // Òì»òÔËËãºóµÃµ½Êı¾İ###Óë½ÓÊÕ¶Ë"^"ÔËËã·û½á¹ûÒ»Ñù by cy###
+ 			*package++ = (char)(((~temp1)&temp2) | (temp1&(~temp2))); // å¼‚æˆ–è¿ç®—åå¾—åˆ°æ•°æ®###ä¸æ¥æ”¶ç«¯"^"è¿ç®—ç¬¦ç»“æœä¸€æ · by cy###
  			count += 1;
- 			if (count >= sizeof(maskKey)) // maskKey[4]Ñ­»·Ê¹ÓÃ
+ 			if (count >= sizeof(maskKey)) // maskKey[4]å¾ªç¯ä½¿ç”¨
  				count = 0;
  		}
  		*package = '\0';
 	}
-	else // ½â°üÊı¾İÃ»Ê¹ÓÃÑÚÂë, Ö±½Ó¸´ÖÆÊı¾İ¶Î
+	else // è§£åŒ…æ•°æ®æ²¡ä½¿ç”¨æ©ç , ç›´æ¥å¤åˆ¶æ•°æ®æ®µ
 	{
 		memcpy(package, &data[dataStart], len);
 		package[len] = '\0';

@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ÊÓÆµ×¥ÅÄ¹¦ÄÜ 
+åŠŸèƒ½ï¼š
+    è§†é¢‘æŠ“æ‹åŠŸèƒ½ 
  	 
-ÈÕÆÚ    2022-03-16
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-03-16
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -19,8 +19,8 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern boost::shared_ptr<CPictureFileSource> GetPictureFileSource(char* szShareURL, bool bLock);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort; 
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
@@ -35,8 +35,8 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern std::shared_ptr<CPictureFileSource> GetPictureFileSource(char* szShareURL, bool bLock);
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern MediaServerPort                       ABL_MediaServerPort;
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
@@ -51,7 +51,7 @@ CNetClientSnap::CNetClientSnap(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 	netBaseNetType = NetBaseNetType_SnapPicture_JPEG;
 	nMediaClient = 0;
 	nNetGB28181ProxyType = 0;
-	bSnapSuccessFlag = false; //¸´Î»ÎªÉĞÎ´×¥ÅÄ³É¹¦
+	bSnapSuccessFlag = false; //å¤ä½ä¸ºå°šæœªæŠ“æ‹æˆåŠŸ
 
 	SplitterAppStream(szShareMediaURL);
 
@@ -75,7 +75,7 @@ CNetClientSnap::CNetClientSnap(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 
 	m_videoFifo.InitFifo(MaxLiveingVideoFifoBufferLength);
 
-	WriteLog(Log_Debug, "CNetClientSnap ¹¹Ôì = %X  nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetClientSnap æ„é€  = %X  nClient = %llu ", this, nClient);
 }
 
 CNetClientSnap::~CNetClientSnap()
@@ -90,21 +90,21 @@ CNetClientSnap::~CNetClientSnap()
 
  	m_videoFifo.FreeFifo();
 
-	WriteLog(Log_Debug, "CNetClientSnap Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CNetClientSnap ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
 int CNetClientSnap::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec)
 {
-	//ÍøÂç¶ÏÏß¼ì²â
+	//ç½‘ç»œæ–­çº¿æ£€æµ‹
 	nRecvDataTimerBySecond = 0;
 
 	if (!bSnapSuccessFlag)
 	{
 		if (bWaitIFrameFlag)
-		{//ĞèÒªµÈµÈIÖ¡
+		{//éœ€è¦ç­‰ç­‰Iå¸§
 			if (CheckVideoIsIFrame(szVideoCodec, pVideoData, nDataLength) == false )
-			{//µÈ´ıIÖ¡
+			{//ç­‰å¾…Iå¸§
 				return 0;
 			}else 
 				bWaitIFrameFlag = false ;
@@ -166,12 +166,12 @@ int CNetClientSnap::SendVideo()
 					   pPicture->AddPictureFile(szFileNameOrder);
 
 					   if (atoi(m_getSnapStruct.captureReplayType) == 1)
-					   {//·µ»Øurl
+					   {//è¿”å›url
 					       sprintf(szResponseBody, "{\"code\":0,\"memo\":\"success , Catpuring takes time %d millisecond .\",\"url\":\"http://%s:%d/%s/%s/%s\"}", GetTickCount64() - nPrintTime, ABL_MediaServerPort.ABL_szLocalIP, ABL_MediaServerPort.nHttpServerPort, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream, szFileName);
 					       ResponseHttp(nClient_http, szResponseBody, false);
 					   }
 					   else
-					   {//Ö±½Ó·µ»ØÍ¼Æ¬
+					   {//ç›´æ¥è¿”å›å›¾ç‰‡
 						   auto  pHttpClient =  GetNetRevcBaseClient(nClient_http);
 						   if (pHttpClient != NULL)
 						   {
@@ -187,11 +187,11 @@ int CNetClientSnap::SendVideo()
 					   if(ABL_MediaServerPort.snapObjectDestroy == 1)
 						   pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 					   else
-					   {//´Ó¿½±´Ïß³Ì¡¢·¢ËÍÏß³ÌÒÆ³ı
-						   bWaitIFrameFlag = true;//ĞèÒªµÈµÈIÖ¡
+					   {//ä»æ‹·è´çº¿ç¨‹ã€å‘é€çº¿ç¨‹ç§»é™¤
+						   bWaitIFrameFlag = true;//éœ€è¦ç­‰ç­‰Iå¸§
 						   auto pMediaSouce = GetMediaStreamSource(m_szShareMediaURL);
 						   if (pMediaSouce)
-						   {//´Ó¿½±´Ïß³Ì£¬·¢ËÍÏß³ÌÒÆ³ı
+						   {//ä»æ‹·è´çº¿ç¨‹ï¼Œå‘é€çº¿ç¨‹ç§»é™¤
 							   pMediaSouce->DeleteClientFromMap(nClient);
 						   }
 					   }
@@ -226,24 +226,24 @@ int CNetClientSnap::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientSnap::SendFirstRequst()
 {
 	auto pMediaSource = GetMediaStreamSource(m_szShareMediaURL);
 	if (pMediaSource == NULL)
 	{
-		WriteLog(Log_Debug, "CNetClientSnap = %X nClient = %llu ,²»´æÔÚÃ½ÌåÔ´ %s", this, nClient, m_szShareMediaURL);
+		WriteLog(Log_Debug, "CNetClientSnap = %X nClient = %llu ,ä¸å­˜åœ¨åª’ä½“æº %s", this, nClient, m_szShareMediaURL);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 		return -1 ;
 	}
-	bSnapSuccessFlag = false; //¸´Î»ÎªÉĞÎ´×¥ÅÄ³É¹¦
-	nPrintTime = nCreateDateTime = GetTickCount64();//Ë¢ĞÂÊ±¼ä
+	bSnapSuccessFlag = false; //å¤ä½ä¸ºå°šæœªæŠ“æ‹æˆåŠŸ
+	nPrintTime = nCreateDateTime = GetTickCount64();//åˆ·æ–°æ—¶é—´
 	pMediaSource->AddClientToMap(nClient);
 
     return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientSnap::RequestM3u8File()
 {
 	return true;

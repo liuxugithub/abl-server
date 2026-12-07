@@ -1,10 +1,10 @@
 /*
-¹¦ÄÜ£º
- 	 ÊµÏÖ£è£ô£ô£ğ¿Í»§¶Ë£¬ÓÃÓÚÍ¨Öª¸÷ÖÖÊÂ¼şÏûÏ¢£¬ÏûÏ¢ÄÚÈİ´Ó¡¡PushVideo¡¡º¯Êı´«Èë£¬ÓÉÏß³Ì³Ø¸ºÔğ·¢ËÍ¡¡
-	 Í¨¹ı±äÁ¿¡¡netBaseNetType À´Ö¸¶¨·¢ËÍÄÄÖÖÍ¨ÖªÏûÏ¢¡¡
+åŠŸèƒ½ï¼š
+ 	 å®ç°ï½ˆï½”ï½”ï½å®¢æˆ·ç«¯ï¼Œç”¨äºé€šçŸ¥å„ç§äº‹ä»¶æ¶ˆæ¯ï¼Œæ¶ˆæ¯å†…å®¹ä»ã€€PushVideoã€€å‡½æ•°ä¼ å…¥ï¼Œç”±çº¿ç¨‹æ± è´Ÿè´£å‘é€ã€€
+	 é€šè¿‡å˜é‡ã€€netBaseNetType æ¥æŒ‡å®šå‘é€å“ªç§é€šçŸ¥æ¶ˆæ¯ã€€
 
-ÈÕÆÚ    2022-03-12
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-03-12
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -18,12 +18,12 @@ extern boost::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, b
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern MediaServerPort                       ABL_MediaServerPort;
-extern CNetBaseThreadPool*                   MessageSendThreadPool;//ÏûÏ¢·¢ËÍÏß³Ì³Ø
-extern CMediaFifo                            pMessageNoticeFifo; //ÏûÏ¢Í¨ÖªFIFO
+extern CNetBaseThreadPool*                   MessageSendThreadPool;//æ¶ˆæ¯å‘é€çº¿ç¨‹æ± 
+extern CMediaFifo                            pMessageNoticeFifo; //æ¶ˆæ¯é€šçŸ¥FIFO
 #else
 extern bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 extern std::shared_ptr<CMediaStreamSource> CreateMediaStreamSource(char* szUR, uint64_t nClient, MediaSourceType nSourceType, uint32_t nDuration, H265ConvertH264Struct  h265ConvertH264Struct);
@@ -31,12 +31,12 @@ extern std::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, boo
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 extern MediaServerPort                       ABL_MediaServerPort;
-extern CNetBaseThreadPool* MessageSendThreadPool;//ÏûÏ¢·¢ËÍÏß³Ì³Ø
-extern CMediaFifo                            pMessageNoticeFifo; //ÏûÏ¢Í¨ÖªFIFO
+extern CNetBaseThreadPool* MessageSendThreadPool;//æ¶ˆæ¯å‘é€çº¿ç¨‹æ± 
+extern CMediaFifo                            pMessageNoticeFifo; //æ¶ˆæ¯é€šçŸ¥FIFO
 #endif
 extern void LIBNET_CALLMETHOD	             onconnect(NETHANDLE clihandle,uint8_t result, uint16_t nLocalPort);
 extern void LIBNET_CALLMETHOD                onread(NETHANDLE srvhandle,NETHANDLE clihandle,uint8_t* data,uint32_t datasize,void* address);
@@ -66,7 +66,7 @@ CNetClientHttp::CNetClientHttp(NETHANDLE hServer, NETHANDLE hClient, char* szIP,
 		memcpy(szResponseURL, szClientIP + nPos, strlen(szClientIP) - nPos);
 	}
 	nMediaClient = 0;
-	WriteLog(Log_Debug, "CNetClientHttp ¹¹Ôì = %X nClient = %llu , szResponseURL = %s ", this, nClient, szResponseURL);
+	WriteLog(Log_Debug, "CNetClientHttp æ„é€  = %X nClient = %llu , szResponseURL = %s ", this, nClient, szResponseURL);
 }
 
 CNetClientHttp::~CNetClientHttp()
@@ -76,7 +76,7 @@ CNetClientHttp::~CNetClientHttp()
 
 	m_videoFifo.FreeFifo();
 
-	WriteLog(Log_Debug, "CNetClientHttp Îö¹¹ = %X nClient = %llu ,nMediaClient = %llu", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CNetClientHttp ææ„ = %X nClient = %llu ,nMediaClient = %llu", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -115,33 +115,33 @@ int CNetClientHttp::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandl
 	std::lock_guard<std::mutex> lock(NetClientHTTPLock);
 
 	if (MaxNetClientHttpBuffer - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0)
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
 
-			//°Ñ¿ÕÓàµÄbufferÇå¿Õ 
+			//æŠŠç©ºä½™çš„bufferæ¸…ç©º 
 			memset(netDataCache + nNetEnd, 0x00, MaxNetClientHttpBuffer - nNetEnd);
 
 			if (MaxNetClientHttpBuffer - nNetEnd < nDataLength)
 			{
 				nNetStart = nNetEnd = netDataCacheLength = 0;
 				memset(netDataCache, 0x00, MaxNetClientHttpBuffer);
-				WriteLog(Log_Debug, "CNetClientHttp = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞÉ¾³ı", this, nClient);
+				WriteLog(Log_Debug, "CNetClientHttp = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œåˆ é™¤", this, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 				return 0;
 			}
 		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = nNetEnd = netDataCacheLength = 0;
 			memset(netDataCache, 0x00, MaxNetClientHttpBuffer);
 		}
@@ -177,7 +177,7 @@ int CNetClientHttp::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientHttp::SendFirstRequst()
 {
 	if (!bRunFlag.load())
@@ -190,7 +190,7 @@ int CNetClientHttp::SendFirstRequst()
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientHttp::RequestM3u8File()
 {
 	return true;
@@ -215,7 +215,7 @@ void CNetClientHttp::HttpRequest(char* szUrl, char* szBody,int nLength)
 	int nRet = XHNetSDK_Write(nClient, (unsigned char*)szResponseHttpHead, strlen(szResponseHttpHead), ABL_MediaServerPort.nSyncWritePacket);
 	if (nRet != 0)
 	{
-		WriteLog(Log_Debug, "CNetClientHttp = %X nClient = %llu ,netBaseNetType = %d HttpRequest() Í¨ÖªÏûÏ¢·¢ËÍÊ§°Ü ", this, nClient, netBaseNetType);
+		WriteLog(Log_Debug, "CNetClientHttp = %X nClient = %llu ,netBaseNetType = %d HttpRequest() é€šçŸ¥æ¶ˆæ¯å‘é€å¤±è´¥ ", this, nClient, netBaseNetType);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 
 		return;

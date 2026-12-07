@@ -1,8 +1,8 @@
 /*
-¹¦ÄÜ£º
-    ÊµÏÖÃ¿ÖÖÍøÂç·¢ËÍ¶ÔÏóCNetRlvSend CNetRtspSend µÈµÈµÄÃ½ÌåÊı¾İ¿½±´£¬²»¸ºÔğ·¢ËÍ £¬Ö»¹Ü¿½±´
-ÈÕÆÚ    2021-03-29
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+    å®ç°æ¯ç§ç½‘ç»œå‘é€å¯¹è±¡CNetRlvSend CNetRtspSend ç­‰ç­‰çš„åª’ä½“æ•°æ®æ‹·è´ï¼Œä¸è´Ÿè´£å‘é€ ï¼Œåªç®¡æ‹·è´
+æ—¥æœŸ    2021-03-29
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -13,10 +13,10 @@ E-Mail  79941308@qq.com
 extern boost::shared_ptr<CNetRevcBase> GetNetRevcBaseClient(NETHANDLE CltHandle);
 extern boost::shared_ptr<CNetRevcBase> GetNetRevcBaseClientNoLock(NETHANDLE CltHandle);
 extern bool                            DeleteNetRevcBaseClient(NETHANDLE CltHandle);
-extern CMediaFifo                      pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                      pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                 ABL_MediaServerPort;
-extern char                            ABL_wwwMediaPath[256] ; //www ×ÓÂ·¾¶
-extern char                            ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern char                            ABL_wwwMediaPath[256] ; //www å­è·¯å¾„
+extern char                            ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern int64_t                         nTestRtmpPushID;
 extern boost::shared_ptr<CNetRevcBase> CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern boost::shared_ptr<CRecordFileSource>  CreateRecordFileSource(char* app, char* stream);
@@ -27,10 +27,10 @@ extern boost::shared_ptr<CPictureFileSource> CreatePictureFileSource(char* app, 
 extern std::shared_ptr<CNetRevcBase> GetNetRevcBaseClient(NETHANDLE CltHandle);
 extern std::shared_ptr<CNetRevcBase> GetNetRevcBaseClientNoLock(NETHANDLE CltHandle);
 extern bool                            DeleteNetRevcBaseClient(NETHANDLE CltHandle);
-extern CMediaFifo                      pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                      pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                 ABL_MediaServerPort;
-extern char                            ABL_wwwMediaPath[256] ; //www ×ÓÂ·¾¶
-extern char                            ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern char                            ABL_wwwMediaPath[256] ; //www å­è·¯å¾„
+extern char                            ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern int64_t                         nTestRtmpPushID;
 extern std::shared_ptr<CNetRevcBase> CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern std::shared_ptr<CRecordFileSource>  CreateRecordFileSource(char* app, char* stream);
@@ -44,7 +44,7 @@ int                                    CMediaStreamSource::nConvertObjectCount =
 int32_t                                CMediaStreamSource::mediaSourceCount = 0;
 extern bool 	                       ABL_bCudaFlag ;
 extern int                             ABL_nCudaCount ;
-extern CMediaFifo                      pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                      pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 extern char                            ABL_szLocalIP[128];
 uint8_t NALU_START_CODE[]              = { 0x00, 0x00, 0x01 };
 uint8_t SLICE_START_CODE[]             = { 0X00, 0X00, 0X00, 0X01 };
@@ -81,7 +81,7 @@ extern ABL_cudaEncode_DeleteVideoEncode cudaEncode_DeleteVideoEncode ;
 extern ABL_cudaEncode_CudaVideoEncode cudaEncode_CudaVideoEncode ;
 extern ABL_cudaEncode_UnInit cudaEncode_UnInit ;
  
-//ÉèÖÃÂ·¾¶È¨ÏŞ 
+//è®¾ç½®è·¯å¾„æƒé™ 
 extern void  ABL_SetPathAuthority(char* szPath);
 #endif
 
@@ -124,13 +124,13 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	nEncodeBufferLengthCount = nCudaDecodeFrameCount  = 0;
 	memcpy((char*)&m_h265ConvertH264Struct, (char*)&h265ConvertH264Struct, sizeof(H265ConvertH264Struct));
 
-	//Èç¹ûÍâ²¿Ö¸¶¨×ªÂëµÄ¿í¡¢¸ßÔò¸ÃÂ·ÊÓÆµÖ´ĞĞ×ªÂë
+	//å¦‚æœå¤–éƒ¨æŒ‡å®šè½¬ç çš„å®½ã€é«˜åˆ™è¯¥è·¯è§†é¢‘æ‰§è¡Œè½¬ç 
 	if ((m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0)|| m_h265ConvertH264Struct.convertOutWidth == -1 && m_h265ConvertH264Struct.convertOutHeight == -1)
 	{
 		m_h265ConvertH264Struct.H265ConvertH264_enable = 1;
 	}
 	else
-	{//Ê¹ÓÃÄ¬ÈÏµÄ¿í¡¢¸ß
+	{//ä½¿ç”¨é»˜è®¤çš„å®½ã€é«˜
 		if (ABL_MediaServerPort.H265ConvertH264_enable == 1)
 		{
 			m_h265ConvertH264Struct.convertOutWidth = ABL_MediaServerPort.convertOutWidth;
@@ -138,12 +138,12 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 		}
 	}
 
-	//Èç¹ûÅäÖÃÎÄ¼şÖ¸¶¨×ªÂë£¬ÔòËùÓĞÊÓÆµ¶¼½øĞĞ×ªÂë
+	//å¦‚æœé…ç½®æ–‡ä»¶æŒ‡å®šè½¬ç ï¼Œåˆ™æ‰€æœ‰è§†é¢‘éƒ½è¿›è¡Œè½¬ç 
 	if (ABL_MediaServerPort.H265ConvertH264_enable == 1)
 		m_h265ConvertH264Struct.H265ConvertH264_enable = 1;
 
 	if (m_h265ConvertH264Struct.H265ConvertH264_enable == 1 && m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0)
-	{//È·¶¨×ªÂëÊä³öµÄÂëÁ÷´óĞ¡
+	{//ç¡®å®šè½¬ç è¾“å‡ºçš„ç æµå¤§å°
 		if (m_h265ConvertH264Struct.convertOutWidth <= 352)
 			m_h265ConvertH264Struct.convertOutBitrate = 768;
 		else if (m_h265ConvertH264Struct.convertOutWidth > 352 && m_h265ConvertH264Struct.convertOutWidth <= 640)
@@ -158,7 +158,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	else
 		m_h265ConvertH264Struct.convertOutBitrate = ABL_MediaServerPort.convertOutBitrate;
 
-	//ÓÉÅäÖÃÎÄ¼şµÄH264ÊÓÆµ½âÂë£¬×ªÂë¸²¸Ç±¾Â·ÊÓÆµµÄ×ªÂë²ÎÊı
+	//ç”±é…ç½®æ–‡ä»¶çš„H264è§†é¢‘è§£ç ï¼Œè½¬ç è¦†ç›–æœ¬è·¯è§†é¢‘çš„è½¬ç å‚æ•°
 	if(m_h265ConvertH264Struct.H264DecodeEncode_enable == 0)
 	  m_h265ConvertH264Struct.H264DecodeEncode_enable = ABL_MediaServerPort.H264DecodeEncode_enable;
  		
@@ -169,13 +169,13 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	enable_hls = ABL_MediaServerPort.nHlsEnable;
 
 	bNoticeClientArriveFlag = false;
-	nVideoBitrate = 0 ;//ÊÓÆµÂëÁ÷
-	 nAudioBitrate = 0 ;//ÒôÆµÂëÁ÷
+	nVideoBitrate = 0 ;//è§†é¢‘ç æµ
+	 nAudioBitrate = 0 ;//éŸ³é¢‘ç æµ
     nEncodeCudaChan  = 0;
  	nCudaDecodeChan = 0;
 	memset(m_szURL, 0x00, sizeof(m_szURL));
 	strcpy(m_szURL, szURL);
-	nClient = nClientTemp;//¼ÇÂ¼Ã½ÌåÔ´Á´½ÓID
+	nClient = nClientTemp;//è®°å½•åª’ä½“æºé“¾æ¥ID
 	s_dts = -1;
 	nTsFileCount = 0;
 	nTsFileOrder = 0;
@@ -185,8 +185,8 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	nAudioOrder = 0;
 	nTsCutFileCount = 0;
 	bUpdateVideoSpeed = false;
-	nMediaSourceType = nSourceType; //Ã½ÌåÔ´ÀàĞÍ£¬Êµ¿ö²¥·Å£¬Â¼Ïñµã²¥
-	nMediaDuration = nDuration;     //Ã½ÌåÔ´Ê±³¤£¬µ¥Î»Ãë£¬µ±Â¼Ïñµã²¥Ê±ÓĞĞ§
+	nMediaSourceType = nSourceType; //åª’ä½“æºç±»å‹ï¼Œå®å†µæ’­æ”¾ï¼Œå½•åƒç‚¹æ’­
+	nMediaDuration = nDuration;     //åª’ä½“æºæ—¶é•¿ï¼Œå•ä½ç§’ï¼Œå½“å½•åƒç‚¹æ’­æ—¶æœ‰æ•ˆ
 
 	track_aac = -1;
 	track_265 = -1;
@@ -203,7 +203,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	nVideoStampAdd = 0 ;
 	nAsyncAudioStamp = -1;
 
-	enable_mp4 = false ;//ÊÇ·ñÂ¼ÖÆmp4ÎÄ¼ş
+	enable_mp4 = false ;//æ˜¯å¦å½•åˆ¶mp4æ–‡ä»¶
     recordMP4 = 0 ;
 
 	bInitHlsResoureFlag = false;
@@ -218,7 +218,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	tsPacketHandle = NULL;
 	fTSFileWrite = NULL;
 	fTSFileWriteByteCount = 0;
-	nMaxTsFileCacheBufferSize = Default_TS_MediaFileByteCount ; //µ±Ç°pTsFileCacheBuffer ×Ö½Ú´óĞ¡ 
+	nMaxTsFileCacheBufferSize = Default_TS_MediaFileByteCount ; //å½“å‰pTsFileCacheBuffer å­—èŠ‚å¤§å° 
 
 	hlsFMP4 = NULL;
 	extra_data_sizeH265 = 0;
@@ -227,7 +227,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	nExtenAudioDataLength = 0;
 	hls_init_segmentFlag = false;
 
-	//»ñÈ¡app ,stream ;
+	//è·å–app ,stream ;
 	memset(app, 0x00, sizeof(app));
 	memset(stream, 0x00, sizeof(stream));
 	string strURL2 = szURL;
@@ -239,7 +239,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 		memcpy(stream, szURL + nPos2 + 1, strlen(szURL) - nPos2 - 1);
 	}
 
-	//×îºó¹Û¿´Ê±¼ä
+	//æœ€åè§‚çœ‹æ—¶é—´
 	nLastWatchTime = nRecordLastWatchTime = nLastWatchTimeDisconect = GetCurrentSecond();
 
 #if  0
@@ -261,9 +261,9 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	H265ConvertH264_enable = false ;
 	
 	//add by zxt
-	nIDRFrameLengh = 0;//×îĞÂµÄÒ»¸öIÖ¡³¤¶È 
+	nIDRFrameLengh = 0;//æœ€æ–°çš„ä¸€ä¸ªIå¸§é•¿åº¦ 
 	if (ABL_MediaServerPort.ForceSendingIFrame == 1)
-	{//±£´æ×î½üµÄÒ»¸öGopËùÓĞÊÓÆµÖ¡
+	{//ä¿å­˜æœ€è¿‘çš„ä¸€ä¸ªGopæ‰€æœ‰è§†é¢‘å¸§
 		pVideoGopFrameBuffer.InitFifo(IDRFrameMaxBufferLength); 
 		pCopyVideoGopFrameBuffer.InitFifo(IDRFrameMaxBufferLength);
 		pCacheAudioFifo.InitFifo(1024 * 256);
@@ -281,7 +281,7 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	  sprintf(szSnapPicturePath, "%s/%s/%s", ABL_MediaServerPort.picturePath, app, stream);
 #endif
 
-	WriteLog(Log_Debug, "CMediaStreamSource ¹¹Ôì %X , ĞÂÃ½ÌåÔ´ %s £¬nClient = %llu \r\n",this, szURL, nClient);
+	WriteLog(Log_Debug, "CMediaStreamSource æ„é€  %X , æ–°åª’ä½“æº %s ï¼ŒnClient = %llu \r\n",this, szURL, nClient);
 }
 
 void   CMediaStreamSource::GetCreateTSDateTime()
@@ -304,7 +304,7 @@ void  CMediaStreamSource::InitHlsResoure()
 	if (enable_hls == 1 && !bInitHlsResoureFlag)
 	{
 		bInitHlsResoureFlag = true;
-		//»ñÈ¡TSÎÄ¼şµÄ¶ş¼¶²¹³äÂ·¾¶
+		//è·å–TSæ–‡ä»¶çš„äºŒçº§è¡¥å……è·¯å¾„
 		string strURL = m_szURL;
 		int    nPos = 0;
 		nPos = strURL.rfind("/", strlen(m_szURL));
@@ -314,7 +314,7 @@ void  CMediaStreamSource::InitHlsResoure()
 			memcpy(szTSFileSubPath, m_szURL + nPos + 1, strlen(m_szURL) - nPos - 1);
 		}
 
-		//´´½¨HLSÄ¿Â¼
+		//åˆ›å»ºHLSç›®å½•
 		memset(szM3u8Name, 0x00, sizeof(szM3u8Name));
 		if (ABL_MediaServerPort.nHLSCutType == 1)
 		{
@@ -323,7 +323,7 @@ void  CMediaStreamSource::InitHlsResoure()
 		}
 
 		if (ABL_MediaServerPort.nHLSCutType == 2)
-		{//ÇĞÆ¬µ½ÄÚ´æ
+		{//åˆ‡ç‰‡åˆ°å†…å­˜
 			pTsFileCacheBuffer = new unsigned char[Default_TS_MediaFileByteCount];
 			for (int i = 0; i < MaxStoreTsFileCount; i++)
 				mediaFileBuffer[i].InitFifo(Default_TS_MediaFileByteCount);
@@ -331,7 +331,7 @@ void  CMediaStreamSource::InitHlsResoure()
 	}
 }
 
-//É¾³ıËùÓĞÏû·ÑÕß
+//åˆ é™¤æ‰€æœ‰æ¶ˆè´¹è€…
 void  CMediaStreamSource::addClientToDisconnectFifo()
 {
 	std::lock_guard<std::mutex> lock(mediaSendMapLock);
@@ -347,7 +347,7 @@ void  CMediaStreamSource::addClientToDisconnectFifo()
 
 CMediaStreamSource::~CMediaStreamSource()
 {
-	WriteLog(Log_Debug, "É¾³ıÃ½ÌåÔ´µØÖ· %s , nClient = %llu ", m_szURL, nClient);
+	WriteLog(Log_Debug, "åˆ é™¤åª’ä½“æºåœ°å€ %s , nClient = %llu ", m_szURL, nClient);
 	std::lock_guard<std::mutex> lock(mediaSendMapLock);
  
 	if(H265ConvertH264_enable)
@@ -358,14 +358,14 @@ CMediaStreamSource::~CMediaStreamSource()
 	if (true)
 	{
 		if (true)
-		{//ÇĞÆ¬µ½Ó²ÅÌ
+		{//åˆ‡ç‰‡åˆ°ç¡¬ç›˜
 			if (fTSFileWrite != NULL)
 			{
 				fclose(fTSFileWrite);
 				fTSFileWrite = NULL;
 			}
 
- 			//×îºóÉ¾³ıÎÄ¼ş¡¡
+ 			//æœ€ååˆ é™¤æ–‡ä»¶ã€€
 			char           szDelName[256] = { 0 };
 			if (tsFileNameFifo.GetSize() > 0)
 			{
@@ -377,20 +377,20 @@ CMediaStreamSource::~CMediaStreamSource()
 					memcpy(szDelName, pData, nLength);
 
 					ABLDeleteFile(szDelName);
-					WriteLog(Log_Debug, "Ã½ÌåÔ´Ïú»ÙÊ±É¾³ıTSÇĞÆ¬ÎÄ¼ş £ºm_szURL = %s Ö´ĞĞÉ¾³ıÎÄ¼ş£º%s  ", m_szURL, szDelName);
+					WriteLog(Log_Debug, "åª’ä½“æºé”€æ¯æ—¶åˆ é™¤TSåˆ‡ç‰‡æ–‡ä»¶ ï¼šm_szURL = %s æ‰§è¡Œåˆ é™¤æ–‡ä»¶ï¼š%s  ", m_szURL, szDelName);
 
 					tsFileNameFifo.pop_front();
 				}
 			}
 
-			//É¾³ıM3U8 ÎÄ¼ş 
+			//åˆ é™¤M3U8 æ–‡ä»¶ 
 			if (strlen(szM3u8Name) > 0)
 			{
 				ABLDeleteFile(szM3u8Name);
-				WriteLog(Log_Debug, "Ã½ÌåÔ´Ïú»ÙÊ±É¾³ım3u8ÎÄ¼ş £ºm_szURL = %s Ö´ĞĞÉ¾³ıM3U8ÎÄ¼ş£º%s  ", m_szURL, szM3u8Name);
+				WriteLog(Log_Debug, "åª’ä½“æºé”€æ¯æ—¶åˆ é™¤m3u8æ–‡ä»¶ ï¼šm_szURL = %s æ‰§è¡Œåˆ é™¤M3U8æ–‡ä»¶ï¼š%s  ", m_szURL, szM3u8Name);
 			}
 
-			//ÏÈÑ­»·É¾³ıÒì³£Çé¿öÎÄ¼ş
+			//å…ˆå¾ªç¯åˆ é™¤å¼‚å¸¸æƒ…å†µæ–‡ä»¶
 #if OS_System_Windows
 			if (strlen(szHLSPath) > 0 && ABL_MediaServerPort.nHLSCutType == 1)
 			{
@@ -399,7 +399,7 @@ CMediaStreamSource::~CMediaStreamSource()
 				strcat(szDelName, "*.*");
 				ABLDeletePath(szDelName, szHLSPath);
 
-				//É¾³ıHLS ÇĞÆ¬Â·¾¶ 
+				//åˆ é™¤HLS åˆ‡ç‰‡è·¯å¾„ 
 				RemoveDirectory(szHLSPath);
 			}
 #else 
@@ -411,14 +411,14 @@ CMediaStreamSource::~CMediaStreamSource()
 #endif
 		}
 
-		//É¾³ıTSÇĞÆ¬¾ä±ú
+		//åˆ é™¤TSåˆ‡ç‰‡å¥æŸ„
 		if (tsPacketHandle != NULL)
 		{
 			mpeg_ts_destroy(tsPacketHandle);
 			tsPacketHandle = NULL;
 		}
 
-		//É¾³ıfmp4ÇĞÆ¬¾ä±ú
+		//åˆ é™¤fmp4åˆ‡ç‰‡å¥æŸ„
 		if (hlsFMP4 != NULL)
 		{
 			hls_fmp4_destroy(hlsFMP4);
@@ -426,7 +426,7 @@ CMediaStreamSource::~CMediaStreamSource()
 		}
 
 		if (true)
-		{//ÇĞÆ¬µ½ÄÚ´æ
+		{//åˆ‡ç‰‡åˆ°å†…å­˜
 			SAFE_ARRAY_DELETE(pTsFileCacheBuffer);
  
 			for (int i = 0; i < MaxStoreTsFileCount; i++)
@@ -439,16 +439,16 @@ CMediaStreamSource::~CMediaStreamSource()
 		m3u8FileFifo.FreeFifo();
   	}
 
-	//¹Ø±ÕÂ¼Ïñ´æ´¢
+	//å…³é—­å½•åƒå­˜å‚¨
 	if (enable_mp4 && recordMP4 > 0)
 		pDisconnectBaseNetFifo.push((unsigned char*)&recordMP4, sizeof(recordMP4));
 
-	//°ÑÃ½ÌåÔ´ Ìá¹©Õß ¼ÓÈëÉ¾³ıÁ´±í 
+	//æŠŠåª’ä½“æº æä¾›è€… åŠ å…¥åˆ é™¤é“¾è¡¨ 
 	auto pClient = GetNetRevcBaseClientNoLock(nClient);
 	if (pClient)
 	{
 		if (pClient->netBaseNetType == NetBaseNetType_addStreamProxyControl || pClient->netBaseNetType == NetBaseNetType_addPushProxyControl)
- 		{//´úÀíÀ­Á÷£¬´úÀíÍÆÁ÷ ,ĞèÒª¼ì²âÖØÁ¬´ÎÊı³¬¹ı ÅäÖÃÎÄ¼şµÄ´Ë´Î£¬²Å¶Ï¿ª´úÀíÀ­Á÷¶ÔÏó 
+ 		{//ä»£ç†æ‹‰æµï¼Œä»£ç†æ¨æµ ,éœ€è¦æ£€æµ‹é‡è¿æ¬¡æ•°è¶…è¿‡ é…ç½®æ–‡ä»¶çš„æ­¤æ¬¡ï¼Œæ‰æ–­å¼€ä»£ç†æ‹‰æµå¯¹è±¡ 
 			if(pClient->nReConnectingCount > ABL_MediaServerPort.nReConnectingCount)
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
  		}else
@@ -487,7 +487,7 @@ CMediaStreamSource::~CMediaStreamSource()
 
 	malloc_trim(0);
 
-	//É¾³ı×¥ÅÄÍ¼Æ¬ 
+	//åˆ é™¤æŠ“æ‹å›¾ç‰‡ 
 #if OS_System_Windows
 	if (ABL_MediaServerPort.deleteSnapPicture == 1 && strlen(szSnapPicturePath) > 0)
 	{
@@ -496,7 +496,7 @@ CMediaStreamSource::~CMediaStreamSource()
  		strcat(szDeleteFileTemp, "*.*");
 		ABLDeletePath(szDeleteFileTemp,szSnapPicturePath);
 
-		//É¾³ı×¥ÅÄÂ·¾¶ 
+		//åˆ é™¤æŠ“æ‹è·¯å¾„ 
 		RemoveDirectory(szSnapPicturePath);
 	}
 #else 
@@ -519,7 +519,7 @@ CMediaStreamSource::~CMediaStreamSource()
 	if(fWriteInputVideoFile)
       fclose(fWriteInputVideoFile);
 #endif
-	WriteLog(Log_Debug, "CMediaStreamSource Îö¹¹ %X Íê³É nClient = %llu \r\n", this , nClient);
+	WriteLog(Log_Debug, "CMediaStreamSource ææ„ %X å®Œæˆ nClient = %llu \r\n", this , nClient);
 }
 
 static void* ts_alloc(void* param, size_t bytes)
@@ -542,7 +542,7 @@ static int ts_write(void* param, const void* packet, size_t bytes)
 		if (handle != NULL)
 		{
 			if (ABL_MediaServerPort.nHLSCutType == 1)
-			{//ÇĞÆ¬µ½Ó²ÅÌ
+			{//åˆ‡ç‰‡åˆ°ç¡¬ç›˜
 				if (handle->fTSFileWrite != NULL)
 				{
 					handle->fTSFileWriteByteCount += bytes;
@@ -552,15 +552,15 @@ static int ts_write(void* param, const void* packet, size_t bytes)
 					return 0;
 			}
 			else if (ABL_MediaServerPort.nHLSCutType == 2)
-			{//ÇĞÆ¬µ½ÄÚ´æ Default_TS_MediaFileByteCount
+			{//åˆ‡ç‰‡åˆ°å†…å­˜ Default_TS_MediaFileByteCount
 				if (handle->nMaxTsFileCacheBufferSize - handle->fTSFileWriteByteCount < bytes)
-				{//¿Õ¼ä²»¹»£¬ĞèÒªÀ©³ä
-					std::lock_guard<std::mutex> lock(handle->mediaTsMp4CutLock);//Ëø×¡
+				{//ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æ‰©å……
+					std::lock_guard<std::mutex> lock(handle->mediaTsMp4CutLock);//é”ä½
 
 					unsigned char * pTempData = handle->pTsFileCacheBuffer;
-					WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,×î´ó´æ´¢¿Õ¼ä,ĞèÒªÀ©³ä nMaxTsFileCacheBufferSize = %d£¬ÏÖÔÚÒÑ¾­´æ´¢ fTSFileWriteByteCount = %d£¬Ê£Óà %d ×Ö½Ú ", handle, handle->m_szURL, handle->nMaxTsFileCacheBufferSize, handle->fTSFileWriteByteCount, handle->nMaxTsFileCacheBufferSize - handle->fTSFileWriteByteCount);
+					WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,æœ€å¤§å­˜å‚¨ç©ºé—´,éœ€è¦æ‰©å…… nMaxTsFileCacheBufferSize = %dï¼Œç°åœ¨å·²ç»å­˜å‚¨ fTSFileWriteByteCount = %dï¼Œå‰©ä½™ %d å­—èŠ‚ ", handle, handle->m_szURL, handle->nMaxTsFileCacheBufferSize, handle->fTSFileWriteByteCount, handle->nMaxTsFileCacheBufferSize - handle->fTSFileWriteByteCount);
 
-					handle->nMaxTsFileCacheBufferSize += (1024 * 1024 * 2);//Ôö¼Ó2Õ×
+					handle->nMaxTsFileCacheBufferSize += (1024 * 1024 * 2);//å¢åŠ 2å…†
 					handle->pTsFileCacheBuffer = new unsigned char[handle->nMaxTsFileCacheBufferSize];
  
 					memcpy(handle->pTsFileCacheBuffer , pTempData, handle->fTSFileWriteByteCount);
@@ -591,7 +591,7 @@ int CMediaStreamSource::ts_stream(void* ts, int codecid)
 	return i;
 }
 
-//H264ÇĞÆ¬
+//H264åˆ‡ç‰‡
 bool  CMediaStreamSource::H264H265FrameToTSFile(unsigned char* szVideo, int nLength)
 {
 	if (szVideo == NULL || nLength <= 0)
@@ -617,32 +617,32 @@ bool  CMediaStreamSource::H264H265FrameToTSFile(unsigned char* szVideo, int nLen
 	nVideoOrder ++;
 
 	if (nVideoOrder % (ABL_MediaServerPort.hlsCutTime * 25 ) == 0)
-	{//1ÃëÇĞÆ¬1´Î
+	{//1ç§’åˆ‡ç‰‡1æ¬¡
 		SaveTsMp4M3u8File();
  	}
 	return true;
 }
 
-//Í³Ò»±£´æTS¡¢MP4¡¢M3u8 ÎÄ¼ş 
+//ç»Ÿä¸€ä¿å­˜TSã€MP4ã€M3u8 æ–‡ä»¶ 
 void   CMediaStreamSource::SaveTsMp4M3u8File()
 {
-	//Éú³Ém3u8ÎÄ¼şÀïÃæµÄTSÎÄ¼ş
+	//ç”Ÿæˆm3u8æ–‡ä»¶é‡Œé¢çš„TSæ–‡ä»¶
 	if (tsPacketHandle != NULL && (strcmp(m_mediaCodecInfo.szVideoName, "H264") == 0 || (strcmp(m_mediaCodecInfo.szVideoName, "H265") == 0 && ABL_MediaServerPort.nH265CutType == 1)))
 	{
-		sprintf(szOutputName, "%d.ts", nTsFileOrder - 1);//ÉÏÒ»¸öÎÄ¼ş
+		sprintf(szOutputName, "%d.ts", nTsFileOrder - 1);//ä¸Šä¸€ä¸ªæ–‡ä»¶
 		m3u8FileFifo.push((unsigned char*)szOutputName, strlen(szOutputName));
 	}
 	else if (hlsFMP4 != NULL && strcmp(m_mediaCodecInfo.szVideoName, "H265") == 0 && ABL_MediaServerPort.nH265CutType == 2)
 	{
-		sprintf(szOutputName, "%d.mp4", nTsFileOrder - 1);//ÉÏÒ»¸öÎÄ¼ş
-		if(nTsFileOrder > 1)//ÇĞÆ¬mp4µÄ·½Ê½£¬²»ÄÜÉ¾³ı 0.mp4ÎÄ¼ş 
+		sprintf(szOutputName, "%d.mp4", nTsFileOrder - 1);//ä¸Šä¸€ä¸ªæ–‡ä»¶
+		if(nTsFileOrder > 1)//åˆ‡ç‰‡mp4çš„æ–¹å¼ï¼Œä¸èƒ½åˆ é™¤ 0.mp4æ–‡ä»¶ 
 		   m3u8FileFifo.push((unsigned char*)szOutputName, strlen(szOutputName));
 	}
 	else
 		return;
 
  	if (m3u8FileFifo.GetSize() > 3)
-		m3u8FileFifo.pop_front();//É¾³ıµô×îÀÏµÄÒ»¸öÎÄ¼şÃû×Ö
+		m3u8FileFifo.pop_front();//åˆ é™¤æ‰æœ€è€çš„ä¸€ä¸ªæ–‡ä»¶åå­—
 	if (m3u8FileFifo.GetSize() >= 3)
 	{
 		sprintf(szOutputName, "%shls.m3u8", szHLSPath);
@@ -686,7 +686,7 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 					strcat(szM3u8Buffer, szH264TempBuffer);
 
 					m3u8FileFifo.pop_front();
-					m3u8FileFifo.push((unsigned char*)szOutputName, strlen(szOutputName));//»ØÊÕTSÎÄ¼şÃû×Ö
+					m3u8FileFifo.push((unsigned char*)szOutputName, strlen(szOutputName));//å›æ”¶TSæ–‡ä»¶åå­—
 				}
 			}
 
@@ -697,7 +697,7 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 			}
 		}
 
-		//¸üĞÂm3u8ÄÚÈİ
+		//æ›´æ–°m3u8å†…å®¹
 		CopyM3u8Buffer(szM3u8Buffer);
 
 		m3u8FileOrder++;
@@ -713,7 +713,7 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 			fTSFileWrite = NULL;
 
 			if (ABL_MediaServerPort.hook_enable == 1)
-			{//ÇĞÆ¬Íê±ÏÒ»¸öTSÎÄ¼şÍ¨Öª
+			{//åˆ‡ç‰‡å®Œæ¯•ä¸€ä¸ªTSæ–‡ä»¶é€šçŸ¥
 				MessageNoticeStruct msgNotice;
 				msgNotice.nClient = NetBaseNetType_HttpClient_on_record_ts;
 				sprintf(msgNotice.szMsg, "{\"eventName\":\"on_record_ts\",\"app\":\"%s\",\"stream\":\"%s\",\"mediaServerId\":\"%s\",\"networkType\":%d,\"key\":%llu,\"createDateTime\":\"%s\",\"currentFileDuration\":%d,\"fileName\":\"%s\"}", app, stream, ABL_MediaServerPort.mediaServerID, netBaseNetType, nClient, szCreateTSDateTime, ABL_MediaServerPort.hlsCutTime, szHookTSFileName);
@@ -726,23 +726,23 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 		int nOrder = nTsFileOrder % MaxStoreTsFileCount;
 		if (mediaFileBuffer[nOrder].GetFifoLength() < fTSFileWriteByteCount)
 		{
-			WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,TS¡¢MP4 ÇĞÆ¬ÎÄ¼ş£¬Ô­À´³¤¶È %d ²»¹»,ÏÖÔÚ³¤¶È %d£¬ĞèÒªÖØĞÂ·ÖÅä ", this, m_szURL, mediaFileBuffer[nOrder].GetFifoLength(), fTSFileWriteByteCount);
+			WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,TSã€MP4 åˆ‡ç‰‡æ–‡ä»¶ï¼ŒåŸæ¥é•¿åº¦ %d ä¸å¤Ÿ,ç°åœ¨é•¿åº¦ %dï¼Œéœ€è¦é‡æ–°åˆ†é… ", this, m_szURL, mediaFileBuffer[nOrder].GetFifoLength(), fTSFileWriteByteCount);
 			mediaFileBuffer[nOrder].FreeFifo();
 			mediaFileBuffer[nOrder].InitFifo(fTSFileWriteByteCount);
 		}
 
-		//´æ´¢Â¼Ïñ
+		//å­˜å‚¨å½•åƒ
 		mediaFileBuffer[nOrder].Reset();
-		std::lock_guard<std::mutex> lock(mediaTsMp4CutLock);//Ëø×¡
+		std::lock_guard<std::mutex> lock(mediaTsMp4CutLock);//é”ä½
 		  mediaFileBuffer[nOrder].push(pTsFileCacheBuffer, fTSFileWriteByteCount);
 	}
 
 	if ((nTsCutFileCount % (25 * 120)) == 0 )
 	{
 		if (tsPacketHandle != NULL)
-			WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,HLS ÊÓÆµ½øĞĞ TS ÇĞÆ¬,ÎÄ¼şÏÖÔÚ³¤¶È fTSFileWriteByteCount = %d , nMaxTsFileCacheBufferSize = %d ", this, m_szURL, fTSFileWriteByteCount, nMaxTsFileCacheBufferSize);
+			WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,HLS è§†é¢‘è¿›è¡Œ TS åˆ‡ç‰‡,æ–‡ä»¶ç°åœ¨é•¿åº¦ fTSFileWriteByteCount = %d , nMaxTsFileCacheBufferSize = %d ", this, m_szURL, fTSFileWriteByteCount, nMaxTsFileCacheBufferSize);
 		else if (hlsFMP4 != NULL)
-			WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,HLS ÊÓÆµ½øĞĞ MP4 ÇĞÆ¬,ÎÄ¼şÏÖÔÚ³¤¶È fTSFileWriteByteCount = %d ,nMaxTsFileCacheBufferSize = %d ", this, m_szURL, fTSFileWriteByteCount, nMaxTsFileCacheBufferSize);
+			WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,HLS è§†é¢‘è¿›è¡Œ MP4 åˆ‡ç‰‡,æ–‡ä»¶ç°åœ¨é•¿åº¦ fTSFileWriteByteCount = %d ,nMaxTsFileCacheBufferSize = %d ", this, m_szURL, fTSFileWriteByteCount, nMaxTsFileCacheBufferSize);
 	}
 	fTSFileWriteByteCount = 0;
 	nTsFileOrder ++;
@@ -757,12 +757,12 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 	strcpy(szHookTSFileName, szOutputName);
  
 	if (ABL_MediaServerPort.nHLSCutType == 1)
-	{//ÇĞÆ¬µ½Ó²ÅÌ
+	{//åˆ‡ç‰‡åˆ°ç¡¬ç›˜
 		GetCreateTSDateTime();
 		fTSFileWrite = fopen(szOutputName, "w+b");
 		tsFileNameFifo.push((unsigned char*)szOutputName, strlen(szOutputName));
 
-		//¶¨ÆÚÉ¾³ıÀúÊ·TSÎÄ¼ş
+		//å®šæœŸåˆ é™¤å†å²TSæ–‡ä»¶
 		if (true)
 		{
 			unsigned char* pData;
@@ -782,7 +782,7 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
  		}
 	}
 	else if (ABL_MediaServerPort.nHLSCutType == 2)
-	{//ÇĞÆ¬µ½ÄÚ´æ
+	{//åˆ‡ç‰‡åˆ°å†…å­˜
 
 	}
 }
@@ -795,7 +795,7 @@ static int hls_init_segment(hls_fmp4_t* hls, void* param)
 
 	int bytes = hls_fmp4_init_segment(hls, pMediaSource->s_packet, 1024*16);
 
-	//WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,mp4ÇĞÆ¬ÎÄ¼ş£¬ÏÖÔÚ³¤¶È fMP4FileLength = %d ", pMediaSource, pMediaSource->m_szURL, bytes);
+	//WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,mp4åˆ‡ç‰‡æ–‡ä»¶ï¼Œç°åœ¨é•¿åº¦ fMP4FileLength = %d ", pMediaSource, pMediaSource->m_szURL, bytes);
 
 	sprintf(pMediaSource->szOutputName, "%s%d.mp4", pMediaSource->szHLSPath, pMediaSource->nTsFileOrder);
 	pMediaSource->fTSFileWriteByteCount = pMediaSource->nFmp4SPSPPSLength = bytes;
@@ -814,7 +814,7 @@ static int hls_init_segment(hls_fmp4_t* hls, void* param)
 		}
 	}
 
-	//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÊÓÆµ¡¢ÒôÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾
+	//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™è§†é¢‘ã€éŸ³é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿—
 	pMediaSource->hls_init_segmentFlag = true;
  
 	return 0;
@@ -826,11 +826,11 @@ static int hls_segment(void* param, const void* data, size_t bytes, int64_t pts,
 	if (pMediaSource == NULL)
 		return 0;
 
-	//Éú³Ém3u8ÎÄ¼ş 
+	//ç”Ÿæˆm3u8æ–‡ä»¶ 
 	pMediaSource->SaveTsMp4M3u8File();
 
 	if (ABL_MediaServerPort.nHLSCutType == 1)
-	{//ÇĞÆ¬µ½Ó²ÅÌ
+	{//åˆ‡ç‰‡åˆ°ç¡¬ç›˜
 		if (pMediaSource->fTSFileWrite != NULL)
 		{
 			pMediaSource->fTSFileWriteByteCount += bytes;
@@ -838,13 +838,13 @@ static int hls_segment(void* param, const void* data, size_t bytes, int64_t pts,
 		}
     }
 	else if (ABL_MediaServerPort.nHLSCutType == 2)
-	{//ÇĞÆ¬µ½ÄÚ´æ Default_TS_MediaFileByteCount
+	{//åˆ‡ç‰‡åˆ°å†…å­˜ Default_TS_MediaFileByteCount
 		if (pMediaSource->nMaxTsFileCacheBufferSize - pMediaSource->fTSFileWriteByteCount < bytes)
-		{//¿Õ¼ä²»¹»£¬ĞèÒªÀ©³ä
-			std::lock_guard<std::mutex> lock(pMediaSource->mediaTsMp4CutLock);//Ëø×¡
+		{//ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æ‰©å……
+			std::lock_guard<std::mutex> lock(pMediaSource->mediaTsMp4CutLock);//é”ä½
 
 			unsigned char * pTempData = pMediaSource->pTsFileCacheBuffer;
-			WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,×î´ó´æ´¢¿Õ¼ä,ĞèÒªÀ©³ä nMaxTsFileCacheBufferSize = %d£¬ÏÖÔÚÒÑ¾­´æ´¢ fTSFileWriteByteCount = %d£¬Ê£Óà %d ×Ö½Ú ", pMediaSource, pMediaSource->m_szURL, pMediaSource->nMaxTsFileCacheBufferSize, pMediaSource->fTSFileWriteByteCount, pMediaSource->nMaxTsFileCacheBufferSize - pMediaSource->fTSFileWriteByteCount);
+			WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,æœ€å¤§å­˜å‚¨ç©ºé—´,éœ€è¦æ‰©å…… nMaxTsFileCacheBufferSize = %dï¼Œç°åœ¨å·²ç»å­˜å‚¨ fTSFileWriteByteCount = %dï¼Œå‰©ä½™ %d å­—èŠ‚ ", pMediaSource, pMediaSource->m_szURL, pMediaSource->nMaxTsFileCacheBufferSize, pMediaSource->fTSFileWriteByteCount, pMediaSource->nMaxTsFileCacheBufferSize - pMediaSource->fTSFileWriteByteCount);
 
 			pMediaSource->nMaxTsFileCacheBufferSize = bytes + (1024*1024*2) ;
 			pMediaSource->pTsFileCacheBuffer = new unsigned char[pMediaSource->nMaxTsFileCacheBufferSize];
@@ -860,7 +860,7 @@ static int hls_segment(void* param, const void* data, size_t bytes, int64_t pts,
 		}
   	}
 
- 	//WriteLog(Log_Debug, "CMediaStreamSource= %X ,Ã½ÌåÔ´ = %s ,mp4ÇĞÆ¬ÎÄ¼ş£¬ÏÖÔÚ³¤¶È fMP4FileLength = %d ", pMediaSource, pMediaSource->m_szURL, bytes);
+ 	//WriteLog(Log_Debug, "CMediaStreamSource= %X ,åª’ä½“æº = %s ,mp4åˆ‡ç‰‡æ–‡ä»¶ï¼Œç°åœ¨é•¿åº¦ fMP4FileLength = %d ", pMediaSource, pMediaSource->m_szURL, bytes);
 
 #if 0
 	pMediaSource->nTsFileOrder ++;
@@ -874,25 +874,25 @@ static int hls_segment(void* param, const void* data, size_t bytes, int64_t pts,
 	return 0;
 }
 
-//H265 ×ªÂë H264
+//H265 è½¬ç  H264
 bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, char* szVideoCodec)
 {
-	//Mod by ZXT \ Â¼Ïñ»Ø·Å½øÀ´µÄÂëÁ÷²»ÔÙ×ªÂë 
+	//Mod by ZXT \ å½•åƒå›æ”¾è¿›æ¥çš„ç æµä¸å†è½¬ç  
 	if (m_h265ConvertH264Struct.H265ConvertH264_enable == 0 || nMediaSourceType == MediaSourceType_ReplayMedia)
 		return true;
 
-	//Èç¹û·ÅËõ¡¢¼ÓË®Ó¡£¬H264Ò²ĞèÒª½âÂëÔÙ±àÂë
+	//å¦‚æœæ”¾ç¼©ã€åŠ æ°´å°ï¼ŒH264ä¹Ÿéœ€è¦è§£ç å†ç¼–ç 
 	if (strcmp(szVideoCodec, "H264") == 0 && m_h265ConvertH264Struct.H264DecodeEncode_enable == 0)
 		return true;
 
-	//Ç¿ÖÆ°ÑH265ĞŞ¸ÄÎªH264
+	//å¼ºåˆ¶æŠŠH265ä¿®æ”¹ä¸ºH264
 	if (strlen(m_mediaCodecInfo.szVideoName) != 0 && strcmp(m_mediaCodecInfo.szVideoName, "H264") != 0)
 		strcpy(m_mediaCodecInfo.szVideoName, "H264");
 	
 	nCudaDecodeFrameCount = 0 ;
 	if (ABL_MediaServerPort.H265DecodeCpuGpuType == 0)
 	{
-		nCudaDecodeFrameCount = 1 ;//Èí½â¡¢Èí±àÂëÃ¿´Î¶¼ÊÇ1Ö¡ 
+		nCudaDecodeFrameCount = 1 ;//è½¯è§£ã€è½¯ç¼–ç æ¯æ¬¡éƒ½æ˜¯1å¸§ 
 
  		if (!videoDecode.m_bInitDecode)
 			videoDecode.startDecode(szVideoCodec, 1920, 1080);
@@ -900,11 +900,11 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 		if (videoDecode.DecodeYV12Image(szVideo, nLength) < 0)
 			return false;
 		
-		//½âÂëÊ§°Ü
+		//è§£ç å¤±è´¥
 		if (!(videoDecode.m_nWidth > 0 && videoDecode.m_nHeight > 0))
 			return false;
 
-		 //ĞŞ¸Ä×ªÂë¿í¡¢¸ß Îª -1 »òÕß ´óÓÚµÈÓÚÔ­³ß´ç£¬ÔòÔ­³ß´ç´óĞ¡Êä³ö
+		 //ä¿®æ”¹è½¬ç å®½ã€é«˜ ä¸º -1 æˆ–è€… å¤§äºç­‰äºåŸå°ºå¯¸ï¼Œåˆ™åŸå°ºå¯¸å¤§å°è¾“å‡º
 		if ( (m_h265ConvertH264Struct.convertOutWidth == -1 && m_h265ConvertH264Struct.convertOutHeight == -1 ) )
 		{
 			m_h265ConvertH264Struct.convertOutWidth  =  videoDecode.m_nWidth;
@@ -912,7 +912,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 		}
 
 		if (m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0 && m_h265ConvertH264Struct.convertOutWidth != videoDecode.m_nWidth &&  m_h265ConvertH264Struct.convertOutHeight != videoDecode.m_nHeight)
-		{//ĞèÒªËõ·Å
+		{//éœ€è¦ç¼©æ”¾
 			if (!avFrameSWS.bInitFlag)
 			{
 				if (videoDecode.m_nWidth > 0 && videoDecode.m_nHeight > 0 && videoDecode.pDPicture->data[0] != NULL)
@@ -930,7 +930,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 					{//libopenh264
 						nConvertObjectCount++;
 						H265ConvertH264_enable = true;
-						WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+						WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 					}
 				}
 #ifdef WriteCudaDecodeYUVFlag
@@ -947,7 +947,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 				return false;
 		}
 		else if (m_h265ConvertH264Struct.convertOutWidth == videoDecode.m_nWidth && m_h265ConvertH264Struct.convertOutHeight == videoDecode.m_nHeight)
-		{//Ô­³ß´çÊä³ö
+		{//åŸå°ºå¯¸è¾“å‡º
 			if (!videoEncode.m_bInitFlag)
 			{
 				if (videoEncode.StartEncode("libx264", (AVPixelFormat)videoDecode.pDPicture->format, videoDecode.m_nWidth, videoDecode.m_nHeight, 25, m_h265ConvertH264Struct.convertOutBitrate))
@@ -955,7 +955,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 					pOutEncodeBuffer = new unsigned char[((m_h265ConvertH264Struct.convertOutWidth * m_h265ConvertH264Struct.convertOutHeight) * 3) / 2];
 					nConvertObjectCount ++;
 					H265ConvertH264_enable = true;
-					WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+					WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 				}
 			}
 			return videoEncode.EncodecAVFrame(videoDecode.pDPicture, pOutEncodeBuffer, &nOutLength);
@@ -964,7 +964,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 			return false;
 	}
 	else if (ABL_MediaServerPort.H265DecodeCpuGpuType == 1)
-	{//cudaÓ²½â
+	{//cudaç¡¬è§£
 #ifdef OS_System_Windows 
 		if (nCudaDecodeChan == 0 && cudaCodec_Init != NULL )
 		{
@@ -977,9 +977,9 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 					else if (strcmp(szVideoCodec, "H265") == 0)
 						cudaCodec_CreateVideoDecode(cudaCodecVideo_HEVC, cudaCodecVideo_YV12, m_mediaCodecInfo.nWidth, m_mediaCodecInfo.nHeight, nCudaDecodeChan);
 
-					//ĞŞ¸Ä×ªÂë¿í¡¢¸ß »òÕß ×ª»»Êä³öµÄ¿í¡¢¸ß ´óÓÚÔ­Ê¼ÊÓÆµ¿í¡¢¸ß £¬Ç¿ÖÆÎªÔ­³ß´çÊä³ö
+					//ä¿®æ”¹è½¬ç å®½ã€é«˜ æˆ–è€… è½¬æ¢è¾“å‡ºçš„å®½ã€é«˜ å¤§äºåŸå§‹è§†é¢‘å®½ã€é«˜ ï¼Œå¼ºåˆ¶ä¸ºåŸå°ºå¯¸è¾“å‡º
 					if ((m_h265ConvertH264Struct.convertOutWidth == -1 && m_h265ConvertH264Struct.convertOutHeight == -1))
-					{//Ô­³ß´çÊä³ö
+					{//åŸå°ºå¯¸è¾“å‡º
 						m_h265ConvertH264Struct.convertOutWidth = nSrcWidth;
 						m_h265ConvertH264Struct.convertOutHeight = nSrcHeight;
 					}
@@ -993,7 +993,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 			if (nCudeDecodeOutLength > 0 && pCudaDecodeYUVFrame != NULL)
 			{
 				if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
-				{//ĞèÒªËõ·Å
+				{//éœ€è¦ç¼©æ”¾
 					if (!avFrameSWS.bInitFlag && m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0)
 					{
 						avFrameSWS.CreateAVFrameSws(true, (AVPixelFormat)AV_PIX_FMT_YUV420P, m_mediaCodecInfo.nWidth, m_mediaCodecInfo.nHeight, AV_PIX_FMT_YUV420P, m_h265ConvertH264Struct.convertOutWidth, m_h265ConvertH264Struct.convertOutHeight, SWS_BICUBIC);
@@ -1008,13 +1008,13 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 							{//libopenh264
 								nConvertObjectCount++;
 								H265ConvertH264_enable = true;
-								WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+								WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 							}
 						}
 					}
 				}
 				else if (m_h265ConvertH264Struct.convertOutWidth == nSrcWidth && m_h265ConvertH264Struct.convertOutHeight == nSrcHeight)
-				{//Ô­³ß´çÊä³ö
+				{//åŸå°ºå¯¸è¾“å‡º
 					if (pOutEncodeBuffer == NULL)
 					{
 						pOutEncodeBuffer = new unsigned char[CudaDecodeH264EncodeH264FIFOBufferLength];
@@ -1022,7 +1022,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 						{//libopenh264
 							nConvertObjectCount++;
 							H265ConvertH264_enable = true;
-							WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+							WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 						}
 					}
 				}
@@ -1033,7 +1033,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 					if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
 						avFrameSWS.AVFrameSWSYUV(pCudaDecodeYUVFrame, nCudeDecodeOutLength);
 
-					if (nCudaDecodeFrameCount == 1)//Ö»ÓĞ1Ö¡
+					if (nCudaDecodeFrameCount == 1)//åªæœ‰1å¸§
 					{
 						if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
 							videoEncode.EncodecYUV(avFrameSWS.szDestData, avFrameSWS.numBytes2, pOutEncodeBuffer, &nOutLength);
@@ -1041,7 +1041,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 							videoEncode.EncodecYUV(pCudaDecodeYUVFrame, nCudeDecodeOutLength, pOutEncodeBuffer, &nOutLength);
 					}
 					else
-					{//¶àÖ¡ 
+					{//å¤šå¸§ 
 						if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
 							videoEncode.EncodecYUV(avFrameSWS.szDestData, avFrameSWS.numBytes2, pOutEncodeBuffer + (nEncodeBufferLengthCount + sizeof(int)), &nOutLength);
 						else if (m_h265ConvertH264Struct.convertOutWidth == nSrcWidth && m_h265ConvertH264Struct.convertOutHeight == nSrcHeight)
@@ -1086,9 +1086,9 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 						cudaCodec_CreateVideoDecode(cudaCodecVideo_HEVC, cudaCodecVideo_NV12, m_mediaCodecInfo.nWidth, m_mediaCodecInfo.nHeight, nCudaDecodeChan);
 					}
 
-					//ĞŞ¸Ä×ªÂë¿í¡¢¸ß »òÕß ×ª»»Êä³öµÄ¿í¡¢¸ß ´óÓÚÔ­Ê¼ÊÓÆµ¿í¡¢¸ß £¬Ç¿ÖÆÎªÔ­³ß´çÊä³ö
+					//ä¿®æ”¹è½¬ç å®½ã€é«˜ æˆ–è€… è½¬æ¢è¾“å‡ºçš„å®½ã€é«˜ å¤§äºåŸå§‹è§†é¢‘å®½ã€é«˜ ï¼Œå¼ºåˆ¶ä¸ºåŸå°ºå¯¸è¾“å‡º
 					if ((m_h265ConvertH264Struct.convertOutWidth == -1 && m_h265ConvertH264Struct.convertOutHeight == -1))
-					{//Ô­³ß´çÊä³ö
+					{//åŸå°ºå¯¸è¾“å‡º
 						m_h265ConvertH264Struct.convertOutWidth = nSrcWidth;
 						m_h265ConvertH264Struct.convertOutHeight = nSrcHeight;
 					}
@@ -1096,9 +1096,9 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
  		    }
 			
 	        /* 
-		     //ÔİÊ±ÆÁ±Î Linux Æ½Ì¨¶ÔµÍ·Ö±æÂÊ265µÄ×ªÂë  
+		     //æš‚æ—¶å±è”½ Linux å¹³å°å¯¹ä½åˆ†è¾¨ç‡265çš„è½¬ç   
 			if(m_mediaCodecInfo.nWidth > 0 && m_mediaCodecInfo.nWidth < 1280 )
-			{//Linux Æ½Ì¨Ó²¼ş×ªÂë704 X 576 Ôì³É±ÀÀ££¬ËùÓĞÕâĞ©·Ö±æÂÊ¶¼²»×ªÂë£¬Ö±½ÓÊä³ö£¬·ñÔòÔì³É±ÀÀ£
+			{//Linux å¹³å°ç¡¬ä»¶è½¬ç 704 X 576 é€ æˆå´©æºƒï¼Œæ‰€æœ‰è¿™äº›åˆ†è¾¨ç‡éƒ½ä¸è½¬ç ï¼Œç›´æ¥è¾“å‡ºï¼Œå¦åˆ™é€ æˆå´©æºƒ
  				H265ConvertH264_enable = true ;
 				
 				nCudaDecodeFrameCount = 1;
@@ -1119,7 +1119,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 			if (nCudeDecodeOutLength > 0 && pCudaDecodeYUVFrame != NULL )
 			{
 				if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
-				{//ĞèÒªËõ·Å
+				{//éœ€è¦ç¼©æ”¾
 					if (!avFrameSWS.bInitFlag && m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0)
 					{
 						avFrameSWS.CreateAVFrameSws(true, (AVPixelFormat)AV_PIX_FMT_NV12, m_mediaCodecInfo.nWidth, m_mediaCodecInfo.nHeight, AV_PIX_FMT_YUV420P, m_h265ConvertH264Struct.convertOutWidth, m_h265ConvertH264Struct.convertOutHeight, SWS_BICUBIC);
@@ -1131,24 +1131,24 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 						{
 							pOutEncodeBuffer = new unsigned char[CudaDecodeH264EncodeH264FIFOBufferLength];
 							if (cudaEncode_CreateVideoEncode((cudaEncodeVideo_enum)cudaEncodeVideo_H264, (cudaEncodeVideo_enum)cudaEncodeVideo_YUV420, m_h265ConvertH264Struct.convertOutWidth, m_h265ConvertH264Struct.convertOutHeight, nEncodeCudaChan))
-							{//cuda Ó²±àÂë
+							{//cuda ç¡¬ç¼–ç 
 								nConvertObjectCount++;
 								H265ConvertH264_enable = true;
-								WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+								WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 							}
 						}
 					}
 				}
 				else if (m_h265ConvertH264Struct.convertOutWidth == nSrcWidth && m_h265ConvertH264Struct.convertOutHeight == nSrcHeight)
-				{//Ô­³ß´çÊä³ö
+				{//åŸå°ºå¯¸è¾“å‡º
 					if (nEncodeCudaChan == 0)
 					{
 						pOutEncodeBuffer = new unsigned char[CudaDecodeH264EncodeH264FIFOBufferLength];
 						if (cudaEncode_CreateVideoEncode((cudaEncodeVideo_enum)cudaEncodeVideo_H264, (cudaEncodeVideo_enum)cudaEncodeVideo_NV12, m_h265ConvertH264Struct.convertOutWidth, m_h265ConvertH264Struct.convertOutHeight, nEncodeCudaChan))
-						{//cuda Ó²±àÂë
+						{//cuda ç¡¬ç¼–ç 
 							nConvertObjectCount++;
 							H265ConvertH264_enable = true;
-							WriteLog(Log_Debug, " CMediaStreamSource  = %X ,µ±Ç°Ã½ÌåÁ÷ /%s/%s Ö´ĞĞ×ªÂë £¬¹²ÓĞ %d Â·½øĞĞ×ªÂë ", this, app, stream, nConvertObjectCount);
+							WriteLog(Log_Debug, " CMediaStreamSource  = %X ,å½“å‰åª’ä½“æµ /%s/%s æ‰§è¡Œè½¬ç  ï¼Œå…±æœ‰ %d è·¯è¿›è¡Œè½¬ç  ", this, app, stream, nConvertObjectCount);
 						}
 						if (ABL_MediaServerPort.filterVideo_enable == 1 && !avFrameSWS.bInitFlag && m_h265ConvertH264Struct.convertOutWidth > 0 && m_h265ConvertH264Struct.convertOutHeight > 0)
 						{
@@ -1182,7 +1182,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 								}
 							}
 							if (pFFVideoFilter)
-							{//´òÓ¡Ë®Ó¡
+							{//æ‰“å°æ°´å°
 								if (m_h265ConvertH264Struct.convertOutWidth != nSrcWidth && m_h265ConvertH264Struct.convertOutHeight != nSrcHeight)
 								{
 									if (pFFVideoFilter->FilteringFrame(avFrameSWS.pFrameDest))
@@ -1190,9 +1190,9 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 								}
 								else
 								{
-									memcpy(avFrameSWS.szDestData, pCudaDecodeYUVFrame, nCudeDecodeOutLength);//¿½±´Ó²½âÂëµÄYUVµ½Ä¿±êAVFrame 
-									if (pFFVideoFilter->FilteringFrame(avFrameSWS.pFrameDest)) //Ö´ĞĞË®Ó¡
-										pFFVideoFilter->CopyYUVData(pCudaDecodeYUVFrame); //°Ñ´¦ÀíºóµÄË®Ó¡¿½±´µ½Ó²½âÂëµÄYUV
+									memcpy(avFrameSWS.szDestData, pCudaDecodeYUVFrame, nCudeDecodeOutLength);//æ‹·è´ç¡¬è§£ç çš„YUVåˆ°ç›®æ ‡AVFrame 
+									if (pFFVideoFilter->FilteringFrame(avFrameSWS.pFrameDest)) //æ‰§è¡Œæ°´å°
+										pFFVideoFilter->CopyYUVData(pCudaDecodeYUVFrame); //æŠŠå¤„ç†åçš„æ°´å°æ‹·è´åˆ°ç¡¬è§£ç çš„YUV
 								}
 							}
 						}
@@ -1236,7 +1236,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 #endif
     }
 	else if (ABL_MediaServerPort.H265DecodeCpuGpuType == 2)
-	{//AMDÏÔ¿¨Ó²½â
+	{//AMDæ˜¾å¡ç¡¬è§£
 
 	}
 	else
@@ -1244,7 +1244,7 @@ bool  CMediaStreamSource::H265ConvertH264(unsigned char* szVideo, int nLength, c
 }
 
 bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* szVideoCodec)
-{//Ö±½Ó¿½±´¸øÃ¿¸öÍøÂç·¢ËÍ¶ÔÏó 
+{//ç›´æ¥æ‹·è´ç»™æ¯ä¸ªç½‘ç»œå‘é€å¯¹è±¡ 
 	std::lock_guard<std::mutex> lock(mediaSendMapLock);
  
 	if (!(strcmp(szVideoCodec, "H264") == 0 || strcmp(szVideoCodec, "H265") == 0) || !bEnableFlag)
@@ -1258,7 +1258,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 	}
 #endif
 
-	//·¢²¼ÊÂ¼şÍ¨Öª£¬ÓÃÓÚ·¢²¼¼øÈ¨
+	//å‘å¸ƒäº‹ä»¶é€šçŸ¥ï¼Œç”¨äºå‘å¸ƒé‰´æƒ
 	if (ABL_MediaServerPort.hook_enable == 1  && !m_bNoticeOnPublish)
 	{
 		auto pClient = GetNetRevcBaseClient(nClient);
@@ -1272,16 +1272,16 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 		}
   	}
 	else 
-	{//Òª±£Ö¤ ·¢°æÊÂ¼şºó£¬ÔÙ·¢ËÍÂëÁ÷´ïµ½ÊÂ¼ş 
+	{//è¦ä¿è¯ å‘ç‰ˆäº‹ä»¶åï¼Œå†å‘é€ç æµè¾¾åˆ°äº‹ä»¶ 
 		if (!m_bNoticeOnPublish && ABL_MediaServerPort.hook_enable == 1)
 			m_bNoticeOnPublish = true;
 	}
 
-	//I Ö¡µ½´ïÍ¨Öª
+	//I å¸§åˆ°è¾¾é€šçŸ¥
 	if (ABL_MediaServerPort.hook_enable == 1 && iFrameArriveNoticCount < ABL_MediaServerPort.iframeArriveNoticCount )
 	{
 		if (CheckVideoIsIFrame(szVideoCodec, szVideo, nLength) == true)
-		{//ÎªIÖ¡
+		{//ä¸ºIå¸§
 			iFrameArriveNoticCount ++;
 			auto pClient = GetNetRevcBaseClient(nClient);
 			if (pClient)
@@ -1302,7 +1302,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 	}
 #endif
 
-	//¼ÆËãÊÓÆµÂëÂÊ
+	//è®¡ç®—è§†é¢‘ç ç‡
 	if (GetTickCount64() - nCalcBitrateTimestamp >= 10000)
 	{
 		nCalcBitrateTimestamp = GetTickCount64();
@@ -1317,39 +1317,39 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 	{
 	   nVideoStampAdd = 1000 / m_mediaCodecInfo.nVideoFrameRate;
 	   if (CreatePictureFileSource(app, stream))
-		 WriteLog(Log_Debug, " ´´½¨Í¼Æ¬ÎÄ¼şÔ´³É¹¦ app = %s ,stream = %s  ", app, stream);
+		 WriteLog(Log_Debug, " åˆ›å»ºå›¾ç‰‡æ–‡ä»¶æºæˆåŠŸ app = %s ,stream = %s  ", app, stream);
  	}
 
 	//Mod
 	if (nMediaSourceType == MediaSourceType_LiveMedia && nConvertObjectCount < ABL_MediaServerPort.convertMaxObject && ((m_h265ConvertH264Struct.H265ConvertH264_enable == 1 && strcmp(szVideoCodec, "H265") == 0) || (m_h265ConvertH264Struct.H264DecodeEncode_enable == 1 && strcmp(szVideoCodec, "H264") == 0) ))
-	{//Ö´ĞĞ×ªÂë
+	{//æ‰§è¡Œè½¬ç 
  		if (!H265ConvertH264(szVideo, nLength, szVideoCodec))
 			return false;
 		if (H265ConvertH264_enable == true && (m_mediaCodecInfo.nWidth > 0 && m_mediaCodecInfo.nHeight > 0) && !(m_mediaCodecInfo.nWidth == m_h265ConvertH264Struct.convertOutWidth && m_mediaCodecInfo.nHeight == m_h265ConvertH264Struct.convertOutHeight))
-		{//¸ü¸Ä¿í£¬¸ß 
+		{//æ›´æ”¹å®½ï¼Œé«˜ 
 			m_mediaCodecInfo.nWidth = m_h265ConvertH264Struct.convertOutWidth;
 			m_mediaCodecInfo.nHeight = m_h265ConvertH264Struct.convertOutHeight;
 		}
 	}
 	else if (H265ConvertH264_enable == true && nMediaSourceType == MediaSourceType_LiveMedia)
-	{//ÒÑ¾­³É¹¦·ÖÅäµ½×ªÂë×ÊÔ´µÄ
+	{//å·²ç»æˆåŠŸåˆ†é…åˆ°è½¬ç èµ„æºçš„
 		if (!H265ConvertH264(szVideo, nLength, szVideoCodec))
 			return false;
 		if ((m_mediaCodecInfo.nWidth > 0 && m_mediaCodecInfo.nHeight > 0) && !(m_mediaCodecInfo.nWidth == m_h265ConvertH264Struct.convertOutWidth && m_mediaCodecInfo.nHeight == m_h265ConvertH264Struct.convertOutHeight))
-		{//¸ü¸Ä¿í£¬¸ß 
+		{//æ›´æ”¹å®½ï¼Œé«˜ 
 			m_mediaCodecInfo.nWidth = m_h265ConvertH264Struct.convertOutWidth;
 			m_mediaCodecInfo.nHeight = m_h265ConvertH264Struct.convertOutHeight;
 		}
 	}
 	else if (H265ConvertH264_enable == false)
-	{//Ã»ÓĞ·ÖÅäµ½×ªÂë×ÊÔ´µÄ£¬ĞèÒª»Ö¸´Ô­À´µÄÃ½Ìå¸ñÊ½ 
+	{//æ²¡æœ‰åˆ†é…åˆ°è½¬ç èµ„æºçš„ï¼Œéœ€è¦æ¢å¤åŸæ¥çš„åª’ä½“æ ¼å¼ 
 		if(strcmp(m_mediaCodecInfo.szVideoName, szVideoCodec) != 0)
 		   strcpy(m_mediaCodecInfo.szVideoName, szVideoCodec);
 	}
 
-	//»ñÈ¡ÊÓÆµ¿í¡¢¸ß
+	//è·å–è§†é¢‘å®½ã€é«˜
 	if (H265ConvertH264_enable)
-	{ //¼ÇÂ¼ÊÓÆµ¸ñÊ½
+	{ //è®°å½•è§†é¢‘æ ¼å¼
 	   if (strlen(m_mediaCodecInfo.szVideoName) == 0)
 		 strcpy(m_mediaCodecInfo.szVideoName,"H264");
 
@@ -1360,7 +1360,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 	}
 	else
 	{
-		//µ±Æô¶¯¶Ô¸ÃÂ·½øĞĞ×ªÂëÊ±£¬»¹ÊÇ³¢ÊÔ´´½¨×ªÂë¾ä±ú¡¢½øĞĞ×ªÂë£¬²»ÄÜÁ¢¼´ÉèÖÃÊÓÆµ±àÂë¸ñÊ½
+		//å½“å¯åŠ¨å¯¹è¯¥è·¯è¿›è¡Œè½¬ç æ—¶ï¼Œè¿˜æ˜¯å°è¯•åˆ›å»ºè½¬ç å¥æŸ„ã€è¿›è¡Œè½¬ç ï¼Œä¸èƒ½ç«‹å³è®¾ç½®è§†é¢‘ç¼–ç æ ¼å¼
 		if (!(nConvertObjectCount < ABL_MediaServerPort.convertMaxObject && m_h265ConvertH264Struct.H265ConvertH264_enable == 1))
 		{
 			if (strlen(m_mediaCodecInfo.szVideoName) == 0)
@@ -1380,7 +1380,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 		m3u8FileFifo.InitFifo(1025 * 256);
 
 		if (strcmp(m_mediaCodecInfo.szVideoName, "H264") == 0 || (strcmp(m_mediaCodecInfo.szVideoName, "H265") == 0 && ABL_MediaServerPort.nH265CutType == 1) )
-		{//h264 ÇĞÆ¬Îª TS ,»òÕß H265 Ñ¡ÔñÇĞÆ¬ÎªTS 
+		{//h264 åˆ‡ç‰‡ä¸º TS ,æˆ–è€… H265 é€‰æ‹©åˆ‡ç‰‡ä¸ºTS 
 			if (tsPacketHandle == NULL)
 			{
  				tshandler.alloc = ts_alloc;
@@ -1389,21 +1389,21 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 
 				srand(GetTickCount());
 				sprintf(szOutputName, "%s%d.ts", szHLSPath, nTsFileOrder);
-				if(ABL_MediaServerPort.nHLSCutType == 1) //ÇĞÆ¬ÖÁÓ²ÅÌ
+				if(ABL_MediaServerPort.nHLSCutType == 1) //åˆ‡ç‰‡è‡³ç¡¬ç›˜
 				  fTSFileWrite = fopen(szOutputName, "w+b");
 
 				strcpy(szHookTSFileName, szOutputName);
  
  				tsPacketHandle = mpeg_ts_create(&tshandler, (void*)this);
 
-				if (ABL_MediaServerPort.nHLSCutType == 1) //ÇĞÆ¬ÖÁÓ²ÅÌ
+				if (ABL_MediaServerPort.nHLSCutType == 1) //åˆ‡ç‰‡è‡³ç¡¬ç›˜
 				  tsFileNameFifo.push((unsigned char*)szOutputName, strlen(szOutputName));
  			}
 		} 
 		else if (strcmp(m_mediaCodecInfo.szVideoName, "H265") == 0 && ABL_MediaServerPort.nH265CutType == 2 && hlsFMP4 == NULL)
-		{//H265 ÇĞÆ¬Îª mp4 
+		{//H265 åˆ‡ç‰‡ä¸º mp4 
 			   sprintf(szOutputName, "%s%d.mp4", szHLSPath, nTsFileOrder);
-			   if (ABL_MediaServerPort.nHLSCutType == 1) //ÇĞÆ¬ÖÁÓ²ÅÌ
+			   if (ABL_MediaServerPort.nHLSCutType == 1) //åˆ‡ç‰‡è‡³ç¡¬ç›˜
 				   fTSFileWrite = fopen(szOutputName, "w+b");
 
 			   if(ABL_MediaServerPort.hlsCutTime >= 1 && ABL_MediaServerPort.hlsCutTime <= 10 )
@@ -1419,7 +1419,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 		{//H264
 			if (H265ConvertH264_enable)
 			{
-			    if(nCudaDecodeFrameCount == 1) //Ö»ÓĞ1Ö¡
+			    if(nCudaDecodeFrameCount == 1) //åªæœ‰1å¸§
 				  H264H265FrameToTSFile(pOutEncodeBuffer, nOutLength);
 				else 
 				{
@@ -1427,7 +1427,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 					{
 						nOneFrameLength = nGetFrameCountLength = 0 ;
  						for(int i=0;i<nCudaDecodeFrameCount;i++)
-						{//¶àÖ¡
+						{//å¤šå¸§
 							memcpy((char*)&nOneFrameLength, pOutEncodeBuffer + nGetFrameCountLength, sizeof(nOneFrameLength));
 							H264H265FrameToTSFile(pOutEncodeBuffer + ( nGetFrameCountLength + sizeof(nOneFrameLength)), nOneFrameLength);
  							nGetFrameCountLength += nOneFrameLength + sizeof(nOneFrameLength);
@@ -1455,7 +1455,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 					{
 						nOneFrameLength = nGetFrameCountLength = 0;
 						for (int i = 0; i<nCudaDecodeFrameCount; i++)
-						{//¶àÖ¡
+						{//å¤šå¸§
 							memcpy((char*)&nOneFrameLength, pOutEncodeBuffer + nGetFrameCountLength, sizeof(nOneFrameLength));
 							H265FrameToFMP4File(pOutEncodeBuffer + (nGetFrameCountLength + sizeof(nOneFrameLength)), nOneFrameLength);
 							nGetFrameCountLength += nOneFrameLength + sizeof(nOneFrameLength);
@@ -1475,10 +1475,10 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 		videoDts += nVideoStampAdd;
  	}
 
-	//´´½¨Â¼ÖÆMP4¶ÔÏó
+	//åˆ›å»ºå½•åˆ¶MP4å¯¹è±¡
 	if (enable_mp4 == true && recordMP4 == 0)
 	{
-		//´´½¨×ÓÂ·¾¶ 
+		//åˆ›å»ºå­è·¯å¾„ 
 #ifdef  OS_System_Windows
 		sprintf(szRecordPath, "%s%s", ABL_MediaServerPort.recordPath, app);
 		::CreateDirectory(szRecordPath,NULL);
@@ -1502,13 +1502,13 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 #endif
 	
 		if ((recordFileSource = CreateRecordFileSource(app, stream)) != NULL )
- 			WriteLog(Log_Debug, " ´´½¨ÎÄ¼şÔ´³É¹¦ app = %s ,stream = %s  ", app, stream );
+ 			WriteLog(Log_Debug, " åˆ›å»ºæ–‡ä»¶æºæˆåŠŸ app = %s ,stream = %s  ", app, stream );
 		 else
  			recordFileSource = GetRecordFileSource(m_szURL);
 		if (recordFileSource)
 		{
 			recordFileSource->fileKeepMaxTime = fileKeepMaxTime; 
-			WriteLog(Log_Debug, "ÖØĞÂÉèÖÃ app = %s ,stream = %s Â¼Ïñ±£´æÊ±³¤Îª %llu Ğ¡Ê± ", app, stream, fileKeepMaxTime);
+			WriteLog(Log_Debug, "é‡æ–°è®¾ç½® app = %s ,stream = %s å½•åƒä¿å­˜æ—¶é•¿ä¸º %llu å°æ—¶ ", app, stream, fileKeepMaxTime);
 		}
 
  		recordMP4 = XHNetSDK_GenerateIdentifier();
@@ -1527,26 +1527,26 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 			mp4Client = CreateNetRevcBaseClient(NetBaseNetType_RecordFile_TS, 0, recordMP4, "", 0, m_szURL);
 		if (mp4Client)
 		{
-			WriteLog(Log_Debug, "´´½¨Â¼ÖÆMP4¶ÔÏó³É¹¦ app = %s ,stream = %s , recordMP4 = %llu ,szRecordPath = %s ", app, stream, recordMP4, szRecordPath);
-			//°ÑÂ¼ÏñÂ·¾¶¿½±´¸ømp4¶ÔÏó
+			WriteLog(Log_Debug, "åˆ›å»ºå½•åˆ¶MP4å¯¹è±¡æˆåŠŸ app = %s ,stream = %s , recordMP4 = %llu ,szRecordPath = %s ", app, stream, recordMP4, szRecordPath);
+			//æŠŠå½•åƒè·¯å¾„æ‹·è´ç»™mp4å¯¹è±¡
 			strcpy(mp4Client->szRecordPath, szRecordPath);
 
-			//¿½±´Ã½ÌåĞÅÏ¢
+			//æ‹·è´åª’ä½“ä¿¡æ¯
 			memcpy((char*)&mp4Client->mediaCodecInfo, (char*)&m_mediaCodecInfo, sizeof(m_mediaCodecInfo));
 			strcpy(mp4Client->app, app);
 			strcpy(mp4Client->stream, stream);
 			mp4Client->key = nClient;
 
-			//¼ÓÈëÃ½Ìå¿½±´
+			//åŠ å…¥åª’ä½“æ‹·è´
 			mediaSendMap.insert(std::make_pair(recordMP4, mp4Client));
  		}
 	}
 
-	//¿½±´IÖ¡
+	//æ‹·è´Iå¸§
 	if (ABL_MediaServerPort.ForceSendingIFrame == 1)
 	{
 		if (H265ConvertH264_enable)
-		{//×ªÂë
+		{//è½¬ç 
 			if (CheckVideoIsIFrame(m_mediaCodecInfo.szVideoName, pOutEncodeBuffer, nOutLength) && nOutLength > 0 && nOutLength > 256 && nOutLength <= IDRFrameMaxBufferLength)
 			{
 				pVideoGopFrameBuffer.Reset();
@@ -1556,7 +1556,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 			pVideoGopFrameBuffer.push(pOutEncodeBuffer, nOutLength);
   		}
 		else
-		{//²»×ªÂë
+		{//ä¸è½¬ç 
 			if (CheckVideoIsIFrame(m_mediaCodecInfo.szVideoName, szVideo, nLength) && nLength <= IDRFrameMaxBufferLength)
 			{
 				pVideoGopFrameBuffer.Reset();
@@ -1569,16 +1569,16 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 
 	if (mediaSendMap.size() <= 0)
 	{
-		//Èç¹ûÊÇ¶ÁÈ¡Â¼ÏñÎÄ¼ş 120 ÃëÎŞÈË¹Û¿´£¬Ö´ĞĞÉ¾³ı£¬·ÀÖ¹²éÑ¯Â¼Ïñ¹ı¶È£¬Ôì³É¶ÁÈ¡Ó²ÅÌÂ¼Ïñ¹ı¶à 
+		//å¦‚æœæ˜¯è¯»å–å½•åƒæ–‡ä»¶ 120 ç§’æ— äººè§‚çœ‹ï¼Œæ‰§è¡Œåˆ é™¤ï¼Œé˜²æ­¢æŸ¥è¯¢å½•åƒè¿‡åº¦ï¼Œé€ æˆè¯»å–ç¡¬ç›˜å½•åƒè¿‡å¤š 
 		if (netBaseNetType == NetBaseNetType_NetServerReadMultRecordFile && (GetCurrentSecond() - nRecordLastWatchTime >= 120 ))
 		{
-			WriteLog(Log_Debug, "²éÑ¯²úÉúµÄÂ¼ÏñÁ÷ /%s/%s £¬ÒÑÓĞ 120 ÃëÎŞÈË¹Û¿´£¬ÏÖÔÚÖ´ĞĞÉ¾³ı nClient = %llu ", app, stream, nClient);
+			WriteLog(Log_Debug, "æŸ¥è¯¢äº§ç”Ÿçš„å½•åƒæµ /%s/%s ï¼Œå·²æœ‰ 120 ç§’æ— äººè§‚çœ‹ï¼Œç°åœ¨æ‰§è¡Œåˆ é™¤ nClient = %llu ", app, stream, nClient);
  			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 
 			return false;
 		}
 
-		//ÎŞÈË¹Û¿´ÏûÏ¢,30ÃëÖĞÍ¨ÖªÒ»´Î
+		//æ— äººè§‚çœ‹æ¶ˆæ¯,30ç§’ä¸­é€šçŸ¥ä¸€æ¬¡
 		if (ABL_MediaServerPort.hook_enable == 1  && GetCurrentSecond() - nLastWatchTime >= ABL_MediaServerPort.noneReaderDuration)
 		{
 			MessageNoticeStruct msgNotice;
@@ -1589,18 +1589,18 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 			nLastWatchTime = GetCurrentSecond();
  		}
 		
-		//ÎŞÈË¹Û¿´×î´óÊ±³¤£¬±ØĞë¹Ø±Õ
+		//æ— äººè§‚çœ‹æœ€å¤§æ—¶é•¿ï¼Œå¿…é¡»å…³é—­
 		if ((GetCurrentSecond() - nLastWatchTimeDisconect) >= (ABL_MediaServerPort.maxTimeNoOneWatch * 60))
 		{
-			WriteLog(Log_Debug, "app = %s ,stream = %s  ÎŞÈË¹Û¿´ÒÑ¾­´ïµ½ %d Ãë £¬ÏÖÔÚÖ´ĞĞÉ¾³ı ", app, stream, (GetCurrentSecond() - nLastWatchTimeDisconect));
-			nLastWatchTimeDisconect = GetCurrentSecond(); //·ÀÖ¹2´ÎÉ¾³ı 
+			WriteLog(Log_Debug, "app = %s ,stream = %s  æ— äººè§‚çœ‹å·²ç»è¾¾åˆ° %d ç§’ ï¼Œç°åœ¨æ‰§è¡Œåˆ é™¤ ", app, stream, (GetCurrentSecond() - nLastWatchTimeDisconect));
+			nLastWatchTimeDisconect = GetCurrentSecond(); //é˜²æ­¢2æ¬¡åˆ é™¤ 
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 		}
  
  		return false;
 	}
 
-	//Ã¿¸ô3Ãë¸üĞÂ×îºó¹Û¿´Ê±¼ä
+	//æ¯éš”3ç§’æ›´æ–°æœ€åè§‚çœ‹æ—¶é—´
 	if (GetTickCount64() - tCopyVideoTime >= 1000 * 3)
 	{
 		nLastWatchTime = nRecordLastWatchTime = nLastWatchTimeDisconect = GetCurrentSecond();
@@ -1614,7 +1614,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 		auto pClient  = (*it).second;
 		if (pClient != NULL)
 		{
-			//·¢ËÍ²¥·ÅÊÂ¼şÍ¨Öª£¬ÓÃÓÚ²¥·Å¼øÈ¨
+			//å‘é€æ’­æ”¾äº‹ä»¶é€šçŸ¥ï¼Œç”¨äºæ’­æ”¾é‰´æƒ
 			if (ABL_MediaServerPort.hook_enable == 1 && pClient->bOn_playFlag == false)
 			{
 				pClient->bOn_playFlag = true;
@@ -1625,13 +1625,13 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
  			}
 
 			if (pClient->nMediaSourceType != nMediaSourceType)
-				pClient->nMediaSourceType = nMediaSourceType;//¸üĞÂÃ½ÌåÔ´ÀàĞÍ
+				pClient->nMediaSourceType = nMediaSourceType;//æ›´æ–°åª’ä½“æºç±»å‹
 
-			//ÊÓÆµÏÈµ½´ï
+			//è§†é¢‘å…ˆåˆ°è¾¾
 			if (strlen(pClient->mediaCodecInfo.szVideoName) == 0 && strlen(m_mediaCodecInfo.szVideoName) > 0 )
 				memcpy(&pClient->mediaCodecInfo, (char*)&m_mediaCodecInfo, sizeof(MediaCodecInfo));
 
-			//ĞŞ¸Ä¿í¡¢¸ß
+			//ä¿®æ”¹å®½ã€é«˜
 			if(pClient->mediaCodecInfo.nWidth == 0  && pClient->mediaCodecInfo.nHeight ==  0 && m_mediaCodecInfo.nWidth > 0 && m_mediaCodecInfo.nHeight > 0)
 			{
 			   pClient->mediaCodecInfo.nWidth = m_mediaCodecInfo.nWidth;
@@ -1639,7 +1639,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 			}
 
 			if (m_bPauseFlag)
-			{//ÔİÍ£·¢ËÍ 
+			{//æš‚åœå‘é€ 
 				if (!pClient->m_bPauseFlag)
 					pClient->m_bPauseFlag = true;
   			    
@@ -1647,12 +1647,12 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 				continue;
 			}
 			else
-			{//»Ö¸´·¢Á÷
+			{//æ¢å¤å‘æµ
 				if (pClient->m_bPauseFlag)
 					pClient->m_bPauseFlag = false;
 			}
 
-			//Ê×ÏÈ¼ÓÈëSPS¡¢PPS 
+			//é¦–å…ˆåŠ å…¥SPSã€PPS 
 			if (pClient->netBaseNetType != NetBaseNetType_WebRtcServerWhepPlayer && pClient->bPushSPSPPSFrameFlag == false && H265ConvertH264_enable == false )
 			{
 				if (nSPSPPSLength > 0)
@@ -1664,8 +1664,8 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 			}
  			
 			if (ABL_MediaServerPort.ForceSendingIFrame == 1 && pClient->bSendFirstIDRFrameFlag == false)
-			{//ÉĞÎ´·¢ËÍ×îĞÂIÖ¡ 
-				//¿½±´
+			{//å°šæœªå‘é€æœ€æ–°Iå¸§ 
+				//æ‹·è´
 				CopyVideoGopFrameBufer();
 
 				unsigned char* pData;
@@ -1680,13 +1680,13 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
  				}
  				   
 				pClient->bSendFirstIDRFrameFlag = true;
-				it++; //×îºóÒ»Ö¡£¨¼´µ±Ç°Ö¡£©ÒÑ¾­·¢ËÍÍê±Ï
+				it++; //æœ€åä¸€å¸§ï¼ˆå³å½“å‰å¸§ï¼‰å·²ç»å‘é€å®Œæ¯•
 				continue;
  			}
 
 			if (H265ConvertH264_enable)
-			{//×ªÂë
-				if (nCudaDecodeFrameCount == 1) //Ö»ÓĞ1Ö¡
+			{//è½¬ç 
+				if (nCudaDecodeFrameCount == 1) //åªæœ‰1å¸§
 				{
 					pClient->PushVideo(pOutEncodeBuffer, nOutLength, m_mediaCodecInfo.szVideoName);
 					pClient->SendVideo();
@@ -1697,7 +1697,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 					{
 						nOneFrameLength = nGetFrameCountLength = 0;
 						for (int i = 0; i < nCudaDecodeFrameCount; i++)
-						{//¶àÖ¡
+						{//å¤šå¸§
 							if (nGetFrameCountLength < CudaDecodeH264EncodeH264FIFOBufferLength)
 							{
 								memcpy((char*)&nOneFrameLength, pOutEncodeBuffer + nGetFrameCountLength, sizeof(nOneFrameLength));
@@ -1710,7 +1710,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 					}
 				}
 			}
-			else //²»×ªÂë
+			else //ä¸è½¬ç 
 			{
 				pClient->PushVideo(szVideo, nLength, m_mediaCodecInfo.szVideoName);
 				pClient->SendVideo();
@@ -1718,7 +1718,7 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
   			it++;
 		}
 		else
-		{//¼ÓÈëÊ§°Ü£¬Ö¤Ã÷¸ÃÁ´½ÓÒÑ¾­¶Ï¿ª 
+		{//åŠ å…¥å¤±è´¥ï¼Œè¯æ˜è¯¥é“¾æ¥å·²ç»æ–­å¼€ 
 
 			mediaSendMap.erase(it++);
   		}
@@ -1728,13 +1728,13 @@ bool CMediaStreamSource::PushVideo(unsigned char* szVideo, int nLength, char* sz
 }
 
 bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* szAudioCodec, int nChannels, int SampleRate)
-{//Ö±½Ó¿½±´¸øÃ¿¸öÍøÂç·¢ËÍ¶ÔÏó
+{//ç›´æ¥æ‹·è´ç»™æ¯ä¸ªç½‘ç»œå‘é€å¯¹è±¡
 	std::lock_guard<std::mutex> lock(mediaSendMapLock);
 
 	if ( !bEnableFlag || ABL_MediaServerPort.nEnableAudio == 0 || !(strcmp(szAudioCodec,"AAC") == 0 || strcmp(szAudioCodec, "MP3") == 0 || strcmp(szAudioCodec, "G711_A") == 0 || strcmp(szAudioCodec, "G711_U") == 0))
 		return false;
 
-	//ÂëÁ÷´ïµ½Í¨Öª,Ö»ÓĞÒôÆµÂëÁ÷Ò²ĞèÒªÍ¨Öª ¡¾µ± strlen(m_mediaCodecInfo.szVideoName) == 0  Ö»ÓĞÒôÆµ£¬Ã»ÓĞÊÓÆµ ¡¿,ĞèÒªµÈ´ıÒôÆµ¸ñÊ½¿½±´ºÃ £¨strlen(m_mediaCodecInfo.szAudioName) > 0£©
+	//ç æµè¾¾åˆ°é€šçŸ¥,åªæœ‰éŸ³é¢‘ç æµä¹Ÿéœ€è¦é€šçŸ¥ ã€å½“ strlen(m_mediaCodecInfo.szVideoName) == 0  åªæœ‰éŸ³é¢‘ï¼Œæ²¡æœ‰è§†é¢‘ ã€‘,éœ€è¦ç­‰å¾…éŸ³é¢‘æ ¼å¼æ‹·è´å¥½ ï¼ˆstrlen(m_mediaCodecInfo.szAudioName) > 0ï¼‰
 	if (ABL_MediaServerPort.hook_enable == 1 && strlen(m_mediaCodecInfo.szVideoName) == 0  &&  strlen(m_mediaCodecInfo.szAudioName) > 0 && bNoticeClientArriveFlag == false && (GetTickCount64() - nCreateDateTime > 1000) )
 	{
 		auto pClient = GetNetRevcBaseClient(nClient);
@@ -1767,10 +1767,10 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 		}
 	}
   
-	//¼ÆËãÒôÆµÂëÂÊ
+	//è®¡ç®—éŸ³é¢‘ç ç‡
 	nAudioBitrate += nLength;
 
-	//¼ÇÂ¼ÒôÆµ¸ñÊ½
+	//è®°å½•éŸ³é¢‘æ ¼å¼
 	if (strlen(m_mediaCodecInfo.szAudioName) == 0)
 	{
 		strcpy(m_mediaCodecInfo.szAudioName, szAudioCodec);
@@ -1779,19 +1779,19 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 	}
 
  	if (nG711ConvertAAC == 0 && strcmp(m_mediaCodecInfo.szAudioName, szAudioCodec) != 0)
-	{//²»×ªÂë
+	{//ä¸è½¬ç 
 		strcpy(m_mediaCodecInfo.szAudioName, szAudioCodec);
 		m_mediaCodecInfo.nChannels = nChannels;
 		m_mediaCodecInfo.nSampleRate = SampleRate;
 	}
 	else if (nG711ConvertAAC == 1)
-	{//ĞŞ¸Äg711a¡¢g711u Îª¡¡AAC
+	{//ä¿®æ”¹g711aã€g711u ä¸ºã€€AAC
 		if (strcmp(m_mediaCodecInfo.szAudioName, "G711_A") == 0 || strcmp(m_mediaCodecInfo.szAudioName, "G711_U") == 0)
 			strcpy(m_mediaCodecInfo.szAudioName, "AAC");
 	}
 
 	if (m_mediaCodecInfo.nBaseAddAudioTimeStamp == 0)
-	{//ÉèÖÃaacÒôÆµÊ±¼ä´ÁµİÔöÁ¿ 
+	{//è®¾ç½®aacéŸ³é¢‘æ—¶é—´æˆ³é€’å¢é‡ 
 		if (m_mediaCodecInfo.nSampleRate == 48000)
 			m_mediaCodecInfo.nBaseAddAudioTimeStamp = 21;
 		else if (m_mediaCodecInfo.nSampleRate == 44100)
@@ -1813,7 +1813,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 	}
 	
  
-	//×ªg711 Îª aac 
+	//è½¬g711 ä¸º aac 
 	if (nG711ConvertAAC == 1 && strcmp(szAudioCodec ,"G711_A") == 0)
 	{
 		if (ConvertG711ToAAC(FLV_AUDIO_G711A, szAudio, nLength, pOutAACData, nOutAACDataLength) == false)
@@ -1866,14 +1866,14 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 				  }
  			}
 
-			//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÒôÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾ 
+			//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™éŸ³é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿— 
 			if (track_aac >= 0 && hls_init_segmentFlag)
 			{
   				if (strcmp(szAudioCodec, "AAC") == 0)
 				{
 					if (nMediaSourceType == MediaSourceType_LiveMedia)
 					   hls_fmp4_input(hlsFMP4, track_aac, szAudio + 7, nLength - 7, audioDts, audioDts, 0);
-					else //Â¼Ïñ²úÉúµÄÒôÆµÊı¾İ£¬Ç°ÃæÓĞ4¸ö×Ö½ÚµÄÖ¡ĞòºÅ
+					else //å½•åƒäº§ç”Ÿçš„éŸ³é¢‘æ•°æ®ï¼Œå‰é¢æœ‰4ä¸ªå­—èŠ‚çš„å¸§åºå·
 					   hls_fmp4_input(hlsFMP4, track_aac, szAudio + 7 + 4 , nLength - 7 - 4, audioDts, audioDts, 0);
 				}
 				else
@@ -1883,7 +1883,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 
  		audioDts += m_mediaCodecInfo.nBaseAddAudioTimeStamp;
 
-		//500ºÁÃëÍ¬²½Ò»´Î 
+		//500æ¯«ç§’åŒæ­¥ä¸€æ¬¡ 
 		if (GetTickCount() - nAsyncAudioStamp >= 500)
 		{
 			if (videoDts / 1000 > audioDts / 1000)
@@ -1904,7 +1904,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 
 	if (mediaSendMap.size() <= 0)
 	{
-		//´¿ÒôÆµÂëÁ÷£¬Èç¹ûÎŞÈËÊÕÌı£¬Ò²Òª·¢ËÍÎŞÈË¹Û¿´ÊÂ¼şÍ¨Öª 
+		//çº¯éŸ³é¢‘ç æµï¼Œå¦‚æœæ— äººæ”¶å¬ï¼Œä¹Ÿè¦å‘é€æ— äººè§‚çœ‹äº‹ä»¶é€šçŸ¥ 
 		if (ABL_MediaServerPort.hook_enable == 1 && strlen(m_mediaCodecInfo.szVideoName) == 0  && GetCurrentSecond() - nLastWatchTime >= ABL_MediaServerPort.noneReaderDuration)
 		{
 			MessageNoticeStruct msgNotice;
@@ -1924,15 +1924,15 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 		auto pClient = (*it).second;
 		if (pClient != NULL)
 		{
-			//ÒôÆµÏÈµ½´ï
+			//éŸ³é¢‘å…ˆåˆ°è¾¾
 			if (strlen(pClient->mediaCodecInfo.szAudioName) == 0 && strlen(m_mediaCodecInfo.szAudioName) > 0 )
   				memcpy(&pClient->mediaCodecInfo,(char*)&m_mediaCodecInfo,sizeof(MediaCodecInfo));
  
 			if (pClient->nMediaSourceType != nMediaSourceType)
-				pClient->nMediaSourceType = nMediaSourceType;//¸üĞÂÃ½ÌåÔ´ÀàĞÍ
+				pClient->nMediaSourceType = nMediaSourceType;//æ›´æ–°åª’ä½“æºç±»å‹
 
  			if (m_bPauseFlag)
-			{//ÔİÍ£·¢ËÍ 
+			{//æš‚åœå‘é€ 
 				if(!pClient->m_bPauseFlag)
 				   pClient->m_bPauseFlag = true;
   			    
@@ -1940,14 +1940,14 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 				continue;
 			}
 			else
-			{//»Ö¸´·¢Á÷
+			{//æ¢å¤å‘æµ
 				if (pClient->m_bPauseFlag)
 					pClient->m_bPauseFlag = false ;
 			}
 
 			if (!pClient->m_bSendCacheAudioFlag && strlen(m_mediaCodecInfo.szVideoName) > 0 )
 			{
-				//¿½±´ÒôÆµ
+				//æ‹·è´éŸ³é¢‘
 				CopyAudioFrameBufer();
 
 				unsigned char* pData;
@@ -1970,7 +1970,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 				pClient->PushAudio(szAudio, nLength, m_mediaCodecInfo.szAudioName, nChannels, SampleRate);
 				pClient->SendAudio();
 			}else
-			{//G711A ¡¢G711U 
+			{//G711A ã€G711U 
 				if (nG711ConvertAAC == 1)
 				{
 					if(strcmp(szAudioCodec, "G711_A") == 0 || strcmp(szAudioCodec, "G711_U") == 0)
@@ -1986,11 +1986,11 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 						 pClient->SendAudio();
 					}
 					else
-					{//nLength ²»ÊÇ 320 µÄĞèÒªÆ´½ÓÎª320³¤¶È£¬ÒòÎªrtp´ò°üÊ±¹Ì¶¨Îª320×Ö½ÚµÄÊ±¼ä´Á
+					{//nLength ä¸æ˜¯ 320 çš„éœ€è¦æ‹¼æ¥ä¸º320é•¿åº¦ï¼Œå› ä¸ºrtpæ‰“åŒ…æ—¶å›ºå®šä¸º320å­—èŠ‚çš„æ—¶é—´æˆ³
 						memcpy(g711CacheBuffer + nG711CacheLength, szAudio, nLength);
 						nG711CacheLength += nLength;
-					    nG711CacheProcessLength = nG711CacheLength ;//ÇĞ¸îÇ°×Ü³¤¶È 
-						nG711SplittePos = 0; //ÇĞ¸îÒÆ¶¯Î»ÖÃ 
+					    nG711CacheProcessLength = nG711CacheLength ;//åˆ‡å‰²å‰æ€»é•¿åº¦ 
+						nG711SplittePos = 0; //åˆ‡å‰²ç§»åŠ¨ä½ç½® 
  						while (nG711CacheLength >= 320)
 						{
 							pClient->PushAudio(g711CacheBuffer + nG711SplittePos, 320, m_mediaCodecInfo.szAudioName, nChannels, SampleRate);
@@ -2000,7 +2000,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
  						}
 
 						if (nG711SplittePos > 0 && (nG711CacheProcessLength - nG711SplittePos) > 0)
-						{//°Ñ¶àÓàµÄg711a\g711u ÍùÇ°ÒÆ¶¯ 
+						{//æŠŠå¤šä½™çš„g711a\g711u å¾€å‰ç§»åŠ¨ 
 							memmove(g711CacheBuffer, g711CacheBuffer + nG711SplittePos, nG711CacheProcessLength - nG711SplittePos);
 							nG711CacheLength = nG711CacheProcessLength - nG711SplittePos ;
 						}
@@ -2010,7 +2010,7 @@ bool CMediaStreamSource::PushAudio(unsigned char* szAudio, int nLength, char* sz
 			it++;
 		}
 		else
-		{//¼ÓÈëÊ§°Ü£¬Ö¤Ã÷¸ÃÁ´½ÓÒÑ¾­¶Ï¿ª 
+		{//åŠ å…¥å¤±è´¥ï¼Œè¯æ˜è¯¥é“¾æ¥å·²ç»æ–­å¼€ 
 
 			mediaSendMap.erase(it++);
   		}
@@ -2024,7 +2024,7 @@ bool CMediaStreamSource::AddClientToMap(NETHANDLE nClient)
 
     if(!bEnableFlag)
 	{
-		WriteLog(Log_Debug, "×¼±¸É¾³ı %s ²»ÔÙÔö¼Ó·¢ËÍ¶ÔÏó %llu ",m_szURL, nClient);
+		WriteLog(Log_Debug, "å‡†å¤‡åˆ é™¤ %s ä¸å†å¢åŠ å‘é€å¯¹è±¡ %llu ",m_szURL, nClient);
 		return false;
 	}
 
@@ -2032,7 +2032,7 @@ bool CMediaStreamSource::AddClientToMap(NETHANDLE nClient)
 	auto it = mediaSendMap.find(nClient);
 	if (it != mediaSendMap.end())
 	{
-		WriteLog(Log_Debug, "¿Í»§¶Ë %llu ÒÑ¾­´æÔÚÃ½Ìå×ÊÔ´ %s ¿½±´Ïß³ÌÖĞ ", nClient,m_szURL);
+		WriteLog(Log_Debug, "å®¢æˆ·ç«¯ %llu å·²ç»å­˜åœ¨åª’ä½“èµ„æº %s æ‹·è´çº¿ç¨‹ä¸­ ", nClient,m_szURL);
 		return false;
 	}
 
@@ -2042,12 +2042,12 @@ bool CMediaStreamSource::AddClientToMap(NETHANDLE nClient)
 	if (getClient)
 	{
 		mediaSendMap.insert(std::make_pair(nClient, getClient));
-	    WriteLog(Log_Debug, "°ÑÒ»¸ö¿Í»§¶Ë nClient = %llu ¼ÓÈëµ½Ã½Ìå×ÊÔ´ %s ¿½±´Ïß³ÌÖĞ ", nClient, m_szURL);
+	    WriteLog(Log_Debug, "æŠŠä¸€ä¸ªå®¢æˆ·ç«¯ nClient = %llu åŠ å…¥åˆ°åª’ä½“èµ„æº %s æ‹·è´çº¿ç¨‹ä¸­ ", nClient, m_szURL);
 		return true;
 	}
 	else
 	{
-		WriteLog(Log_Debug, "ÕÒ²»µ½¿Í»§¶Ë nClient = %llu ¼ÓÈëµ½Ã½Ìå×ÊÔ´ %s Ê§°Ü ", nClient, m_szURL);
+		WriteLog(Log_Debug, "æ‰¾ä¸åˆ°å®¢æˆ·ç«¯ nClient = %llu åŠ å…¥åˆ°åª’ä½“èµ„æº %s å¤±è´¥ ", nClient, m_szURL);
 		return false;
 	}
  }
@@ -2062,18 +2062,18 @@ bool CMediaStreamSource::DeleteClientFromMap(NETHANDLE nClient)
 	if (it != mediaSendMap.end())
 	{
 		if((*it).second->netBaseNetType == NetBaseNetType_WebRtcServerWhepPlayer)
-		{//webrtcµÄhttpÁ¬½Ó»á×Ô¼º¶Ï¿ª£¬²»ÄÜÖ±½ÓÉ¾³ı 
+		{//webrtcçš„httpè¿æ¥ä¼šè‡ªå·±æ–­å¼€ï¼Œä¸èƒ½ç›´æ¥åˆ é™¤ 
 			//if((*it).second->nWebRTC_Comm_State == WebRTC_Comm_State_Delete)
-			//{//webrtc ÕæÕıÍ£Ö¹Ê±²Å´Ó·¢ËÍÏß³Ì³ØÒÆ³ı
+			//{//webrtc çœŸæ­£åœæ­¢æ—¶æ‰ä»å‘é€çº¿ç¨‹æ± ç§»é™¤
  		//       mediaSendMap.erase(it);
 		 //      bRet = true;
- 		//       WriteLog(Log_Debug, "°ÑÒ»¸ö¿Í»§¶Ë %llu ´ÓÃ½Ìå×ÊÔ´¿½±´Ïß³ÌÒÆ³ı ", nClient);
+ 		//       WriteLog(Log_Debug, "æŠŠä¸€ä¸ªå®¢æˆ·ç«¯ %llu ä»åª’ä½“èµ„æºæ‹·è´çº¿ç¨‹ç§»é™¤ ", nClient);
 			//}
 		}else 
 		{
  		   mediaSendMap.erase(it);
 		   bRet = true;
- 		   WriteLog(Log_Debug, "°ÑÒ»¸ö¿Í»§¶Ë %llu ´ÓÃ½Ìå×ÊÔ´¿½±´Ïß³ÌÒÆ³ı ", nClient);
+ 		   WriteLog(Log_Debug, "æŠŠä¸€ä¸ªå®¢æˆ·ç«¯ %llu ä»åª’ä½“èµ„æºæ‹·è´çº¿ç¨‹ç§»é™¤ ", nClient);
 		}
 	}else
 	   bRet = false  ;
@@ -2081,7 +2081,7 @@ bool CMediaStreamSource::DeleteClientFromMap(NETHANDLE nClient)
 	return bRet;
 }
 
-//¸ù¾İURL /Media/Camera_00001 ´´½¨×ÓÂ·¾¶  
+//æ ¹æ®URL /Media/Camera_00001 åˆ›å»ºå­è·¯å¾„  
 void  CMediaStreamSource::CreateSubPathByURL(char* szMediaURL)
 {
 	memset(szHLSPath, 0x00, sizeof(szHLSPath));
@@ -2113,7 +2113,7 @@ void  CMediaStreamSource::CreateSubPathByURL(char* szMediaURL)
 		    ABL_SetPathAuthority(szHLSPath);
 #endif
 
-			WriteLog(Log_Debug, "´´½¨HLS×ÓÂ·¾¶ %s ", szHLSPath);
+			WriteLog(Log_Debug, "åˆ›å»ºHLSå­è·¯å¾„ %s ", szHLSPath);
 		}
 		else
 		{
@@ -2129,7 +2129,7 @@ void  CMediaStreamSource::CreateSubPathByURL(char* szMediaURL)
 			mkdir(szHLSPath, 777);
 			ABL_SetPathAuthority(szHLSPath);
 #endif
-			WriteLog(Log_Debug, "´´½¨HLS×ÓÂ·¾¶ %s ", szHLSPath);
+			WriteLog(Log_Debug, "åˆ›å»ºHLSå­è·¯å¾„ %s ", szHLSPath);
 			break;
 		}
 	}
@@ -2140,7 +2140,7 @@ void  CMediaStreamSource::CreateSubPathByURL(char* szMediaURL)
 #endif
 }
 
-//É¾³ıÒ»¸öÄ¿Â¼ÏÂÃæËùÓĞÎÄ¼ş
+//åˆ é™¤ä¸€ä¸ªç›®å½•ä¸‹é¢æ‰€æœ‰æ–‡ä»¶
 void CMediaStreamSource::ABLDeletePath(char* szDeletePath, char* srcPath)
 {
 	char               szDeleteFile[string_length_512];
@@ -2156,7 +2156,7 @@ void CMediaStreamSource::ABLDeletePath(char* szDeletePath, char* srcPath)
 		{
 			sprintf(szDeleteFile, "%s%s", srcPath, pNextInfo.cFileName);
 			ABLDeleteFile(szDeleteFile);
-			WriteLog(Log_Debug, "É¾³ıÎÄ¼ş£º %s ", szDeleteFile);
+			WriteLog(Log_Debug, "åˆ é™¤æ–‡ä»¶ï¼š %s ", szDeleteFile);
  		}
 
 		bFind = FindNextFile(hFile, &pNextInfo);
@@ -2179,13 +2179,13 @@ void CMediaStreamSource::ABLDeletePath(char* szDeletePath, char* srcPath)
 
 		sprintf(szDeleteFile, "%s/%s", srcPath, filename->d_name);
 		ABLDeleteFile(szDeleteFile);
-		WriteLog(Log_Debug, "É¾³ıÎÄ¼ş£º %s ", szDeleteFile);
+		WriteLog(Log_Debug, "åˆ é™¤æ–‡ä»¶ï¼š %s ", szDeleteFile);
 	}
 	closedir(dir);
 #endif
 }
 
-//¸üĞÂm3u8
+//æ›´æ–°m3u8
 void CMediaStreamSource::CopyM3u8Buffer(char* szM3u8Buffer)
 {
 	std::lock_guard<std::mutex> lock(mediaTsFileLock);
@@ -2193,7 +2193,7 @@ void CMediaStreamSource::CopyM3u8Buffer(char* szM3u8Buffer)
 	strcpy(szDataM3U8, szM3u8Buffer);
 }
 
-//Íâ²¿¶ÁÈ¡m3u8Êı¾İ
+//å¤–éƒ¨è¯»å–m3u8æ•°æ®
 bool   CMediaStreamSource::ReturnM3u8Buffer(char* szOutM3u8)
 {
 	std::lock_guard<std::mutex> lock(mediaTsFileLock);
@@ -2203,7 +2203,7 @@ bool   CMediaStreamSource::ReturnM3u8Buffer(char* szOutM3u8)
 	return true;
 }
 
-//¸ù¾İTSÎÄ¼şĞòºÅ»ñÈ¡¸ÃÎÄ¼şµÄ×Ö½Ú´óĞ¡£¬ÕâÑù×ö¾Í²»ÔÙĞèÒª´ÓÓ²ÅÌÖĞ»ñÈ¡TSÎÄ¼ş´óĞ¡ 
+//æ ¹æ®TSæ–‡ä»¶åºå·è·å–è¯¥æ–‡ä»¶çš„å­—èŠ‚å¤§å°ï¼Œè¿™æ ·åšå°±ä¸å†éœ€è¦ä»ç¡¬ç›˜ä¸­è·å–TSæ–‡ä»¶å¤§å° 
 int CMediaStreamSource::GetTsFileSizeByOrder(int64_t nTsFileNameOrder)
 {
 	if (nTsFileNameOrder < 0)
@@ -2211,7 +2211,7 @@ int CMediaStreamSource::GetTsFileSizeByOrder(int64_t nTsFileNameOrder)
 	if (nTsFileNameOrder == 0)
 	{
 		if (nFmp4SPSPPSLength > 0 && ABL_MediaServerPort.nH265CutType == 2)
-			return nFmp4SPSPPSLength;//FMP4ÇĞÆ¬ ,sps pps µÄ³¤¶È 
+			return nFmp4SPSPPSLength;//FMP4åˆ‡ç‰‡ ,sps pps çš„é•¿åº¦ 
 		else
 			return 0;
 	}
@@ -2237,7 +2237,7 @@ bool CMediaStreamSource::CopyTsFileBuffer(int64_t nTsFileNameOrder, unsigned cha
 }
 
 /*
-¼ì²âÊÓÆµÊÇ·ñÊÇIÖ¡
+æ£€æµ‹è§†é¢‘æ˜¯å¦æ˜¯Iå¸§
 */
 bool  CMediaStreamSource::CheckVideoIsIFrame(char* szVideoCodecName, unsigned char* szPVideoData, int nPVideoLength)
 {
@@ -2252,18 +2252,18 @@ bool  CMediaStreamSource::CheckVideoIsIFrame(char* szVideoCodecName, unsigned ch
 	{
 		nNaluType = -1;
 		if (memcmp(szPVideoData + i, (unsigned char*)NALU_START_CODE, sizeof(NALU_START_CODE)) == 0)
-		{//ÓĞ³öÏÖ 00 00 01 µÄnaluÍ·±êÖ¾
+		{//æœ‰å‡ºç° 00 00 01 çš„naluå¤´æ ‡å¿—
 			nNaluType = 1;
 			nAddStep = sizeof(NALU_START_CODE);
 		}
 		else if (memcmp(szPVideoData + i, (unsigned char*)SLICE_START_CODE, sizeof(SLICE_START_CODE)) == 0)
-		{//ÓĞ³öÏÖ 00 00 00 01 µÄnaluÍ·±êÖ¾
+		{//æœ‰å‡ºç° 00 00 00 01 çš„naluå¤´æ ‡å¿—
 			nNaluType = 2; 
 			nAddStep = sizeof(SLICE_START_CODE);
 		}
 
 		if(nNaluType >= 1)
-		{//ÕÒµ½Ö¡Æ¬¶Î
+		{//æ‰¾åˆ°å¸§ç‰‡æ®µ
 			if (strcmp(szVideoCodecName, "H264") == 0)
 			{
 				nFrameType = (szPVideoData[i+ nAddStep] & 0x1F);
@@ -2329,7 +2329,7 @@ bool  CMediaStreamSource::CheckVideoIsIFrame(char* szVideoCodecName, unsigned ch
 			i += nAddStep; 
 		}
 	
-		//²»ĞèÒªÈ«²¿¼ì²éÍê±Ï£¬¾Í¿ÉÒÔÅĞ¶ÏÒ»Ö¡ÀàĞÍ
+		//ä¸éœ€è¦å…¨éƒ¨æ£€æŸ¥å®Œæ¯•ï¼Œå°±å¯ä»¥åˆ¤æ–­ä¸€å¸§ç±»å‹
 		if (i >= 512)
 			return false;
 	}
@@ -2358,7 +2358,7 @@ bool  CMediaStreamSource::GetRtspSDPContent(RtspSDPContentStruct* sdpContent)
 		return false;
 }
 
-//²éÕÒSPS³öÏÖµÄÎ»ÖÃ
+//æŸ¥æ‰¾SPSå‡ºç°çš„ä½ç½®
 unsigned  int  CMediaStreamSource::FindSpsPosition(char* szVideoCodeName, unsigned char* szVideoBuffer, int nBufferLength, bool &bFind)
 {
 	unsigned int nPos = 0;
@@ -2384,7 +2384,7 @@ unsigned  int  CMediaStreamSource::FindSpsPosition(char* szVideoCodeName, unsign
 				nTempFrame = szVideoBuffer[i + 4];
 				nFrameTypeH265 = (nTempFrame & 0x7E) >> 1;
 				if (nFrameTypeH265 >= 32 && nFrameTypeH265 <= 34)
-				{//SPSÖ¡
+				{//SPSå¸§
 					nPos = i;
 					bFind = true;
 					break;
@@ -2526,7 +2526,7 @@ bool  CMediaStreamSource::H265FrameToFMP4File(unsigned char* szVideoData, int nL
 		update = 0;
 		nMp4BufferLength =  h265_annexbtomp4(&hevc, szVideoData, nLength, pH265Buffer, MediaStreamSource_VideoFifoLength, &vcl, &update);
 
-		//ÓĞÒôÆµ¹ìµÀ £¬»òÕß µÈ´ıÊÓÆµ³¬¹ı30Ö¡Ê±£¬»¹Ã»²úÉúÒôÆµ¹ìµÀÖ¤Ã÷¸ÃÂëÁ÷Ã»ÓĞÒôÆµ 
+		//æœ‰éŸ³é¢‘è½¨é“ ï¼Œæˆ–è€… ç­‰å¾…è§†é¢‘è¶…è¿‡30å¸§æ—¶ï¼Œè¿˜æ²¡äº§ç”ŸéŸ³é¢‘è½¨é“è¯æ˜è¯¥ç æµæ²¡æœ‰éŸ³é¢‘ 
 	    if (nMp4BufferLength > 0 && (ABL_MediaServerPort.nEnableAudio == 0 || track_aac >= 0 || (videoDts / 40 > 30 )))
 		{
 			if (hls_init_segmentFlag == false )
@@ -2534,7 +2534,7 @@ bool  CMediaStreamSource::H265FrameToFMP4File(unsigned char* szVideoData, int nL
 			    hls_init_segment(hlsFMP4, this);
  			}
 
-			//±ØĞëhls_init_segment ³õÊ¼»¯Íê³É²ÅÄÜĞ´ÊÓÆµ¶Î£¬ÔÚ»Øµ÷º¯ÊıÀïÃæ×ö±êÖ¾ 
+			//å¿…é¡»hls_init_segment åˆå§‹åŒ–å®Œæˆæ‰èƒ½å†™è§†é¢‘æ®µï¼Œåœ¨å›è°ƒå‡½æ•°é‡Œé¢åšæ ‡å¿— 
 			if(hls_init_segmentFlag == true )
 	           hls_fmp4_input(hlsFMP4, track_265, pH265Buffer, nMp4BufferLength, videoDts, videoDts, (flags == 1) ? MOV_AV_FLAG_KEYFREAME : 0);
  		}
@@ -2544,12 +2544,12 @@ bool  CMediaStreamSource::H265FrameToFMP4File(unsigned char* szVideoData, int nL
 	return true;
 }
 
-//¸üĞÂÊÓÆµÖ¡ËÙ¶È
+//æ›´æ–°è§†é¢‘å¸§é€Ÿåº¦
 void   CMediaStreamSource::UpdateVideoFrameSpeed(int nVideoSpeed,int netType)
 {
  	netBaseNetType = netType ;
 
-	//Òì³£µÄÊÓÆµÖ¡ËÙ¶È
+	//å¼‚å¸¸çš„è§†é¢‘å¸§é€Ÿåº¦
 	if (nVideoSpeed <= 0)
 		return;
 
@@ -2560,7 +2560,7 @@ void   CMediaStreamSource::UpdateVideoFrameSpeed(int nVideoSpeed,int netType)
 
 bool  CMediaStreamSource::GetVideoWidthHeight(char* szVideoCodeName, unsigned char* pVideoData, int nDataLength)
 {
-	//ÂëÁ÷´ïµ½Í¨Öª
+	//ç æµè¾¾åˆ°é€šçŸ¥
 	if (ABL_MediaServerPort.hook_enable == 1 && m_bNoticeOnPublish  && bNoticeClientArriveFlag == false)
 	{  
 		auto pClient = GetNetRevcBaseClient(nClient);
@@ -2586,7 +2586,7 @@ bool  CMediaStreamSource::GetVideoWidthHeight(char* szVideoCodeName, unsigned ch
 	if (!(m_mediaCodecInfo.nWidth == 0 && m_mediaCodecInfo.nHeight == 0) || pVideoData == NULL || nDataLength <= 0 || !(strcmp(szVideoCodeName, "H264") == 0 || strcmp(szVideoCodeName, "H265") == 0) )
 		return false;
 
-	//·ÀÖ¹ÓĞĞ©ÊÓÆµ·ÖÎö²»³ö¿í¡¢¸ß£¬Ò»Ö±ÔÚ·è¿ñµÄ¼ÆËãÊÓÆµ¿í¡¢¸ß£¬30ÃëÄÚ£¬Èç·ÖÎö²»³ö£¬Íùºó¾Í²»ÔÙ·ÖÎö¡¢¼ÆËã¿í¸ß 
+	//é˜²æ­¢æœ‰äº›è§†é¢‘åˆ†æä¸å‡ºå®½ã€é«˜ï¼Œä¸€ç›´åœ¨ç–¯ç‹‚çš„è®¡ç®—è§†é¢‘å®½ã€é«˜ï¼Œ30ç§’å†…ï¼Œå¦‚åˆ†æä¸å‡ºï¼Œå¾€åå°±ä¸å†åˆ†æã€è®¡ç®—å®½é«˜ 
 	if ((GetTickCount64() - tsCreateTime) > 1000 * 45)
 		return false;
 
@@ -2597,7 +2597,7 @@ bool  CMediaStreamSource::GetVideoWidthHeight(char* szVideoCodeName, unsigned ch
 	if (!bFind)
 		return false;
  
-	//ffmepg »ñÈ¡¿í¸ß 
+	//ffmepg è·å–å®½é«˜ 
  	FFMPEGGetWidthHeight(pVideoData, nDataLength , szVideoCodeName, &nWidth,&nHeight);
 
 	if (nWidth <= 0 || nHeight <= 0)
@@ -2606,19 +2606,19 @@ bool  CMediaStreamSource::GetVideoWidthHeight(char* szVideoCodeName, unsigned ch
 	m_mediaCodecInfo.nWidth = nSrcWidth = nWidth;
 	m_mediaCodecInfo.nHeight = nSrcHeight = nHeight;
  
-	WriteLog(Log_Debug, "·ÖÎö³öÃ½ÌåÔ´ /%s/%s ¿í = %d ,¸ß = %d ", app,stream,m_mediaCodecInfo.nWidth,m_mediaCodecInfo.nHeight);
+	WriteLog(Log_Debug, "åˆ†æå‡ºåª’ä½“æº /%s/%s å®½ = %d ,é«˜ = %d ", app,stream,m_mediaCodecInfo.nWidth,m_mediaCodecInfo.nHeight);
 
 	return true;
 }
 
-//×ª»»G711A G711U ÎªAAC
+//è½¬æ¢G711A G711U ä¸ºAAC
 bool   CMediaStreamSource::ConvertG711ToAAC(int nCodec, unsigned char* pG711, int nBytes,unsigned char* szOutAAC,int& nAACLength)
 {
 	if ( pG711 == NULL || nBytes <= 0)
 		return false;
 
 	if (aacEnc.hEncoder == NULL)
-	{//³õÊ¼»¯AAC±àÂë¿â
+	{//åˆå§‹åŒ–AACç¼–ç åº“
 		aacEnc.InitAACEncodec(64000, 8000, 1, &nAACEncodeLength);
 		strcpy(m_mediaCodecInfo.szAudioName, "AAC");
 		m_mediaCodecInfo.nChannels = 1;
@@ -2627,7 +2627,7 @@ bool   CMediaStreamSource::ConvertG711ToAAC(int nCodec, unsigned char* pG711, in
 
 	bool bRet = false;
 	if (nBytes < 320)
-	{//ĞèÒªÆ´½Ó
+	{//éœ€è¦æ‹¼æ¥
 	   memcpy(g711CacheBuffer + nG711CacheLength, pG711, nBytes);
 	   nG711CacheLength += nBytes;
  	   if (nG711CacheLength < 320)
@@ -2651,7 +2651,7 @@ bool   CMediaStreamSource::ConvertG711ToAAC(int nCodec, unsigned char* pG711, in
 	else
 		return false;
 
-	//ĞèÒªÆ´½Ó
+	//éœ€è¦æ‹¼æ¥
 	if (nBytes < 320)
  	   nG711CacheLength -= 320;
  
@@ -2679,10 +2679,10 @@ bool   CMediaStreamSource::ConvertG711ToAAC(int nCodec, unsigned char* pG711, in
 		return bRet;
 	}
 	else
-		return false; //²»¹»AACÒôÆµ³¤¶È
+		return false; //ä¸å¤ŸAACéŸ³é¢‘é•¿åº¦
 }
 
-//ĞŞ¸ÄË®Ó¡×Ö·û
+//ä¿®æ”¹æ°´å°å­—ç¬¦
 bool  CMediaStreamSource::ChangeVideoFilter(char *filterText, int fontSize, char *fontColor, float fontAlpha, int fontLeft, int fontTop)
 {
 	std::lock_guard<std::mutex> lock(mediaSendMapLock);
@@ -2702,7 +2702,7 @@ bool  CMediaStreamSource::ChangeVideoFilter(char *filterText, int fontSize, char
 		return false ;
 }
 
-//ÉèÖÃÔİÍ££¬¼ÌĞø 
+//è®¾ç½®æš‚åœï¼Œç»§ç»­ 
 bool CMediaStreamSource::SetPause(bool bFlag)
 {
 	m_bPauseFlag = bFlag;
@@ -2710,7 +2710,7 @@ bool CMediaStreamSource::SetPause(bool bFlag)
 	return true;
 }
 
-//¿½±´Ò»¸ögopÊÓÆµÖ¡ 
+//æ‹·è´ä¸€ä¸ªgopè§†é¢‘å¸§ 
 bool CMediaStreamSource::CopyVideoGopFrameBufer()
 {
 	if (pVideoGopFrameBuffer.GetSize() <= 0)
@@ -2729,7 +2729,7 @@ bool CMediaStreamSource::CopyVideoGopFrameBufer()
 	return true;
 }
 
-//¿½±´ÒôÆµ»º´æ
+//æ‹·è´éŸ³é¢‘ç¼“å­˜
 bool CMediaStreamSource::CopyAudioFrameBufer()
 {
 	if (pCacheAudioFifo.GetSize() <= 0)
@@ -2748,9 +2748,9 @@ bool CMediaStreamSource::CopyAudioFrameBufer()
 	return true;
 }
 
-//ÉèÖÃg711a g711u ÊÇ·ñ×ªÂë 
+//è®¾ç½®g711a g711u æ˜¯å¦è½¬ç  
 void   CMediaStreamSource::SetG711ConvertAAC(int nFlag)
 {
 	nG711ConvertAAC = nFlag ;
-	WriteLog(Log_Debug, "CMediaStreamSource = %X, app = %s ,stream = %s , SetG711ConvertAAC() ÉèÖÃÒôÆµÊÇ·ñ×ªÂë²ÎÊı nG711ConvertAAC = %d ", this, app, stream, nG711ConvertAAC);
+	WriteLog(Log_Debug, "CMediaStreamSource = %X, app = %s ,stream = %s , SetG711ConvertAAC() è®¾ç½®éŸ³é¢‘æ˜¯å¦è½¬ç å‚æ•° nG711ConvertAAC = %d ", this, app, stream, nG711ConvertAAC);
 }

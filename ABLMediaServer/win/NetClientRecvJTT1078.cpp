@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ÊµÏÖ½»Í¨²¿httpÂëÁ÷½ÓÊÕ 
+åŠŸèƒ½ï¼š
+    å®ç°äº¤é€šéƒ¨httpç æµæ¥æ”¶ 
 	 
-ÈÕÆÚ    2021-03-30
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-03-30
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -18,10 +18,10 @@ extern bool                                  DeleteMediaStreamSource(char* szURL
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
 extern CMediaSendThreadPool*                 pMediaSendThreadPool;
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern CMediaFifo                            pRemoveBaseNetFromThreadFifo;       //´ÓÃ½Ìå¿½±´Ïß³Ì¡¢Ã½Ìå·¢ËÍÏß³ÌÒÆ³ıµôClient  
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern CMediaFifo                            pRemoveBaseNetFromThreadFifo;       //ä»åª’ä½“æ‹·è´çº¿ç¨‹ã€åª’ä½“å‘é€çº¿ç¨‹ç§»é™¤æ‰Client  
 extern int                                   SampleRateArray[] ;
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 
 extern void LIBNET_CALLMETHOD	onconnect(NETHANDLE clihandle,
 	uint8_t result);
@@ -65,20 +65,20 @@ CNetClientRecvJTT1078::CNetClientRecvJTT1078(NETHANDLE hServer, NETHANDLE hClien
 #ifdef  SaveNetDataToJTT1078File
  		fileJTT1078 = fopen("d:\\jtt1078.data","wb");
 #endif
-	WriteLog(Log_Debug, "CNetClientRecvJTT1078 ¹¹Ôì = %X nClient = %llu ", this, nClient);
+	WriteLog(Log_Debug, "CNetClientRecvJTT1078 æ„é€  = %X nClient = %llu ", this, nClient);
 }
 
 CNetClientRecvJTT1078::~CNetClientRecvJTT1078()
 {
 	std::lock_guard<std::mutex> lock(NetClientRecvFLVLock);
 
-	pRemoveBaseNetFromThreadFifo.push((unsigned char*)&nClient, sizeof(nClient)); //´ÓÃ½Ìå¿½±´Ïß³Ì¡¢Ã½Ìå·¢ËÍÏß³ÌÒÆ³ıµôClient  
+	pRemoveBaseNetFromThreadFifo.push((unsigned char*)&nClient, sizeof(nClient)); //ä»åª’ä½“æ‹·è´çº¿ç¨‹ã€åª’ä½“å‘é€çº¿ç¨‹ç§»é™¤æ‰Client  
 
 	m_videoFifo.FreeFifo();
 
 	XHNetSDK_Disconnect(nClient);
 
-	 //Èç¹ûÊÇ½ÓÊÕÍÆÁ÷£¬²¢ÇÒ³É¹¦½ÓÊÕÍÆÁ÷µÄ£¬ÔòĞèÒªÉ¾³ıÃ½ÌåÊı¾İÔ´ szURL £¬±ÈÈç /Media/Camera_00001 
+	 //å¦‚æœæ˜¯æ¥æ”¶æ¨æµï¼Œå¹¶ä¸”æˆåŠŸæ¥æ”¶æ¨æµçš„ï¼Œåˆ™éœ€è¦åˆ é™¤åª’ä½“æ•°æ®æº szURL ï¼Œæ¯”å¦‚ /Media/Camera_00001 
    	 DeleteMediaStreamSource(m_szShareMediaURL);
 
 #ifdef  SaveNetDataToJTT1078File
@@ -90,7 +90,7 @@ CNetClientRecvJTT1078::~CNetClientRecvJTT1078()
 	 fclose(fWriteVideo); 
 #endif
 
-	WriteLog(Log_Debug, "CNetClientRecvJTT1078 Îö¹¹ = %X nClient = %llu \r\n", this, nClient);
+	WriteLog(Log_Debug, "CNetClientRecvJTT1078 ææ„ = %X nClient = %llu \r\n", this, nClient);
 	
 	malloc_trim(0);
 }
@@ -123,7 +123,7 @@ int CNetClientRecvJTT1078::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClie
 
 	_m3u8.append((char*)pData, nDataLength);
 	bool isIdr = false;
-	//½âÎö1078ÒôÊÓÆµÊı¾İ
+	//è§£æ1078éŸ³è§†é¢‘æ•°æ®
 	Head1708 head;
 	while (true)
 	{
@@ -155,7 +155,7 @@ int CNetClientRecvJTT1078::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClie
 		_m3u8.erase(0, posFind + HEADLEN + blockLen);
 		if ((head.m_type & 0x0f) == 0x00 || (head.m_type & 0x0f) == 0x02)
 		{
-			//IÖ¡
+			//Iå¸§
 			if (head.m_type & 0xf0 == 00)
 			{
 				isIdr = true;
@@ -190,7 +190,7 @@ int CNetClientRecvJTT1078::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClie
 		}
 	}
 
-	//·ÀÖ¹»ıÀÛÊÓÆµ¹ı¶à
+	//é˜²æ­¢ç§¯ç´¯è§†é¢‘è¿‡å¤š
 	while (m_videoFifo.GetSize() > 5)
 	{
 		pVideo = m_videoFifo.pop(&nLength);
@@ -213,7 +213,7 @@ int CNetClientRecvJTT1078::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientRecvJTT1078::SendFirstRequst()
 {
 	string  strHttpFlvURL = m_rtspStruct.szSrcRtspPullUrl;
@@ -232,7 +232,7 @@ int CNetClientRecvJTT1078::SendFirstRequst()
 		{
 			//flvDemuxer = flv_demuxer_create(NetClientRecvFLVCallBack, this);
 
-			//´´½¨Ã½Ìå·Ö·¢×ÊÔ´
+			//åˆ›å»ºåª’ä½“åˆ†å‘èµ„æº
 			if (strlen(m_szShareMediaURL) > 0)
 			{
 				pMediaSource = CreateMediaStreamSource(m_szShareMediaURL, hParent, MediaSourceType_LiveMedia,0);
@@ -263,7 +263,7 @@ int CNetClientRecvJTT1078::SendFirstRequst()
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientRecvJTT1078::RequestM3u8File()
 {
 	return true;

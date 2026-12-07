@@ -3,29 +3,29 @@
 #include <string>
 enum  LogLevel
 {
-	Log_Debug = 0,   //ÓÃÓÚµ÷ÊÔ
-	Log_Title = 1,   //ÓÃÓÚÌáÊ¾
-	Log_Error = 2    //±êÊ¶Îª´íÎó
+	Log_Debug = 0,   //ç”¨äºè°ƒè¯•
+	Log_Title = 1,   //ç”¨äºæç¤º
+	Log_Error = 2    //æ ‡è¯†ä¸ºé”™è¯¯
 };
 
 
-// È«¾Ö logger_name£¬¹©ÈÕÖ¾ºêÊ¹ÓÃ
+// å…¨å±€ logger_nameï¼Œä¾›æ—¥å¿—å®ä½¿ç”¨
 extern std::string g_logger_name;
-// ÈÕÖ¾×Ô¶¯³õÊ¼»¯Àà
+// æ—¥å¿—è‡ªåŠ¨åˆå§‹åŒ–ç±»
 class AutoLogInit {
 public:
-	// ¹¹ÔìÊ±³õÊ¼»¯ÈÕÖ¾
+	// æ„é€ æ—¶åˆå§‹åŒ–æ—¥å¿—
 	AutoLogInit();
 };
 
-// ÍÆ¼öÈÕÖ¾ºê£¬×Ô¶¯Ê¹ÓÃµ±Ç° g_logger_name
+// æ¨èæ—¥å¿—å®ï¼Œè‡ªåŠ¨ä½¿ç”¨å½“å‰ g_logger_name
 #define XLOG_TRACE(...)  SPDLOG_LOGGER_CALL(spdlogptrbyname(g_logger_name).get(), spdlog::level::trace, __VA_ARGS__)
 #define XLOG_DEBUG(...)  SPDLOG_LOGGER_CALL(spdlogptrbyname(g_logger_name).get(), spdlog::level::debug, __VA_ARGS__)
 #define XLOG_INFO(...)   SPDLOG_LOGGER_CALL(spdlogptrbyname(g_logger_name).get(), spdlog::level::info, __VA_ARGS__)
 #define XLOG_WARN(...)   SPDLOG_LOGGER_CALL(spdlogptrbyname(g_logger_name).get(), spdlog::level::warn, __VA_ARGS__)
 #define XLOG_ERROR(...)  SPDLOG_LOGGER_CALL(spdlogptrbyname(g_logger_name).get(), spdlog::level::err, __VA_ARGS__)
 
-// ¿ÉÑ¡£ºÖ§³ÖÖ¸¶¨logger
+// å¯é€‰ï¼šæ”¯æŒæŒ‡å®šlogger
 #define XLOG_TRACE_BYNAME(logger_name, ...)  SPDLOG_LOGGER_CALL(spdlogptrbyname(logger_name).get(), spdlog::level::trace, __VA_ARGS__)
 #define XLOG_DEBUG_BYNAME(logger_name, ...)  SPDLOG_LOGGER_CALL(spdlogptrbyname(logger_name).get(), spdlog::level::debug, __VA_ARGS__)
 #define XLOG_INFO_BYNAME(logger_name, ...)   SPDLOG_LOGGER_CALL(spdlogptrbyname(logger_name).get(), spdlog::level::info, __VA_ARGS__)

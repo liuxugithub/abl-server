@@ -9,10 +9,10 @@
 
 //#define   WriteRecvAACDataFlag   1
 //#define   WriteRtpFileFlag    1 
-//#define   WriteSendPsFileFlag   1 //±£´æ»Ø¸´µÄPSÊı¾İ
+//#define   WriteSendPsFileFlag   1 //ä¿å­˜å›å¤çš„PSæ•°æ®
 
-//#define     WriteRtpTimestamp      1  //ÆôÓÃµ±¹ú±êrtp°üÍ·Ê±¼ä´ÁÎª0Ê±£¬ÆôÓÃ¸²Ğ´Ê±¼ä´Á
-//#define       WriteJt1078VideoFlag   1  //Ğ´1078µÄÊÓÆµ
+//#define     WriteRtpTimestamp      1  //å¯ç”¨å½“å›½æ ‡rtpåŒ…å¤´æ—¶é—´æˆ³ä¸º0æ—¶ï¼Œå¯ç”¨è¦†å†™æ—¶é—´æˆ³
+//#define       WriteJt1078VideoFlag   1  //å†™1078çš„è§†é¢‘
 
 using namespace boost;
 #else
@@ -28,14 +28,14 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
-   //1078 Êı¾İ·¢ËÍ 
+   //1078 æ•°æ®å‘é€ 
    int                     jtt1078_KeepOpenPortType;
    char                    sim[string_length_512];
    Jt1078VideoRtpPacket_T  jt1078VideoHead;
@@ -45,13 +45,13 @@ public:
    Jt1078AudioRtpPacket2019_T  jt1078AudioHead2019;
    Jt1078OtherRtpPacket2019_T  jt1078OtherHead2019;
    int                     nPacketOrder, pPacketCount;
-   int                     jt1078SendPacketLenth;//1078°üÊı¾İ³¤¶È
+   int                     jt1078SendPacketLenth;//1078åŒ…æ•°æ®é•¿åº¦
    int                     nSrcVideoPos;
    void                    SendJtt1078VideoPacket(unsigned char* pData, int nLength);
    void                    SendJtt1078AduioPacket(unsigned char* pData, int nLength);
    void                    SendJtt1078VideoPacket2019(unsigned char* pData, int nLength);
    void                    SendJtt1078AduioPacket2019(unsigned char* pData, int nLength);
-   int                     nPFrameCount; //ºÍÇ°Ò»¸öIÖ¡Ö®¼äµÄPÖ¡×ÜÊı 
+   int                     nPFrameCount; //å’Œå‰ä¸€ä¸ªIå¸§ä¹‹é—´çš„På¸§æ€»æ•° 
 
 #ifdef WriteJt1078VideoFlag
    FILE*                        fWrite1078File;
@@ -68,9 +68,9 @@ public:
    int                          n1078Pos;
    int                          n1078CacheBufferLength;
    int                          nVideoPT,nAudioPT;
-   int                          n1078CurrentProcCountLength;//µ±Ç°³öÀ´µÄ×Ü³¤¶È 
-   int                          nFind1078FlagPos;//²éÕÒµ½µÄ1078±êÖ¾Í·Î»ÖÃ 
-   int                          n1078NewPosition;//²éÕÒµ½µÄ1078±êÖ¾Í·Î»ÖÃºóÖØĞÂ¼ÆËãÎ»ÖÃ
+   int                          n1078CurrentProcCountLength;//å½“å‰å‡ºæ¥çš„æ€»é•¿åº¦ 
+   int                          nFind1078FlagPos;//æŸ¥æ‰¾åˆ°çš„1078æ ‡å¿—å¤´ä½ç½® 
+   int                          n1078NewPosition;//æŸ¥æ‰¾åˆ°çš„1078æ ‡å¿—å¤´ä½ç½®åé‡æ–°è®¡ç®—ä½ç½®
 
 #ifdef  WriteRtpTimestamp
    uint32_t       nStartTimestap ;
@@ -79,7 +79,7 @@ public:
    unsigned char  szRtpDataArray[3][16*1024];
    int            nRtpDataArrayLength[3];
    int            nRptDataArrayOrder;
-   volatile int   nRtpTimestampType;//rtpÊ±¼ä´ÁÀàĞÍ 1 Îª¿ÕµÄÊ±¼ä´Á£¬2ÎªÕı³£Ê±¼ä´Á 
+   volatile int   nRtpTimestampType;//rtpæ—¶é—´æˆ³ç±»å‹ 1 ä¸ºç©ºçš„æ—¶é—´æˆ³ï¼Œ2ä¸ºæ­£å¸¸æ—¶é—´æˆ³ 
    _rtp_header*  writeRtpHead;
 #endif
 
@@ -93,7 +93,7 @@ public:
 #ifdef WriteRecvAACDataFlag
    FILE*    fWriteRecvAACFile;
 #endif
-   //--»Ø¸´
+   //--å›å¤
 #ifdef WriteSendPsFileFlag
    FILE*   fWriteSendPsFile;
 #endif 
@@ -101,15 +101,15 @@ public:
    void          GB28181PsToRtPacket(unsigned char* pPsData, int nLength);
    void          GB28181SentRtpVideoData(unsigned char* pRtpVideo, int nDataLength);
 
-   int                     nMaxRtpSendVideoMediaBufferLength;//Êµ¼ÊÉÏÀÛ¼ÆÊÓÆµ£¬ÒôÆµ×ÜÁ¿ £¬Èç¹û¹ú±ê·¢ËÍÊÓÆµÊ±£¬¿ÉÒÔÎª64K£¬Èç¹ûÖ»·¢ËÍÒôÆµ¾ÍÉèÖÃ640¼´¿É 
+   int                     nMaxRtpSendVideoMediaBufferLength;//å®é™…ä¸Šç´¯è®¡è§†é¢‘ï¼ŒéŸ³é¢‘æ€»é‡ ï¼Œå¦‚æœå›½æ ‡å‘é€è§†é¢‘æ—¶ï¼Œå¯ä»¥ä¸º64Kï¼Œå¦‚æœåªå‘é€éŸ³é¢‘å°±è®¾ç½®640å³å¯ 
    unsigned  char          szSendRtpVideoMediaBuffer[MaxGB28181RtpSendVideoMediaBufferLength];
-   int                     nSendRtpVideoMediaBufferLength; //ÒÑ¾­»ıÀÛµÄ³¤¶È  ÊÓÆµ
-   uint32_t                nStartVideoTimestamp; //ÉÏÒ»Ö¡ÊÓÆµ³õÊ¼Ê±¼ä´Á £¬
-   uint32_t                nCurrentVideoTimestamp;// µ±Ç°Ö¡Ê±¼ä´Á
+   int                     nSendRtpVideoMediaBufferLength; //å·²ç»ç§¯ç´¯çš„é•¿åº¦  è§†é¢‘
+   uint32_t                nStartVideoTimestamp; //ä¸Šä¸€å¸§è§†é¢‘åˆå§‹æ—¶é—´æˆ³ ï¼Œ
+   uint32_t                nCurrentVideoTimestamp;// å½“å‰å¸§æ—¶é—´æˆ³
    unsigned short          nVideoRtpLen;
    uint32_t                nSendRet;
 
-   uint64_t      nAddSend_app_streamDatetime;//»Ø¸´ÂëÁ÷Ê±¼ä´Á
+   uint64_t      nAddSend_app_streamDatetime;//å›å¤ç æµæ—¶é—´æˆ³
    void          CreateSendRtpByPS();
    char*         s_buffer;
    int           nVideoStreamID, nAudioStreamID;
@@ -128,15 +128,15 @@ public:
    _rtp_header*            rtpHeadPtr;
    ps_demuxer_t*           psBeiJingLaoChen;
 
-   int                     nRtpRtcpPacketType;//ÊÇ·ñÊÇRTP°ü£¬0 Î´Öª£¬2 rtp °ü
+   int                     nRtpRtcpPacketType;//æ˜¯å¦æ˜¯RTPåŒ…ï¼Œ0 æœªçŸ¥ï¼Œ2 rtp åŒ…
    unsigned char           szRtcpDataOverTCP[string_length_2048];
    sockaddr_in*            pRtpAddress,*pSrcAddress;
    int64_t                 nSendRtcpTime;
-   CRtcpPacketRR           rtcpRR;//½ÓÊÕÕß±¨¸æ
+   CRtcpPacketRR           rtcpRR;//æ¥æ”¶è€…æŠ¥å‘Š
    unsigned char           szRtcpSRBuffer[string_length_2048];
    unsigned int            rtcpSRBufferLength;
 
-   //rtp ½â°ü
+   //rtp è§£åŒ…
    bool   RtpDepacket(unsigned char* pData, int nDataLength);
 #ifdef USE_BOOST
    boost::shared_ptr<CMediaStreamSource> pMediaSource;
@@ -146,9 +146,9 @@ public:
    volatile  bool bInitFifoFlag;
 
    std::mutex              netDataLock;
-   unsigned char*          netDataCache; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char*          netDataCache; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    int                     MaxNetDataCacheCount;
    unsigned char           rtpHeadOfTCP[4];
    unsigned short          nRtpLength;

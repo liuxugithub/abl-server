@@ -6,7 +6,7 @@
 #include "MediaStreamSource.h"
 #include "AACEncode.h"
 
-#define CalcMaxVideoFrameSpeed         25  //¼ÆËãÊÓÆµÖ¡ËÙ¶È´ÎÊı
+#define CalcMaxVideoFrameSpeed         25  //è®¡ç®—è§†é¢‘å¸§é€Ÿåº¦æ¬¡æ•°
 #define Send_ImageFile_MaxPacketCount  1024*32
 
 class CNetRevcBase
@@ -15,22 +15,22 @@ public:
    CNetRevcBase();
    ~CNetRevcBase() ;
    
-   virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength,void* address) = 0;//½ÓÊÕÍøÂçÊı¾İ
-   virtual int ProcessNetData() = 0;//´¦ÀíÍøÂçÊı¾İ£¬±ÈÈç½øĞĞ½â°ü¡¢·¢ËÍÍøÂçÊı¾İµÈµÈ 
+   virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength,void* address) = 0;//æ¥æ”¶ç½‘ç»œæ•°æ®
+   virtual int ProcessNetData() = 0;//å¤„ç†ç½‘ç»œæ•°æ®ï¼Œæ¯”å¦‚è¿›è¡Œè§£åŒ…ã€å‘é€ç½‘ç»œæ•°æ®ç­‰ç­‰ 
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength,char* szVideoCodec) = 0;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength,char* szAudioCodec,int nChannels,int SampleRate) = 0;//ÈûÈëÒôÆµÊı¾İ
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength,char* szVideoCodec) = 0;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength,char* szAudioCodec,int nChannels,int SampleRate) = 0;//å¡å…¥éŸ³é¢‘æ•°æ®
 
-   virtual int SendVideo() = 0;//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio() = 0;//·¢ËÍÒôÆµÊı¾İ
+   virtual int SendVideo() = 0;//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio() = 0;//å‘é€éŸ³é¢‘æ•°æ®
 
-   virtual int   SendFirstRequst() = 0;//·¢ËÍµÚÒ»¸öÇëÇó
+   virtual int   SendFirstRequst() = 0;//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
    virtual bool  RequestM3u8File() = 0 ;
    
    int                   nWebRTC_Comm_State;
    char*                 GetCurrentDateTime();
 
-   int                   readerCount;//Ä³Ò»¸öÂëÁ÷¹Û¿´ÊıÁ¿ 
+   int                   readerCount;//æŸä¸€ä¸ªç æµè§‚çœ‹æ•°é‡ 
    uint64_t              nStartProcessJtt1078Time;
    bool                  UpdateSim(char* szSIM);
 
@@ -44,9 +44,9 @@ public:
 #ifdef  OS_System_Windows
    bool                   ftruncate(char* szFileName, DWORD nFileSize);
 #endif
-   uint64_t               nRecordDateTime;//Â¼ÏñÎÄ¼şÃëÊı
-   bool                   bCreateNewRecordFile;//´´½¨ĞÂµÄÂ¼ÏñÎÄ¼ş
-   int64_t                oldDTS;//ÉÏÒ»´ÎdtsÖµ£¬ÓÃÓÚÅĞ¶ÏÊÇ·ñ¶ÁÈ¡Â¼ÏñÎÄ¼şÍê±Ï 
+   uint64_t               nRecordDateTime;//å½•åƒæ–‡ä»¶ç§’æ•°
+   bool                   bCreateNewRecordFile;//åˆ›å»ºæ–°çš„å½•åƒæ–‡ä»¶
+   int64_t                oldDTS;//ä¸Šä¸€æ¬¡dtså€¼ï¼Œç”¨äºåˆ¤æ–­æ˜¯å¦è¯»å–å½•åƒæ–‡ä»¶å®Œæ¯• 
 
    char*                  getDatetimeBySecond(time_t tSecond);
    char                   szDatetimeBySecond[128];
@@ -59,24 +59,24 @@ public:
    std::shared_ptr<CMediaStreamSource>  WaitGetMediaStreamSource(char* szMediaSourceURL);
 #endif
 
-   std::vector<std::string> mutliRecordPlayNameList;//¶à¸öÂ¼ÏñÁ¬Ğø²¥·ÅÎÄ¼ş
+   std::vector<std::string> mutliRecordPlayNameList;//å¤šä¸ªå½•åƒè¿ç»­æ’­æ”¾æ–‡ä»¶
    MessageNoticeStruct    msgNotice;
-   int                    nWriteRecordByteSize;//Ğ´ÈëÂ¼Ïñ×Ö½ÚÊıÁ¿
-   void                   GetCurrentDatetime();//»ñÈ¡µ±Ç°Ê±¼ä
-   char                   szCurrentDateTime[128];//µ±Ç°Ê±¼ä£¬ÄêÔÂÈÕÊ±·ÖÃë 
-   char                   szStartDateTime[128];//µ±Ç°Ê±¼ä£¬ÄêÔÂÈÕÊ±·ÖÃë 
-   char                   szEndDateTime[128];//½áÊøÊ±¼ä£¬ÄêÔÂÈÕÊ±·ÖÃë 
-   uint64_t               nStartDateTime;//ÎÄ¼ş´´½¨ÃëÊı
+   int                    nWriteRecordByteSize;//å†™å…¥å½•åƒå­—èŠ‚æ•°é‡
+   void                   GetCurrentDatetime();//è·å–å½“å‰æ—¶é—´
+   char                   szCurrentDateTime[128];//å½“å‰æ—¶é—´ï¼Œå¹´æœˆæ—¥æ—¶åˆ†ç§’ 
+   char                   szStartDateTime[128];//å½“å‰æ—¶é—´ï¼Œå¹´æœˆæ—¥æ—¶åˆ†ç§’ 
+   char                   szEndDateTime[128];//ç»“æŸæ—¶é—´ï¼Œå¹´æœˆæ—¥æ—¶åˆ†ç§’ 
+   uint64_t               nStartDateTime;//æ–‡ä»¶åˆ›å»ºç§’æ•°
 
    volatile bool          m_bSendCacheAudioFlag;
-   int                    nSpeedCount[2];//ËÙ¶ÈÍ³¼Æ 
+   int                    nSpeedCount[2];//é€Ÿåº¦ç»Ÿè®¡ 
    RtspNetworkType        m_RtspNetworkType;
    pauseResumeRtpServer   m_pauseResumeRtpServer;
 
    muteAACBufferStruct    muteAACBuffer[8];
-   uint64_t               nAddMuteAACBufferOrder;//Ôö¼Ó¾²ÒôµÄ°üÊıÁ¿
-   void                   AddMuteAACBuffer(); //Ôö¼Óaac¾²Òô
-   bool                   bAddMuteFlag;//ÊÇ·ñÔö¼Ó¾²Òô
+   uint64_t               nAddMuteAACBufferOrder;//å¢åŠ é™éŸ³çš„åŒ…æ•°é‡
+   void                   AddMuteAACBuffer(); //å¢åŠ aacé™éŸ³
+   bool                   bAddMuteFlag;//æ˜¯å¦å¢åŠ é™éŸ³
 
    void                   GetAACAudioInfo2(unsigned char* nAudioData, int nLength,int* nSampleRate,int* nChans);
 
@@ -88,40 +88,40 @@ public:
    char*                  getAACConfig(int nChanels, int nSampleRate);
    char                   szConfigStr[64];
 
-   char                   szPlayParams[string_length_1024];//²¥·ÅurlÖĞµÄ²ÎÊı£¬¼´£¿·ûºÅºóÃæµÄ×Ö·û´®
-   volatile  bool         bOn_playFlag;//²¥·ÅÍ¨ÖªÊÇ·ñ·¢ËÍ¹ı
-   ABLRtspPlayerType      m_rtspPlayerType;//rtsp ²¥·ÅÀàĞÍ 
+   char                   szPlayParams[string_length_1024];//æ’­æ”¾urlä¸­çš„å‚æ•°ï¼Œå³ï¼Ÿç¬¦å·åé¢çš„å­—ç¬¦ä¸²
+   volatile  bool         bOn_playFlag;//æ’­æ”¾é€šçŸ¥æ˜¯å¦å‘é€è¿‡
+   ABLRtspPlayerType      m_rtspPlayerType;//rtsp æ’­æ”¾ç±»å‹ 
    H265ConvertH264Struct  m_h265ConvertH264Struct;
-   uint64_t               key;//Ã½ÌåÔ´¹ØÁªµÄ¾ä±úºÅ
-    uint64_t              nCurrentVideoFrames;//µ±Ç°ÊÓÆµÖ¡Êı
-   uint64_t               nTotalVideoFrames;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
-   std::mutex             businessProcMutex;//ÒµÎñ´¦ÀíËø
+   uint64_t               key;//åª’ä½“æºå…³è”çš„å¥æŸ„å·
+    uint64_t              nCurrentVideoFrames;//å½“å‰è§†é¢‘å¸§æ•°
+   uint64_t               nTotalVideoFrames;//å½•åƒè§†é¢‘æ€»å¸§æ•°
+   std::mutex             businessProcMutex;//ä¸šåŠ¡å¤„ç†é”
    int                    nTcp_Switch;
    volatile   bool        bSendFirstIDRFrameFlag;
-   unsigned long          nSSRC;//rtp½â°üµÃµ½µÄssrc 
-   unsigned   char        psHeadFlag[4];//PSÍ·×Ö½Ú
+   unsigned long          nSSRC;//rtpè§£åŒ…å¾—åˆ°çš„ssrc 
+   unsigned   char        psHeadFlag[4];//PSå¤´å­—èŠ‚
 
    int                    nRtspProcessStep;
-   volatile bool          m_bSendMediaWaitForIFrame;//·¢ËÍÃ½ÌåÁ÷ÊÇ·ñµÈ´ıµ½IÖ¡ 
-   volatile uint32_t      m_bWaitIFrameCount;//µÈ´ıIÖ¡×ÜÖ¡Êı
-   volatile bool          m_bIsRtspRecordURL;//´úÀíÀ­Á÷Ê±ÊÇÂ¼Ïñ»Ø·ÅµÄurl 
+   volatile bool          m_bSendMediaWaitForIFrame;//å‘é€åª’ä½“æµæ˜¯å¦ç­‰å¾…åˆ°Iå¸§ 
+   volatile uint32_t      m_bWaitIFrameCount;//ç­‰å¾…Iå¸§æ€»å¸§æ•°
+   volatile bool          m_bIsRtspRecordURL;//ä»£ç†æ‹‰æµæ—¶æ˜¯å½•åƒå›æ”¾çš„url 
 
-   volatile bool          m_bPauseFlag;//ÔÚÂ¼Ïñ»Ø·Å¡¢¹ú±ê½ÓÈëÊ±£¬ÊÇ·ñÔİÍ£×´Ì¬
+   volatile bool          m_bPauseFlag;//åœ¨å½•åƒå›æ”¾ã€å›½æ ‡æ¥å…¥æ—¶ï¼Œæ˜¯å¦æš‚åœçŠ¶æ€
    int                    m_nScale; 
    bool                   ConvertDemainToIPAddress();
-   char                   domainName[256]; //ÓòÃû
-   bool                   ifConvertFlag;//ÊÇ·ñĞèÒª×ª»»
-   int64_t                tUpdateIPTime;//¶¯Ì¬ÓòÃû¸üĞÂIPÊ±¼ä 
+   char                   domainName[256]; //åŸŸå
+   bool                   ifConvertFlag;//æ˜¯å¦éœ€è¦è½¬æ¢
+   int64_t                tUpdateIPTime;//åŠ¨æ€åŸŸåæ›´æ–°IPæ—¶é—´ 
 
    char                   szContentType[512];
    getSnapStruct          m_getSnapStruct;
    int                    timeout_sec;
-   volatile  bool         bSnapSuccessFlag ;//ÊÇ·ñ×¥ÅÄ³É¹¦¹ı
+   volatile  bool         bSnapSuccessFlag ;//æ˜¯å¦æŠ“æ‹æˆåŠŸè¿‡
 
    bool                   bConnectSuccessFlag;
    char                   app[string_length_256];
    char                   stream[string_length_512];
-   char                   szJson[string_length_4096] ;  //Éú³ÉµÄjson
+   char                   szJson[string_length_4096] ;  //ç”Ÿæˆçš„json
 
    _rtp_header             rtpHeader;
    _rtp_header*            rtpHeaderPtr;
@@ -135,47 +135,47 @@ public:
 #endif
   bool                    QueryRecordFileIsExiting(char* szReplayRecordFileURL);
 
-   char                    szRecordPath[string_length_2048];//Â¼Ïñ±£´æµÄÂ·¾¶ D:\video\Media\Camera_000001
-   char                    szPicturePath[string_length_2048];//Í¼Æ¬±£´æµÄÂ·¾¶ D:\video\Media\Camera_000001
+   char                    szRecordPath[string_length_2048];//å½•åƒä¿å­˜çš„è·¯å¾„ D:\video\Media\Camera_000001
+   char                    szPicturePath[string_length_2048];//å›¾ç‰‡ä¿å­˜çš„è·¯å¾„ D:\video\Media\Camera_000001
 
-   volatile  uint64_t      nReConnectingCount;//ÖØÁ¬´ÎÊı 
-   volatile  bool          bProxySuccessFlag;//¸÷ÖÖ´úÀíÊÇ·ñ³É¹¦
+   volatile  uint64_t      nReConnectingCount;//é‡è¿æ¬¡æ•° 
+   volatile  bool          bProxySuccessFlag;//å„ç§ä»£ç†æ˜¯å¦æˆåŠŸ
 
-   int                     CalcVideoFrameSpeed(unsigned char* pRtpData,int nLength);//¼ÆËãÊÓÆµÖ¡ËÙ¶È
+   int                     CalcVideoFrameSpeed(unsigned char* pRtpData,int nLength);//è®¡ç®—è§†é¢‘å¸§é€Ÿåº¦
    int                     CalcFlvVideoFrameSpeed(int nVideoPTS,int nMaxValue);
-   uint32_t                oldVideoTimestamp;//ÉÏÒ»¸öÊÓÆµÊ±¼ä´Á
-   _rtp_header*            rtp_header;//ÊÓÆµÊ±¼ä´Á 
-   int                     nVideoFrameSpeedOrder;//ÊÓÆµÖ¡ËÙ¶ÈĞòºÅ£¬ÒªºóÃæµÄËÙ¶È²ÅÊÇÆ½ÎÈµÄÖ¡ËÙ¶È
-   volatile bool           bUpdateVideoFrameSpeedFlag;//ÊÇ·ñ¸úĞÂÊÓÆµÖ¡ËÙ¶È 
+   uint32_t                oldVideoTimestamp;//ä¸Šä¸€ä¸ªè§†é¢‘æ—¶é—´æˆ³
+   _rtp_header*            rtp_header;//è§†é¢‘æ—¶é—´æˆ³ 
+   int                     nVideoFrameSpeedOrder;//è§†é¢‘å¸§é€Ÿåº¦åºå·ï¼Œè¦åé¢çš„é€Ÿåº¦æ‰æ˜¯å¹³ç¨³çš„å¸§é€Ÿåº¦
+   volatile bool           bUpdateVideoFrameSpeedFlag;//æ˜¯å¦è·Ÿæ–°è§†é¢‘å¸§é€Ÿåº¦ 
 
    int64_t                 nPrintTime;
-   void                    SyncVideoAudioTimestamp(); //Í¬²½ÒôÊÓÆµ£¬Õë¶Ô rtmp ,flv ,ws-flv 
+   void                    SyncVideoAudioTimestamp(); //åŒæ­¥éŸ³è§†é¢‘ï¼Œé’ˆå¯¹ rtmp ,flv ,ws-flv 
    int64_t                 videoDts, audioDts;
    int32_t                 nNewAddAudioTimeStamp;
-   int                     nUseNewAddAudioTimeStamp;//Ê¹ÓÃĞÂµÄÒôÆµÊ±¼ä´Á´ÎÊı
+   int                     nUseNewAddAudioTimeStamp;//ä½¿ç”¨æ–°çš„éŸ³é¢‘æ—¶é—´æˆ³æ¬¡æ•°
    bool                    bUserNewAudioTimeStamp;
 
-   char                    m_szShareMediaURL[string_length_2048];//·ÖÏí³öÈ¥µÄµØÖ·£¬±ÈÈç /Media/Camera_00001  /live/test_00001 µÈµÈ 
-   int                     nVideoStampAdd;//ÊÓÆµÊ±¼ä´ÁÔöÁ¿
-   int64_t                 nAsyncAudioStamp;//Í¬²½µÄÊ±¼äµã
+   char                    m_szShareMediaURL[string_length_2048];//åˆ†äº«å‡ºå»çš„åœ°å€ï¼Œæ¯”å¦‚ /Media/Camera_00001  /live/test_00001 ç­‰ç­‰ 
+   int                     nVideoStampAdd;//è§†é¢‘æ—¶é—´æˆ³å¢é‡
+   int64_t                 nAsyncAudioStamp;//åŒæ­¥çš„æ—¶é—´ç‚¹
 
-   volatile bool           bPushMediaSuccessFlag; //ÊÇ·ñ³É¹¦ÍÆÁ÷£¬³É¹¦ÍÆÁ÷ÁË£¬²ÅÄÜ´ÓÃ½Ìå¿âÖĞÉ¾³ı
+   volatile bool           bPushMediaSuccessFlag; //æ˜¯å¦æˆåŠŸæ¨æµï¼ŒæˆåŠŸæ¨æµäº†ï¼Œæ‰èƒ½ä»åª’ä½“åº“ä¸­åˆ é™¤
   
-   volatile bool           bPushSPSPPSFrameFlag; //ÊÇ·ñÔö¼ÓSPS¡¢PPSÖ¡
+   volatile bool           bPushSPSPPSFrameFlag; //æ˜¯å¦å¢åŠ SPSã€PPSå¸§
 
    bool                  ParseRtspRtmpHttpURL(char* szURL);
 
-   //¼ì²âÊÇ·ñÊÇIÖ¡
+   //æ£€æµ‹æ˜¯å¦æ˜¯Iå¸§
    bool                CheckVideoIsIFrame(char* szVideoName, unsigned char* szPVideoData, int nPVideoLength);
    unsigned char       szVideoFrameHead[4];
 
    NETHANDLE   nServer;
    NETHANDLE   nClient;
-   NETHANDLE   nClientRtcp; //ÓÃÔÚ¹ú±êudp·½Ê½½ÓÊÕÂëÁ÷Ê±£¬¼ÇÂ¼rtcp 
+   NETHANDLE   nClientRtcp; //ç”¨åœ¨å›½æ ‡udpæ–¹å¼æ¥æ”¶ç æµæ—¶ï¼Œè®°å½•rtcp 
    CMediaFifo  NetDataFifo;
 
-   CMediaFifo           m_videoFifo; //´æ´¢ÊÓÆµ»º´æ 
-   CMediaFifo           m_audioFifo; //´æ´¢ÒôÆµ»º´æ 
+   CMediaFifo           m_videoFifo; //å­˜å‚¨è§†é¢‘ç¼“å­˜ 
+   CMediaFifo           m_audioFifo; //å­˜å‚¨éŸ³é¢‘ç¼“å­˜ 
 
    queryPictureListStruct m_queryPictureListStruct;
    queryRecordListStruct  m_queryRecordListStruct;
@@ -184,53 +184,53 @@ public:
    SetConfigParamValue    m_setConfigParamValue;
    ListServerPortStruct   m_listServerPortStruct;
 
-   //Ã½Ìå¸ñÊ½ 
+   //åª’ä½“æ ¼å¼ 
    MediaCodecInfo       mediaCodecInfo;
 
-   //ËùÓĞÁ´½ÓµÄÍøÂçÀàĞÍ 
+   //æ‰€æœ‰é“¾æ¥çš„ç½‘ç»œç±»å‹ 
    int                  netBaseNetType;
 
-   //¼ÇÂ¼¿Í»§¶ËµÄIP £¬Port
-   char                szClientIP[512]; //Á¬½ÓÉÏÀ´µÄ¿Í»§¶ËIP 
-   unsigned short      nClientPort; //Á¬½ÓÉÏÀ´µÄ¿Í»§¶Ë¶Ë¿Ú 
+   //è®°å½•å®¢æˆ·ç«¯çš„IP ï¼ŒPort
+   char                szClientIP[512]; //è¿æ¥ä¸Šæ¥çš„å®¢æˆ·ç«¯IP 
+   unsigned short      nClientPort; //è¿æ¥ä¸Šæ¥çš„å®¢æˆ·ç«¯ç«¯å£ 
 
-   //Ö÷¶¯À­Á÷
+   //ä¸»åŠ¨æ‹‰æµ
    RtspURLParseStruct   m_rtspStruct;
 
-   volatile  int        nRecvDataTimerBySecond;//¶àÉÙÃëÃ»ÓĞ½øĞĞÊı¾İ½»»» 
+   volatile  int        nRecvDataTimerBySecond;//å¤šå°‘ç§’æ²¡æœ‰è¿›è¡Œæ•°æ®äº¤æ¢ 
 
-   addStreamProxyStruct m_addStreamProxyStruct;//ÇëÇó´úÀíÀ­Á÷
-   delRequestStruct     m_delRequestStruct ;//É¾³ı´úÀíÀ­Á÷
-   NETHANDLE            nMediaClient;//ÕæÕıÀ­Á÷µÄ¾ä±ú
-   NETHANDLE            nMediaClient2;//ÕæÕıÀ­Á÷µÄ¾ä±ú
+   addStreamProxyStruct m_addStreamProxyStruct;//è¯·æ±‚ä»£ç†æ‹‰æµ
+   delRequestStruct     m_delRequestStruct ;//åˆ é™¤ä»£ç†æ‹‰æµ
+   NETHANDLE            nMediaClient;//çœŸæ­£æ‹‰æµçš„å¥æŸ„
+   NETHANDLE            nMediaClient2;//çœŸæ­£æ‹‰æµçš„å¥æŸ„
    NETHANDLE            nMediaClient3;//rtp  
    NETHANDLE            nMediaClient4;//rtcp  
 
-   addPushProxyStruct   m_addPushProxyStruct ; //ÇëÇó´úÀíÍÆÁ÷
+   addPushProxyStruct   m_addPushProxyStruct ; //è¯·æ±‚ä»£ç†æ¨æµ
  
-   openRtpServerStruct  m_openRtpServerStruct;//´´½¨gb28181 ½ÓÊÕ rtp ²ÎÊı½â¹¹
-   startSendRtpStruct   m_startSendRtpStruct; //´´½¨gb28181 ·¢ËÍ rtp ²ÎÊı½á¹¹
+   openRtpServerStruct  m_openRtpServerStruct;//åˆ›å»ºgb28181 æ¥æ”¶ rtp å‚æ•°è§£æ„
+   startSendRtpStruct   m_startSendRtpStruct; //åˆ›å»ºgb28181 å‘é€ rtp å‚æ•°ç»“æ„
  
-   int64_t              nCreateDateTime;//´´½¨Ê±¼ä
+   int64_t              nCreateDateTime;//åˆ›å»ºæ—¶é—´
 
-   int                  nNetGB28181ProxyType;//¹ú±ê´úÀíÀàĞÍ 
-   vector<uint64_t>     vGB28181ClientVector;//´æ´¢¹ú±ê28181ÊÕÁ÷µÄsocketÁ¬½Ó 
+   int                  nNetGB28181ProxyType;//å›½æ ‡ä»£ç†ç±»å‹ 
+   vector<uint64_t>     vGB28181ClientVector;//å­˜å‚¨å›½æ ‡28181æ”¶æµçš„socketè¿æ¥ 
 
-   int64_t              nProxyDisconnectTime;//´úÀí¶Ï¿ªÊ±¼ä 
-   volatile bool        bRecordProxyDisconnectTimeFlag;//ÊÇ·ñ¼ÇÂ¼¶ÏÁÑÊ±¼ä
+   int64_t              nProxyDisconnectTime;//ä»£ç†æ–­å¼€æ—¶é—´ 
+   volatile bool        bRecordProxyDisconnectTimeFlag;//æ˜¯å¦è®°å½•æ–­è£‚æ—¶é—´
 
-   getMediaListStruct     m_getMediaListStruct;//»ñÈ¡Ã½ÌåÔ´ÁĞ±í 
-   getOutListStruct       m_getOutListStruct;  //»ñÈ¡ÍùÍâ·¢ËÍµÄÁĞ±í
-   getServerConfigStruct  m_getServerConfigStruct;//»ñÈ¡ÏµÍ³ÅäÖÃ
-   sendJtt1078Talk        m_sendJtt1078Talk;//·¢ËÍ1078ÓïÒô¶Ô½²Êı¾İ
+   getMediaListStruct     m_getMediaListStruct;//è·å–åª’ä½“æºåˆ—è¡¨ 
+   getOutListStruct       m_getOutListStruct;  //è·å–å¾€å¤–å‘é€çš„åˆ—è¡¨
+   getServerConfigStruct  m_getServerConfigStruct;//è·å–ç³»ç»Ÿé…ç½®
+   sendJtt1078Talk        m_sendJtt1078Talk;//å‘é€1078è¯­éŸ³å¯¹è®²æ•°æ®
 
-   int                    m_gbPayload;            //¹ú±êpayload 
-   uint32_t               hRtpHandle;             //¹ú±êrtp´ò°ü¡¢»òÕß½â°ü
-   uint32_t               psDeMuxHandle;          //ps ½â°ü
+   int                    m_gbPayload;            //å›½æ ‡payload 
+   uint32_t               hRtpHandle;             //å›½æ ‡rtpæ‰“åŒ…ã€æˆ–è€…è§£åŒ…
+   uint32_t               psDeMuxHandle;          //ps è§£åŒ…
 
-   uint64_t               hParent;//¹ú±ê´úÀíµÄ¾ä±úºÅ
+   uint64_t               hParent;//å›½æ ‡ä»£ç†çš„å¥æŸ„å·
    std::atomic<bool>     bRunFlag;
-   char                   szMediaSourceURL[string_length_1024];//Ã½ÌåÁ÷µØÖ·£¬±ÈÈç /Media/Camera_00001 
+   char                   szMediaSourceURL[string_length_1024];//åª’ä½“æµåœ°å€ï¼Œæ¯”å¦‚ /Media/Camera_00001 
 
    bool                   SplitterAppStream(char* szMediaSoureFile);
    
@@ -242,34 +242,34 @@ public:
    char                   szResponseBody[1024 * 512];
    char                   szResponseHttpHead[1024 * 128];
    char                   szRtspURLTemp[string_length_2048];
-   uint64_t               nClient_http ; //http ÇëÇóÁ¬½Ó 
+   uint64_t               nClient_http ; //http è¯·æ±‚è¿æ¥ 
    bool                   bResponseHttpFlag;
 
    closeStreamsStruct     m_closeStreamsStruct;
 
-   unsigned short         nReturnPort;//gb28181 ·µ»ØµÄ¶Ë¿Ú
+   unsigned short         nReturnPort;//gb28181 è¿”å›çš„ç«¯å£
 
    _rtsp_header           rtspHead;
 
-   int                    nGB28181ConnectCount;//¹ú±êTCP½ÓÊÕÂëÁ÷Ê±£¬±»Á¬½Ó´ÎÊı
-   char                   szRequestReplayRecordFile[string_length_1024];//ÇëÇó²¥·ÅÎÄ¼ş
-   char                   szSplliterShareURL[string_length_1024];//Â¼Ïñµã²¥Ê±ÇĞ¸îµÄurl 
-   char                   szReplayRecordFile[string_length_1024];//Â¼Ïñµã²¥ÇĞ¸îµÄÂ¼ÏñÎÄ¼şÃû×Ö 
+   int                    nGB28181ConnectCount;//å›½æ ‡TCPæ¥æ”¶ç æµæ—¶ï¼Œè¢«è¿æ¥æ¬¡æ•°
+   char                   szRequestReplayRecordFile[string_length_1024];//è¯·æ±‚æ’­æ”¾æ–‡ä»¶
+   char                   szSplliterShareURL[string_length_1024];//å½•åƒç‚¹æ’­æ—¶åˆ‡å‰²çš„url 
+   char                   szReplayRecordFile[string_length_1024];//å½•åƒç‚¹æ’­åˆ‡å‰²çš„å½•åƒæ–‡ä»¶åå­— 
    char                   szSplliterApp[string_length_256];
    char                   szSplliterStream[string_length_512];
-   uint64_t               nReplayClient; //Â¼Ïñ»Ø·ÅID
+   uint64_t               nReplayClient; //å½•åƒå›æ”¾ID
 
-   int                    nVideoFrameSpeedArray[CalcMaxVideoFrameSpeed];//ÊÓÆµÖ¡ËÙ¶ÈÊı×é
-   int                    nCalcVideoFrameCount; //¼ÆËã´ÎÊı
+   int                    nVideoFrameSpeedArray[CalcMaxVideoFrameSpeed];//è§†é¢‘å¸§é€Ÿåº¦æ•°ç»„
+   int                    nCalcVideoFrameCount; //è®¡ç®—æ¬¡æ•°
    int                    m_nVideoFrameSpeed;
 
-   volatile   uint32_t   nReadVideoFrameCount;//¶ÁÈ¡µ½ÊÓÆµÖ¡×ÜÊı £¬ÓÃÓÚ8¡¢16±¶ËÙµÄÑÓÊ± 
-   volatile   uint32_t   nReadAudioFrameCount;//¶ÁÈ¡µ½ÒôÆµÆµÖ¡×ÜÊı £¬
-   MediaSourceType       nMediaSourceType;//Ã½ÌåÔ´ÀàĞÍ£¬Êµ¿ö²¥·Å£¬Â¼Ïñµã²¥
-   uint64_t              duration;//Â¼Ïñ»Ø·ÅÊ±¶ÁÈ¡µ½Â¼ÏñÎÄ¼ş³¤¶È
-   uint64_t              durationToatl;//×ÜÊ±³¤
+   volatile   uint32_t   nReadVideoFrameCount;//è¯»å–åˆ°è§†é¢‘å¸§æ€»æ•° ï¼Œç”¨äº8ã€16å€é€Ÿçš„å»¶æ—¶ 
+   volatile   uint32_t   nReadAudioFrameCount;//è¯»å–åˆ°éŸ³é¢‘é¢‘å¸§æ€»æ•° ï¼Œ
+   MediaSourceType       nMediaSourceType;//åª’ä½“æºç±»å‹ï¼Œå®å†µæ’­æ”¾ï¼Œå½•åƒç‚¹æ’­
+   uint64_t              duration;//å½•åƒå›æ”¾æ—¶è¯»å–åˆ°å½•åƒæ–‡ä»¶é•¿åº¦
+   uint64_t              durationToatl;//æ€»æ—¶é•¿
 
-   int                   nRtspRtpPayloadType;//rtp¸ºÔØ·½Ê½ 0 Î´Öª £¬1 ES£¬2 PS ,ÓÃÔÚrtsp´úÀíÀ­Á÷Ê±Ê¹ÓÃ£¬
+   int                   nRtspRtpPayloadType;//rtpè´Ÿè½½æ–¹å¼ 0 æœªçŸ¥ ï¼Œ1 ESï¼Œ2 PS ,ç”¨åœ¨rtspä»£ç†æ‹‰æµæ—¶ä½¿ç”¨ï¼Œ
    char                  szReponseTemp[string_length_1024];
 
    bool                    m_bHaveSPSPPSFlag;

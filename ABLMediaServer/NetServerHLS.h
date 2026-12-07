@@ -2,8 +2,8 @@
 #define _CNetServerHLS_H
 
 #define  MaxHttp_FlvNetCacheBufferLength    1024*32 
-#define  Send_TsFile_MaxPacketCount         1024*64  //TS ×î´ó·¢ËÍ×Ö½ÚÊıÁ¿
-#define  MaxDefaultTsFmp4FileByteCount      1024*1024*5 //È±Ê¡TS¡¢FMP4ÎÄ¼ş×Ö½Ú´óĞ¡ 
+#define  Send_TsFile_MaxPacketCount         1024*64  //TS æœ€å¤§å‘é€å­—èŠ‚æ•°é‡
+#define  MaxDefaultTsFmp4FileByteCount      1024*1024*5 //ç¼ºçœTSã€FMP4æ–‡ä»¶å­—èŠ‚å¤§å° 
 
 class CNetServerHLS : public CNetRevcBase
 {
@@ -14,20 +14,20 @@ public:
     virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
 	virtual int ProcessNetData() ;
 
-	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
+	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
 
-	virtual int SendVideo() ;//·¢ËÍÊÓÆµÊı¾İ
-	virtual int SendAudio() ;//·¢ËÍÒôÆµÊı¾İ
-	virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-	virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+	virtual int SendVideo() ;//å‘é€è§†é¢‘æ•°æ®
+	virtual int SendAudio() ;//å‘é€éŸ³é¢‘æ•°æ®
+	virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+	virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
-	int          SendLiveHLS();//·¢ËÍÊµ¿öµÄhls 
-	int          SendRecordHLS();//·¢ËÍÂ¼Ïñ»Ø·ÅµÄhls 
+	int          SendLiveHLS();//å‘é€å®å†µçš„hls 
+	int          SendRecordHLS();//å‘é€å½•åƒå›æ”¾çš„hls 
 
 private :
-	unsigned char*          pTsFileBuffer;//¶ÁÈ¡TS¡¢FMP4ÎÄ¼ş»º´æ
-	int                     nCurrentTsFileBufferSize; //µ±Ç°TS¡¢FMP4»º´æ×Ö½Ú´óĞ¡ 
+	unsigned char*          pTsFileBuffer;//è¯»å–TSã€FMP4æ–‡ä»¶ç¼“å­˜
+	int                     nCurrentTsFileBufferSize; //å½“å‰TSã€FMP4ç¼“å­˜å­—èŠ‚å¤§å° 
 
 	bool                    ReadHttpRequest();
 	char                    szHttpRequestBuffer[string_length_4096];
@@ -36,11 +36,11 @@ private :
  	char                    szCookieNumber[64];
 	char                    szDateTime1[64];
 	char                    szDateTime2[64];
-	bool                    bRequestHeadFlag; //²ÉÓÃheadÇëÇó·½Ê½ 
-	char                    szOrigin[string_length_2048];//À´Ô´
+	bool                    bRequestHeadFlag; //é‡‡ç”¨headè¯·æ±‚æ–¹å¼ 
+	char                    szOrigin[string_length_2048];//æ¥æº
 	int64_t                 GetTsFileNameOrder(char* szTsFileName);
-	int64_t                 nTsFileNameOrder; //TSÇĞÆ¬ÎÄ¼şĞòºÅ 0 £¬1 £¬2 £¬3 ~ N
-	char                    szConnectionType[64];//Close¡¢ Keep-live
+	int64_t                 nTsFileNameOrder; //TSåˆ‡ç‰‡æ–‡ä»¶åºå· 0 ï¼Œ1 ï¼Œ2 ï¼Œ3 ~ N
+	char                    szConnectionType[64];//Closeã€ Keep-live
 	CABLSipParse            httpParse;
 	unsigned long           fFileByteCount;
 	bool                    GetHttpRequestFileName(char* szGetRequestFile, char* szHttpHeadData);
@@ -48,13 +48,13 @@ private :
 
 	char                    httpResponseData[string_length_4096];
 	char                    szM3u8Content[string_length_512K];
-	unsigned char           netDataCache[MaxHttp_FlvNetCacheBufferLength+4]; //ÍøÂçÊı¾İ»º´æ
-	int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-	int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+	unsigned char           netDataCache[MaxHttp_FlvNetCacheBufferLength+4]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+	int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+	int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
 	int                     MaxNetDataCacheCount;
  	int                     data_Length;
-	char                    szPushName[string_length_4096];//hls ¶ÔÓÚµÄÍÆÁ÷Ãû×Ö
-	char                    szRequestFileName[string_length_4096];//httpÇëÇóµÄÎÄ¼şÃû×Ö 
+	char                    szPushName[string_length_4096];//hls å¯¹äºçš„æ¨æµåå­—
+	char                    szRequestFileName[string_length_4096];//httpè¯·æ±‚çš„æ–‡ä»¶åå­— 
 	char                    szReadFileName[string_length_4096];
 	volatile bool           bFindHLSNameFlag;
 };

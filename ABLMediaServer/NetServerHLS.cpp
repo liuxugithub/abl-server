@@ -1,10 +1,10 @@
 /*
-¹¦ÄÜ£º
-       ÊµÏÖHLS·şÎñÆ÷µÄÃ½ÌåÊı¾İ·¢ËÍ¹¦ÄÜ 
-ÈÕÆÚ    2021-05-20   Êµ¿öhlsÖ§³Ö
-        2023-11-06   Ôö¼ÓÂ¼Ïñ»Ø·ÅhlsµÄÖ§³Ö 
+åŠŸèƒ½ï¼š
+       å®ç°HLSæœåŠ¡å™¨çš„åª’ä½“æ•°æ®å‘é€åŠŸèƒ½ 
+æ—¥æœŸ    2021-05-20   å®å†µhlsæ”¯æŒ
+        2023-11-06   å¢åŠ å½•åƒå›æ”¾hlsçš„æ”¯æŒ 
 
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -20,13 +20,13 @@ extern boost::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL, 
 extern std::shared_ptr<CMediaStreamSource>  GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
 #endif
 
-extern CMediaFifo                      pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                      pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern bool                            DeleteClientMediaStreamSource(uint64_t nClient);
-extern char                            ABL_wwwMediaPath[256]; //www ×ÓÂ·¾¶
+extern char                            ABL_wwwMediaPath[256]; //www å­è·¯å¾„
 extern MediaServerPort                 ABL_MediaServerPort;
-extern uint64_t                        ABL_nBaseCookieNumber ; //Cookie ĞòºÅ 
+extern uint64_t                        ABL_nBaseCookieNumber ; //Cookie åºå· 
 extern uint64_t                        GetCurrentSecond();
-extern CMediaFifo                      pMessageNoticeFifo; //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                      pMessageNoticeFifo; //æ¶ˆæ¯é€šçŸ¥FIFO
 
 CNetServerHLS::CNetServerHLS(NETHANDLE hServer, NETHANDLE hClient, char* szIP, unsigned short nPort,char* szShareMediaURL)
 {
@@ -39,7 +39,7 @@ CNetServerHLS::CNetServerHLS(NETHANDLE hServer, NETHANDLE hClient, char* szIP, u
 
 	MaxNetDataCacheCount = MaxHttp_FlvNetCacheBufferLength;
 	memset(netDataCache, 0x00, sizeof(netDataCache));
-	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ÍøÂçÊı¾İ»º´æ´óĞ¡
+	netDataCacheLength = data_Length = nNetStart = nNetEnd = 0;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
 	bFindHLSNameFlag = false;
 	memset(szRequestFileName, 0x00, sizeof(szRequestFileName));
 
@@ -47,14 +47,14 @@ CNetServerHLS::CNetServerHLS(NETHANDLE hServer, NETHANDLE hClient, char* szIP, u
 	bRequestHeadFlag = false;
 	memset(szCookieNumber, 0x00, sizeof(szCookieNumber));
 
-	//Ê×´Î·ÖÅäÄÚ´æ 
+	//é¦–æ¬¡åˆ†é…å†…å­˜ 
 	pTsFileBuffer = NULL;
 	while(pTsFileBuffer == NULL)
 	{
 		nCurrentTsFileBufferSize = MaxDefaultTsFmp4FileByteCount;
 		pTsFileBuffer = new unsigned char[nCurrentTsFileBufferSize];
 	}
-	WriteLog(Log_Debug, "CNetServerHLS ¹¹Ôì = %X,  nClient = %llu ",this, nClient);
+	WriteLog(Log_Debug, "CNetServerHLS æ„é€  = %X,  nClient = %llu ",this, nClient);
 }
 
 CNetServerHLS::~CNetServerHLS()
@@ -69,7 +69,7 @@ CNetServerHLS::~CNetServerHLS()
 	}
 	httpParse.FreeSipString();
  
-	WriteLog(Log_Debug, "CNetServerHLS Îö¹¹ = %X  szRequestFileName = %s, nClient = %llu \r\n", this, szRequestFileName, nClient);
+	WriteLog(Log_Debug, "CNetServerHLS ææ„ = %X  szRequestFileName = %s, nClient = %llu \r\n", this, szRequestFileName, nClient);
 	malloc_trim(0);
 }
 
@@ -111,21 +111,21 @@ int CNetServerHLS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle
 		return -1;
 	std::lock_guard<std::mutex> lock(netDataLock);
 
-	//ÍøÂç¶ÏÏß¼ì²â
+	//ç½‘ç»œæ–­çº¿æ£€æµ‹
 	nRecvDataTimerBySecond = 0;
 
-	//WriteLog(Log_Debug, "CNetServerHLS= %X , nClient = %llu ,ÊÕµ½Æ¬¶ÎÊı¾İ\r\n%s",this,nClient,pData);
+	//WriteLog(Log_Debug, "CNetServerHLS= %X , nClient = %llu ,æ”¶åˆ°ç‰‡æ®µæ•°æ®\r\n%s",this,nClient,pData);
  
 	if (MaxNetDataCacheCount - nNetEnd >= nDataLength)
-	{//Ê£Óà¿Õ¼ä×ã¹»
+	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 		netDataCacheLength += nDataLength;
 		nNetEnd += nDataLength;
 	}
 	else
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 		if (netDataCacheLength > 0 && netDataCacheLength == (nNetEnd - nNetStart) )
-		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 			nNetStart = 0;
 			nNetEnd = netDataCacheLength;
@@ -133,20 +133,20 @@ int CNetServerHLS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle
 			if (MaxNetDataCacheCount - nNetEnd < nDataLength)
 			{
 				nNetStart = nNetEnd = netDataCacheLength = 0;
-				WriteLog(Log_Debug, "CNetRtspServer = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞÉ¾³ı", this, nClient);
+				WriteLog(Log_Debug, "CNetRtspServer = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œåˆ é™¤", this, nClient);
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 				return 0;
 			}
-			//Çå¿ÕÀúÊ··Ï¾ÉÊı¾İ
+			//æ¸…ç©ºå†å²åºŸæ—§æ•°æ®
 			memset(netDataCache + nNetEnd, 0x00, sizeof(netDataCache) - nNetEnd);
 		}
 		else
-		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 			nNetStart = 0;
 			nNetEnd = 0;
 			netDataCacheLength = 0;
 
-			//Çå¿ÕÀúÊ··Ï¾ÉÊı¾İ
+			//æ¸…ç©ºå†å²åºŸæ—§æ•°æ®
 			memset(netDataCache , 0x00, sizeof(netDataCache));
 		}
 		memcpy(netDataCache + nNetEnd, pData, nDataLength);
@@ -156,7 +156,7 @@ int CNetServerHLS::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle
 	return true;
 }
 
-//´ÓHTTPÍ·ÖĞ»ñÈ¡ÇëÇóµÄÎÄ¼şÃû
+//ä»HTTPå¤´ä¸­è·å–è¯·æ±‚çš„æ–‡ä»¶å
 bool CNetServerHLS::GetHttpRequestFileName(char* szGetRequestFile,char* szHttpHeadData)
 {
 	string  strHttpHead = (char*)szHttpHeadData;
@@ -172,7 +172,7 @@ bool CNetServerHLS::GetHttpRequestFileName(char* szGetRequestFile,char* szHttpHe
 		strcpy(szFindHead, "GET ");
 		nPos1 = strHttpHead.find(szFindHead, 0);
 	}
-	else//²ÉÓÃhead ÇëÇóm3u8 ÎÄ¼ş 
+	else//é‡‡ç”¨head è¯·æ±‚m3u8 æ–‡ä»¶ 
 		bRequestHeadFlag = true;
 
 	nHeadLength = strlen(szFindHead);
@@ -183,14 +183,14 @@ bool CNetServerHLS::GetHttpRequestFileName(char* szGetRequestFile,char* szHttpHe
 		if (nPos2 > 0)
 		{
 			memcpy(szGetRequestFile, szHttpHeadData + nPos1 + nHeadLength, nPos2 - nPos1 - nHeadLength);
- 			//WriteLog(Log_Debug, "CNetServerHLS=%X ,nClient = %llu ,¿½±´³öHTTP ÇëÇó ÎÄ¼şÃû×Ö %s ", this, nClient, szGetRequestFile);
+ 			//WriteLog(Log_Debug, "CNetServerHLS=%X ,nClient = %llu ,æ‹·è´å‡ºHTTP è¯·æ±‚ æ–‡ä»¶åå­— %s ", this, nClient, szGetRequestFile);
 			return true;
 		}
 	}
 	return false;
 }
 
-//¶ÁÈ¡httpÇëÇóbuffer 
+//è¯»å–httpè¯·æ±‚buffer 
 bool  CNetServerHLS::ReadHttpRequest()
 {
 	std::lock_guard<std::mutex> lock(netDataLock);
@@ -208,8 +208,8 @@ bool  CNetServerHLS::ReadHttpRequest()
 	memset(szHttpRequestBuffer, 0x00, sizeof(szHttpRequestBuffer));
 	memcpy(szHttpRequestBuffer, netDataCache + nNetStart , (nPos - nNetStart) + 4);
 
-	netDataCacheLength   -=   (nPos - nNetStart) + 4 ; //Õâ¸ö4 £¬¾ÍÊÇ "\r\n\r\n" , ÒÑ¾­¿½±´×ßÁË¡£
-	nNetStart             =    nPos  + 4 ; //Õâ¸ö4 £¬¾ÍÊÇ "\r\n\r\n"£¬ ÒÑ¾­¿½±´×ßÁË¡£
+	netDataCacheLength   -=   (nPos - nNetStart) + 4 ; //è¿™ä¸ª4 ï¼Œå°±æ˜¯ "\r\n\r\n" , å·²ç»æ‹·è´èµ°äº†ã€‚
+	nNetStart             =    nPos  + 4 ; //è¿™ä¸ª4 ï¼Œå°±æ˜¯ "\r\n\r\n"ï¼Œ å·²ç»æ‹·è´èµ°äº†ã€‚
 
  	return true;
 }
@@ -221,17 +221,17 @@ int CNetServerHLS::ProcessNetData()
 
 	if (netDataCacheLength > string_length_4096 )
 	{
-		WriteLog(Log_Debug, "CNetServerHLS = %X , nClient = %llu ,netDataCacheLength = %d, ·¢ËÍ¹ıÀ´µÄurlÊı¾İ³¤¶È·Ç·¨ ,Á¢¼´É¾³ı ", this, nClient, netDataCacheLength);
+		WriteLog(Log_Debug, "CNetServerHLS = %X , nClient = %llu ,netDataCacheLength = %d, å‘é€è¿‡æ¥çš„urlæ•°æ®é•¿åº¦éæ³• ,ç«‹å³åˆ é™¤ ", this, nClient, netDataCacheLength);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return -1;
 	}
 
   	if (ReadHttpRequest() == false )
 	{
-		WriteLog(Log_Debug, "CNetServerHLS = %X ,nClient = %llu , Êı¾İÉĞÎ´½ÓÊÕÍêÕû ",this,nClient);
+		WriteLog(Log_Debug, "CNetServerHLS = %X ,nClient = %llu , æ•°æ®å°šæœªæ¥æ”¶å®Œæ•´ ",this,nClient);
 		if (memcmp(netDataCache, "GET ", 4) != 0)
 		{
-			WriteLog(Log_Debug, "CNetServerHLS = %X , nClient = %llu , ½ÓÊÕµÄÊı¾İ·Ç·¨ ",this, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS = %X , nClient = %llu , æ¥æ”¶çš„æ•°æ®éæ³• ",this, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		}
 		return -1;
@@ -255,14 +255,14 @@ int CNetServerHLS::ProcessNetData()
 	sprintf(szDateTime2, "Tue, Jun %02d %04d %02d:%02d:%02d GMT", local->tm_mday,local->tm_year+1900, local->tm_hour - 8, local->tm_min+2, local->tm_sec);
 #endif
 
-	//·ÖÎöhttpÍ·
+	//åˆ†æhttpå¤´
 	httpParse.ParseSipString((char*)szHttpRequestBuffer);
 
-	//»ñÈ¡³öHTTPÇëÇóµÄÎÄ¼şÃû×Ö 
+	//è·å–å‡ºHTTPè¯·æ±‚çš„æ–‡ä»¶åå­— 
 	memset(szRequestFileName, 0x00, sizeof(szRequestFileName));
 	if (!GetHttpRequestFileName(szRequestFileName, szHttpRequestBuffer))
 	{
-		WriteLog(Log_Debug, "CNetServerHLS=%X, »ñÈ¡http ÇëÇóÎÄ¼şÊ§°Ü£¡ nClient = %llu ", this, nClient);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, è·å–http è¯·æ±‚æ–‡ä»¶å¤±è´¥ï¼ nClient = %llu ", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 		return -1;
 	}  
@@ -270,7 +270,7 @@ int CNetServerHLS::ProcessNetData()
  	string strRequestFileName = szRequestFileName;
 	int    nPos = 0 ;
 
-    //¿½±´¼øÈ¨²ÎÊı
+    //æ‹·è´é‰´æƒå‚æ•°
 	if (strlen(szPlayParams) == 0 && strstr(szRequestFileName,".m3u8") != NULL )
 	{
 		nPos = strRequestFileName.find("?", 0);
@@ -291,7 +291,7 @@ int CNetServerHLS::ProcessNetData()
 	}
 	SplitterAppStream(szPushName);
 
-	//·¢ËÍ²¥·ÅÊÂ¼şÍ¨Öª£¬ÓÃÓÚ²¥·Å¼øÈ¨
+	//å‘é€æ’­æ”¾äº‹ä»¶é€šçŸ¥ï¼Œç”¨äºæ’­æ”¾é‰´æƒ
 	if (ABL_MediaServerPort.hook_enable == 1 && bOn_playFlag == false && strstr(szRequestFileName, ".m3u8") != NULL)
 	{
  		bOn_playFlag = true;
@@ -301,40 +301,40 @@ int CNetServerHLS::ProcessNetData()
 		pMessageNoticeFifo.push((unsigned char*)&msgNotice, sizeof(MessageNoticeStruct));
 	}
 
-  	//WriteLog(Log_Debug, "CNetServerHLS=%X, »ñÈ¡µ½HLSµÄÍÆÁ÷Ô´Ãû×Ö szPushName = %s , nClient = %llu ", this, szPushName, nClient);
+  	//WriteLog(Log_Debug, "CNetServerHLS=%X, è·å–åˆ°HLSçš„æ¨æµæºåå­— szPushName = %s , nClient = %llu ", this, szPushName, nClient);
 
-	//»ñÈ¡Connection Á¬½Ó·½Ê½£º Close ,Keep-Live  
+	//è·å–Connection è¿æ¥æ–¹å¼ï¼š Close ,Keep-Live  
 	memset(szConnectionType, 0x00, sizeof(szConnectionType));
 	if (!httpParse.GetFieldValue("Connection", szConnectionType))
 		strcpy(szConnectionType, "Close");
 
-	//¸üĞÂCookie 
+	//æ›´æ–°Cookie 
  	memset(szCookieNumber, 0x00, sizeof(szCookieNumber));
-#if  1 //²ÉÓÃ×ÔÑĞµÄCookieËã·¨
+#if  1 //é‡‡ç”¨è‡ªç ”çš„Cookieç®—æ³•
 	sprintf(szCookieNumber, "ABLMediaServer%018llu", ABL_nBaseCookieNumber);
 	ABL_nBaseCookieNumber ++;
 #else 
-	boost::uuids::uuid a_uuid = boost::uuids::random_generator()(); // ÕâÀïÊÇÁ½¸ö() £¬ÒòÎªÕâÀïÊÇµ÷ÓÃµÄ () µÄÔËËã·ûÖØÔØ
+	boost::uuids::uuid a_uuid = boost::uuids::random_generator()(); // è¿™é‡Œæ˜¯ä¸¤ä¸ª() ï¼Œå› ä¸ºè¿™é‡Œæ˜¯è°ƒç”¨çš„ () çš„è¿ç®—ç¬¦é‡è½½
 	string tmp_uuid = boost::uuids::to_string(a_uuid);
 	boost::algorithm::erase_all(tmp_uuid, "-");
 	strcpy(szCookieNumber,tmp_uuid.c_str());
 #endif
 
-	//»ñÈ¡ szOrigin
+	//è·å– szOrigin
 	memset(szOrigin, 0x00, sizeof(szOrigin));
 	httpParse.GetFieldValue("Origin", szOrigin);
 	if (strlen(szOrigin) == 0)
 		strcpy(szOrigin, "*");
  	
-	//WriteLog(Log_Debug, "CNetServerHLS= %X, nClient = %llu , »ñÈ¡µÄÇëÇóÎÄ¼ş szRequestFileName = %s ", this,  nClient, szRequestFileName);
+	//WriteLog(Log_Debug, "CNetServerHLS= %X, nClient = %llu , è·å–çš„è¯·æ±‚æ–‡ä»¶ szRequestFileName = %s ", this,  nClient, szRequestFileName);
 	if (strstr(szRequestFileName, RecordFileReplaySplitter) != NULL)
-	{//Â¼Ïñ»Ø·Å
+	{//å½•åƒå›æ”¾
 		SendRecordHLS();
-	}else //Êµ¿ö²¥·Å 
-	    SendLiveHLS();//·¢ËÍÊµ¿öµÄhls 
+	}else //å®å†µæ’­æ”¾ 
+	    SendLiveHLS();//å‘é€å®å†µçš„hls 
 
-#if 0  //·şÎñÆ÷²»ÄÜÖ÷¶¯¶Ï¿ª£¬·ñÔòVLC²¥·Å²»Õı³£ ,ffplay Ò²¾­³£²¥·Å²»Õı³£
-	  //·¢ËÍÍê±Ï,Èç¹ûÊÇ¶ÌÁ¬½Ó£¬Á¢¼´É¾³ı
+#if 0  //æœåŠ¡å™¨ä¸èƒ½ä¸»åŠ¨æ–­å¼€ï¼Œå¦åˆ™VLCæ’­æ”¾ä¸æ­£å¸¸ ,ffplay ä¹Ÿç»å¸¸æ’­æ”¾ä¸æ­£å¸¸
+	  //å‘é€å®Œæ¯•,å¦‚æœæ˜¯çŸ­è¿æ¥ï¼Œç«‹å³åˆ é™¤
 	  if(strcmp(szConnectionType,"Close") == 0 || strcmp(szConnectionType, "close") == 0 || bRequestHeadFlag == true)
 	      pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 #endif
@@ -346,11 +346,11 @@ int CNetServerHLS::ProcessNetData()
 
 int CNetServerHLS::SendLiveHLS()
 {
-	//¸ù¾İÍÆÁ÷Ãû×ÖÕÒµ½
+	//æ ¹æ®æ¨æµåå­—æ‰¾åˆ°
 	auto pushClient = GetMediaStreamSource(szPushName, true);
 	if (pushClient == NULL)
 	{
-		WriteLog(Log_Debug, "CNetServerHLS=%X, Ã»ÓĞÍÆÁ÷¶ÔÏóµÄµØÖ· %s nClient = %llu ", this, szPushName, nClient);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, æ²¡æœ‰æ¨æµå¯¹è±¡çš„åœ°å€ %s nClient = %llu ", this, szPushName, nClient);
 
 		sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 		nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -359,17 +359,17 @@ int CNetServerHLS::SendLiveHLS()
 		return -1;
 	}
 	readerCount = pushClient->mediaSendMap.size();
-	//¸üĞÂHLS×îºó¹Û¿´Ê±¼ä,ÒòÎªHLS²¥·Å£¬²ÉÓÃÕâÖÖ·½Ê½À´ÅĞ¶ÏÄ³Â·Á÷ÊÇ·ñÔÚ¹Û¿´¡¡
+	//æ›´æ–°HLSæœ€åè§‚çœ‹æ—¶é—´,å› ä¸ºHLSæ’­æ”¾ï¼Œé‡‡ç”¨è¿™ç§æ–¹å¼æ¥åˆ¤æ–­æŸè·¯æµæ˜¯å¦åœ¨è§‚çœ‹ã€€
 	pushClient->nLastWatchTime = pushClient->nRecordLastWatchTime = pushClient->nLastWatchTimeDisconect = GetCurrentSecond();
 
-	//¼ÇÏÂÃ½ÌåÔ´
+	//è®°ä¸‹åª’ä½“æº
 	sprintf(m_addStreamProxyStruct.url, "http://localhost:%d/%s/%s.m3u8", ABL_MediaServerPort.nHlsPort, m_addStreamProxyStruct.app, m_addStreamProxyStruct.stream);
 
 	if (strstr(szRequestFileName, ".m3u8") != NULL)
-	{//ÇëÇóM3U8ÎÄ¼ş
+	{//è¯·æ±‚M3U8æ–‡ä»¶
 		if (strlen(pushClient->szDataM3U8) == 0)
-		{//m3u8ÎÄ¼şÉĞÎ´Éú³É£¬¼´¸Õ¸Õ¿ªÊ¼ÇĞÆ¬£¬µ«ÊÇ»¹²»¹»3¸öÎÄ¼ş 
-			WriteLog(Log_Debug, "CNetServerHLS=%X, m3u8ÎÄ¼şÉĞÎ´Éú³É£¬¼´¸Õ¸Õ¿ªÊ¼ÇĞÆ¬£¬µ«ÊÇ»¹²»¹»3¸öTSÎÄ¼ş %s nClient = %llu ", this, szPushName, nClient);
+		{//m3u8æ–‡ä»¶å°šæœªç”Ÿæˆï¼Œå³åˆšåˆšå¼€å§‹åˆ‡ç‰‡ï¼Œä½†æ˜¯è¿˜ä¸å¤Ÿ3ä¸ªæ–‡ä»¶ 
+			WriteLog(Log_Debug, "CNetServerHLS=%X, m3u8æ–‡ä»¶å°šæœªç”Ÿæˆï¼Œå³åˆšåˆšå¼€å§‹åˆ‡ç‰‡ï¼Œä½†æ˜¯è¿˜ä¸å¤Ÿ3ä¸ªTSæ–‡ä»¶ %s nClient = %llu ", this, szPushName, nClient);
 
 			sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -381,10 +381,10 @@ int CNetServerHLS::SendLiveHLS()
 		memset(szM3u8Content, 0x00, sizeof(szM3u8Content));
 		strcpy(szM3u8Content, pushClient->szDataM3U8);
 		if (bRequestHeadFlag == true)
-		{//HEAD ÇëÇó
+		{//HEAD è¯·æ±‚
 			sprintf(httpResponseData, "HTTP/1.1 200 OK\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: %s\r\nConnection: close\r\nContent-Length: 0\r\nDate: %s\r\nServer: %s\r\n\r\n", szOrigin, szDateTime1, MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
-			WriteLog(Log_Debug, "CNetServerHLS=%X, »Ø¸´HEADÇëÇó httpResponseData = %s, nClient = %llu ", this, httpResponseData, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS=%X, å›å¤HEADè¯·æ±‚ httpResponseData = %s, nClient = %llu ", this, httpResponseData, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return 0;
 		}
@@ -398,18 +398,18 @@ int CNetServerHLS::SendLiveHLS()
 		nWriteRet2 = XHNetSDK_Write(nClient, (unsigned char*)szM3u8Content, strlen(szM3u8Content), ABL_MediaServerPort.nSyncWritePacket);
 		if (nWriteRet != 0 || nWriteRet2 != 0)
 		{
-			WriteLog(Log_Debug, "CNetServerHLS=%X, »Ø¸´httpÊ§°Ü szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS=%X, å›å¤httpå¤±è´¥ szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1;
 		}
 
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ·¢ËÍÍê±Ïm3u8ÎÄ¼ş szRequestFileName = %s, nClient = %llu , ÎÄ¼ş×Ö½Ú´óĞ¡ %d ", this, szRequestFileName, nClient, strlen(szM3u8Content));
-		//WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu ·¢³öhttp»Ø¸´£º\r\n%s", this, nClient, httpResponseData);
-		//WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu ·¢³öhttp»Ø¸´£º\r\n%s", this, nClient, szM3u8Content);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, å‘é€å®Œæ¯•m3u8æ–‡ä»¶ szRequestFileName = %s, nClient = %llu , æ–‡ä»¶å­—èŠ‚å¤§å° %d ", this, szRequestFileName, nClient, strlen(szM3u8Content));
+		//WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu å‘å‡ºhttpå›å¤ï¼š\r\n%s", this, nClient, httpResponseData);
+		//WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu å‘å‡ºhttpå›å¤ï¼š\r\n%s", this, nClient, szM3u8Content);
 		return 0;
 	}
 	else if (strstr(szRequestFileName, ".ts") != NULL || strstr(szRequestFileName, ".mp4") != NULL)
-	{//ÇëÇóTSÎÄ¼ş 
+	{//è¯·æ±‚TSæ–‡ä»¶ 
 		nTsFileNameOrder = GetTsFileNameOrder(szRequestFileName);
 		if (nTsFileNameOrder == -1)
 		{
@@ -417,11 +417,11 @@ int CNetServerHLS::SendLiveHLS()
 			return -1;
 		}
 
-		//TSÎÄ¼ş×Ü×Ö½ÚÊı
+		//TSæ–‡ä»¶æ€»å­—èŠ‚æ•°
 		fFileByteCount = pushClient->GetTsFileSizeByOrder(nTsFileNameOrder);
 		if (fFileByteCount <= 0)
-		{//TSÎÄ¼ş×Ö½ÚÊıÁ¿ÓĞÎó
-			WriteLog(Log_Debug, "CNetServerHLS=%X, ÎÄ¼ş´ò¿ªÊ§°Ü szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
+		{//TSæ–‡ä»¶å­—èŠ‚æ•°é‡æœ‰è¯¯
+			WriteLog(Log_Debug, "CNetServerHLS=%X, æ–‡ä»¶æ‰“å¼€å¤±è´¥ szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
 
 			sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -430,26 +430,26 @@ int CNetServerHLS::SendLiveHLS()
 			return -1;
 		}
 
-		//Èç¹ûÒª¶ÁÈ¡µÄÎÄ¼ş×Ö½ÚÊı´óÓÚ  nCurrentTsFileBufferSize
+		//å¦‚æœè¦è¯»å–çš„æ–‡ä»¶å­—èŠ‚æ•°å¤§äº  nCurrentTsFileBufferSize
 		if (fFileByteCount > nCurrentTsFileBufferSize)
 		{
 			delete[] pTsFileBuffer;
-			nCurrentTsFileBufferSize = fFileByteCount + 1024 * 512; //ÔÙÀ©´ó512K 
+			nCurrentTsFileBufferSize = fFileByteCount + 1024 * 512; //å†æ‰©å¤§512K 
 			pTsFileBuffer = new unsigned char[nCurrentTsFileBufferSize];
 		}
 
 		if (ABL_MediaServerPort.nHLSCutType == 1)
-		{//ÇĞÆ¬µ½Ó²ÅÌ
+		{//åˆ‡ç‰‡åˆ°ç¡¬ç›˜
 #ifdef OS_System_Windows
 			sprintf(szReadFileName, "%s\\%s", ABL_wwwMediaPath, szRequestFileName);
 #else 
 			sprintf(szReadFileName, "%s/%s", ABL_wwwMediaPath, szRequestFileName);
 #endif
-			WriteLog(Log_Debug, "CNetServerHLS=%X, ¿ªÊ¼¶ÁÈ¡TSÎÄ¼ş szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS=%X, å¼€å§‹è¯»å–TSæ–‡ä»¶ szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
 			FILE* tsFile = fopen(szReadFileName, "rb");
 			if (tsFile == NULL)
-			{//´ò¿ªTSÎÄ¼şÊ§°Ü
-				WriteLog(Log_Debug, "CNetServerHLS=%X, ÎÄ¼ş´ò¿ªÊ§°Ü szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
+			{//æ‰“å¼€TSæ–‡ä»¶å¤±è´¥
+				WriteLog(Log_Debug, "CNetServerHLS=%X, æ–‡ä»¶æ‰“å¼€å¤±è´¥ szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
 
 				sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 				nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -464,13 +464,13 @@ int CNetServerHLS::SendLiveHLS()
 		{
 			if (ABL_MediaServerPort.nH265CutType == 2)
 			{
-				if (nTsFileNameOrder == 0)//ÇëÇóµÄÊÇ SPS \ PPS µÄ 0.mp4 ÎÄ¼ş 
+				if (nTsFileNameOrder == 0)//è¯·æ±‚çš„æ˜¯ SPS \ PPS çš„ 0.mp4 æ–‡ä»¶ 
 				{
 					if (pushClient->nFmp4SPSPPSLength > 0)
 						memcpy(pTsFileBuffer, pushClient->pFmp4SPSPPSBuffer, pushClient->nFmp4SPSPPSLength);
 					else
 					{
-						WriteLog(Log_Debug, "CNetServerHLS=%X, fmp4 ÇĞÆ¬Ã»ÓĞÉú³É 0.mp4 ÎÄ¼ş szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
+						WriteLog(Log_Debug, "CNetServerHLS=%X, fmp4 åˆ‡ç‰‡æ²¡æœ‰ç”Ÿæˆ 0.mp4 æ–‡ä»¶ szReadFileName = %s nClient = %llu ", this, szReadFileName, nClient);
 
 						sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 						nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -486,7 +486,7 @@ int CNetServerHLS::SendLiveHLS()
 				pushClient->CopyTsFileBuffer(nTsFileNameOrder, pTsFileBuffer);
 		}
 
-		//·¢ËÍhttpÍ·
+		//å‘é€httpå¤´
 		sprintf(httpResponseData, "HTTP/1.1 200 OK\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: %s\r\nConnection: %s\r\nContent-Length: %d\r\nContent-Type: video/mp2t; charset=utf-8\r\nDate: %s\r\nkeep-Alive: timeout=30, max=100\r\nServer: %s\r\n\r\n", szOrigin,
 			szConnectionType,
 			fFileByteCount,
@@ -494,7 +494,7 @@ int CNetServerHLS::SendLiveHLS()
 			MediaServerVerson);
 		nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
 
-		//·¢ËÍTSÂëÁ÷ 
+		//å‘é€TSç æµ 
 		int             nPos = 0;
 		while (fFileByteCount > 0 && pTsFileBuffer != NULL)
 		{
@@ -512,17 +512,17 @@ int CNetServerHLS::SendLiveHLS()
 			}
 
 			if (nWriteRet2 != 0)
-			{//·¢ËÍ³ö´í
+			{//å‘é€å‡ºé”™
 				pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 				break;
 			}
 		}
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ·¢ËÍÍê±ÏTS¡¢FMP4 ÎÄ¼ş szRequestFileName = %s, nClient = %llu ,ÎÄ¼ş×Ö½Ú´óĞ¡ %d", this, szRequestFileName, nClient, nPos);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, å‘é€å®Œæ¯•TSã€FMP4 æ–‡ä»¶ szRequestFileName = %s, nClient = %llu ,æ–‡ä»¶å­—èŠ‚å¤§å° %d", this, szRequestFileName, nClient, nPos);
 		return 0;
 	}
 	else
 	{
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ÇëÇó http ÎÄ¼şÀàĞÍÓĞÎó szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, è¯·æ±‚ http æ–‡ä»¶ç±»å‹æœ‰è¯¯ szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 		return -1;
 	}
@@ -532,7 +532,7 @@ int CNetServerHLS::SendLiveHLS()
 int CNetServerHLS::SendRecordHLS()
 {
  	if (strstr(szRequestFileName, ".m3u8") != NULL)
-	{//ÇëÇóM3U8ÎÄ¼ş
+	{//è¯·æ±‚M3U8æ–‡ä»¶
 		string  strTemp = szRequestFileName;
  
 #ifdef USE_BOOST
@@ -551,8 +551,8 @@ int CNetServerHLS::SendRecordHLS()
 		fReadM3u8 = fopen(szRequestFileName, "rb");
 		
  		if (fReadM3u8  == NULL)
-		{//²»´æÔÚm3u8ÎÄ¼ş  
-			WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu , ²»´æÔÚÎÄ¼ş %s  ", this, nClient, szRequestFileName);
+		{//ä¸å­˜åœ¨m3u8æ–‡ä»¶  
+			WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu , ä¸å­˜åœ¨æ–‡ä»¶ %s  ", this, nClient, szRequestFileName);
 
 			sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -566,10 +566,10 @@ int CNetServerHLS::SendRecordHLS()
 		fclose(fReadM3u8);
 
 		if (bRequestHeadFlag == true)
-		{//HEAD ÇëÇó
+		{//HEAD è¯·æ±‚
 			sprintf(httpResponseData, "HTTP/1.1 200 OK\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: %s\r\nConnection: close\r\nContent-Length: 0\r\nDate: %s\r\nServer: %s\r\n\r\n", szOrigin, szDateTime1, MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
-			WriteLog(Log_Debug, "CNetServerHLS=%X, »Ø¸´HEADÇëÇó httpResponseData = %s, nClient = %llu ", this, httpResponseData, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS=%X, å›å¤HEADè¯·æ±‚ httpResponseData = %s, nClient = %llu ", this, httpResponseData, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return 0;
 		}
@@ -583,15 +583,15 @@ int CNetServerHLS::SendRecordHLS()
 		nWriteRet2 = XHNetSDK_Write(nClient, (unsigned char*)szM3u8Content, strlen(szM3u8Content), ABL_MediaServerPort.nSyncWritePacket);
 		if (nWriteRet != 0 || nWriteRet2 != 0)
 		{
-			WriteLog(Log_Debug, "CNetServerHLS=%X, »Ø¸´httpÊ§°Ü szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
+			WriteLog(Log_Debug, "CNetServerHLS=%X, å›å¤httpå¤±è´¥ szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1;
 		} 
 
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ·¢ËÍÍê±Ïm3u8ÎÄ¼ş szRequestFileName = %s, nClient = %llu , ÎÄ¼ş×Ö½Ú´óĞ¡ %d ", this, szRequestFileName, nClient, strlen(szM3u8Content));
+		WriteLog(Log_Debug, "CNetServerHLS=%X, å‘é€å®Œæ¯•m3u8æ–‡ä»¶ szRequestFileName = %s, nClient = %llu , æ–‡ä»¶å­—èŠ‚å¤§å° %d ", this, szRequestFileName, nClient, strlen(szM3u8Content));
  	}
 	else if (strstr(szRequestFileName, ".ts") != NULL || strstr(szRequestFileName, ".mp4") != NULL)
-	{//ÇëÇóTSÎÄ¼ş 
+	{//è¯·æ±‚TSæ–‡ä»¶ 
 		string  strTemp = szRequestFileName;
 
 #ifdef USE_BOOST
@@ -605,8 +605,8 @@ int CNetServerHLS::SendRecordHLS()
 		fReadMP4 = fopen(szRequestFileName, "rb");
 
 		if (fReadMP4 == NULL)
-		{//²»´æÔÚ mp4 ÎÄ¼ş 
-			WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu , ²»´æÔÚÎÄ¼ş %s  ", this, nClient, szRequestFileName);
+		{//ä¸å­˜åœ¨ mp4 æ–‡ä»¶ 
+			WriteLog(Log_Debug, "CNetServerHLS=%X, nClient = %llu , ä¸å­˜åœ¨æ–‡ä»¶ %s  ", this, nClient, szRequestFileName);
 
 			sprintf(httpResponseData, "HTTP/1.1 404 Not Found\r\nConnection: Close\r\nDate: Thu, Feb 18 2021 01:57:15 GMT\r\nKeep-Alive: timeout=30, max=100\r\nAccess-Control-Allow-Origin: *\r\nServer: %s\r\n\r\n", MediaServerVerson);
 			nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
@@ -615,7 +615,7 @@ int CNetServerHLS::SendRecordHLS()
 			return -1;
 		}
 	
-		//»ñÈ¡ÎÄ¼ş´óĞ¡ 
+		//è·å–æ–‡ä»¶å¤§å° 
 #ifdef OS_System_Windows 
 		struct _stat64 fileBuf;
 		int error = _stat64(szRequestFileName, &fileBuf);
@@ -628,7 +628,7 @@ int CNetServerHLS::SendRecordHLS()
 			fFileByteCount = fileBuf.st_size;
 #endif
 
-		//·¢ËÍhttpÍ·
+		//å‘é€httpå¤´
 		sprintf(httpResponseData, "HTTP/1.1 200 OK\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: %s\r\nConnection: %s\r\nContent-Length: %d\r\nContent-Type: video/mp2t; charset=utf-8\r\nDate: %s\r\nkeep-Alive: timeout=30, max=100\r\nServer: %s\r\n\r\n", szOrigin,
 			szConnectionType,
 			fFileByteCount,
@@ -636,7 +636,7 @@ int CNetServerHLS::SendRecordHLS()
 			MediaServerVerson);
 		nWriteRet = XHNetSDK_Write(nClient, (unsigned char*)httpResponseData, strlen(httpResponseData), ABL_MediaServerPort.nSyncWritePacket);
 
-		//·¢ËÍTSÂëÁ÷ 
+		//å‘é€TSç æµ 
 		int             nRead = 0;
 		while (true)
 		{
@@ -649,7 +649,7 @@ int CNetServerHLS::SendRecordHLS()
 				break;
  
 			if (nWriteRet2 != 0)
-			{//·¢ËÍ³ö´í
+			{//å‘é€å‡ºé”™
 		        if(fReadMP4)
 				{
 				  fclose(fReadMP4);
@@ -664,19 +664,19 @@ int CNetServerHLS::SendRecordHLS()
 		   fclose(fReadMP4) ;
 		   fReadMP4 = NULL ;
 		}
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ·¢ËÍÍê±ÏTS¡¢FMP4 ÎÄ¼ş szRequestFileName = %s, nClient = %llu ,ÎÄ¼ş×Ö½Ú´óĞ¡ %d", this, szRequestFileName, nClient, fFileByteCount);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, å‘é€å®Œæ¯•TSã€FMP4 æ–‡ä»¶ szRequestFileName = %s, nClient = %llu ,æ–‡ä»¶å­—èŠ‚å¤§å° %d", this, szRequestFileName, nClient, fFileByteCount);
 		return 0;
 	}
 	else
 	{
-		WriteLog(Log_Debug, "CNetServerHLS=%X, ÇëÇó http ÎÄ¼şÀàĞÍÓĞÎó szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
+		WriteLog(Log_Debug, "CNetServerHLS=%X, è¯·æ±‚ http æ–‡ä»¶ç±»å‹æœ‰è¯¯ szRequestFileName = %s, nClient = %llu ", this, szRequestFileName, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 		return -1;
 	}
 	return 0;
 }
  
-//¸ù¾İTSÎÄ¼şÃû×Ö £¬»ñÈ¡ÎÄ¼şĞòºÅ 
+//æ ¹æ®TSæ–‡ä»¶åå­— ï¼Œè·å–æ–‡ä»¶åºå· 
 int64_t  CNetServerHLS::GetTsFileNameOrder(char* szTsFileName)
 {
 	string strTsFileName = szTsFileName;
@@ -702,13 +702,13 @@ int64_t  CNetServerHLS::GetTsFileNameOrder(char* szTsFileName)
 	return  -1 ;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetServerHLS::SendFirstRequst()
 {
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetServerHLS::RequestM3u8File()
 {
 	return true;

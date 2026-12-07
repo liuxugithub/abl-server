@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ½ÓÊÕpsÁ÷£¬ĞÎ³ÉÃ½ÌåÔ´£¬ÓÃÓÚ½ÓÊÕÍÆËÍpsÁ÷
+åŠŸèƒ½ï¼š
+    æ¥æ”¶psæµï¼Œå½¢æˆåª’ä½“æºï¼Œç”¨äºæ¥æ”¶æ¨é€psæµ
  	 
-ÈÕÆÚ    2022-07-12
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2022-07-12
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -28,10 +28,10 @@ extern MediaServerPort                       ABL_MediaServerPort;
 
 
 
-extern CMediaFifo                            pDisconnectBaseNetFifo;       //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256];   //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo;       //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256];   //å½“å‰è·¯å¾„
 extern int                                   SampleRateArray[];
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
 
 void RTP_DEPACKET_CALL_METHOD RTP10000_rtppacket_callback_recv(_rtp_depacket_cb* cb)
 {
@@ -40,15 +40,15 @@ void RTP_DEPACKET_CALL_METHOD RTP10000_rtppacket_callback_recv(_rtp_depacket_cb*
 	if (pThis != NULL && pThis->bRunFlag.load())
 	{
 		if (pThis->nSSRC == 0)
-			pThis->nSSRC = cb->ssrc; //Ä¬ÈÏµÚÒ»¸össrc 
+			pThis->nSSRC = cb->ssrc; //é»˜è®¤ç¬¬ä¸€ä¸ªssrc 
 		if (pThis->nSSRC == cb->ssrc)
 		{
 			if (ABL_MediaServerPort.gb28181LibraryUse == 1)
-			{//×ÔÑĞ
+			{//è‡ªç ”
 				ps_demux_input(pThis->psDeMuxHandle, cb->data, cb->datasize);
 			}
 			else
-			{//±±¾©ÀÏ³Â
+			{//åŒ—äº¬è€é™ˆ
 				if (pThis->psBeiJingLaoChen)
 				  ps_demuxer_input(pThis->psBeiJingLaoChen, cb->data, cb->datasize);
 			}
@@ -71,17 +71,17 @@ void PS_DEMUX_CALL_METHOD RTP10000_RtpRecv_demux_callback(_ps_demux_cb* cb)
 			pThis->pMediaSource->PushVideo(cb->data, cb->datasize, "H265");
 
 		if (!pThis->bUpdateVideoFrameSpeedFlag)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = pThis->CalcFlvVideoFrameSpeed(cb->pts, 90000);
 			if (nVideoSpeed > 0 && pThis->pMediaSource != NULL)
 			{
-				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//Ö¸¶¨ÎªPSÁ÷½ÓÈë
+				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//æŒ‡å®šä¸ºPSæµæ¥å…¥
 				pThis->bUpdateVideoFrameSpeedFlag = true;
 
 				if (pThis->pMediaSource)
-					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//¼ÇÂ¼ÊÇ·ñÂ¼Ïñ
+					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//è®°å½•æ˜¯å¦å½•åƒ
 
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pThis->pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, pThis->netBaseNetType);
 			}
 		}
@@ -91,7 +91,7 @@ void PS_DEMUX_CALL_METHOD RTP10000_RtpRecv_demux_callback(_ps_demux_cb* cb)
 		if (cb->streamtype == e_rtpdepkt_st_aac)
 		{//aac
 			if(pThis->nRecvSampleRate == 0 &&  pThis->nRecvChannels == 0 )
-			  pThis->GetAACAudioInfo2(cb->data, cb->datasize, &pThis->nRecvSampleRate,&pThis->nRecvChannels);//»ñÈ¡AACÃ½ÌåĞÅÏ¢
+			  pThis->GetAACAudioInfo2(cb->data, cb->datasize, &pThis->nRecvSampleRate,&pThis->nRecvChannels);//è·å–AACåª’ä½“ä¿¡æ¯
 			if (pThis->nRecvSampleRate > 0 && pThis->nRecvChannels > 0)
 			  pThis->pMediaSource->PushAudio(cb->data, cb->datasize,"AAC", pThis->nRecvChannels, pThis->nRecvSampleRate);
 		}
@@ -117,7 +117,7 @@ static int on_gb28181_10000_unpacket(void* param, int stream, int avtype, int fl
 		if (PSI_STREAM_AAC == avtype)
 		{//aac
  			if (pThis->nRecvSampleRate == 0 && pThis->nRecvChannels == 0)
-				pThis->GetAACAudioInfo2((unsigned char*)data, bytes, &pThis->nRecvSampleRate, &pThis->nRecvChannels);//»ñÈ¡AACÃ½ÌåĞÅÏ¢
+				pThis->GetAACAudioInfo2((unsigned char*)data, bytes, &pThis->nRecvSampleRate, &pThis->nRecvChannels);//è·å–AACåª’ä½“ä¿¡æ¯
 
 			if(pThis->nRecvSampleRate > 0 && pThis->nRecvChannels > 0)
 			  pThis->pMediaSource->PushAudio((unsigned char*)data, bytes,"AAC", pThis->nRecvChannels, pThis->nRecvSampleRate);
@@ -132,17 +132,17 @@ static int on_gb28181_10000_unpacket(void* param, int stream, int avtype, int fl
 		}
 
 		if (!pThis->bUpdateVideoFrameSpeedFlag)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = 25 ;
 			if (nVideoSpeed > 0 && pThis->pMediaSource != NULL)
 			{
-				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//Ö¸¶¨ÎªPSÁ÷½ÓÈë
+				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//æŒ‡å®šä¸ºPSæµæ¥å…¥
 				pThis->bUpdateVideoFrameSpeedFlag = true;
 
 				if (pThis->pMediaSource)
-					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//¼ÇÂ¼ÊÇ·ñÂ¼Ïñ
+					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//è®°å½•æ˜¯å¦å½•åƒ
 
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pThis->pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, pThis->netBaseNetType);
 			}
 		}
@@ -155,17 +155,17 @@ static int on_gb28181_10000_unpacket(void* param, int stream, int avtype, int fl
 			pThis->pMediaSource->PushVideo((unsigned char*)data, bytes, "H265");
 
 		if (!pThis->bUpdateVideoFrameSpeedFlag)
-		{//¸üĞÂÊÓÆµÔ´µÄÖ¡ËÙ¶È
+		{//æ›´æ–°è§†é¢‘æºçš„å¸§é€Ÿåº¦
 			int nVideoSpeed = pThis->CalcFlvVideoFrameSpeed(pts, 90000);
 			if (nVideoSpeed > 0 && pThis->pMediaSource != NULL)
 			{
-				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//Ö¸¶¨ÎªPSÁ÷½ÓÈë
+				pThis->pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//æŒ‡å®šä¸ºPSæµæ¥å…¥
 				pThis->bUpdateVideoFrameSpeedFlag = true;
 
 				if (pThis->pMediaSource)
-					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//¼ÇÂ¼ÊÇ·ñÂ¼Ïñ
+					pThis->pMediaSource->enable_mp4 = strcmp(pThis->m_addStreamProxyStruct.enable_mp4, "1") == 0 ? true : false;//è®°å½•æ˜¯å¦å½•åƒ
 
-				WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
+				WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", pThis->nClient, pThis->pMediaSource->m_szURL, pThis->pMediaSource->m_mediaCodecInfo.nVideoFrameRate, nVideoSpeed);
 				pThis->pMediaSource->UpdateVideoFrameSpeed(nVideoSpeed, pThis->netBaseNetType);
 			}
 		}
@@ -194,7 +194,7 @@ CRtpPSStreamInput::CRtpPSStreamInput(NETHANDLE hServer, NETHANDLE hClient, char*
 	pMediaSource = NULL; 
 	hRtpHandle = 0;
 
-	WriteLog(Log_Debug, "CRtpPSStreamInput ¹¹Ôì = %X  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient,m_szShareMediaURL);
+	WriteLog(Log_Debug, "CRtpPSStreamInput æ„é€  = %X  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient,m_szShareMediaURL);
 }
 
 CRtpPSStreamInput::~CRtpPSStreamInput()
@@ -222,11 +222,11 @@ CRtpPSStreamInput::~CRtpPSStreamInput()
 		hRtpHandle = 0;
 	}
 
-	//É¾³ı·Ö·¢Ô´
+	//åˆ é™¤åˆ†å‘æº
 	if (strlen(m_szShareMediaURL) > 0)
 		pDisconnectMediaSource.push((unsigned char*)m_szShareMediaURL, strlen(m_szShareMediaURL));
 
-	WriteLog(Log_Debug, "CRtpPSStreamInput Îö¹¹ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CRtpPSStreamInput ææ„ = %X  nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -251,7 +251,7 @@ int CRtpPSStreamInput::SendAudio()
 	return 0;
 }
 
-//rtp ½â°ü
+//rtp è§£åŒ…
 struct ps_demuxer_notify_t notify_10000 = { mpeg_ps_dec_testonstream_10000, };
 
 int CRtpPSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address)
@@ -267,11 +267,11 @@ int CRtpPSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 		if (pMediaSource == NULL)
 		{
 			bRunFlag.exchange(false);
-			WriteLog(Log_Debug, "CRtpPSStreamInput ¹¹Ôì = %X ´´½¨Ã½ÌåÔ´Ê§°Ü  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient, m_szShareMediaURL);
+			WriteLog(Log_Debug, "CRtpPSStreamInput æ„é€  = %X åˆ›å»ºåª’ä½“æºå¤±è´¥  nClient = %llu ,m_szShareMediaURL = %s ", this, nClient, m_szShareMediaURL);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1;
 		}
-		pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//Ö¸¶¨ÎªPSÁ÷½ÓÈë
+		pMediaSource->netBaseNetType = NetBaseNetType_NetGB28181UDPPSStreamInput;//æŒ‡å®šä¸ºPSæµæ¥å…¥
  	}
  
 	if (hRtpHandle == 0)
@@ -279,16 +279,16 @@ int CRtpPSStreamInput::InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHa
 		rtp_depacket_start(RTP10000_rtppacket_callback_recv, (void*)this, (uint32_t*)&hRtpHandle);
 		rtp_depacket_setpayload(hRtpHandle, m_gbPayload, e_rtpdepkt_st_gbps);
  
-		WriteLog(Log_Debug, "CRtpPSStreamInput = %X ,´´½¨rtp½â°ü hRtpHandle = %d ,psDeMuxHandle = %d", this, hRtpHandle, psDeMuxHandle);
+		WriteLog(Log_Debug, "CRtpPSStreamInput = %X ,åˆ›å»ºrtpè§£åŒ… hRtpHandle = %d ,psDeMuxHandle = %d", this, hRtpHandle, psDeMuxHandle);
 	}
 
 	if (ABL_MediaServerPort.gb28181LibraryUse == 1)
-	{//×ÔÑĞ
+	{//è‡ªç ”
 		if (psDeMuxHandle == 0)
 			ps_demux_start(RTP10000_RtpRecv_demux_callback, (void*)this, e_ps_dux_timestamp, &psDeMuxHandle);
 	}
 	else
-	{//±±¾©ÀÏ³Â
+	{//åŒ—äº¬è€é™ˆ
 		if (psBeiJingLaoChen == NULL)
 		{
 			psBeiJingLaoChen = ps_demuxer_create(on_gb28181_10000_unpacket, this);
@@ -309,13 +309,13 @@ int CRtpPSStreamInput::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CRtpPSStreamInput::SendFirstRequst()
 {
   	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CRtpPSStreamInput::RequestM3u8File()
 {
 	return true;

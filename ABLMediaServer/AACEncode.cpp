@@ -1,6 +1,6 @@
 /* 
-¹¦ÄÜ£º    ÊµÏÖÒôÆµÊı¾İµÄAAC±àÂë 
-Author    ÂŞ¼ÒĞÖµÜ 
+åŠŸèƒ½ï¼š    å®ç°éŸ³é¢‘æ•°æ®çš„AACç¼–ç  
+Author    ç½—å®¶å…„å¼Ÿ 
 QQ        79941308
 E-mail    79941308@qq.com 
 Date      2022-02-25
@@ -33,7 +33,7 @@ bool CAACEncode::InitAACEncodec(int bit_rate1, int Sample1, int nChan1, int *nSa
 		printf("[ERROR] Failed to call faacEncOpen()\n");
 		return -1;
 	}
-	nPCMBitSize = 16;      // µ¥Ñù±¾Î»Êı
+	nPCMBitSize = 16;      // å•æ ·æœ¬ä½æ•°
 
 	nPCMBufferSize = nInputSamples * nPCMBitSize / 8;
 	pbPCMBuffer = new unsigned char[nPCMBufferSize];
@@ -53,19 +53,19 @@ bool CAACEncode::InitAACEncodec(int bit_rate1, int Sample1, int nChan1, int *nSa
 }
 
 /*
- ²ÎÊı
-        short    *sample1,   ´ı±àÂëµÄÊı¾İ
-	    int      inSize,     ´ı±àÂëÊı¾İµÄ³¤¶È
-	    uint8_t  *szOut      ±àÂëºóµÄ»º³å
+ å‚æ•°
+        short    *sample1,   å¾…ç¼–ç çš„æ•°æ®
+	    int      inSize,     å¾…ç¼–ç æ•°æ®çš„é•¿åº¦
+	    uint8_t  *szOut      ç¼–ç åçš„ç¼“å†²
 
- ·µ»ØÖµ
-        ·µ»ØÕûĞÍ£¬ÊÇ±àÂëºóµÄÊı¾İ³¤¶È
+ è¿”å›å€¼
+        è¿”å›æ•´å‹ï¼Œæ˜¯ç¼–ç åçš„æ•°æ®é•¿åº¦
 */
 int CAACEncode::EncodecAAC(int* nLength)
 {
 	if (hEncoder != NULL)
 	{
-		// ÊäÈëÑù±¾Êı£¬ÓÃÊµ¼Ê¶ÁÈë×Ö½ÚÊı¼ÆËã£¬Ò»°ãÖ»ÓĞ¶Áµ½ÎÄ¼şÎ²Ê±²Å²»ÊÇnPCMBufferSize/(nPCMBitSize/8);
+		// è¾“å…¥æ ·æœ¬æ•°ï¼Œç”¨å®é™…è¯»å…¥å­—èŠ‚æ•°è®¡ç®—ï¼Œä¸€èˆ¬åªæœ‰è¯»åˆ°æ–‡ä»¶å°¾æ—¶æ‰ä¸æ˜¯nPCMBufferSize/(nPCMBitSize/8);
 		nInputSamples = nPCMBufferSize / (nPCMBitSize / 8);
 		// (3) Encode
 		int nRet = faacEncEncode(

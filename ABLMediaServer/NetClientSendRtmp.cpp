@@ -1,9 +1,9 @@
 /*
-¹¦ÄÜ£º
-    ÊµÏÖrtmp¿Í»§¶ËµÄÍÆÁ÷Ä£¿é 
+åŠŸèƒ½ï¼š
+    å®ç°rtmpå®¢æˆ·ç«¯çš„æ¨æµæ¨¡å— 
 	 
-ÈÕÆÚ    2021-07-23
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-07-23
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -26,7 +26,7 @@ extern bool                                  DeleteClientMediaStreamSource(uint6
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 #endif
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern int                                   SampleRateArray[] ;
 extern int64_t                               nTestRtmpPushID;
 extern MediaServerPort                       ABL_MediaServerPort;
@@ -58,7 +58,7 @@ static int rtmp_client_pushCB(void* param, const void* header, size_t len, const
 				if (pClient->nWriteErrorCount >= 30)
 				{
 					pClient->bRunFlag.exchange(false);
-					WriteLog(Log_Debug, "rtmp_client_pushCB ·¢ËÍÊ§°Ü£¬´ÎÊı nWriteErrorCount = %d ", pClient->nWriteErrorCount);
+					WriteLog(Log_Debug, "rtmp_client_pushCB å‘é€å¤±è´¥ï¼Œæ¬¡æ•° nWriteErrorCount = %d ", pClient->nWriteErrorCount);
 
 					pDisconnectBaseNetFifo.push((unsigned char*)&pClient->nClient, sizeof(pClient->nClient));
 				}
@@ -76,20 +76,20 @@ static int rtmp_client_pushCB(void* param, const void* header, size_t len, const
 				pClient->nWriteErrorCount++;
 
 				if (!pClient->bResponseHttpFlag)
-				{//ÍÆÁ÷Ê§°Ü»Ø¸´
+				{//æ¨æµå¤±è´¥å›å¤
 					sprintf(pClient->szResponseBody, "{\"code\":%d,\"memo\":\"rtmp push Error \",\"key\":%d}", IndexApiCode_RtmpPushError, 0);
 					pClient->ResponseHttp(pClient->nClient_http, pClient->szResponseBody, false);
 				}
 
-				WriteLog(Log_Debug, "rtmp_client_pushCB ·¢ËÍÊ§°Ü£¬´ÎÊı nWriteErrorCount = %d ", pClient->nWriteErrorCount);
+				WriteLog(Log_Debug, "rtmp_client_pushCB å‘é€å¤±è´¥ï¼Œæ¬¡æ•° nWriteErrorCount = %d ", pClient->nWriteErrorCount);
 			}
 			else
 			{
 				pClient->nWriteErrorCount = 0;
 
-				//»Ø¸´http 
+				//å›å¤http 
 				if (!pClient->bResponseHttpFlag && GetTickCount64() - pClient->nPrintTime >= 1000)
-				{//ÍÆÁ÷³É¹¦»Ø¸´
+				{//æ¨æµæˆåŠŸå›å¤
 					sprintf(pClient->szResponseBody, "{\"code\":0,\"memo\":\"success\",\"key\":%llu}", pClient->hParent);
 					pClient->ResponseHttp(pClient->nClient_http, pClient->szResponseBody, false);
 				}
@@ -105,26 +105,26 @@ static int rtmp_client_pushCB(void* param, const void* header, size_t len, const
 			WriteLog(Log_Debug, "rtmp_client_pushCB  nRtmpState = %d ", pClient->nRtmpState);
 			if (pClient->nRtmpState3Count >= 2)
 			{
-				//ÔÚ¸¸Àà±ê¼Ç³É¹¦
+				//åœ¨çˆ¶ç±»æ ‡è®°æˆåŠŸ
 				auto   pParentPtr = GetNetRevcBaseClient(pClient->hParent);
 				if (pParentPtr && pParentPtr->bProxySuccessFlag == false)
 					pClient->bProxySuccessFlag = pParentPtr->bProxySuccessFlag = true;
 
-				pClient->bUpdateVideoFrameSpeedFlag = true; //ÓÃÓÚ³É¹¦½»»¥
+				pClient->bUpdateVideoFrameSpeedFlag = true; //ç”¨äºæˆåŠŸäº¤äº’
 				pClient->bAddMediaSourceFlag = true;
 				auto pMediaSource = GetMediaStreamSource(pClient->m_szShareMediaURL, true);
 				if (pMediaSource != NULL)
 				{
-					//¼ÇÏÂÃ½ÌåÔ´
+					//è®°ä¸‹åª’ä½“æº
 					pClient->SplitterAppStream(pClient->m_szShareMediaURL);
 					sprintf(pClient->m_addStreamProxyStruct.url, "rtmp://localhost:%d/%s/%s", ABL_MediaServerPort.nRtmpPort, pClient->m_addStreamProxyStruct.app, pClient->m_addStreamProxyStruct.stream);
 
 					pMediaSource->AddClientToMap(pClient->nClient);
-					WriteLog(Log_Debug, "rtmp_client_pushCB  °ÑrtmpÍÆÁ÷ = %llu £¬¼ÓÈëÃ½ÌåÔ´·Ö·¢¿â ", pClient->nClient);
+					WriteLog(Log_Debug, "rtmp_client_pushCB  æŠŠrtmpæ¨æµ = %llu ï¼ŒåŠ å…¥åª’ä½“æºåˆ†å‘åº“ ", pClient->nClient);
 				}
 				else
 				{
-					WriteLog(Log_Debug, "rtmp_client_pushCB ²»´æÔÚÃ½ÌåÔ´ %s £¬Á¢¼´É¾³ı nClient = %llu ", pClient->m_szShareMediaURL, pClient->nClient);
+					WriteLog(Log_Debug, "rtmp_client_pushCB ä¸å­˜åœ¨åª’ä½“æº %s ï¼Œç«‹å³åˆ é™¤ nClient = %llu ", pClient->m_szShareMediaURL, pClient->nClient);
 					pDisconnectBaseNetFifo.push((unsigned char*)&pClient->nClient, sizeof(pClient->nClient));
 				}
 			}
@@ -199,7 +199,7 @@ CNetClientSendRtmp::CNetClientSendRtmp(NETHANDLE hServer, NETHANDLE hClient, cha
 
 	netBaseNetType = NetBaseNetType_RtmpClientPush;
  
-	WriteLog(Log_Debug, "CNetClientSendRtmp ¹¹Ôì = %X  nClient = %llu ",this, nClient);
+	WriteLog(Log_Debug, "CNetClientSendRtmp æ„é€  = %X  nClient = %llu ",this, nClient);
 }
 
 CNetClientSendRtmp::~CNetClientSendRtmp()
@@ -228,7 +228,7 @@ CNetClientSendRtmp::~CNetClientSendRtmp()
 
 	NetDataFifo.FreeFifo();
 
-	WriteLog(Log_Debug, "CNetClientSendRtmp Îö¹¹ = %X  nClient = %llu \r\n", this, nClient);
+	WriteLog(Log_Debug, "CNetClientSendRtmp ææ„ = %X  nClient = %llu \r\n", this, nClient);
 	
 	malloc_trim(0);
 }
@@ -240,14 +240,14 @@ int CNetClientSendRtmp::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, cha
 		return -1;
 	std::lock_guard<std::mutex> lock(businessProcMutex);
 
-	//Ö»ÓĞÊÓÆµ£¬»òÕßÆÁ±ÎÒôÆµ
+	//åªæœ‰è§†é¢‘ï¼Œæˆ–è€…å±è”½éŸ³é¢‘
 	if (ABL_MediaServerPort.nEnableAudio == 0 || strcmp(mediaCodecInfo.szAudioName, "G711_A") == 0 || strcmp(mediaCodecInfo.szAudioName, "G711_U") == 0)
 		nVideoStampAdd = 1000 / mediaCodecInfo.nVideoFrameRate;
 
 	if (rtmp == NULL || flvMuxer == NULL)
 		return -2;
 
-	//rtmp´ò°ü£¬ĞèÒª¶ªÆú sps\pps Ö¡£¬ÒòÎªIÖ¡ÀïÃæ°üº¬ÓĞ
+	//rtmpæ‰“åŒ…ï¼Œéœ€è¦ä¸¢å¼ƒ sps\pps å¸§ï¼Œå› ä¸ºIå¸§é‡Œé¢åŒ…å«æœ‰
 	if (nDataLength < 2048)
 	{
 		if (CheckVideoIsIFrame(szVideoCodec, pVideoData, nDataLength))
@@ -305,7 +305,7 @@ int CNetClientSendRtmp::PushAudio(uint8_t* pAudioData, uint32_t nDataLength, cha
 		}
 	}
 
-	//Í¬²½ÒôÊÓÆµ 
+	//åŒæ­¥éŸ³è§†é¢‘ 
 	SyncVideoAudioTimestamp();
 
 	return 0;
@@ -345,7 +345,7 @@ int CNetClientSendRtmp::ProcessNetData()
 	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientSendRtmp::SendFirstRequst()
 {
 	int nPos1, nPos2,nPos3;
@@ -379,7 +379,7 @@ int CNetClientSendRtmp::SendFirstRequst()
 	return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientSendRtmp::RequestM3u8File()
 {
 	return true;

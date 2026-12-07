@@ -1,9 +1,9 @@
 ///*
-//¹¦ÄÜ£º
-// 	 ÊµÏÖwhep·½Ê½µÄwebrtc²¥·Å ¡¡
+//åŠŸèƒ½ï¼š
+// 	 å®ç°whepæ–¹å¼çš„webrtcæ’­æ”¾ ã€€
 //
-//ÈÕÆÚ    2025-06-12
-//×÷Õß    ÂŞ¼ÒĞÖµÜ
+//æ—¥æœŸ    2025-06-12
+//ä½œè€…    ç½—å®¶å…„å¼Ÿ
 //QQ      79941308
 //E-Mail  79941308@qq.com
 //*/
@@ -19,12 +19,12 @@
 //extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 //extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 //
-//extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-//extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+//extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+//extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 //extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL);
 //extern MediaServerPort                       ABL_MediaServerPort;
-//extern CNetBaseThreadPool*                   MessageSendThreadPool;//ÏûÏ¢·¢ËÍÏß³Ì³Ø
-//extern CMediaFifo                            pMessageNoticeFifo; //ÏûÏ¢Í¨ÖªFIFO
+//extern CNetBaseThreadPool*                   MessageSendThreadPool;//æ¶ˆæ¯å‘é€çº¿ç¨‹æ± 
+//extern CMediaFifo                            pMessageNoticeFifo; //æ¶ˆæ¯é€šçŸ¥FIFO
 //extern char                                  ABL_MediaSeverRunPath[256];
 //
 //extern void LIBNET_CALLMETHOD	             onconnect(NETHANDLE clihandle,uint8_t result, uint16_t nLocalPort);
@@ -33,7 +33,7 @@
 //SSL_CTX*  CNetServerSendWebRTC::sm_dtlsCtx   = nullptr;
 //int	      CNetServerSendWebRTC::m_nVideoSSRC = 8235;
 //
-////rtp´ò°ü»Øµ÷ÊÓÆµ
+////rtpæ‰“åŒ…å›è°ƒè§†é¢‘
 //void WebRTC_Video_rtp_packet_callback_func_send(_rtp_packet_cb* cb)
 //{
 //	CNetServerSendWebRTC* pWebRtcClient = (CNetServerSendWebRTC*)cb->userdata;
@@ -68,7 +68,7 @@
 //		{
 // 			WriteLog(Log_Debug, "srtp_protect error.ec:%d ,pullhandle=%llu",  r, pWebRtcClient->nClient);
 //		}   
-//	   // WriteLog(Log_Debug, "WebRTC_Video_rtp_packet_callback_func_send »Øµ÷ nClient = %llu ,Length =%d, r= %d , srtLength = %d ", pWebRtcClient->nClient,cb->datasize,r,pWebRtcClient->srtLength);
+//	   // WriteLog(Log_Debug, "WebRTC_Video_rtp_packet_callback_func_send å›è°ƒ nClient = %llu ,Length =%d, r= %d , srtLength = %d ", pWebRtcClient->nClient,cb->datasize,r,pWebRtcClient->srtLength);
 //	}
 //}
 //
@@ -115,7 +115,7 @@
 //	bRunFlag = true;
 //
 //	nMediaClient = 0;
-//	WriteLog(Log_Debug, "CNetServerSendWebRTC ¹¹Ôì = %X nClient = %llu ", this, nClient );
+//	WriteLog(Log_Debug, "CNetServerSendWebRTC æ„é€  = %X nClient = %llu ", this, nClient );
 //}
 //
 //std::string CNetServerSendWebRTC::generateUfrag()
@@ -179,13 +179,13 @@
 //#ifdef WriteVidedDataFlag
 //    fclose(writeVideoFile);
 //#endif  	
-//  	WriteLog(Log_Debug, "CNetServerSendWebRTC Îö¹¹ = %X nClient = %llu , nMediaClient = %llu ", this, nClient, nMediaClient);
+//  	WriteLog(Log_Debug, "CNetServerSendWebRTC ææ„ = %X nClient = %llu , nMediaClient = %llu ", this, nClient, nMediaClient);
 //	malloc_trim(0);
 //}
 //
 //int CNetServerSendWebRTC::PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec)
 //{
-//	//WriteLog(Log_Debug, "PushVideo = %X £¬ÊÓÆµ×ÊÔ´ ,nClient = %llu£¬szVideoCodec = %s, nDataLength = %d ", this, nClient,szVideoCodec,nDataLength);
+//	//WriteLog(Log_Debug, "PushVideo = %X ï¼Œè§†é¢‘èµ„æº ,nClient = %lluï¼ŒszVideoCodec = %s, nDataLength = %d ", this, nClient,szVideoCodec,nDataLength);
 //	
 //	if (strlen(mediaCodecInfo.szVideoName) == 0)
 //		strcpy(mediaCodecInfo.szVideoName, szVideoCodec);
@@ -210,7 +210,7 @@
 //   		}
 //		else if (strcmp(mediaCodecInfo.szVideoName, "") == 0)
 //		{
-//			WriteLog(Log_Debug, "CNetServerSendWebRTC = %X £¬Ã»ÓĞÊÓÆµ×ÊÔ´ ,nClient = %llu", this, nClient);
+//			WriteLog(Log_Debug, "CNetServerSendWebRTC = %X ï¼Œæ²¡æœ‰è§†é¢‘èµ„æº ,nClient = %llu", this, nClient);
 //		}
 //
 //		int nRet = 0;
@@ -219,14 +219,14 @@
 //			nRet = rtp_packet_start(WebRTC_Video_rtp_packet_callback_func_send, (void*)this, &hRtpVideo);
 //			if (nRet != e_rtppkt_err_noerror)
 //			{
-//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X £¬´´½¨ÊÓÆµrtp´ò°üÊ§°Ü,nClient = %llu,  nRet = %d", this,nClient, nRet);
+//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X ï¼Œåˆ›å»ºè§†é¢‘rtpæ‰“åŒ…å¤±è´¥,nClient = %llu,  nRet = %d", this,nClient, nRet);
 //				return false;
 //			}
 //			optionVideo.handle = hRtpVideo;
 //			optionVideo.ssrc = m_nVideoSSRC ;
 //			optionVideo.mediatype = e_rtppkt_mt_video;
 //			optionVideo.payload = nVideoPayload;
-//			optionVideo.ttincre = 90000 / mediaCodecInfo.nVideoFrameRate; //ÊÓÆµÊ±¼ä´ÁÔöÁ¿
+//			optionVideo.ttincre = 90000 / mediaCodecInfo.nVideoFrameRate; //è§†é¢‘æ—¶é—´æˆ³å¢é‡
 //
 //			inputVideo.handle = hRtpVideo;
 //			inputVideo.ssrc = optionVideo.ssrc;
@@ -234,11 +234,11 @@
 //			nRet = rtp_packet_setsessionopt(&optionVideo);
 //			if (nRet != e_rtppkt_err_noerror)
 //			{
-//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X £¬rtp_packet_setsessionopt ÉèÖÃÊÓÆµrtp´ò°üÊ§°Ü ,nClient = %llu nRet = %d", this, nClient, nRet);
+//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X ï¼Œrtp_packet_setsessionopt è®¾ç½®è§†é¢‘rtpæ‰“åŒ…å¤±è´¥ ,nClient = %llu nRet = %d", this, nClient, nRet);
 //				return false;
 //			}
 //			
-//	       WriteLog(Log_Debug, "CNetServerSendWebRTC = %X £¬rtp_packet_setsessionopt ÉèÖÃÊÓÆµrtp´ò°ü³É¹¦ ,nClient = %llu nRet = %d£¬ m_nVideoSSRC = %d , nVideoFrameRate = %d ", this, nClient, nRet,optionVideo.ssrc,mediaCodecInfo.nVideoFrameRate);		
+//	       WriteLog(Log_Debug, "CNetServerSendWebRTC = %X ï¼Œrtp_packet_setsessionopt è®¾ç½®è§†é¢‘rtpæ‰“åŒ…æˆåŠŸ ,nClient = %llu nRet = %dï¼Œ m_nVideoSSRC = %d , nVideoFrameRate = %d ", this, nClient, nRet,optionVideo.ssrc,mediaCodecInfo.nVideoFrameRate);		
 //		}	
 //	}
 //	std::lock_guard<std::mutex> lock(businessProcMutex);
@@ -268,14 +268,14 @@
 //		inputVideo.datasize = nLength;
 // 
 //		if (nMediaSourceType == MediaSourceType_ReplayMedia)
-//		{//Èç¹ûÊÇÂ¼Ïñ»Ø·Å£¬Ç°Ãæ4¸ö×Ö½ÚÊÇÊÓÆµÖ¡ĞòºÅ£¬¸ù¾İÕâ¸öÖ¡ĞòºÅÉú³ÉÊ±¼ä´ÁÖ±½ÓËÍÈërtp´ò°ü
+//		{//å¦‚æœæ˜¯å½•åƒå›æ”¾ï¼Œå‰é¢4ä¸ªå­—èŠ‚æ˜¯è§†é¢‘å¸§åºå·ï¼Œæ ¹æ®è¿™ä¸ªå¸§åºå·ç”Ÿæˆæ—¶é—´æˆ³ç›´æ¥é€å…¥rtpæ‰“åŒ…
 //			inputVideo.data = pData + 4;
 //			inputVideo.datasize = nLength - 4;
 //			memcpy((char*)&nVdeoFrameNumber, pData, sizeof(uint32_t));
 //			inputVideo.timestamp = nVdeoFrameNumber * nVideoStampAdd;
 //		}
 //		else
-//		{//ÊµÊ±Á÷
+//		{//å®æ—¶æµ
 //			nVdeoFrameNumber ++;
 //			inputVideo.timestamp = nVdeoFrameNumber * nVideoStampAdd;
 //		}
@@ -300,33 +300,33 @@
 //	std::lock_guard<std::mutex> lock(NetClientHTTPLock);
 //
 //	if (MaxNetClientHttpBuffer - nNetEnd >= nDataLength)
-//	{//Ê£Óà¿Õ¼ä×ã¹»
+//	{//å‰©ä½™ç©ºé—´è¶³å¤Ÿ
 //		memcpy(netDataCache + nNetEnd, pData, nDataLength);
 //		netDataCacheLength += nDataLength;
 //		nNetEnd += nDataLength;
 //	}
 //	else
-//	{//Ê£Óà¿Õ¼ä²»¹»£¬ĞèÒª°ÑÊ£ÓàµÄbufferÍùÇ°ÒÆ¶¯
+//	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œéœ€è¦æŠŠå‰©ä½™çš„bufferå¾€å‰ç§»åŠ¨
 //		if (netDataCacheLength > 0)
-//		{//Èç¹ûÓĞÉÙÁ¿Ê£Óà
+//		{//å¦‚æœæœ‰å°‘é‡å‰©ä½™
 //			memmove(netDataCache, netDataCache + nNetStart, netDataCacheLength);
 //			nNetStart = 0;
 //			nNetEnd = netDataCacheLength;
 //
-//			//°Ñ¿ÕÓàµÄbufferÇå¿Õ 
+//			//æŠŠç©ºä½™çš„bufferæ¸…ç©º 
 //			memset(netDataCache + nNetEnd, 0x00, MaxNetClientHttpBuffer - nNetEnd);
 //
 //			if (MaxNetClientHttpBuffer - nNetEnd < nDataLength)
 //			{
 //				nNetStart = nNetEnd = netDataCacheLength = 0;
 //				memset(netDataCache, 0x00, MaxNetClientHttpBuffer);
-//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X nClient = %llu Êı¾İÒì³£ , Ö´ĞĞÉ¾³ı", this, nClient);
+//				WriteLog(Log_Debug, "CNetServerSendWebRTC = %X nClient = %llu æ•°æ®å¼‚å¸¸ , æ‰§è¡Œåˆ é™¤", this, nClient);
 //				deleteWebRTC();
 //				return 0;
 //			}
 //		}
 //		else
-//		{//Ã»ÓĞÊ£Óà£¬ÄÇÃ´ Ê×£¬Î²Ö¸Õë¶¼Òª¸´Î» 
+//		{//æ²¡æœ‰å‰©ä½™ï¼Œé‚£ä¹ˆ é¦–ï¼Œå°¾æŒ‡é’ˆéƒ½è¦å¤ä½ 
 //			nNetStart = nNetEnd = netDataCacheLength = 0;
 //			memset(netDataCache, 0x00, MaxNetClientHttpBuffer);
 //		}
@@ -337,7 +337,7 @@
 //	return 0;
 //}
 //
-////¼ì²âhttpÍ·ÊÇ·ñ½ÓÊÕÍêÕû
+////æ£€æµ‹httpå¤´æ˜¯å¦æ¥æ”¶å®Œæ•´
 //int   CNetServerSendWebRTC::CheckHttpHeadEnd()
 //{
 //	int       nHttpHeadEndPos = -1;
@@ -363,13 +363,13 @@
 //	int nHttpHeadEndPos = CheckHttpHeadEnd();
 // 	netDataCache[netDataCacheLength] = 0x00;
 //
-//	//È·±£½ÓÊÕÊı¾İÍêÕû
+//	//ç¡®ä¿æ¥æ”¶æ•°æ®å®Œæ•´
 //	if (nHttpHeadEndPos < 0)
 //		return -1;
 // 
 // 	if (!(memcmp(netDataCache, "GET ", 4) == 0 || memcmp(netDataCache, "OPTIONS ", 8) == 0 || memcmp(netDataCache, "POST ", 5) == 0 || memcmp(netDataCache, "DELETE ", 7) == 0 || memcmp(netDataCache, "PATCH ", 6) == 0))
 //	{
-//		WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , ½ÓÊÕµÄÊı¾İ·Ç·¨ \r\n%s", this, nClient,netDataCache);
+//		WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , æ¥æ”¶çš„æ•°æ®éæ³• \r\n%s", this, nClient,netDataCache);
 //        deleteWebRTC();
 //		return -1;
 //	}
@@ -397,20 +397,20 @@
 //	  {
 //	     ResponseGetRqeuset();
 //	  }else if ( memcmp(netDataCache, "OPTIONS ", 8) == 0)
-//	  {//»Ø¸´OPTIONS
+//	  {//å›å¤OPTIONS
 //	  	 ResponseOPTIONS();
 //	  }
 //	  else if (memcmp(netDataCache, "POST ",5) == 0)
-//	  {//»Ø¸´POST
+//	  {//å›å¤POST
 //		  ResponsePost();
 //	  }else if (memcmp(netDataCache, "DELETE ",7) == 0)
-//	  {//ä¯ÀÀÆ÷·¢ËÍÉ¾³ıÃüÁî
+//	  {//æµè§ˆå™¨å‘é€åˆ é™¤å‘½ä»¤
 //		  deleteWebRTC();
 //	  }
 //
-//	  //ÖØĞÂ¸´Î»
+//	  //é‡æ–°å¤ä½
 //	  if (netDataCacheLength > (nHttpHeadEndLength + atoi(szContentLength)))
-//	  {//°ÑÏÂÒ»°üÊı¾İÒÆ¶¯µ½Í·²¿
+//	  {//æŠŠä¸‹ä¸€åŒ…æ•°æ®ç§»åŠ¨åˆ°å¤´éƒ¨
 //		  memmove(netDataCache, netDataCache + (nHttpHeadEndLength + nContent_Length), netDataCacheLength - (nHttpHeadEndLength + nContent_Length));
 //		  netDataCacheLength = netDataCacheLength - (nHttpHeadEndLength + nContent_Length);
 //	  }
@@ -424,20 +424,20 @@
 //	return 0;
 //}
 //
-////·¢ËÍµÚÒ»¸öÇëÇó
+////å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 //int CNetServerSendWebRTC::SendFirstRequst()
 //{
 //
 // 	return 0;
 //}
 //
-////ÇëÇóm3u8ÎÄ¼ş
+////è¯·æ±‚m3u8æ–‡ä»¶
 //bool  CNetServerSendWebRTC::RequestM3u8File()
 //{
 //	return true;
 //}
 //
-////É¾³ıËùÓĞ²ÎÊı
+////åˆ é™¤æ‰€æœ‰å‚æ•°
 //void CNetServerSendWebRTC::DeleteAllHttpKeyValue()
 //{
 //	RequestKeyValue* pDel;
@@ -467,9 +467,9 @@
 //		return false;
 //}
 //
-////¶Ôget ·½Ê½µÄ²ÎÊı½øĞĞÇĞ¸î
+////å¯¹get æ–¹å¼çš„å‚æ•°è¿›è¡Œåˆ‡å‰²
 //bool CNetServerSendWebRTC::SplitterTextParam(char* szTextParam)
-//{//id=1000&name=luoshenzhen&address=¹ã¶«ÉîÛÚ&age=45
+//{//id=1000&name=luoshenzhen&address=å¹¿ä¸œæ·±åœ³&age=45
 //	string strTextParam = szTextParam;
 //	int    nPos1 = 0, nPos2 = 0;
 //	int    nFind1, nFind2;
@@ -508,8 +508,8 @@
 //		}
 //
 //		if (strlen(szBlockString) > 0)
-//		{//ÕÒ³ö×Ö¶Î
-//			replace_all(strBlockString, "%20", "");//È¥µô¿Õ¸ñ
+//		{//æ‰¾å‡ºå­—æ®µ
+//			replace_all(strBlockString, "%20", "");//å»æ‰ç©ºæ ¼
 //			replace_all(strBlockString, "%26", "&");
 //			memset(szBlockString, 0x00, sizeof(szBlockString));
 //			strcpy(szBlockString, strBlockString.c_str());
@@ -530,7 +530,7 @@
 //			}
 //			requestKeyValueMap.insert(RequestKeyValueMap::value_type(keyValue->key, keyValue));
 //			nKeyCount++;
-//			WriteLog(Log_Debug, "CNetServerSendWebRTC = %X  nClient = %llu »ñÈ¡webrtc²¥·ÅÇëÇó²ÎÊı  %s = %s", this, nClient, keyValue->key, keyValue->value);
+//			WriteLog(Log_Debug, "CNetServerSendWebRTC = %X  nClient = %llu è·å–webrtcæ’­æ”¾è¯·æ±‚å‚æ•°  %s = %s", this, nClient, keyValue->key, keyValue->value);
 //		}
 //		if (breakFlag)
 //			break;
@@ -540,7 +540,7 @@
 //}
 //
 //
-////ÏìÓ¦µÚÒ»¸öGetÇëÇó
+////å“åº”ç¬¬ä¸€ä¸ªGetè¯·æ±‚
 //bool   CNetServerSendWebRTC::ResponseGetRqeuset()
 //{
 //	strcpy(szHttpBody, "HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: *\r\nAccess-Control-Max-Age: 86440\r\nAccess-Control-Allow-Headers: Content-type,Access-Token\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET\r\nServer: XH_HTTP_SERVER\r\n\r\n");
@@ -574,7 +574,7 @@
 //	}
 //	else
 //	{
-//		WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , webrtc.html ÎÄ¼ş²»´æÔÚ ", this, nClient);
+//		WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , webrtc.html æ–‡ä»¶ä¸å­˜åœ¨ ", this, nClient);
 //		bRunFlag = false;
 //		DeleteNetRevcBaseClient(nClient);
 // 	}
@@ -587,7 +587,7 @@
 //   return true;
 //}
 //
-////»Ø¸´OPTIONS
+////å›å¤OPTIONS
 //bool  CNetServerSendWebRTC::ResponseOPTIONS()
 //{
 //	char szOptions[string_length_4096] = { 0 };
@@ -627,7 +627,7 @@
 //					int nRet = XHNetSDK_Write(nClient, (unsigned char*)szHttpBody, strlen(szHttpBody), ABL_MediaServerPort.nSyncWritePacket);
 //					nWebRTC_Comm_State = WebRTC_Comm_State_ResponseOPTIONS;
 //
-//					WriteLog(Log_Debug, "ResponseOPTIONS() = %X , nClient = %llu ,szHttpURL = %s, »Ø¸´\r\n%s", this, nClient, szHttpURL , szHttpBody);
+//					WriteLog(Log_Debug, "ResponseOPTIONS() = %X , nClient = %llu ,szHttpURL = %s, å›å¤\r\n%s", this, nClient, szHttpURL , szHttpBody);
 // 					pMediaSource->AddClientToMap(nClient);
 // 					bResponseFlag = true;
 //					return true;
@@ -646,7 +646,7 @@
 //		sprintf(szHttpBody, "HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: *\r\nAccess-Control-Max-Age: 86440\r\nAccess-Control-Allow-Headers: Content-type,Access-Token\r\nAccess-Control-Allow-Credentials: true\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET\r\nServer: %s\r\n\r\n",MediaServerVerson);
 //		int nRet = XHNetSDK_Write(nClient, (unsigned char*)szHttpBody, strlen(szHttpBody), ABL_MediaServerPort.nSyncWritePacket);
 //		
-//		WriteLog(Log_Debug, "ResponseOPTIONS() = %X , nClient = %llu , ÃüÁî´íÎó »òÕß Ã½ÌåÔ´ /%s/%s ²»´æÔÚ , Ö´ĞĞÉ¾³ı ", this, nClient,app ,stream );
+//		WriteLog(Log_Debug, "ResponseOPTIONS() = %X , nClient = %llu , å‘½ä»¤é”™è¯¯ æˆ–è€… åª’ä½“æº /%s/%s ä¸å­˜åœ¨ , æ‰§è¡Œåˆ é™¤ ", this, nClient,app ,stream );
 //		deleteWebRTC();
 //	}
 //}
@@ -692,10 +692,10 @@
 //		srtp_crypto_policy_set_aes_cm_128_hmac_sha1_80(&policy.rtp);
 //		srtp_crypto_policy_set_aes_cm_128_hmac_sha1_80(&policy.rtcp);
 //		policy.ssrc.type = ssrc_any_inbound;
-//		policy.key = m_srvSrtpKey;  // ÉèÖÃÃÜÔ¿
-//		policy.window_size = 128;   // ÖØ·Å±£»¤´°¿Ú´óĞ¡
-//		policy.allow_repeat_tx = 0; // ÊÇ·ñÔÊĞíÖØ¸´·¢ËÍ
-//		policy.next = NULL;         // µ¥Á÷³¡¾°
+//		policy.key = m_srvSrtpKey;  // è®¾ç½®å¯†é’¥
+//		policy.window_size = 128;   // é‡æ”¾ä¿æŠ¤çª—å£å¤§å°
+//		policy.allow_repeat_tx = 0; // æ˜¯å¦å…è®¸é‡å¤å‘é€
+//		policy.next = NULL;         // å•æµåœºæ™¯
 //
 //		srtp_err_status_t status = srtp_create(&m_srtp, &policy);
 //		if (status != srtp_err_status_t::srtp_err_status_ok || !m_srtp)
@@ -1089,7 +1089,7 @@
 //
 //	SSL_set_bio(m_ssl, m_inBio, m_outBio);
 //
-//	SSL_set_accept_state(m_ssl); // ÉèÖÃÎª·şÎñ¶ËÄ£Ê½
+//	SSL_set_accept_state(m_ssl); // è®¾ç½®ä¸ºæœåŠ¡ç«¯æ¨¡å¼
 //   
 //    WriteLog(Log_Debug, "DoDtls() success pullhandle=%llu ", nClient);
 //
@@ -1103,7 +1103,7 @@
 //
 //void  CNetServerSendWebRTC::handleNiceRecv(guint streamId, guint componentId, guint len, gchar* buf)
 //{
-//	//ÕâÀïÊÕµ½rtcp°ü»ØÓ¦£¬Í¨¹ıÕâÀï¼à¿Øwebrtc²¥·ÅÊÇ·ñ½áÊø 
+//	//è¿™é‡Œæ”¶åˆ°rtcpåŒ…å›åº”ï¼Œé€šè¿‡è¿™é‡Œç›‘æ§webrtcæ’­æ”¾æ˜¯å¦ç»“æŸ 
 //	nRecvDataTimerBySecond = 0;
 //
 //	if (m_vStreamId == streamId && buf && len > 0 && m_ssl!=NULL)
@@ -1161,7 +1161,7 @@
 //					}
 //
 //					WriteLog(Log_Debug, "handleNiceRecv SSL handleshake is success, pullhandle=%llu",  nClient);
-//					// »ñÈ¡Ğ­ÉÌµÄ SRTP ±£»¤ÅäÖÃ
+//					// è·å–åå•†çš„ SRTP ä¿æŠ¤é…ç½®
 //					const SRTP_PROTECTION_PROFILE* profile = SSL_get_selected_srtp_profile(m_ssl);
 //					if (!profile)
 //					{
@@ -1174,7 +1174,7 @@
 //						memcpy(&m_srtpProf, profile, sizeof(m_srtpProf));
 //					}
 //
-//					// µ¼³ö SRTP ÃÜÔ¿²ÄÁÏ
+//					// å¯¼å‡º SRTP å¯†é’¥ææ–™
 //					size_t key_len = sizeof(m_srtpKey);
 //					if (SSL_export_keying_material(m_ssl, m_srtpKey, key_len, "EXTRACTOR-dtls_srtp", 19, NULL, 0, 0) <= 0)
 //					{
@@ -1214,7 +1214,7 @@
 //	}
 //}
 //
-////»Ø¸´post 
+////å›å¤post 
 //bool  CNetServerSendWebRTC::ResponsePost()
 //{
 //	char    szPost[string_length_4096] = { 0 };
@@ -1234,13 +1234,13 @@
 //	   
 //		WriteLog(Log_Debug, "ResponsePost() = %X , nClient = %llu , szVideoName = %s , szAudioCodec = %s, szHttpURL = %s ", this, nClient,mediaCodecInfo.szVideoName,mediaCodecInfo.szAudioName, szHttpURL);
 //		
-//		//»Ø¸´POSTÖ®Ç°¿ìËÙµÄÈ·¶¨ÊÓÆµ¡¢ÒôÆµ±àÂë¸ñÊ½ 
+//		//å›å¤POSTä¹‹å‰å¿«é€Ÿçš„ç¡®å®šè§†é¢‘ã€éŸ³é¢‘ç¼–ç æ ¼å¼ 
 //		sprintf(szURL, "/%s/%s", app, stream);
 //		boost::shared_ptr<CMediaStreamSource> pMediaSource = GetMediaStreamSource(szURL);
 //		if (pMediaSource)
 //			memcpy((char*)&mediaCodecInfo,(char*)&pMediaSource->m_mediaCodecInfo,sizeof(mediaCodecInfo));
 //		
-//		//²éÕÒÊÓÆµPaylaod 
+//		//æŸ¥æ‰¾è§†é¢‘Paylaod 
 //  		if(!GetVideoPayload(mediaCodecInfo.szVideoName))
 //			return false ;
 //		
@@ -1304,7 +1304,7 @@
 //	
 //	    bResponseFlag = true ;
 //	}	
-//	WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , »Ø¸´post ", this, nClient);
+//	WriteLog(Log_Debug, "CNetServerSendWebRTC = %X , nClient = %llu , å›å¤post ", this, nClient);
 //	return true;
 //}
 //
@@ -1344,7 +1344,7 @@
 //	}
 //}
 //
-////»ñÈ¡ä¯ÀÀÆ÷·¢ËÍ¹ıÀ´µÄSDPÖÖÖ§³ÖÊÓÆµµÄpayload 
+////è·å–æµè§ˆå™¨å‘é€è¿‡æ¥çš„SDPç§æ”¯æŒè§†é¢‘çš„payload 
 //bool  CNetServerSendWebRTC::GetVideoPayload(char* videoCodecName)
 //{
 //	string strHttpBody = szHttpBody ;
@@ -1363,19 +1363,19 @@
 //			memmove(szVideoPayload,szVideoPayload+9,strlen(szVideoPayload)-9) ;
 //			szVideoPayload[strlen(szVideoPayload)-9]=0x00;
 //			nVideoPayload = atoi(szVideoPayload);
-//		    WriteLog(Log_Debug, "nClient=%llu , ÕÒµ½ÊÓÆµ payload = %s , nVideoPayload = %d", nClient, szVideoPayload,nVideoPayload);
+//		    WriteLog(Log_Debug, "nClient=%llu , æ‰¾åˆ°è§†é¢‘ payload = %s , nVideoPayload = %d", nClient, szVideoPayload,nVideoPayload);
 //			
 //			return true ;
 //		}
 //	}else 
 //	{
-//		WriteLog(Log_Debug, "nClient=%llu , Ã»ÓĞÕÒµ½ÊÓÆµ %s µÄ payload £¬¸Ãä¯ÀÀÆ÷²»Ö§³Ö¸ÃÊÓÆµ±àÂë¸ñÊ½²¥·Å ", nClient,videoCodecName);
+//		WriteLog(Log_Debug, "nClient=%llu , æ²¡æœ‰æ‰¾åˆ°è§†é¢‘ %s çš„ payload ï¼Œè¯¥æµè§ˆå™¨ä¸æ”¯æŒè¯¥è§†é¢‘ç¼–ç æ ¼å¼æ’­æ”¾ ", nClient,videoCodecName);
 //		deleteWebRTC();
 //		return false ;
 //	}
 //}
 //
-////É¾³ıWebRTC²¥·Å 
+////åˆ é™¤WebRTCæ’­æ”¾ 
 //void  CNetServerSendWebRTC::deleteWebRTC()
 //{
 //	bRunFlag = false;

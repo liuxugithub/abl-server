@@ -25,7 +25,7 @@ namespace ABL
 		ThreadPool(int threadNumber);
 
 
-		//ÍùÈÎÎñ¶ÓÁĞÀïÌí¼ÓÈÎÎñ
+		//å¾€ä»»åŠ¡é˜Ÿåˆ—é‡Œæ·»åŠ ä»»åŠ¡
 		bool append(ThreadTask task, bool bPriority = false);	
 
 		//template<typename Func, typename... Args>
@@ -33,11 +33,11 @@ namespace ABL
 		//{
 		//	if (!m_bRunning.load())
 		//	{
-		//		return; // Ïß³Ì³ØÎ´ÔËĞĞ£¬²»Ö´ĞĞÈÎºÎ²Ù×÷
+		//		return; // çº¿ç¨‹æ± æœªè¿è¡Œï¼Œä¸æ‰§è¡Œä»»ä½•æ“ä½œ
 		//	}
 		//	{
 		//		std::lock_guard<std::mutex> guard(m_mutex);
-		//		// Í¨¹ılambdaº¯Êı½«ÈÎÎñºÍ²ÎÊı·â×°ÔÚÒ»Æğ£¬²¢´æ´¢ÔÚÈÎÎñ¶ÓÁĞÖĞ
+		//		// é€šè¿‡lambdaå‡½æ•°å°†ä»»åŠ¡å’Œå‚æ•°å°è£…åœ¨ä¸€èµ·ï¼Œå¹¶å­˜å‚¨åœ¨ä»»åŠ¡é˜Ÿåˆ—ä¸­
 		//		m_taskList.emplace([func = std::forward<Func>(func), args = std::make_tuple(std::forward<Args>(args)...)]() {
 		//			std::apply(func, args);
 		//		});
@@ -48,13 +48,13 @@ namespace ABL
 
 
 		ThreadTask get_one_task();
-		//Æô¶¯Ïß³Ì³Ø
+		//å¯åŠ¨çº¿ç¨‹æ± 
 		bool start(void);
 
-		//Í£Ö¹Ïß³Ì³Ø
+		//åœæ­¢çº¿ç¨‹æ± 
 		bool stop(void);
 
-		// Ïß³Ì³ØÊÇ·ñÔÚÔËĞĞ
+		// çº¿ç¨‹æ± æ˜¯å¦åœ¨è¿è¡Œ
 		bool IsRunning();
 
 		int getThreadNum() const;
@@ -62,7 +62,7 @@ namespace ABL
 		int getCompletedTaskCount() const;
 public:
 
-		// »ñÈ¡Ïß³Ì³ØÊµÀı
+		// è·å–çº¿ç¨‹æ± å®ä¾‹
 		static ThreadPool& getInstance();
 	private:
 
@@ -73,20 +73,20 @@ public:
 		ThreadPool& operator=(const ThreadPool&) = delete;	
 
 private:
-		//Ïß³ÌËùÖ´ĞĞµÄ¹¤×÷º¯Êı
+		//çº¿ç¨‹æ‰€æ‰§è¡Œçš„å·¥ä½œå‡½æ•°
 		void threadWork(void);
 
 private:
-		std::mutex m_mutex;                                        //»¥³âËø	
+		std::mutex m_mutex;                                        //äº’æ–¥é”	
 	
-		std::atomic< bool> m_bRunning;                              //Ïß³Ì³ØÊÇ·ñÔÚÔËĞĞ
-		int m_nThreadNumber;                                       //Ïß³ÌÊı
+		std::atomic< bool> m_bRunning;                              //çº¿ç¨‹æ± æ˜¯å¦åœ¨è¿è¡Œ
+		int m_nThreadNumber;                                       //çº¿ç¨‹æ•°
 
-		std::condition_variable_any m_condition_empty;             //µ±ÈÎÎñ¶ÓÁĞÎª¿ÕÊ±µÄÌõ¼ş±äÁ¿
-		std::queue<ThreadTask> m_taskList;                          //ÈÎÎñ¶ÓÁĞ
+		std::condition_variable_any m_condition_empty;             //å½“ä»»åŠ¡é˜Ÿåˆ—ä¸ºç©ºæ—¶çš„æ¡ä»¶å˜é‡
+		std::queue<ThreadTask> m_taskList;                          //ä»»åŠ¡é˜Ÿåˆ—
 		
-		std::vector<std::shared_ptr<std::thread>> m_vecThread;     //ÓÃÀ´±£´æÏß³Ì¶ÔÏóÖ¸Õë
-		//¿ÕÏĞÏß³ÌÊıÁ¿
+		std::vector<std::shared_ptr<std::thread>> m_vecThread;     //ç”¨æ¥ä¿å­˜çº¿ç¨‹å¯¹è±¡æŒ‡é’ˆ
+		//ç©ºé—²çº¿ç¨‹æ•°é‡
 		std::atomic<int>  m_idlThrNum;
 		std::atomic<int> m_nCompletedTasks{ 0 };
 
@@ -109,10 +109,10 @@ private:
 		ThreadPriorityPool(int threadNumber);
 	;
 
-		// Ìí¼ÓÈÎÎñµ½ÈÎÎñ¶ÓÁĞ
-		//threadPool.append(task1, 1); // ÖĞµÈÓÅÏÈ¼¶
-		//threadPool.append(task2, 0); // µÍÓÅÏÈ¼¶
-		//threadPool.append(task3, 2); // ¸ßÓÅÏÈ¼¶
+		// æ·»åŠ ä»»åŠ¡åˆ°ä»»åŠ¡é˜Ÿåˆ—
+		//threadPool.append(task1, 1); // ä¸­ç­‰ä¼˜å…ˆçº§
+		//threadPool.append(task2, 0); // ä½ä¼˜å…ˆçº§
+		//threadPool.append(task3, 2); // é«˜ä¼˜å…ˆçº§
 		bool append(ThreadTask task, int nPriority=0);
 
 		template<typename Func, typename... Args>

@@ -11,7 +11,7 @@ using namespace boost;
 #else
 
 #endif
-#define Send_ResponseHttp_MaxPacketCount   1024*48  //»Ø¸´http°ü×î´ó·¢ËÍÒ»´Î×Ö½Ú
+#define Send_ResponseHttp_MaxPacketCount   1024*48  //å›å¤httpåŒ…æœ€å¤§å‘é€ä¸€æ¬¡å­—èŠ‚
 
 #define  MaxNetClientHttpBuffer        1024*1024*2
 
@@ -26,23 +26,23 @@ public:
    virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address) ;
    virtual int ProcessNetData();
 
-   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//ÈûÈëÊÓÆµÊı¾İ
-   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//ÈûÈëÒôÆµÊı¾İ
-   virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-   virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-   virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-   virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+   virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec) ;//å¡å…¥è§†é¢‘æ•°æ®
+   virtual int PushAudio(uint8_t* pVideoData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate) ;//å¡å…¥éŸ³é¢‘æ•°æ®
+   virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+   virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+   virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+   virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
    char                    szResponseData[8192];
-   char                    szResponseURL[string_length_2048];//Ö§³ÖÓÃ»§×Ô¶¨ÒåµÄurl 
+   char                    szResponseURL[string_length_2048];//æ”¯æŒç”¨æˆ·è‡ªå®šä¹‰çš„url 
    void                    HttpRequest(char* szUrl, char* szBody, int nLength);
 
    RequestKeyValueMap      requestKeyValueMap;
    CABLSipParse            httpParse;
    std::mutex              NetClientHTTPLock;
-   unsigned char           netDataCache[MaxNetClientHttpBuffer]; //ÍøÂçÊı¾İ»º´æ
-   int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-   int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+   unsigned char           netDataCache[MaxNetClientHttpBuffer]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+   int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+   int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
    char                    szHttpHead[1024 * 64];
    char                    szHttpBody[1024 * 64];
    char                    szContentLength[string_length_2048];

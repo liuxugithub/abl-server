@@ -1,16 +1,16 @@
 /*
-¹¦ÄÜ£º
-        Á¬Ğø¶ÁÈ¡¶à¸öÂ¼ÏñÎÄ¼ş£¬ĞÎ³ÉÃ½ÌåÁ÷
-ÈÕÆÚ    2024-04-14
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+åŠŸèƒ½ï¼š
+        è¿ç»­è¯»å–å¤šä¸ªå½•åƒæ–‡ä»¶ï¼Œå½¢æˆåª’ä½“æµ
+æ—¥æœŸ    2024-04-14
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308    
 E-Mail  79941308@qq.com
 */
 #include "stdafx.h"
 #include "NetServerReadMultRecordFile.h"
 
-extern CNetBaseThreadPool*                   RecordReplayThreadPool;//Â¼Ïñ»Ø·ÅÏß³Ì³Ø
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CNetBaseThreadPool*                   RecordReplayThreadPool;//å½•åƒå›æ”¾çº¿ç¨‹æ± 
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 
 #ifdef USE_BOOST
@@ -25,11 +25,11 @@ extern std::shared_ptr<CMediaStreamSource> CreateMediaStreamSource(char* szURL, 
 
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern MediaServerPort                       ABL_MediaServerPort;
-extern char                                  ABL_MediaSeverRunPath[256] ; //µ±Ç°Â·¾¶
+extern char                                  ABL_MediaSeverRunPath[256] ; //å½“å‰è·¯å¾„
 extern  uint64_t                             GetCurrentSecondByTime(char* szDateTime);
 extern bool                                  DeleteNetRevcBaseClient(NETHANDLE CltHandle);
 extern int avpriv_mpeg4audio_sample_rates[];
-extern CMediaFifo                            pDisconnectMediaSource;      //ÇåÀí¶ÏÁÑÃ½ÌåÔ´ 
+extern CMediaFifo                            pDisconnectMediaSource;      //æ¸…ç†æ–­è£‚åª’ä½“æº 
 
 #ifdef OS_System_Windows
 extern BOOL GBK2UTF8(char *szGbk, char *szUtf8, int Len);
@@ -37,7 +37,7 @@ extern BOOL GBK2UTF8(char *szGbk, char *szUtf8, int Len);
 extern int GB2312ToUTF8(char* szSrc, size_t iSrcLen, char* szDst, size_t iDstLen);
 #endif
 
-//´Ó»Ø·ÅµÄÂ¼ÏñÃû×Ö»ñÈ¡µã²¥¹²Ïíurl 
+//ä»å›æ”¾çš„å½•åƒåå­—è·å–ç‚¹æ’­å…±äº«url 
 bool  CNetServerReadMultRecordFile::GetMediaShareURLFromFileName(char* szRecordFileName,char* szMediaURL)
 {
 	if (szRecordFileName == NULL || strlen(szRecordFileName) == 0 || szMediaURL == NULL || strlen(szMediaURL) == 0)
@@ -67,7 +67,7 @@ bool  CNetServerReadMultRecordFile::GetMediaShareURLFromFileName(char* szRecordF
  	  return false;
 }
 
-//²éÕÒÊÓÆµ£¬ÒôÆµ¸ñÊ½
+//æŸ¥æ‰¾è§†é¢‘ï¼ŒéŸ³é¢‘æ ¼å¼
 int CNetServerReadMultRecordFile::open_codec_context(int *stream_idx,AVCodecContext **dec_ctx, AVFormatContext *fmt_ctx, enum AVMediaType type)
 {
 	int ret, stream_index;
@@ -121,10 +121,10 @@ int CNetServerReadMultRecordFile::open_codec_context(int *stream_idx,AVCodecCont
 CNetServerReadMultRecordFile::CNetServerReadMultRecordFile(NETHANDLE hServer, NETHANDLE hClient, char* szIP, unsigned short nPort, char* szShareMediaURL)
 {
 	memset(szCurrentDateTime, 0x00, sizeof(szCurrentDateTime));
-    nStartSeekTime = GetTickCount64();//¿ªÊ¼seekÊ±¼äµã
-	bSeekTimeState = false ;//Õı´¦ÓÚSeek×´Ì¬Ê±¼ä·¶Î§ÄÚ
+    nStartSeekTime = GetTickCount64();//å¼€å§‹seekæ—¶é—´ç‚¹
+	bSeekTimeState = false ;//æ­£å¤„äºSeekçŠ¶æ€æ—¶é—´èŒƒå›´å†…
 	nSeekSecond = oldDTS = 0   ;
- 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile ¹¹Ôìº¯Êı = %X ,nClient = %llu , m_szShareMediaURL = %s  ", this, hClient, szShareMediaURL);
+ 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile æ„é€ å‡½æ•° = %X ,nClient = %llu , m_szShareMediaURL = %s  ", this, hClient, szShareMediaURL);
 	netBaseNetType = NetBaseNetType_NetServerReadMultRecordFile;
 	nCurrrentPlayerOrder = 0;
 	nLastMp4FileDuration = 1;
@@ -179,27 +179,27 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 	if (pFormatCtx2 != NULL)
 		return true ;
 
-	WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ¿ªÊ¼¶ÁÈ¡Â¼ÏñÎÄ¼ş %s ", this, nClient, szFileNameUTF8);
+	WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu å¼€å§‹è¯»å–å½•åƒæ–‡ä»¶ %s ", this, nClient, szFileNameUTF8);
 
 	if (avformat_open_input(&pFormatCtx2, szFileNameUTF8, NULL, NULL) != 0)
 	{
 		strcpy(szReadFileError, "open file error ! ");
-		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ¶ÁÈ¡ÎÄ¼şÊ§°Ü ", this, nClient);
+		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu è¯»å–æ–‡ä»¶å¤±è´¥ ", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false ;
 	}
 
-	//È·¶¨ÊÇ·ñÓĞÃ½ÌåÔ´
+	//ç¡®å®šæ˜¯å¦æœ‰åª’ä½“æº
 	if (avformat_find_stream_info(pFormatCtx2, NULL) < 0)
 	{
 		strcpy(szReadFileError, "file is Not Media File ! ");
 		avformat_close_input(&pFormatCtx2);
-		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ÎÄ¼şÖĞ²»´æÔÚÊÓÆµ¡¢ÒôÆµÁ÷  ", this, nClient);
+		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu æ–‡ä»¶ä¸­ä¸å­˜åœ¨è§†é¢‘ã€éŸ³é¢‘æµ  ", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 		return false ;
 	}
 
-	//²éÕÒ³öÊÓÆµÔ´
+	//æŸ¥æ‰¾å‡ºè§†é¢‘æº
 	if (open_codec_context(&stream_isVideo, &video_dec_ctx, pFormatCtx2, AVMEDIA_TYPE_VIDEO) >= 0)
 	{
 		video_stream = pFormatCtx2->streams[stream_isVideo];
@@ -210,7 +210,7 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 		else
 		{
 			strcpy(szReadFileError, "Video Codec Is Not Support ! ");
-			WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu £¬video_stream->codecpar->codec_id = %d ÊÓÆµ¸ñÊ½²»ÊÇH264¡¢H265 ", this, nClient, video_stream->codecpar->codec_id);
+			WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ï¼Œvideo_stream->codecpar->codec_id = %d è§†é¢‘æ ¼å¼ä¸æ˜¯H264ã€H265 ", this, nClient, video_stream->codecpar->codec_id);
 			avformat_close_input(&pFormatCtx2);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return false ;
@@ -223,12 +223,12 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 	else
 	{
 		avformat_close_input(&pFormatCtx2);
-		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ÎÄ¼şÖĞ²»´æÔÚÊÓÆµ¡¢ÒôÆµÁ÷  ", this, nClient);
+		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu æ–‡ä»¶ä¸­ä¸å­˜åœ¨è§†é¢‘ã€éŸ³é¢‘æµ  ", this, nClient);
 		pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 	    return false ; 
 	}
 
-	//²éÕÒ³öÒôÆµÔ´
+	//æŸ¥æ‰¾å‡ºéŸ³é¢‘æº
 	if (open_codec_context(&stream_isAudio, &audio_dec_ctx, pFormatCtx2, AVMEDIA_TYPE_AUDIO) >= 0)
 	{
 		audio_stream = pFormatCtx2->streams[stream_isAudio];
@@ -245,7 +245,7 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 		else
 			strcpy(mediaCodecInfo.szAudioName, "UNKNOW");
 
-		mediaCodecInfo.nSampleRate = audio_stream->codecpar->sample_rate; //²ÉÑùÆµÂÊ
+		mediaCodecInfo.nSampleRate = audio_stream->codecpar->sample_rate; //é‡‡æ ·é¢‘ç‡
 #ifdef FFMPEG6
 		mediaCodecInfo.nChannels = audio_stream->codecpar->ch_layout.nb_channels;
 #else
@@ -313,10 +313,10 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 		}
 	}
 
-	//¼ÇÏÂ×ÜÊ±³¤
+	//è®°ä¸‹æ€»æ—¶é•¿
 	duration = pFormatCtx2->duration / 1000000;
 
-	//È·¶¨Ö¡ËÙ¶È
+	//ç¡®å®šå¸§é€Ÿåº¦
 	if (video_stream->avg_frame_rate.den != 0)
 		mediaCodecInfo.nVideoFrameRate = 25;// video_stream->avg_frame_rate.num / video_stream->avg_frame_rate.den;
 
@@ -333,12 +333,12 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 	nVideoFirstPTS = 0;
 	nAudioFirstPTS = 0;
 
-	bRestoreVideoFrameFlag = false;//ÊÇ·ñĞèÒª»Ö¸´ÊÓÆµÖ¡×ÜÊı
-	bRestoreAudioFrameFlag = false;//ÊÇ·ñĞèÒª»Ö¸´ÒôÆµÖ¡×ÜÊı
+	bRestoreVideoFrameFlag = false;//æ˜¯å¦éœ€è¦æ¢å¤è§†é¢‘å¸§æ€»æ•°
+	bRestoreAudioFrameFlag = false;//æ˜¯å¦éœ€è¦æ¢å¤éŸ³é¢‘å¸§æ€»æ•°
 
 	mov_readerTime = GetTickCount64();
 
-	//¼ÆËãÆ«ÒÆµÄÃëÊıÁ¿
+	//è®¡ç®—åç§»çš„ç§’æ•°é‡
 	char  szFirstRecordFileTime[string_length_256] = { 0 };
 	char  szStartPlayerTime[string_length_256] = { 0 };
 	char  szEndPlayerTime[string_length_256] = { 0 };
@@ -355,10 +355,10 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 	if (nSeekSecond > 0)
 	{
 		int seekret = av_seek_frame(pFormatCtx2, -1, nSeekSecond * AV_TIME_BASE + pFormatCtx2->start_time, AVSEEK_FLAG_BACKWARD);
-		WriteLog(Log_Debug, "CNetServerReadMultRecordFile = %X ,nClient = %llu , Seek %d Ãë , ok %d , start_time %d ", this, nClient, nSeekSecond, seekret, pFormatCtx2->start_time);
+		WriteLog(Log_Debug, "CNetServerReadMultRecordFile = %X ,nClient = %llu , Seek %d ç§’ , ok %d , start_time %d ", this, nClient, nSeekSecond, seekret, pFormatCtx2->start_time);
 	}
 
-	WriteLog(Log_Debug, "CNetServerReadMultRecordFile ²¥·Åµ±Ç°ÎÄ¼ş [ %d/%d ] ,nClient = %llu , ReadNextRecordFile = %s  ", nCurrrentPlayerOrder + 1, mutliRecordPlayNameList.size(), nClient, szFileNameUTF8);
+	WriteLog(Log_Debug, "CNetServerReadMultRecordFile æ’­æ”¾å½“å‰æ–‡ä»¶ [ %d/%d ] ,nClient = %llu , ReadNextRecordFile = %s  ", nCurrrentPlayerOrder + 1, mutliRecordPlayNameList.size(), nClient, szFileNameUTF8);
 
 	return true;
 }
@@ -366,13 +366,13 @@ bool  CNetServerReadMultRecordFile::StartReadMp4File()
 CNetServerReadMultRecordFile::~CNetServerReadMultRecordFile() 
 {
 	if (!bResponseHttpFlag)
-	{//»Ø¸´´úÀíÀ­Á÷ÇëÇó
+	{//å›å¤ä»£ç†æ‹‰æµè¯·æ±‚
 		bResponseHttpFlag = true;
 		sprintf(szResponseBody, "{\"code\":%d,\"memo\":\"Error : %s \",\"key\":%llu}", IndexApiCode_RequestFileNotFound, szReadFileError,hParent);
 		ResponseHttp(nClient_http, szResponseBody, false);
 	}
  
- 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile Îö¹¹º¯Êı = %X ,nClient = %llu ", this, nClient);
+ 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile ææ„å‡½æ•° = %X ,nClient = %llu ", this, nClient);
 	std::lock_guard<std::mutex> lock(readRecordFileInputLock);
 
 	CloseRecordFile();
@@ -381,7 +381,7 @@ CNetServerReadMultRecordFile::~CNetServerReadMultRecordFile()
 		av_packet_unref(packet2);
 		av_packet_free(&packet2);
 	}
-	//É¾³ı·Ö·¢Ô´
+	//åˆ é™¤åˆ†å‘æº
 	if (strlen(m_szShareMediaURL) > 0)
  	  pDisconnectMediaSource.push((unsigned char*)m_szShareMediaURL, strlen(m_szShareMediaURL));
 
@@ -406,24 +406,24 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	std::lock_guard<std::mutex> lock(readRecordFileInputLock);
 	nRecvDataTimerBySecond = 0;
 
-	//¿ªÊ¼¶ÁÈ¡ mp4 ÎÄ¼ş
+	//å¼€å§‹è¯»å– mp4 æ–‡ä»¶
 	if (StartReadMp4File() == false )
-		return 0; //¶ÁÈ¡ÎÄ¼ş³ö´í£¬Á¢¼´É¾³ı 
+		return 0; //è¯»å–æ–‡ä»¶å‡ºé”™ï¼Œç«‹å³åˆ é™¤ 
 
-	//´´½¨Â¼Ïñµã²¥Ã½ÌåÔ´ 
+	//åˆ›å»ºå½•åƒç‚¹æ’­åª’ä½“æº 
 	if (pMediaSource == NULL)
 	{
 		pMediaSource = CreateMediaStreamSource(m_szShareMediaURL, nClient, MediaSourceType_ReplayMedia, duration, m_h265ConvertH264Struct);
 		if (pMediaSource == NULL)
 		{
-			WriteLog(Log_Debug, "NetServerReadMultRecordFile ´´½¨Ã½ÌåÔ´Ê§°Ü =  %X ,nClient = %llu m_szShareMediaURL %s ", this, nClient, m_szShareMediaURL);
+			WriteLog(Log_Debug, "NetServerReadMultRecordFile åˆ›å»ºåª’ä½“æºå¤±è´¥ =  %X ,nClient = %llu m_szShareMediaURL %s ", this, nClient, m_szShareMediaURL);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient, sizeof(nClient));
 			return -1;
 		}
 		pMediaSource->netBaseNetType = NetBaseNetType_NetServerReadMultRecordFile;
 		strcpy(pMediaSource->m_mediaCodecInfo.szVideoName, mediaCodecInfo.szVideoName);
 		strcpy(pMediaSource->m_mediaCodecInfo.szAudioName, mediaCodecInfo.szAudioName);
-		pMediaSource->m_mediaCodecInfo.nSampleRate = mediaCodecInfo.nSampleRate; //²ÉÑùÆµÂÊ
+		pMediaSource->m_mediaCodecInfo.nSampleRate = mediaCodecInfo.nSampleRate; //é‡‡æ ·é¢‘ç‡
 		pMediaSource->m_mediaCodecInfo.nChannels = mediaCodecInfo.nChannels;
 		pMediaSource->m_mediaCodecInfo.nVideoFrameRate = mediaCodecInfo.nVideoFrameRate;
 		if (strcmp(mediaCodecInfo.szAudioName, "AAC") == 0)
@@ -436,7 +436,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	}
 
 	if (!bResponseHttpFlag && nReadVideoFrameCount >= 5)
-	{//»Ø¸´´úÀíÀ­Á÷ÇëÇó
+	{//å›å¤ä»£ç†æ‹‰æµè¯·æ±‚
 		bResponseHttpFlag = true;
 		sprintf(szResponseBody, "{\"code\":0,\"memo\":\"success\",\"key\":%llu}", hParent);
 		ResponseHttp(nClient_http, szResponseBody, false);
@@ -452,7 +452,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	}
 
 	if (nWaitTime == OpenMp4FileToReadMultWaitMaxMilliSecond)
-	{//´ò¿ªmp4ÎÄ¼şºóĞèÒªµÈ´ıÒ»¶ÎÊÂ¼ş£¬·ñÔò¶ÁÈ¡ÎÄ¼ş»áÊ§°Ü
+	{//æ‰“å¼€mp4æ–‡ä»¶åéœ€è¦ç­‰å¾…ä¸€æ®µäº‹ä»¶ï¼Œå¦åˆ™è¯»å–æ–‡ä»¶ä¼šå¤±è´¥
 		if (nCurrentDateTime - mov_readerTime < nWaitTime)
 		{
 		//	Sleep(2);
@@ -471,7 +471,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	   {
  		   nAVType = AVType_Video;
 		   if (bsf_ctx != NULL)
-		   {//H264\H265 ×ª»»
+		   {//H264\H265 è½¬æ¢
 			   ret1 = av_bsf_send_packet(bsf_ctx, packet2);
 			   ret2 = av_bsf_receive_packet(bsf_ctx, packet2);
 		   }
@@ -485,32 +485,32 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 
 	if (pMediaSource->bUpdateVideoSpeed == false)
 	{
-		WriteLog(Log_Debug, "nClient = %llu , ¸üĞÂÊÓÆµÔ´ %s µÄÖ¡ËÙ¶È³É¹¦£¬³õÊ¼ËÙ¶ÈÎª%d ,¸üĞÂºóµÄËÙ¶ÈÎª%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, 25);
+		WriteLog(Log_Debug, "nClient = %llu , æ›´æ–°è§†é¢‘æº %s çš„å¸§é€Ÿåº¦æˆåŠŸï¼Œåˆå§‹é€Ÿåº¦ä¸º%d ,æ›´æ–°åçš„é€Ÿåº¦ä¸º%d, ", nClient, pMediaSource->m_szURL, pMediaSource->m_mediaCodecInfo.nVideoFrameRate, 25);
 		pMediaSource->UpdateVideoFrameSpeed(mediaCodecInfo.nVideoFrameRate, netBaseNetType);
 		pMediaSource->bUpdateVideoSpeed = true;
 	}
 
 	if (bSeekTimeState == true)
-	{//Õı´¦ÓÚSeek×´Ì¬ 
-		if (GetTickCount64() - nStartSeekTime >= 1000 * 3) //³¬¹ı3ÃëÉèÖÃÎª²»´¦ÓÚSeek×´Ì¬ 
+	{//æ­£å¤„äºSeekçŠ¶æ€ 
+		if (GetTickCount64() - nStartSeekTime >= 1000 * 3) //è¶…è¿‡3ç§’è®¾ç½®ä¸ºä¸å¤„äºSeekçŠ¶æ€ 
 			bSeekTimeState = false;
 	}
 
 	if (nAVType == AVType_Video && packet2->size > 0 && nReadRet == 0)
-	{//¶ÁÈ¡ÊÓÆµ
+	{//è¯»å–è§†é¢‘
 		if(packet2->dts > 0 )
 	      oldDTS = packet2->dts;
 
 		memcpy(s_packet, (unsigned char*)&nReadVideoFrameCount, sizeof(nReadVideoFrameCount));
 		memcpy(s_packet + sizeof(nReadVideoFrameCount), packet2->data, packet2->size);
 		if (abs(m_dScaleValue - 8.0) <= 0.01 || abs(m_dScaleValue - 16.0) <= 0.01)
-		{//³éÖ¡
+		{//æŠ½å¸§
 			if (m_rtspPlayerType == RtspPlayerType_RecordReplay)
-			{//Â¼Ïñ»Ø·Å
+			{//å½•åƒå›æ”¾
 				if (CheckVideoIsIFrame(mediaCodecInfo.szVideoName, packet2->data, packet2->size))
 					pMediaSource->PushVideo(s_packet, packet2->size+4 , mediaCodecInfo.szVideoName);
 			}
-			else //Â¼ÏñÏÂÔØ
+			else //å½•åƒä¸‹è½½
 				pMediaSource->PushVideo(s_packet, packet2->size+4, mediaCodecInfo.szVideoName);
 		}
 		else
@@ -522,16 +522,16 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 			nFirstTimestamp = packet2->pts;
 
 		if (nCurrrentPlayerOrder == mutliRecordPlayNameList.size() - 1 && (nReadVideoFrameCount / mediaCodecInfo.nVideoFrameRate) >= (duration + 3))
-		{//×îºóÒ»¸ömp4ÎÄ¼ş£¬²¢ÇÒÒÑ¾­´ïµ½×îºóÒ»¸öÎÄ¼şµÄ²¥·ÅÊ±³¤ 
-			WriteLog(Log_Debug, "ProcessNetData ×îºóÒ»¸ömp4ÎÄ¼ş£¬²¢ÇÒÒÑ¾­´ïµ½×îºóÒ»¸öÎÄ¼şµÄ²¥·ÅÊ±³¤ %d Ãë£¬ĞèÒªÖ´ĞĞ¹Ø±Õ ,nClient = %llu ", nLastMp4FileDuration, nClient);
+		{//æœ€åä¸€ä¸ªmp4æ–‡ä»¶ï¼Œå¹¶ä¸”å·²ç»è¾¾åˆ°æœ€åä¸€ä¸ªæ–‡ä»¶çš„æ’­æ”¾æ—¶é•¿ 
+			WriteLog(Log_Debug, "ProcessNetData æœ€åä¸€ä¸ªmp4æ–‡ä»¶ï¼Œå¹¶ä¸”å·²ç»è¾¾åˆ°æœ€åä¸€ä¸ªæ–‡ä»¶çš„æ’­æ”¾æ—¶é•¿ %d ç§’ï¼Œéœ€è¦æ‰§è¡Œå…³é—­ ,nClient = %llu ", nLastMp4FileDuration, nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		} 
 
  		if ((abs(m_dScaleValue - 8.0) <= 0.01 || abs(m_dScaleValue - 16.0) <= 0.01))
-		{//8¡¢16±¶ËÙ²»ĞèÒªµÈ´ı 
+		{//8ã€16å€é€Ÿä¸éœ€è¦ç­‰å¾… 
 			if (m_rtspPlayerType == RtspPlayerType_RecordReplay)
-			{//Â¼Ïñ»Ø·Å
+			{//å½•åƒå›æ”¾
 				if (nAVType == AVType_Video && nOldAVType == AVType_Video)
 				{
 				  if (abs(m_dScaleValue - 8.0) <= 0.01)
@@ -542,7 +542,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 				 else 
 					nWaitTime = 1;
  			}
-			else//Â¼ÏñÏÂÔØ
+			else//å½•åƒä¸‹è½½
 			{
 			  if (abs(m_dScaleValue - 8.0) <= 0.01)
 				 nWaitTime = ((1000 / mediaCodecInfo.nVideoFrameRate)) / 8 ;
@@ -551,11 +551,11 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 			}
 		}
  		else if (abs(m_dScaleValue - 255.0) <= 0.01 )
-		{//rtspÂ¼ÏñÏÂÔØ
+		{//rtspå½•åƒä¸‹è½½
             nWaitTime = ((1000 / mediaCodecInfo.nVideoFrameRate)) / 16 ;
  		}
 		else if (abs(m_dScaleValue - 1.0) <= 0.01)
-		{//1±¶ËÙ
+		{//1å€é€Ÿ
 			if (((1000 / mediaCodecInfo.nVideoFrameRate)) > 0)
 			{
 #ifdef  OS_System_Windows
@@ -567,7 +567,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 			else
 				nWaitTime = 1;
  		}else if (abs(m_dScaleValue - 2.0) <= 0.01)
-		{//2±¶ËÙ
+		{//2å€é€Ÿ
 			if (nAVType == AVType_Video && nOldAVType == AVType_Video)
 			{
 #ifdef  OS_System_Windows
@@ -579,7 +579,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 		    else
 			  nWaitTime = 1;
  		}else if (abs(m_dScaleValue - 4.0) <= 0.01)
-		{//4±¶ËÙ
+		{//4å€é€Ÿ
 			if (nAVType == AVType_Video && nOldAVType == AVType_Video)
 			{
 #ifdef  OS_System_Windows
@@ -592,23 +592,23 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 				nWaitTime = 1;
 	    }
 		else if ( m_dScaleValue >= 0.125 &&  m_dScaleValue < 1 )
-		{//ÂıËÙ²¥·Å
+		{//æ…¢é€Ÿæ’­æ”¾
 			nWaitTime = (1000 / mediaCodecInfo.nVideoFrameRate) / m_dScaleValue ;
 		}
 		else 
-		{//¶ÁÈ¡ÊÓÆµµÄÊ±¼äÉĞÎ´µ½£¬ĞèÒªSleep(2) ,·ñÔòCPU»á¿ñÅÜ
+		{//è¯»å–è§†é¢‘çš„æ—¶é—´å°šæœªåˆ°ï¼Œéœ€è¦Sleep(2) ,å¦åˆ™CPUä¼šç‹‚è·‘
 			  if ( !(abs(m_dScaleValue - 8.0) <= 0.01 || abs(m_dScaleValue - 16.0) <= 0.01) )
-			   nWaitTime = 5 ; //8±¶ËÙ¡¢16±¶ËÙ£¬²»ĞèÒªSleeep
+			   nWaitTime = 5 ; //8å€é€Ÿã€16å€é€Ÿï¼Œä¸éœ€è¦Sleeep
  		}
  	}
 	else if (nAVType == AVType_Audio && packet2->size > 0 && nReadRet == 0)
-	{//ÒôÆµÖ±½Ó¶ÁÈ¡
+	{//éŸ³é¢‘ç›´æ¥è¯»å–
 		 nWaitTime = 1;
  		if (nAudioFirstPTS == 0)
 			nAudioFirstPTS = packet2->pts;
 
 		if (bRestoreAudioFrameFlag && mediaCodecInfo.nBaseAddAudioTimeStamp != 0)
-		{//ÖØĞÂ¼ÆËãÒôÆµÖ¡×ÜÊı £¬ÒòÎªÒÑ¾­ÍÏµ½²¥·Å
+		{//é‡æ–°è®¡ç®—éŸ³é¢‘å¸§æ€»æ•° ï¼Œå› ä¸ºå·²ç»æ‹–åˆ°æ’­æ”¾
 			nReadAudioFrameCount = ((packet2->pts - nAudioFirstPTS) /mediaCodecInfo.nBaseAddAudioTimeStamp);
 			bRestoreAudioFrameFlag = false;
 		}
@@ -620,7 +620,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
  			if (packet2->size > 0 && packet2->data != NULL)
 			{
 				if (packet2->data[0] == 0xff && packet2->data[1] == 0xf1)
-				{//ÒÑ¾­ÓĞff f1 
+				{//å·²ç»æœ‰ff f1 
 					memcpy(audioBuffer, (unsigned char*)&nReadAudioFrameCount, sizeof(nReadAudioFrameCount));
 					memcpy(audioBuffer + 4, packet2->data, packet2->size );
 					m_audioCacheFifo.push(audioBuffer, 4 + packet2->size );
@@ -628,7 +628,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 				else
 				{
 					memcpy(audioBuffer, (unsigned char*)&nReadAudioFrameCount, sizeof(nReadAudioFrameCount));
-					AddADTSHeadToAAC(packet2->data, packet2->size); //Ôö¼ÓADTSÍ·
+					AddADTSHeadToAAC(packet2->data, packet2->size); //å¢åŠ ADTSå¤´
 #ifdef WriteAACFileFlag
 					fwrite(pAACBufferADTS, 1, packet2->size + 7, fWriteAAC);
 					fflush(fWriteAAC);
@@ -636,7 +636,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 					memcpy(audioBuffer + 4, pAACBufferADTS, packet2->size + 7);
 					m_audioCacheFifo.push(audioBuffer, 4 + packet2->size + 7);
 				}
-				//»ñÈ¡AACÒôÆµÊ±¼ä´ÁÔöÁ¿
+				//è·å–AACéŸ³é¢‘æ—¶é—´æˆ³å¢é‡
 				if (mediaCodecInfo.nBaseAddAudioTimeStamp == 0)
 					mediaCodecInfo.nBaseAddAudioTimeStamp = pMediaSource->m_mediaCodecInfo.nBaseAddAudioTimeStamp;
 			}
@@ -649,7 +649,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 			memcpy(audioBuffer + 4, packet2->data, packet2->size);
  			m_audioCacheFifo.push(audioBuffer, 4 + packet2->size);
 
-			//g711 Ê±¼ä´ÁÔöÁ¿
+			//g711 æ—¶é—´æˆ³å¢é‡
 			if (mediaCodecInfo.nBaseAddAudioTimeStamp == 0)
 				mediaCodecInfo.nBaseAddAudioTimeStamp = 320;
 		} 
@@ -657,8 +657,8 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	av_packet_unref(packet2);
 
 	if (nReadRet < 0)
-	{//ÎÄ¼ş¶ÁÈ¡³ö´í 
- 		//¶ÁÈ¡ÏÂÒ»¸öÎÄ¼ş
+	{//æ–‡ä»¶è¯»å–å‡ºé”™ 
+ 		//è¯»å–ä¸‹ä¸€ä¸ªæ–‡ä»¶
 		if(nCurrrentPlayerOrder < mutliRecordPlayNameList.size() - 1 )
 			nCurrrentPlayerOrder ++;
 
@@ -670,7 +670,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 		}
 		else
 		{
-			WriteLog(Log_Debug, "ProcessNetData ÎÄ¼ş¶ÁÈ¡³ö´í ,nClient = %llu ", nClient);
+			WriteLog(Log_Debug, "ProcessNetData æ–‡ä»¶è¯»å–å‡ºé”™ ,nClient = %llu ", nClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient));
 			return -1;
 		}
@@ -679,7 +679,7 @@ int CNetServerReadMultRecordFile::ProcessNetData()
 	//Sleep(1);
 	std::this_thread::sleep_for(std::chrono::milliseconds(1));
 
-	//¼ÓÈëÒôÆµ
+	//åŠ å…¥éŸ³é¢‘
 	if (nCurrentDateTime - nInputAudioTime >= nInputAudioDelay - 5)
 	{
 		nInputAudioTime = nCurrentDateTime ;
@@ -725,7 +725,7 @@ bool  CNetServerReadMultRecordFile::CloseRecordFile()
 	   return false ;
 }
 
-//¶ÁÈ¡ÏÂÒ»¸öÂ¼ÏñÎÄ¼ş
+//è¯»å–ä¸‹ä¸€ä¸ªå½•åƒæ–‡ä»¶
 bool  CNetServerReadMultRecordFile::ReadNextRecordFile()
 {
 BeginReadFile:
@@ -740,7 +740,7 @@ BeginReadFile:
 	memcpy(szCurrentDateTime, szCurrentFileName + (strlen(szCurrentFileName) - 18), 14);
 	nCurrentFileDateTime = GetCurrentSecondByTime(szCurrentDateTime);
 	nReadVideoFrameCount = (nCurrentFileDateTime - nStartPlayerSecond) * mediaCodecInfo.nVideoFrameRate;
- 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile ²¥·Åµ±Ç°ÎÄ¼ş [ %d/%d ] ,nClient = %llu ,µ±Ç°ÎÄ¼şÃëÊıÁ¿ %llu £¬ µ±Ç°ÊÓÆµÖ¡ÊıÁ¿ %d, ReadNextRecordFile = %s  ", nCurrrentPlayerOrder + 1, mutliRecordPlayNameList.size(), nClient, nCurrentFileDateTime, nReadVideoFrameCount, szCurrentFileName);
+ 	WriteLog(Log_Debug, "CNetServerReadMultRecordFile æ’­æ”¾å½“å‰æ–‡ä»¶ [ %d/%d ] ,nClient = %llu ,å½“å‰æ–‡ä»¶ç§’æ•°é‡ %llu ï¼Œ å½“å‰è§†é¢‘å¸§æ•°é‡ %d, ReadNextRecordFile = %s  ", nCurrrentPlayerOrder + 1, mutliRecordPlayNameList.size(), nClient, nCurrentFileDateTime, nReadVideoFrameCount, szCurrentFileName);
 
 #ifdef OS_System_Windows 
 	GBK2UTF8(szCurrentFileName, szFileNameUTF8, sizeof(szFileNameUTF8));
@@ -757,13 +757,13 @@ BeginReadFile:
 		   return false ;
 		}
 		else
-		{//µ±Ç°ÎÄ¼ş¶ÁÈ¡³ö´í£¬¶ÁĞ´ÏÂÒ»¸ö
+		{//å½“å‰æ–‡ä»¶è¯»å–å‡ºé”™ï¼Œè¯»å†™ä¸‹ä¸€ä¸ª
 			nCurrrentPlayerOrder ++;
 			goto BeginReadFile;
 		}
 	}
 
-	//È·¶¨ÊÇ·ñÓĞÃ½ÌåÔ´
+	//ç¡®å®šæ˜¯å¦æœ‰åª’ä½“æº
 	if (avformat_find_stream_info(pFormatCtx2, NULL) < 0)
 	{
 		if (nCurrrentPlayerOrder >= mutliRecordPlayNameList.size() - 1)
@@ -772,13 +772,13 @@ BeginReadFile:
 		   return false ;
  		}
 		else
-		{//µ±Ç°ÎÄ¼ş¶ÁÈ¡³ö´í£¬¶ÁĞ´ÏÂÒ»¸ö
+		{//å½“å‰æ–‡ä»¶è¯»å–å‡ºé”™ï¼Œè¯»å†™ä¸‹ä¸€ä¸ª
  			nCurrrentPlayerOrder ++;
 			goto BeginReadFile;
 		}
 	}
 
-	//²éÕÒ³öÊÓÆµÔ´
+	//æŸ¥æ‰¾å‡ºè§†é¢‘æº
 	if (open_codec_context(&stream_isVideo, &video_dec_ctx, pFormatCtx2, AVMEDIA_TYPE_VIDEO) >= 0)
 	{
 		video_stream = pFormatCtx2->streams[stream_isVideo];
@@ -787,7 +787,7 @@ BeginReadFile:
 		else if (video_stream->codecpar->codec_id == AV_CODEC_ID_H265)
 			strcpy(mediaCodecInfo.szVideoName, "H265");
 		else
-		{//µ±Ç°ÎÄ¼ş¶ÁÈ¡³ö´í£¬¶ÁĞ´ÏÂÒ»¸ö
+		{//å½“å‰æ–‡ä»¶è¯»å–å‡ºé”™ï¼Œè¯»å†™ä¸‹ä¸€ä¸ª
  			avformat_close_input(&pFormatCtx2);
 			nCurrrentPlayerOrder++;
 			goto BeginReadFile;
@@ -796,12 +796,12 @@ BeginReadFile:
 	else
 	{
 		avformat_close_input(&pFormatCtx2);
-		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu ÎÄ¼şÖĞ²»´æÔÚÊÓÆµ¡¢ÒôÆµÁ÷  ", this, nClient);
-	    pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient)); //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+		WriteLog(Log_Debug, "NetServerReadMultRecordFile =  %X ,nClient = %llu æ–‡ä»¶ä¸­ä¸å­˜åœ¨è§†é¢‘ã€éŸ³é¢‘æµ  ", this, nClient);
+	    pDisconnectBaseNetFifo.push((unsigned char*)&nClient,sizeof(nClient)); //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 		return false ;
 	}
 
-	//ÖØĞÂ²úÉú×ª»»Æ÷
+	//é‡æ–°äº§ç”Ÿè½¬æ¢å™¨
 	if (stream_isVideo >=0 && pFormatCtx2->streams[stream_isVideo]->codecpar->extradata_size > 0)
 	{
 		int ret;
@@ -821,7 +821,7 @@ BeginReadFile:
 	return true;
 }
 
-//¸üĞÂÂ¼Ïñ»Ø·ÅËÙ¶È
+//æ›´æ–°å½•åƒå›æ”¾é€Ÿåº¦
 bool CNetServerReadMultRecordFile::UpdateReplaySpeed(double dScaleValue, ABLRtspPlayerType rtspPlayerType)
 {
 	double dCalcSpeed = 40.00;
@@ -829,7 +829,7 @@ bool CNetServerReadMultRecordFile::UpdateReplaySpeed(double dScaleValue, ABLRtsp
 	nVidepSpeedTime = (int)dCalcSpeed;
 	m_dScaleValue = dScaleValue;
 	m_rtspPlayerType = rtspPlayerType;
-	WriteLog(Log_Debug, "UpdateReplaySpeed ¸üĞÂÂ¼Ïñ»Ø·ÅËÙ¶È dScaleValue = %.2f ,nClient = %llu ,dCalcSpeed = %.2f, nVidepSpeedTime = %d , m_rtspPlayerType = %d ", dScaleValue, nClient, dCalcSpeed, nVidepSpeedTime, m_rtspPlayerType);
+	WriteLog(Log_Debug, "UpdateReplaySpeed æ›´æ–°å½•åƒå›æ”¾é€Ÿåº¦ dScaleValue = %.2f ,nClient = %llu ,dCalcSpeed = %.2f, nVidepSpeedTime = %d , m_rtspPlayerType = %d ", dScaleValue, nClient, dCalcSpeed, nVidepSpeedTime, m_rtspPlayerType);
 
 	return true;
 }
@@ -837,18 +837,18 @@ bool CNetServerReadMultRecordFile::UpdateReplaySpeed(double dScaleValue, ABLRtsp
 bool CNetServerReadMultRecordFile::UpdatePauseFlag(bool bFlag)
 {
 	m_bPauseFlag = bFlag;
-	WriteLog(Log_Debug, "UpdatePauseFlag ¸üĞÂÔİÍ£²¥·Å±êÖ¾ ,nClient = %llu ,m_bPauseFlag = %d  ", nClient, m_bPauseFlag);
+	WriteLog(Log_Debug, "UpdatePauseFlag æ›´æ–°æš‚åœæ’­æ”¾æ ‡å¿— ,nClient = %llu ,m_bPauseFlag = %d  ", nClient, m_bPauseFlag);
 	return true;
 }
 
 /*
- ¹¦ÄÜ£º¸ù¾İÍÏ×§µÄÃëÊıÁ¿ £¬¶¨Î»µ½ÄÄ¸öÎÄ¼şĞòºÅ£¬»Øµ÷³öµ±Ç°ÎÄ¼şµÄÃëÊıÁ¿
- ²ÎÊı£º
-    int        nSeekSecond,           ÍÏ×§µ½µÄÃëÊıÁ¿
-	uint32_t&  nSecondOfCurrentFile   ·µ»ØĞèÒªÍÏ×§µ½¸ÃÎÄ¼şËùÖ¸¶¨µÄÃëÊıÁ¿ 
-	bool       bSeekFlag              ÊÇ·ñĞèÒªSeek²Ù×÷ 
- ·µ»ØÖµ£º
-    int                               ĞèÒªÍÏ×§µ½µÄÎÄ¼şĞòºÅ   
+ åŠŸèƒ½ï¼šæ ¹æ®æ‹–æ‹½çš„ç§’æ•°é‡ ï¼Œå®šä½åˆ°å“ªä¸ªæ–‡ä»¶åºå·ï¼Œå›è°ƒå‡ºå½“å‰æ–‡ä»¶çš„ç§’æ•°é‡
+ å‚æ•°ï¼š
+    int        nSeekSecond,           æ‹–æ‹½åˆ°çš„ç§’æ•°é‡
+	uint32_t&  nSecondOfCurrentFile   è¿”å›éœ€è¦æ‹–æ‹½åˆ°è¯¥æ–‡ä»¶æ‰€æŒ‡å®šçš„ç§’æ•°é‡ 
+	bool       bSeekFlag              æ˜¯å¦éœ€è¦Seekæ“ä½œ 
+ è¿”å›å€¼ï¼š
+    int                               éœ€è¦æ‹–æ‹½åˆ°çš„æ–‡ä»¶åºå·   
 */
 int  CNetServerReadMultRecordFile::GetFileOrderBySecond(int nSeekSecond, uint32_t& nSecondOfCurrentFile,bool& bSeekFlag)
 {
@@ -857,7 +857,7 @@ int  CNetServerReadMultRecordFile::GetFileOrderBySecond(int nSeekSecond, uint32_
 	char   szTempFileName[string_length_512] = { 0 };
  
 	bSeekFlag = false;
-	//³¬³ö¿ªÊ¼Ê±¼ä¡¢½áÊøÊ±¼ä
+	//è¶…å‡ºå¼€å§‹æ—¶é—´ã€ç»“æŸæ—¶é—´
 	if (nStartPlayerSecond + nSeekSecond > nStopPlayerSecond)
 		return nOrder; 
 
@@ -873,7 +873,7 @@ int  CNetServerReadMultRecordFile::GetFileOrderBySecond(int nSeekSecond, uint32_
 			bSeekFlag = true;
 
 			if (nOrder != nSize - 1)
-			{//²»ÊÇ×îºóÒ»¸öÎÄ¼ş
+			{//ä¸æ˜¯æœ€åä¸€ä¸ªæ–‡ä»¶
 			   if(nStartPlayerSecond > GetCurrentSecondByTime(szTempFileName))
 			      nSecondOfCurrentFile = nStartPlayerSecond  - GetCurrentSecondByTime(szTempFileName) ;
 			  else 
@@ -886,7 +886,7 @@ int  CNetServerReadMultRecordFile::GetFileOrderBySecond(int nSeekSecond, uint32_
 		}
 	}
 
-	//ÕÒ²»µ½¾«×¼µÄmp4ÎÄ¼ş£¬½øĞĞÕÒ×î½üµÄmp4ÎÄ¼ş
+	//æ‰¾ä¸åˆ°ç²¾å‡†çš„mp4æ–‡ä»¶ï¼Œè¿›è¡Œæ‰¾æœ€è¿‘çš„mp4æ–‡ä»¶
 	if (nOrder == -1)
 	{
 		for (int i = 0; i < nSize; i++)
@@ -917,7 +917,7 @@ bool  CNetServerReadMultRecordFile::ReaplyFileSeek(uint64_t nTimestamp)
 	int nTempOrder = GetFileOrderBySecond(nTimestamp, nCurrentFileSeconds,bSeekFlag);
 	if (nTempOrder >= mutliRecordPlayNameList.size() || nTempOrder <  0 )
 	{
-		WriteLog(Log_Debug, "ReaplyFileSeek ÍÏ¶¯Ê±¼ä´Á³¬³öÎÄ¼ş×î´óÊ±³¤ ,nClient = %llu ,nTimestamp = %llu ,duration = %d ", nClient, nTimestamp, ABL_MediaServerPort.fileSecond * mutliRecordPlayNameList.size());
+		WriteLog(Log_Debug, "ReaplyFileSeek æ‹–åŠ¨æ—¶é—´æˆ³è¶…å‡ºæ–‡ä»¶æœ€å¤§æ—¶é•¿ ,nClient = %llu ,nTimestamp = %llu ,duration = %d ", nClient, nTimestamp, ABL_MediaServerPort.fileSecond * mutliRecordPlayNameList.size());
 		return false;
 	}
 	if (nCurrrentPlayerOrder != nTempOrder)
@@ -927,10 +927,10 @@ bool  CNetServerReadMultRecordFile::ReaplyFileSeek(uint64_t nTimestamp)
  	}
 	int  nSeek = nCurrentFileSeconds;
 	oldDTS = 0;
-	nStartSeekTime = GetTickCount64();//¿ªÊ¼seekÊ±¼äµã
-	bSeekTimeState = true ;//Õı´¦ÓÚSeek×´Ì¬Ê±¼ä·¶Î§ÄÚ
+	nStartSeekTime = GetTickCount64();//å¼€å§‹seekæ—¶é—´ç‚¹
+	bSeekTimeState = true ;//æ­£å¤„äºSeekçŠ¶æ€æ—¶é—´èŒƒå›´å†…
 
-    //ÒÑ¾­²¥·ÅÖ¡ÊıÁ¿
+    //å·²ç»æ’­æ”¾å¸§æ•°é‡
 	if(bSeekFlag )
    	   nReadVideoFrameCount = nTimestamp * mediaCodecInfo.nVideoFrameRate;
 
@@ -943,11 +943,11 @@ bool  CNetServerReadMultRecordFile::ReaplyFileSeek(uint64_t nTimestamp)
 	        nRet = av_seek_frame(pFormatCtx2, -1, (nSeek ) * AV_TIME_BASE + pFormatCtx2->start_time , AVSEEK_FLAG_BACKWARD);
 	}
   
-	bRestoreVideoFrameFlag = bRestoreAudioFrameFlag = true; //ÒòÎªÓĞÍÏµ½²¥·Å£¬ĞèÒªÖØĞÂ¼ÆËãÒÑ¾­²¥·ÅÊÓÆµ£¬ÒôÆµÖ¡×ÜÊı 
-	WriteLog(Log_Debug, "ReaplyFileSeek ÍÏ¶¯²¥·Å ,nClient = %llu ,nTimestamp = %llu ,nRet = %d ,µ±Ç°mp4ÎÄ¼şĞòºÅ nCurrrentPlayerOrder = %d ,nSeek = %d Ãë", nClient, nTimestamp, nRet, nCurrrentPlayerOrder, nSeek);
+	bRestoreVideoFrameFlag = bRestoreAudioFrameFlag = true; //å› ä¸ºæœ‰æ‹–åˆ°æ’­æ”¾ï¼Œéœ€è¦é‡æ–°è®¡ç®—å·²ç»æ’­æ”¾è§†é¢‘ï¼ŒéŸ³é¢‘å¸§æ€»æ•° 
+	WriteLog(Log_Debug, "ReaplyFileSeek æ‹–åŠ¨æ’­æ”¾ ,nClient = %llu ,nTimestamp = %llu ,nRet = %d ,å½“å‰mp4æ–‡ä»¶åºå· nCurrrentPlayerOrder = %d ,nSeek = %d ç§’", nClient, nTimestamp, nRet, nCurrrentPlayerOrder, nSeek);
 }
 
-//×·¼ÓadtsĞÅÏ¢Í·
+//è¿½åŠ adtsä¿¡æ¯å¤´
 void  CNetServerReadMultRecordFile::AddADTSHeadToAAC(unsigned char* szData, int nAACLength)
 {
 	int len = nAACLength + 7;
@@ -1001,14 +1001,14 @@ bool CNetServerReadMultRecordFile::RequestM3u8File()
   return true ;	
 }
 
-//¼ÆËã×îºóÒ»¸öMP4ÎÄ¼şÊµ¼ÊĞèÒª²¥·ÅµÄÊ±³¤£¬²¢²»ÊÇ×îºóÒ»¸öÎÄ¼şÈ«²¿²¥·ÅÍê±Ï 
+//è®¡ç®—æœ€åä¸€ä¸ªMP4æ–‡ä»¶å®é™…éœ€è¦æ’­æ”¾çš„æ—¶é•¿ï¼Œå¹¶ä¸æ˜¯æœ€åä¸€ä¸ªæ–‡ä»¶å…¨éƒ¨æ’­æ”¾å®Œæ¯• 
 int  CNetServerReadMultRecordFile::CalcLastMp4FileDuration()
 {
 	nLastMp4FileDuration = 1;
 	int64_t  nTime_start, nTime_end, nTime_last_file;
 	int      nPos = 0;
 	char     szLastFileName[string_length_512] = { 0 };
-	// È¡×îºóÒ»¸öÎÄ¼şÃû³Æ nTime1
+	// å–æœ€åä¸€ä¸ªæ–‡ä»¶åç§° nTime1
 
 	std::string lastFilePath = mutliRecordPlayNameList.back();
 #ifdef OS_System_Windows
@@ -1025,16 +1025,16 @@ int  CNetServerReadMultRecordFile::CalcLastMp4FileDuration()
 
 	nTime_start = GetCurrentSecondByTime(m_queryRecordListStruct.starttime);
 
-	// ²¥·Å×ÜÊ±³¤ 
+	// æ’­æ”¾æ€»æ—¶é•¿ 
 	if (mutliRecordPlayNameList.size() > 1) {
 		nLastMp4FileDuration = nTime_end - nTime_last_file;
 	}
 	else {
-		// µ±ÎÄ¼ş×ÜÊıÎª1Ê±£¬²¥·Å×ÜÊ±³¤Îª½áÊøÊ±¼ä-¿ªÊ¼Ê±¼ä£¬ÕâÑùpts Ôö¼ÓºóÖ»¶ÁÈ¡ nLastMp4FileDuration Êı¾İ
+		// å½“æ–‡ä»¶æ€»æ•°ä¸º1æ—¶ï¼Œæ’­æ”¾æ€»æ—¶é•¿ä¸ºç»“æŸæ—¶é—´-å¼€å§‹æ—¶é—´ï¼Œè¿™æ ·pts å¢åŠ ååªè¯»å– nLastMp4FileDuration æ•°æ®
 		nLastMp4FileDuration = nTime_end - nTime_start;
 	}
 
-	WriteLog(Log_Debug, "CalcLastMp4FileDuration() ¼ÆËã³ö×îºóÒ»¸ömp4ÎÄ¼şÖ»Ğè²¥·Å %d Ãë¼´¿É ,nClient = %llu ", nLastMp4FileDuration, nClient );
+	WriteLog(Log_Debug, "CalcLastMp4FileDuration() è®¡ç®—å‡ºæœ€åä¸€ä¸ªmp4æ–‡ä»¶åªéœ€æ’­æ”¾ %d ç§’å³å¯ ,nClient = %llu ", nLastMp4FileDuration, nClient );
 
 	return nLastMp4FileDuration;
 }

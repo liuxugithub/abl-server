@@ -1,14 +1,14 @@
 /*
-¹¦ÄÜ£º
-    1¡¢×°ÈëÀÏµÄÀúÊ·Â¼ÏñÎÄ¼şÃû×Ö
-    2¡¢¶ÔÂ¼ÏñÎÄ¼şÃû×Ö½øĞĞÉıĞòÅÅÁĞ
-	3¡¢Ôö¼ÓĞÂÂ¼ÏñÎÄ¼şÎÄ¼ş£¬×·¼Óµ½listµÄÎ²²¿
-	4¡¢É¾³ı¹ıÆÚµÄÂ¼ÏñÎÄ¼ş
-	5¡¢¸ù¾İ app\ stream ¡¢Ê±¼ä¶Î ²éÕÒ³ö·ûºÏÌõ¼şµÄËùÓĞÂ¼ÏñÎÄ¼şÃû×Ö 
-	6¡¢¸ù¾İ app\ stream \ Ò»¸öÂ¼ÏñÃû×Ö £¬ÅĞ¶Ï¸ÃÎÄ¼şÊÇ·ñ´æÔÚ  
+åŠŸèƒ½ï¼š
+    1ã€è£…å…¥è€çš„å†å²å½•åƒæ–‡ä»¶åå­—
+    2ã€å¯¹å½•åƒæ–‡ä»¶åå­—è¿›è¡Œå‡åºæ’åˆ—
+	3ã€å¢åŠ æ–°å½•åƒæ–‡ä»¶æ–‡ä»¶ï¼Œè¿½åŠ åˆ°listçš„å°¾éƒ¨
+	4ã€åˆ é™¤è¿‡æœŸçš„å½•åƒæ–‡ä»¶
+	5ã€æ ¹æ® app\ stream ã€æ—¶é—´æ®µ æŸ¥æ‰¾å‡ºç¬¦åˆæ¡ä»¶çš„æ‰€æœ‰å½•åƒæ–‡ä»¶åå­— 
+	6ã€æ ¹æ® app\ stream \ ä¸€ä¸ªå½•åƒåå­— ï¼Œåˆ¤æ–­è¯¥æ–‡ä»¶æ˜¯å¦å­˜åœ¨  
 	 
-ÈÕÆÚ    2022-01-13
-×÷Õß    ÂŞ¼ÒĞÖµÜ 
+æ—¥æœŸ    2022-01-13
+ä½œè€…    ç½—å®¶å…„å¼Ÿ 
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -21,7 +21,7 @@ extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltH
 #else
 extern std::shared_ptr<CNetRevcBase>       GetNetRevcBaseClient(NETHANDLE CltHandle);
 #endif
-extern CMediaFifo                            pMessageNoticeFifo;          //ÏûÏ¢Í¨ÖªFIFO
+extern CMediaFifo                            pMessageNoticeFifo;          //æ¶ˆæ¯é€šçŸ¥FIFO
 
 CRecordFileSource::CRecordFileSource(char* app, char* stream)
 {
@@ -59,7 +59,7 @@ void CRecordFileSource::Sort()
  	fileList.sort();
 }
 
-//ĞŞ¸Ä¹ıÆÚÂ¼ÏñÎÄ¼ş
+//ä¿®æ”¹è¿‡æœŸå½•åƒæ–‡ä»¶
 bool  CRecordFileSource::UpdateExpireRecordFile(char* szNewFileName,int* nFileSize)
 {
 	std::lock_guard<std::mutex> lock(RecordFileLock);
@@ -71,7 +71,7 @@ bool  CRecordFileSource::UpdateExpireRecordFile(char* szNewFileName,int* nFileSi
 
 	if (fileList.size() <= 0 )
 	{
-		WriteLog(Log_Debug, "UpdateExpireRecordFile %s ÉĞÎ´ÓĞÂ¼ÏñÎÄ¼ş ,ĞÂÃû×ÖÎª %s ", m_szShareURL, szNewFileName);
+		WriteLog(Log_Debug, "UpdateExpireRecordFile %s å°šæœªæœ‰å½•åƒæ–‡ä»¶ ,æ–°åå­—ä¸º %s ", m_szShareURL, szNewFileName);
 		return false ; 
 	}
 
@@ -96,18 +96,18 @@ bool  CRecordFileSource::UpdateExpireRecordFile(char* szNewFileName,int* nFileSi
 			if (error == 0)
 				*nFileSize = fileBuf.st_size;
 #endif
-			//Èç¹ûĞŞ¸ÄÊ§°Ü£¬»ØÊÕÒÔºóÔÙ´ÎĞŞ¸Ä
+			//å¦‚æœä¿®æ”¹å¤±è´¥ï¼Œå›æ”¶ä»¥åå†æ¬¡ä¿®æ”¹
 			if (rename(szDeleteFile,szNewFileName) != 0 )
 			{
 				fileList.push_back(nGetFile); 
-				WriteLog(Log_Debug, "UpdateExpireRecordFile %s ĞŞ¸ÄÎÄ¼ş %llu.mp4 Ê§°Ü£¬»ØÊÕÒÔºóÔÙĞŞ¸Ä ", m_szShareURL, nGetFile);
+				WriteLog(Log_Debug, "UpdateExpireRecordFile %s ä¿®æ”¹æ–‡ä»¶ %llu.mp4 å¤±è´¥ï¼Œå›æ”¶ä»¥åå†ä¿®æ”¹ ", m_szShareURL, nGetFile);
 				break;
 			}
 			else
 			{
 			  bUpdateFlag = true;
 
-			  //Íê³ÉÒ»¸ö¸²¸ÇÒ»¸ömp4ÎÄ¼şÍ¨Öª 
+			  //å®Œæˆä¸€ä¸ªè¦†ç›–ä¸€ä¸ªmp4æ–‡ä»¶é€šçŸ¥ 
 			  if (ABL_MediaServerPort.hook_enable == 1 )
 			  {
 				  MessageNoticeStruct msgNotice;
@@ -123,22 +123,22 @@ bool  CRecordFileSource::UpdateExpireRecordFile(char* szNewFileName,int* nFileSi
 	}
 
 	if(!bUpdateFlag)
-		WriteLog(Log_Debug, "UpdateExpireRecordFile %s Ã»ÓĞÂ¼ÏñÎÄ¼şµ½ÆÚ ,ĞÂÃû×ÖÎª %s ", m_szShareURL, szNewFileName);
+		WriteLog(Log_Debug, "UpdateExpireRecordFile %s æ²¡æœ‰å½•åƒæ–‡ä»¶åˆ°æœŸ ,æ–°åå­—ä¸º %s ", m_szShareURL, szNewFileName);
  
 	return bUpdateFlag ;
 }
 
-//²éÑ¯Â¼ÏñÎÄ¼şÊÇ·ñ´æÔÚ 
+//æŸ¥è¯¢å½•åƒæ–‡ä»¶æ˜¯å¦å­˜åœ¨ 
 bool  CRecordFileSource::queryRecordFile(char* szRecordFileName)
 {
 	std::lock_guard<std::mutex> lock(RecordFileLock);
 
 	bool bRet = false;
-	//ÎÄ¼şÃû×Ö³¤¶ÈÓĞÎó
+	//æ–‡ä»¶åå­—é•¿åº¦æœ‰è¯¯
 	if (strlen(szRecordFileName) != 14) 
 		return false;
 
-	//È¥µôÀ©Õ¹Ãû .flv , .mp4 , .m3u8 
+	//å»æ‰æ‰©å±•å .flv , .mp4 , .m3u8 
 	if (strstr(szRecordFileName, ".flv") != NULL || strstr(szRecordFileName, ".mp4") != NULL)
 		szRecordFileName[strlen(szRecordFileName) - 4] = 0x00;
 	if (strstr(szRecordFileName, ".m3u8") != NULL )
@@ -146,11 +146,11 @@ bool  CRecordFileSource::queryRecordFile(char* szRecordFileName)
 
 #ifdef USE_BOOST
 
-	//ÅĞ¶ÏÊÇ·ñÎªÊı×Ö
+	//åˆ¤æ–­æ˜¯å¦ä¸ºæ•°å­—
 	if (!boost::all(szRecordFileName, boost::is_digit()))
 		return false;
 #else
-	//ÅĞ¶ÏÊÇ·ñÎªÊı×Ö
+	//åˆ¤æ–­æ˜¯å¦ä¸ºæ•°å­—
 	if (!ABL::is_digits(szRecordFileName))
 		return false;
 #endif
@@ -165,7 +165,7 @@ bool  CRecordFileSource::queryRecordFile(char* szRecordFileName)
 		}
 	}
 
-	//ÂëÁ÷ÕÒ²»µ½
+	//ç æµæ‰¾ä¸åˆ°
 	if (ABL_MediaServerPort.hook_enable == 1 && bRet == false )
 	{
 		MessageNoticeStruct msgNotice;
@@ -189,10 +189,10 @@ m3u8FileList::~m3u8FileList()
 	char szDeleFile[string_length_512] = { 0 };
 	sprintf(szDeleFile, "%s%s", ABL_MediaServerPort.recordPath, m3u8Name+1);
 	ABLDeleteFile(szDeleFile);
-	WriteLog(Log_Debug, " ÒÑ¾­É¾³ı m3u8 ÎÄ¼ş %s ", m3u8Name);
+	WriteLog(Log_Debug, " å·²ç»åˆ é™¤ m3u8 æ–‡ä»¶ %s ", m3u8Name);
 }
 
-//ÍùmapÔö¼Óm3u8ÎÄ¼şÃû×Ö 
+//å¾€mapå¢åŠ m3u8æ–‡ä»¶åå­— 
 bool  CRecordFileSource::AddM3u8FileToMap(char* szM3u8Name)
 {
 	std::lock_guard<std::mutex> lock(m3u8NameMutex);
@@ -202,7 +202,7 @@ bool  CRecordFileSource::AddM3u8FileToMap(char* szM3u8Name)
  
 	it = m_m3u8FileMap.find(szM3u8Name);
 	if (it != m_m3u8FileMap.end())
-		return false; //ÒÑ¾­´æÔÚ 
+		return false; //å·²ç»å­˜åœ¨ 
 	else 
 	{
 #ifdef USE_BOOST
@@ -211,12 +211,12 @@ bool  CRecordFileSource::AddM3u8FileToMap(char* szM3u8Name)
 		m3u8Prt = std::make_shared<m3u8FileList>(szM3u8Name);
 #endif
 	    m_m3u8FileMap.insert(std::make_pair(szM3u8Name, m3u8Prt));
- 	    WriteLog(Log_Debug, " Ôö¼Ó m3u8 ÎÄ¼ş %s ", szM3u8Name);
+ 	    WriteLog(Log_Debug, " å¢åŠ  m3u8 æ–‡ä»¶ %s ", szM3u8Name);
 	    return true;
 	}
 }
 
-//¸üĞÂ m3u8 ÎÄ¼ş²¥·ÅÊ±¼ä 
+//æ›´æ–° m3u8 æ–‡ä»¶æ’­æ”¾æ—¶é—´ 
 bool  CRecordFileSource::UpdateM3u8FileTime(char* szM3u8Name)
 {
 	std::lock_guard<std::mutex> lock(m3u8NameMutex);
@@ -237,7 +237,7 @@ bool  CRecordFileSource::UpdateM3u8FileTime(char* szM3u8Name)
 	}
 }
 
-//É¾³ı¹ıÆÚµÄm3u8ÎÄ¼ş 
+//åˆ é™¤è¿‡æœŸçš„m3u8æ–‡ä»¶ 
 int  CRecordFileSource::DeleteM3u8ExpireFile()
 {
 	std::lock_guard<std::mutex> lock(m3u8NameMutex);

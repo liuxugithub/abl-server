@@ -1,6 +1,6 @@
 #include "AutoLogInit.h"
 
-// È«¾Ö logger_name£¬¹©ÈÕÖ¾ºêÊ¹ÓÃ
+// å…¨å±€ logger_nameï¼Œä¾›æ—¥å¿—å®ä½¿ç”¨
 std::string g_logger_name = "ABLMediaServer";
 
 AutoLogInit auto_log_init; 

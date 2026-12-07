@@ -1,10 +1,10 @@
 #ifndef _MediaStreamSource_H
 #define _MediaStreamSource_H
 
-#define   MediaStreamSource_VideoFifoLength   1024*1024*3  //ÊÓÆµ´æ´¢³¤¶È
-#define   MediaStreamSource_AudioFifoLength   1024*256     //ÒôÆµ´æ´¢³¤¶È 
-#define   Default_TS_MediaFileByteCount       1024*1024*3  //È±Ê¡µÄÇĞÆ¬ÎÄ¼ş´óĞ¡ 
-#define   MaxStoreTsFileCount                 4            //×î´óÔÊĞí±£³ÖTSÎÄ¼şÊıÁ¿¡¡
+#define   MediaStreamSource_VideoFifoLength   1024*1024*3  //è§†é¢‘å­˜å‚¨é•¿åº¦
+#define   MediaStreamSource_AudioFifoLength   1024*256     //éŸ³é¢‘å­˜å‚¨é•¿åº¦ 
+#define   Default_TS_MediaFileByteCount       1024*1024*3  //ç¼ºçœçš„åˆ‡ç‰‡æ–‡ä»¶å¤§å° 
+#define   MaxStoreTsFileCount                 4            //æœ€å¤§å…è®¸ä¿æŒTSæ–‡ä»¶æ•°é‡ã€€
 
 #include "NetRecvBase.h"
 #include "hls-fmp4.h"
@@ -36,7 +36,7 @@
 
 class CNetRevcBase;
 
-//ÓÃÓÚ¼ÇÂ¼rtspÍÆÁ÷Ê±µÄSDPĞÅÏ¢
+//ç”¨äºè®°å½•rtspæ¨æµæ—¶çš„SDPä¿¡æ¯
 struct RtspSDPContentStruct
 {
 	char szSDPContent[string_length_1024];
@@ -68,27 +68,27 @@ public:
    CMediaStreamSource(char* szURL,uint64_t nClientTemp, MediaSourceType nSourceType, uint32_t nDuration, H265ConvertH264Struct h265ConvertH264Struct);
    ~CMediaStreamSource();
 
-   bool            initiative;//ÊÇ·ñÖ÷¶¯¶Ï¿ª  
-   static int32_t  mediaSourceCount;//ÂëÁ÷½ÓÈëÊıÁ¿
+   bool            initiative;//æ˜¯å¦ä¸»åŠ¨æ–­å¼€  
+   static int32_t  mediaSourceCount;//ç æµæ¥å…¥æ•°é‡
    void            SetG711ConvertAAC(int nFlag);
-   int             nG711ConvertAAC;//ÊÇ·ñ×ªÂë£¬Ä¬ÈÏ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡£¬Ò²¿ÉÒÔÍâ²¿¸ü¸ÄÉèÖÃ 
-   int             videoFileFormat;//Â¼Ïñ´æ´¢¸ñÊ½¾«×¼µ½Ã¿Ò»¸ö½ÓÈëÊÓÆµ 
-   char            sourceURL[string_length_2048];//Ô´Á÷Ìá¹©ÕßµÄURL 
+   int             nG711ConvertAAC;//æ˜¯å¦è½¬ç ï¼Œé»˜è®¤ä»é…ç½®æ–‡ä»¶è¯»å–ï¼Œä¹Ÿå¯ä»¥å¤–éƒ¨æ›´æ”¹è®¾ç½® 
+   int             videoFileFormat;//å½•åƒå­˜å‚¨æ ¼å¼ç²¾å‡†åˆ°æ¯ä¸€ä¸ªæ¥å…¥è§†é¢‘ 
+   char            sourceURL[string_length_2048];//æºæµæä¾›è€…çš„URL 
    void            addClientToDisconnectFifo();
 #ifdef WriteInputVideoFileFlag
    FILE*   fWriteInputVideoFile;
 #endif
    volatile bool   bEnableFlag ;
    bool            CopyAudioFrameBufer();
-   bool            CopyVideoGopFrameBufer();//¿½±´Ò»¸ögopÊÓÆµÖ¡ 
+   bool            CopyVideoGopFrameBufer();//æ‹·è´ä¸€ä¸ªgopè§†é¢‘å¸§ 
 
    CMediaFifo      pCacheAudioFifo;
    CMediaFifo      pCopyCacheAudioFifo;
    char            szSnapPicturePath[string_length_512];
    uint64_t        iFrameArriveNoticCount;
    uint64_t        nCreateDateTime;
-   volatile bool   m_bNoticeOnPublish;//·¢°æÊÂ¼şÊÇ·ñÍ¨Öª
-   volatile bool   m_bPauseFlag;//Ã½ÌåÔ´ÊÇ·ñÔİÍ£·¢Á÷
+   volatile bool   m_bNoticeOnPublish;//å‘ç‰ˆäº‹ä»¶æ˜¯å¦é€šçŸ¥
+   volatile bool   m_bPauseFlag;//åª’ä½“æºæ˜¯å¦æš‚åœå‘æµ
 
    bool  SetPause(bool bFlag);
    bool  FFMPEGGetWidthHeight(unsigned char * videooutdata, int videooutdatasize, char* videoName, int * outwidth, int * outheight);
@@ -100,7 +100,7 @@ public:
    int                    nWriteYUVCount;
    FILE*                  fCudaWriteYUVFile;
 #endif
-   int                    nSrcWidth, nSrcHeight;//ÊäÈëÔ­Ê¼ÊÓÆµ¿í¡¢¸ß 
+   int                    nSrcWidth, nSrcHeight;//è¾“å…¥åŸå§‹è§†é¢‘å®½ã€é«˜ 
 
    H265ConvertH264Struct  m_h265ConvertH264Struct;
    bool                   ChangeVideoFilter(char *filterText, int fontSize, char *fontColor, float fontAlpha, int fontLeft, int fontTop);
@@ -108,27 +108,27 @@ public:
    uint64_t               nEncodeCudaChan ;
 
    void                   GetCreateTSDateTime();
-   char                   szCreateTSDateTime[128];//´´½¨tsÎÄ¼şÊ±¼ä
+   char                   szCreateTSDateTime[128];//åˆ›å»ºtsæ–‡ä»¶æ—¶é—´
    volatile  bool         enable_hls;
    void                   InitHlsResoure();
    volatile bool          bInitHlsResoureFlag;
-   volatile bool          bNoticeClientArriveFlag;//ÊÇ·ñÍ¨ÖªÂëÁ÷µ½´ï
-   unsigned int           nVideoBitrate;//ÊÓÆµÂëÁ÷
-   unsigned int           nAudioBitrate;//ÒôÆµÂëÁ÷
-   volatile uint64_t      nCalcBitrateTimestamp;//¼ÆËãÂëÁ÷Ê±¼ä´Á
-   CMediaFifo             pVideoGopFrameBuffer;//±£´æ×î½üµÄÒ»¸öGopËùÓĞÊÓÆµÖ¡
-   CMediaFifo             pCopyVideoGopFrameBuffer;//¿½±´±£´æ×î½üµÄÒ»¸öGopËùÓĞÊÓÆµÖ¡
-   int                    nIDRFrameLengh;//×îĞÂµÄÒ»¸öIÖ¡³¤¶È 
+   volatile bool          bNoticeClientArriveFlag;//æ˜¯å¦é€šçŸ¥ç æµåˆ°è¾¾
+   unsigned int           nVideoBitrate;//è§†é¢‘ç æµ
+   unsigned int           nAudioBitrate;//éŸ³é¢‘ç æµ
+   volatile uint64_t      nCalcBitrateTimestamp;//è®¡ç®—ç æµæ—¶é—´æˆ³
+   CMediaFifo             pVideoGopFrameBuffer;//ä¿å­˜æœ€è¿‘çš„ä¸€ä¸ªGopæ‰€æœ‰è§†é¢‘å¸§
+   CMediaFifo             pCopyVideoGopFrameBuffer;//æ‹·è´ä¿å­˜æœ€è¿‘çš„ä¸€ä¸ªGopæ‰€æœ‰è§†é¢‘å¸§
+   int                    nIDRFrameLengh;//æœ€æ–°çš„ä¸€ä¸ªIå¸§é•¿åº¦ 
    int                    nCudaWidth, nCudaHeight;
-   uint64_t               nCudaDecodeChan;//cuda½âÂëÍ¨µÀ
-   int                    nCudaDecodeFrameCount;//½âÂë³É¹¦ºóµÄÖ¡ÊıÁ¿
-   int                    nEncodeBufferLengthCount;//×ªÂëºóbufferµÄ×Ü³¤¶È
+   uint64_t               nCudaDecodeChan;//cudaè§£ç é€šé“
+   int                    nCudaDecodeFrameCount;//è§£ç æˆåŠŸåçš„å¸§æ•°é‡
+   int                    nEncodeBufferLengthCount;//è½¬ç åbufferçš„æ€»é•¿åº¦
 #ifdef OS_System_Windows
-   unsigned char*        pCudaDecodeYUVFrame;//½âÂë³É¹¦µÄÖ¡Êı¾İ
+   unsigned char*        pCudaDecodeYUVFrame;//è§£ç æˆåŠŸçš„å¸§æ•°æ®
 #else
-   unsigned char*         pCudaDecodeYUVFrame;//½âÂë³É¹¦µÄÖ¡Êı¾İ	
+   unsigned char*         pCudaDecodeYUVFrame;//è§£ç æˆåŠŸçš„å¸§æ•°æ®	
 #endif
-   int                    nCudeDecodeOutLength;//½âÂë³É¹¦ºóµÄ³¤¶È
+   int                    nCudeDecodeOutLength;//è§£ç æˆåŠŸåçš„é•¿åº¦
 
    unsigned char*         pOutEncodeBuffer;
    int                    nOneFrameLength;
@@ -137,13 +137,13 @@ public:
    CAVFrameSWS            avFrameSWS;
    CFFVideoEncode         videoEncode;
    int                    nOutLength;
-   volatile  bool         H265ConvertH264_enable; //ÊÇ·ñÆôÓÃÁË×ªÂë
-   static int             nConvertObjectCount;//µ±ÆÚ×ªÂëÂ·Êı 
+   volatile  bool         H265ConvertH264_enable; //æ˜¯å¦å¯ç”¨äº†è½¬ç 
+   static int             nConvertObjectCount;//å½“æœŸè½¬ç è·¯æ•° 
    bool                   H265ConvertH264(unsigned char* szVideo, int nLength, char* szVideoCodec);
 
-   uint64_t               tCopyVideoTime; //¿½±´ÊÓÆµÊ±¼ä´Á 
-   int                    netBaseNetType; //Ã½ÌåÌá¹©ÕßµÄ¶ÔÏóÍøÂçÀàĞÍ
-   char                   szJson[string_length_4096] ;  //Éú³ÉµÄjson
+   uint64_t               tCopyVideoTime; //æ‹·è´è§†é¢‘æ—¶é—´æˆ³ 
+   int                    netBaseNetType; //åª’ä½“æä¾›è€…çš„å¯¹è±¡ç½‘ç»œç±»å‹
+   char                   szJson[string_length_4096] ;  //ç”Ÿæˆçš„json
 
    bool                   ConvertG711ToAAC(int nCodec, unsigned char* pG711, int nBytes,unsigned char* szOutAAC, int& nAACLength);
    CAACEncode             aacEnc;
@@ -152,30 +152,30 @@ public:
    char                   g711ToPCMCache[1024 * 16];
    unsigned char          g711CacheBuffer[8192];
    int                    nG711CacheLength;
-   int                    nG711CacheProcessLength;//ÇĞ¸îÇ°×Ü³¤¶È 
-   int                    nG711SplittePos; //ÇĞ¸îÒÆ¶¯Î»ÖÃ 
+   int                    nG711CacheProcessLength;//åˆ‡å‰²å‰æ€»é•¿åº¦ 
+   int                    nG711SplittePos; //åˆ‡å‰²ç§»åŠ¨ä½ç½® 
    int                    nG711ToPCMCacheLength;
    int                    nAACEncodeLength;
    int                    nRetunEncodeLength;
    char                   g711toPCM[string_length_2048];
    char                   g711toPCMResample[2048];
 
-   MediaSourceType        nMediaSourceType;//Ã½ÌåÔ´ÀàĞÍ£¬Êµ¿ö²¥·Å£¬Â¼Ïñµã²¥
-   uint32_t               nMediaDuration;//Ã½ÌåÔ´Ê±³¤£¬µ¥Î»Ãë£¬µ±Â¼Ïñµã²¥Ê±ÓĞĞ§
-   uint64_t               fileKeepMaxTime;//Â¼Ïñ×î´ó±£´æÊ±³¤ ¡¢¾«È·µ½Ã¿Ò»Â·Ã½ÌåÔ´£¬ÏÈ´ÓÅäÖÃÎÄ¼ş¶ÁÈ¡Ä¬ÈÏÖµ£¬addStreamProxy ¡¢openRtpServer º¯Êı¿ÉÒÔĞŞ¸Ä 
+   MediaSourceType        nMediaSourceType;//åª’ä½“æºç±»å‹ï¼Œå®å†µæ’­æ”¾ï¼Œå½•åƒç‚¹æ’­
+   uint32_t               nMediaDuration;//åª’ä½“æºæ—¶é•¿ï¼Œå•ä½ç§’ï¼Œå½“å½•åƒç‚¹æ’­æ—¶æœ‰æ•ˆ
+   uint64_t               fileKeepMaxTime;//å½•åƒæœ€å¤§ä¿å­˜æ—¶é•¿ ã€ç²¾ç¡®åˆ°æ¯ä¸€è·¯åª’ä½“æºï¼Œå…ˆä»é…ç½®æ–‡ä»¶è¯»å–é»˜è®¤å€¼ï¼ŒaddStreamProxy ã€openRtpServer å‡½æ•°å¯ä»¥ä¿®æ”¹ 
 
    char                   szRecordPath[string_length_2048];
-   volatile   bool        enable_mp4;//ÊÇ·ñÂ¼ÖÆmp4ÎÄ¼ş
+   volatile   bool        enable_mp4;//æ˜¯å¦å½•åˆ¶mp4æ–‡ä»¶
    uint64_t               recordMP4;
 
    bool                   GetVideoWidthHeight(char* szVideoCodeName,unsigned char* pVideoData, int nDataLength);
 
    void                   UpdateVideoFrameSpeed(int nVideoSpeed,int netType);
 	   
-   std::mutex             mediaTsMp4CutLock; //ts FMP ÇĞÆ¬Ëø 
+   std::mutex             mediaTsMp4CutLock; //ts FMP åˆ‡ç‰‡é” 
    int64_t                nTsCutFileCount;
    volatile      bool     hls_init_segmentFlag;
-   void                   SaveTsMp4M3u8File(); //Í³Ò»±£´æTS¡¢MP4¡¢M3u8 ÎÄ¼ş 
+   void                   SaveTsMp4M3u8File(); //ç»Ÿä¸€ä¿å­˜TSã€MP4ã€M3u8 æ–‡ä»¶ 
    unsigned char          pFmp4SPSPPSBuffer[1024 * 128];
    int                    nFmp4SPSPPSLength;
 
@@ -183,8 +183,8 @@ public:
    bool                   H265FrameToFMP4File(unsigned char* szVideoData, int nLength); 
    unsigned  int          FindSpsPosition(char* szVideoCodeName, unsigned char* szVideoBuffer, int nBufferLength, bool &bFind);
 
-   unsigned   char*       pTsFileCacheBuffer;//TSÇĞÆ¬ÁÙÊ±»º³åÇø
-   int                    nMaxTsFileCacheBufferSize; //µ±Ç°pTsFileCacheBuffer ×Ö½Ú´óĞ¡ 
+   unsigned   char*       pTsFileCacheBuffer;//TSåˆ‡ç‰‡ä¸´æ—¶ç¼“å†²åŒº
+   int                    nMaxTsFileCacheBufferSize; //å½“å‰pTsFileCacheBuffer å­—èŠ‚å¤§å° 
 
    char                  s_bufferH264TS[188];
    int64_t               nVideoOrder ;
@@ -208,33 +208,33 @@ public:
    int                   ts_stream(void* ts, int codecid);
    bool                  H264H265FrameToTSFile(unsigned char* szVideo, int nLength);
  
-   int                   nVideoStampAdd;//ÊÓÆµÊ±¼ä´ÁÔöÁ¿
-   int64_t               nAsyncAudioStamp;//Í¬²½µÄÊ±¼äµã
+   int                   nVideoStampAdd;//è§†é¢‘æ—¶é—´æˆ³å¢é‡
+   int64_t               nAsyncAudioStamp;//åŒæ­¥çš„æ—¶é—´ç‚¹
 
    bool                  GetRtspSDPContent(RtspSDPContentStruct* sdpContent);
    RtspSDPContentStruct  rtspSDPContent;
    unsigned char         pSPSPPSBuffer[string_length_2048];
    int                   nSPSPPSLength; 
 
-   //¼ì²âÊÇ·ñÊÇIÖ¡
+   //æ£€æµ‹æ˜¯å¦æ˜¯Iå¸§
    bool                bIFrameFlag;
    bool                CheckVideoIsIFrame(char* szVideoCodecName ,unsigned char* szPVideoData, int nPVideoLength);
    unsigned char       szVideoFrameHead[4];
 
    bool                 CopyTsFileBuffer(int64_t nTsFileNameOrder, unsigned char* pOutTsBuffer);
-   CMediaFifo           mediaFileBuffer[MaxStoreTsFileCount];//ÇĞÆ¬µ½ÄÚ´æÊ±µÄ´æ´¢FIFO
-   int                  nTsFileSizeArray[MaxStoreTsFileCount];//tsÇĞÆ¬ÎÄ¼ş¶ÔÓ¦µÄÎÄ¼ş×Ö½Ú´óĞ¡
+   CMediaFifo           mediaFileBuffer[MaxStoreTsFileCount];//åˆ‡ç‰‡åˆ°å†…å­˜æ—¶çš„å­˜å‚¨FIFO
+   int                  nTsFileSizeArray[MaxStoreTsFileCount];//tsåˆ‡ç‰‡æ–‡ä»¶å¯¹åº”çš„æ–‡ä»¶å­—èŠ‚å¤§å°
    int                  GetTsFileSizeByOrder(int64_t nTsFileNameOrder);
 
-   std::mutex           mediaTsFileLock;//Ã½ÌåÇĞÆ¬Ëø
+   std::mutex           mediaTsFileLock;//åª’ä½“åˆ‡ç‰‡é”
    char                 szTempBuffer[string_length_2048];
    void                 CopyM3u8Buffer(char* szM3u8Buffer);
    bool                 ReturnM3u8Buffer(char* szOutM3u8);
 
    void                 ABLDeletePath(char* szDeletePath,char* srcPath);
    void                 CreateSubPathByURL(char* szMediaURL);
-   char                 szTSFileSubPath[string_length_2048];//TSÎÄ¼ş¶ş¼¶Â·¾¶£¬ÓÃÓÚ²¹³äTSÎÄ¼şµÄÂ·¾¶
-   char                 szHLSPath[string_length_2048]; //HLSÂ·¾¶£¬°üÀ¨×ÓÂ·¾¶£¬±ÈÈç D:\ABLMediaServer\www\Media\Camera_00001\
+   char                 szTSFileSubPath[string_length_2048];//TSæ–‡ä»¶äºŒçº§è·¯å¾„ï¼Œç”¨äºè¡¥å……TSæ–‡ä»¶çš„è·¯å¾„
+   char                 szHLSPath[string_length_2048]; //HLSè·¯å¾„ï¼ŒåŒ…æ‹¬å­è·¯å¾„ï¼Œæ¯”å¦‚ D:\ABLMediaServer\www\Media\Camera_00001\
 
    unsigned char*       pH265Buffer;
    int                  nMp4BufferLength;
@@ -267,7 +267,7 @@ public:
    bool                 AddClientToMap(NETHANDLE nClient);
    bool                 DeleteClientFromMap(NETHANDLE nClient);
 
-   char                 m_szURL[string_length_2048]; //±ÈÈç  /Media/Camera_00001     /Live/Camera_00001 ,  url ½¨ÒéÖÁÉÙÓĞ2¼¶ 
+   char                 m_szURL[string_length_2048]; //æ¯”å¦‚  /Media/Camera_00001     /Live/Camera_00001 ,  url å»ºè®®è‡³å°‘æœ‰2çº§ 
    char                 app[string_length_1024];
    char                 stream[string_length_1024];
    MediaCodecInfo       m_mediaCodecInfo;
@@ -276,16 +276,16 @@ public:
    std::mutex           mediaSendMapLock;
 
 #ifdef USE_BOOST
-   boost::unordered_map<NETHANDLE, boost::shared_ptr<CNetRevcBase> > mediaSendMap;//±¾Êı¾İ ĞèÒª ·¢ËÍ¡¢¿½±´µÄÁ´½ÓÁĞ±í  
+   boost::unordered_map<NETHANDLE, boost::shared_ptr<CNetRevcBase> > mediaSendMap;//æœ¬æ•°æ® éœ€è¦ å‘é€ã€æ‹·è´çš„é“¾æ¥åˆ—è¡¨  
 
 #else
-   std::unordered_map<NETHANDLE, std::shared_ptr<CNetRevcBase> > mediaSendMap;//±¾Êı¾İ ĞèÒª ·¢ËÍ¡¢¿½±´µÄÁ´½ÓÁĞ±í  
+   std::unordered_map<NETHANDLE, std::shared_ptr<CNetRevcBase> > mediaSendMap;//æœ¬æ•°æ® éœ€è¦ å‘é€ã€æ‹·è´çš„é“¾æ¥åˆ—è¡¨  
 
 #endif
 
-   uint64_t             nClient; //¼ÇÂ¼ÊÇÄÇ¸öÁ´½Ó½ÓÊÕµÄÍÆÁ÷ 
-   uint64_t             nLastWatchTime, nRecordLastWatchTime, nLastWatchTimeDisconect;//×îºó¹Û¿´Ê±¼ä
-   volatile bool        bUpdateVideoSpeed;//ÊÇ·ñ¸üĞÂÊÓÆµËÙ¶È
+   uint64_t             nClient; //è®°å½•æ˜¯é‚£ä¸ªé“¾æ¥æ¥æ”¶çš„æ¨æµ 
+   uint64_t             nLastWatchTime, nRecordLastWatchTime, nLastWatchTimeDisconect;//æœ€åè§‚çœ‹æ—¶é—´
+   volatile bool        bUpdateVideoSpeed;//æ˜¯å¦æ›´æ–°è§†é¢‘é€Ÿåº¦
 };
 
 #endif

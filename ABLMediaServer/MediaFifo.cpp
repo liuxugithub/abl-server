@@ -1,9 +1,9 @@
 /*
-  ¹¦ÄÜ£º
-     ÊµÏÖ´æ´¢²»¶¨³¤µÄÊı¾İ¿é£¬Ä¿µÄÖ»¿½±´Ò»´Î£¬Ìá¹©¸øÍâ²¿Ê¹ÓÃ£¬Íâ²¿Ö±½ÓÊ¹ÓÃÄÚ²¿ÄÚ´æ
-	 Íâ²¿Ê¹ÓÃÄÚ²¿ÄÚ´æÊ±£¬¿ÉÒÔ¸ü¸ÄÊı¾İ£¬µ«ÊÇ²»ÄÜÉ¾³ıÄÚ´æ¿é 
-  ÈÕÆÚ    2021-03-21
-  ×÷Õß    ÂŞ¼ÒĞÖµÜ
+  åŠŸèƒ½ï¼š
+     å®ç°å­˜å‚¨ä¸å®šé•¿çš„æ•°æ®å—ï¼Œç›®çš„åªæ‹·è´ä¸€æ¬¡ï¼Œæä¾›ç»™å¤–éƒ¨ä½¿ç”¨ï¼Œå¤–éƒ¨ç›´æ¥ä½¿ç”¨å†…éƒ¨å†…å­˜
+	 å¤–éƒ¨ä½¿ç”¨å†…éƒ¨å†…å­˜æ—¶ï¼Œå¯ä»¥æ›´æ”¹æ•°æ®ï¼Œä½†æ˜¯ä¸èƒ½åˆ é™¤å†…å­˜å— 
+  æ—¥æœŸ    2021-03-21
+  ä½œè€…    ç½—å®¶å…„å¼Ÿ
   QQ     79941308
   E-Mail 79941308@qq.com 
 */
@@ -73,11 +73,11 @@ bool  CMediaFifo::push(unsigned char* fifoBuffer, int nLength)
 {
 	std::lock_guard<std::mutex> lock(MediaFifoMutex);
 
-	//ÉĞÎ´·ÖÅäÄÚ´æ 
+	//å°šæœªåˆ†é…å†…å­˜ 
 	if (nMediaBufferLength <= 0 || fifoBuffer == NULL || pMediaBuffer == NULL || nLength <= 0 || nLength > nMediaBufferLength)
 		return false;
 
-	int  nStart = 0, nEnd = 0;//¼ÇÂ¼Á´±í×îºóµÄ³¤¶È 
+	int  nStart = 0, nEnd = 0;//è®°å½•é“¾è¡¨æœ€åçš„é•¿åº¦ 
 	MediaNode node,node2;
 
 	if (LengthList.size() <= 0)
@@ -85,22 +85,22 @@ bool  CMediaFifo::push(unsigned char* fifoBuffer, int nLength)
 	else
 	{
 		node2 = LengthList.front();
-		nStart = node2.nBegin;  //¿ªÊ¼
+		nStart = node2.nBegin;  //å¼€å§‹
 
 		node = LengthList.back();
-		nEnd = node.nEnd; //×îºó
+		nEnd = node.nEnd; //æœ€å
 	}
 
-	//¼ì²âÊ£ÓàµÄ¿Õ¼äÊÇ·ñ¹»´æ´¢ 
+	//æ£€æµ‹å‰©ä½™çš„ç©ºé—´æ˜¯å¦å¤Ÿå­˜å‚¨ 
 	if (nMediaBufferLength - nFifoEnd < nLength)
-	{//Ê£Óà¿Õ¼ä²»¹»£¬ÖØÍ·¿ªÊ¼´æ´¢ 
+	{//å‰©ä½™ç©ºé—´ä¸å¤Ÿï¼Œé‡å¤´å¼€å§‹å­˜å‚¨ 
 		nFifoEnd = 0;
 	}
 
 	if (LengthList.size() > 0)
 	{//
 		if (nFifoEnd == 0)
-		{//ÖØÍ·¿ªÊ¼
+		{//é‡å¤´å¼€å§‹
 			if (nStart < nLength)
 			{
 				return false;
@@ -111,13 +111,13 @@ bool  CMediaFifo::push(unsigned char* fifoBuffer, int nLength)
 			if (nStart >= nFifoEnd)
 			{
 				if ((nStart - nFifoEnd) < nLength)
-				{//¿Õ¼ä²»¹»
+				{//ç©ºé—´ä¸å¤Ÿ
 					return false;
 				}
  			}else
 			{
 				if (nMediaBufferLength - nFifoEnd < nLength)
-				{//Ê£Óà¿Õ¼ä²»¹»
+				{//å‰©ä½™ç©ºé—´ä¸å¤Ÿ
 					return false;
 				}
 			}
@@ -133,7 +133,7 @@ bool  CMediaFifo::push(unsigned char* fifoBuffer, int nLength)
 	return true;
 }
 
-//»ñÈ¡£¬Ö±½Ó·µ»ØÄÚ²¿ÄÚ´æ¿é£¬¹©Íâ²¿Ê¹ÓÃ£¬Íâ²¿²»ÄÜÉ¾³ı¸ÃÄÚ´æ¿é£¬
+//è·å–ï¼Œç›´æ¥è¿”å›å†…éƒ¨å†…å­˜å—ï¼Œä¾›å¤–éƒ¨ä½¿ç”¨ï¼Œå¤–éƒ¨ä¸èƒ½åˆ é™¤è¯¥å†…å­˜å—ï¼Œ
 unsigned char*  CMediaFifo::pop(int* nLength)
 {
 	std::lock_guard<std::mutex> lock(MediaFifoMutex);
@@ -166,7 +166,7 @@ unsigned char*  CMediaFifo::pop(int* nLength)
 	return NULL;
 }
 
-//ÕæÕıÉ¾³ı,Ê¹ÓÃÍê±ÏÔÙÖ´ĞĞ£¬·ñÔòÄÚ´æµÃ²»µ½±£»¤ 
+//çœŸæ­£åˆ é™¤,ä½¿ç”¨å®Œæ¯•å†æ‰§è¡Œï¼Œå¦åˆ™å†…å­˜å¾—ä¸åˆ°ä¿æŠ¤ 
 bool  CMediaFifo::pop_front()
 {
 	std::lock_guard<std::mutex> lock(MediaFifoMutex);
@@ -182,7 +182,7 @@ bool  CMediaFifo::pop_front()
 	return true;
 }
 
-//»ñÈ¡Ê£ÓàÄÚ´æ¿Õ¼ä 
+//è·å–å‰©ä½™å†…å­˜ç©ºé—´ 
 int  CMediaFifo::GetFreeSpaceByte()
 {
 	std::lock_guard<std::mutex> lock(MediaFifoMutex);
@@ -205,7 +205,7 @@ int  CMediaFifo::GetFreeSpaceByte()
 	return  nMediaBufferLength - nListLengthCount ;
 }   
 
-//»ñÈ¡FIFO ÄÚ´æ´óĞ¡µÄ³¤¶È
+//è·å–FIFO å†…å­˜å¤§å°çš„é•¿åº¦
 int   CMediaFifo::GetFifoLength()
 {
 	std::lock_guard<std::mutex> lock(MediaFifoMutex);

@@ -6,7 +6,7 @@
 
 #define  MaxHttp_FlvNetCacheBufferLength    1024*32 
 
-//#define  WriteHttp_FlvFileFlag              1  //Ğ´FLVÎÄ¼ş£¬ÓÃÓÚµ÷ÊÔ 
+//#define  WriteHttp_FlvFileFlag              1  //å†™FLVæ–‡ä»¶ï¼Œç”¨äºè°ƒè¯• 
 
 class CNetServerHTTP_FLV : public CNetRevcBase
 {
@@ -17,13 +17,13 @@ public:
 	virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength, void* address);
 	virtual int ProcessNetData();
 
-	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec);//ÈûÈëÊÓÆµÊı¾İ
-	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate);//ÈûÈëÒôÆµÊı¾İ
+	virtual int PushVideo(uint8_t* pVideoData, uint32_t nDataLength, char* szVideoCodec);//å¡å…¥è§†é¢‘æ•°æ®
+	virtual int PushAudio(uint8_t* pAudioData, uint32_t nDataLength, char* szAudioCodec, int nChannels, int SampleRate);//å¡å…¥éŸ³é¢‘æ•°æ®
 
-	virtual int SendVideo();//·¢ËÍÊÓÆµÊı¾İ
-	virtual int SendAudio();//·¢ËÍÒôÆµÊı¾İ
-	virtual int SendFirstRequst();//·¢ËÍµÚÒ»¸öÇëÇó
-	virtual bool RequestM3u8File();//ÇëÇóm3u8ÎÄ¼ş
+	virtual int SendVideo();//å‘é€è§†é¢‘æ•°æ®
+	virtual int SendAudio();//å‘é€éŸ³é¢‘æ•°æ®
+	virtual int SendFirstRequst();//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
+	virtual bool RequestM3u8File();//è¯·æ±‚m3u8æ–‡ä»¶
 
 	int64_t        nPrintTime;
 
@@ -34,15 +34,15 @@ public:
 	volatile int        nWriteErrorCount;
 	CABLSipParse   flvParse;
 private:
-	volatile  bool bCheckHttpFlvFlag; //¼ì²âÊÇ·ñÎªhttp-flvĞ­Òé 
+	volatile  bool bCheckHttpFlvFlag; //æ£€æµ‹æ˜¯å¦ä¸ºhttp-flvåè®® 
 
 	void                    MuxerVideoFlV(char* codeName, unsigned char* pVideo, int nLength);
 	void                    MuxerAudioFlV(char* codeName, unsigned char* pAudio, int nLength);
 
 	char                    httpResponseData[512];
-	unsigned char           netDataCache[MaxHttp_FlvNetCacheBufferLength]; //ÍøÂçÊı¾İ»º´æ
-	int                     netDataCacheLength;//ÍøÂçÊı¾İ»º´æ´óĞ¡
-	int                     nNetStart, nNetEnd; //ÍøÂçÊı¾İÆğÊ¼Î»ÖÃ\½áÊøÎ»ÖÃ
+	unsigned char           netDataCache[MaxHttp_FlvNetCacheBufferLength]; //ç½‘ç»œæ•°æ®ç¼“å­˜
+	int                     netDataCacheLength;//ç½‘ç»œæ•°æ®ç¼“å­˜å¤§å°
+	int                     nNetStart, nNetEnd; //ç½‘ç»œæ•°æ®èµ·å§‹ä½ç½®\ç»“æŸä½ç½®
 	int                     MaxNetDataCacheCount;
 	int                     data_Length;
 	char                    szFlvName[string_length_2048];

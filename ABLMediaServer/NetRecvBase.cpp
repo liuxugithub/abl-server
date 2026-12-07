@@ -1,14 +1,14 @@
 /*
-¹¦ÄÜ£º
-   ÍøÂç½ÓÊÕ¡¢´¦Àí»ùÀà £¬ÓĞÁ½¸ö´¿Ğéº¯Êı 
-   1 ½ÓÊÕÍøÂçÊı¾İ
+åŠŸèƒ½ï¼š
+   ç½‘ç»œæ¥æ”¶ã€å¤„ç†åŸºç±» ï¼Œæœ‰ä¸¤ä¸ªçº¯è™šå‡½æ•° 
+   1 æ¥æ”¶ç½‘ç»œæ•°æ®
       virtual int InputNetData(NETHANDLE nServerHandle, NETHANDLE nClientHandle, uint8_t* pData, uint32_t nDataLength) = 0;
 
-   2 Ö´ĞĞ´¦Àí 
-      virtual int ProcessNetData() = 0;//´¦ÀíÍøÂçÊı¾İ£¬±ÈÈç½øĞĞ½â°ü¡¢·¢ËÍÍøÂçÊı¾İµÈµÈ
+   2 æ‰§è¡Œå¤„ç† 
+      virtual int ProcessNetData() = 0;//å¤„ç†ç½‘ç»œæ•°æ®ï¼Œæ¯”å¦‚è¿›è¡Œè§£åŒ…ã€å‘é€ç½‘ç»œæ•°æ®ç­‰ç­‰
 
-ÈÕÆÚ    2021-03-29
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-03-29
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -17,7 +17,7 @@ E-Mail  79941308@qq.com
 #include "NetRecvBase.h"
 #ifdef USE_BOOST
 
-extern CMediaFifo                            pDisconnectBaseNetFifo;             //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo;             //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                       ABL_MediaServerPort;
 extern boost::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern boost::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
@@ -26,7 +26,7 @@ extern boost::shared_ptr<CNetRevcBase>       GetNetRevcBaseClientNoLock(NETHANDL
 
 #else
 
-extern CMediaFifo                            pDisconnectBaseNetFifo;             //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
+extern CMediaFifo                            pDisconnectBaseNetFifo;             //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
 extern MediaServerPort                       ABL_MediaServerPort;
 extern std::shared_ptr<CNetRevcBase>       CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 extern std::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, bool bNoticeStreamNoFound = false);
@@ -85,8 +85,8 @@ CNetRevcBase::CNetRevcBase()
 	memset(szPlayParams, 0x00, sizeof(szPlayParams));
 	bOn_playFlag = false;
 	m_rtspPlayerType = RtspPlayerType_Liveing;
-	nCurrentVideoFrames = 0;//µ±Ç°ÊÓÆµÖ¡Êı
-	nTotalVideoFrames = 0;//Â¼ÏñÊÓÆµ×ÜÖ¡Êı
+	nCurrentVideoFrames = 0;//å½“å‰è§†é¢‘å¸§æ•°
+	nTotalVideoFrames = 0;//å½•åƒè§†é¢‘æ€»å¸§æ•°
 	nTcp_Switch = 0;
 	bSendFirstIDRFrameFlag = false;
 	bRunFlag.exchange(true);
@@ -101,8 +101,8 @@ CNetRevcBase::CNetRevcBase()
 	memset(app, 0x00, sizeof(app));
 	memset(stream, 0x00, sizeof(stream));
 
-	memset(szClientIP,0x00,sizeof(szClientIP)); //Á¬½ÓÉÏÀ´µÄ¿Í»§¶ËIP 
-	nClientPort = 0 ; //Á¬½ÓÉÏÀ´µÄ¿Í»§¶Ë¶Ë¿Ú 
+	memset(szClientIP,0x00,sizeof(szClientIP)); //è¿æ¥ä¸Šæ¥çš„å®¢æˆ·ç«¯IP 
+	nClientPort = 0 ; //è¿æ¥ä¸Šæ¥çš„å®¢æˆ·ç«¯ç«¯å£ 
 	nRecvDataTimerBySecond = 0;
 
 	szVideoFrameHead[0] = 0x00;
@@ -137,30 +137,30 @@ CNetRevcBase::CNetRevcBase()
 	memset(szRecordPath, 0x00, sizeof(szRecordPath));
 	nReplayClient = 0;
 
-	nCalcVideoFrameCount = 0; //¼ÆËã´ÎÊı
+	nCalcVideoFrameCount = 0; //è®¡ç®—æ¬¡æ•°
 	for(int i= 0;i<CalcMaxVideoFrameSpeed ;i++)
-	 nVideoFrameSpeedArray[i] = 0;//ÊÓÆµÖ¡ËÙ¶ÈÊı×é
+	 nVideoFrameSpeedArray[i] = 0;//è§†é¢‘å¸§é€Ÿåº¦æ•°ç»„
 
-	nMediaSourceType = MediaSourceType_LiveMedia;//Ä¬ÈÏÊµ¿ö²¥·Å
+	nMediaSourceType = MediaSourceType_LiveMedia;//é»˜è®¤å®å†µæ’­æ”¾
 	duration = 0 ;
 	nClientRtcp = 0;
-	nRtspRtpPayloadType = RtspRtpPayloadType_Unknow ;  //Î´Öª
+	nRtspRtpPayloadType = RtspRtpPayloadType_Unknow ;  //æœªçŸ¥
 	bConnectSuccessFlag = false;
 	bSnapSuccessFlag = false;
 	timeout_sec = 10;
-	memset(domainName,0x00,sizeof(domainName)); //ÓòÃû
-    ifConvertFlag = false;//ÊÇ·ñĞèÒª×ª»»
+	memset(domainName,0x00,sizeof(domainName)); //åŸŸå
+    ifConvertFlag = false;//æ˜¯å¦éœ€è¦è½¬æ¢
 	tUpdateIPTime = nStartProcessJtt1078Time = GetTickCount64();
 }
 
 CNetRevcBase::~CNetRevcBase()
 {
-	//¹Ø±Õ»Ø·ÅµÄID£¬¾Í»áÊÇ·ñÃ½ÌåÔ´
+	//å…³é—­å›æ”¾çš„IDï¼Œå°±ä¼šæ˜¯å¦åª’ä½“æº
 	if (nReplayClient > 0)
 		pDisconnectBaseNetFifo.push((unsigned char*)&nReplayClient, sizeof(nReplayClient));
 }
 
-//°ÑÓòÃû×ª»»ÎªIPµØÖ·
+//æŠŠåŸŸåè½¬æ¢ä¸ºIPåœ°å€
 bool   CNetRevcBase::ConvertDemainToIPAddress()
 {
 	if (!ifConvertFlag)
@@ -178,7 +178,7 @@ bool   CNetRevcBase::ConvertDemainToIPAddress()
 		if (strlen(getIP) > 0)
 		{
 			strcpy(m_rtspStruct.szIP, getIP);
-			WriteLog(Log_Debug, "CNetRevcBase = %X ,nClient = %llu £¬domainName = %s ,×ª»»IPÎª %s ", this, nClient, domainName, m_rtspStruct.szIP);
+			WriteLog(Log_Debug, "CNetRevcBase = %X ,nClient = %llu ï¼ŒdomainName = %s ,è½¬æ¢IPä¸º %s ", this, nClient, domainName, m_rtspStruct.szIP);
 			return true;
 		}
 	}
@@ -186,7 +186,7 @@ bool   CNetRevcBase::ConvertDemainToIPAddress()
 	return false ;
 }
 
-//·ÖÀërtsp\rtmp\httpÏà¹Ø²ÎÊı£¬IP£¬¶Ë¿Ú£¬ÓÃ»§£¬ÃÜÂë
+//åˆ†ç¦»rtsp\rtmp\httpç›¸å…³å‚æ•°ï¼ŒIPï¼Œç«¯å£ï¼Œç”¨æˆ·ï¼Œå¯†ç 
 bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 {//rtsp://admin:szga2019@190.15.240.189:554
 	int nPos1, nPos2, nPos3, nPos4, nPos5;
@@ -195,7 +195,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 	string strIPPort;
 	char   szSrcRtspPullUrl[string_length_2048] = { 0 };
 
-	//È«²¿×ªÎªĞ¡Ğ´
+	//å…¨éƒ¨è½¬ä¸ºå°å†™
 	strcpy(szSrcRtspPullUrl, szURL);
 
 
@@ -212,7 +212,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 	memset((char*)&m_rtspStruct, 0x00, sizeof(m_rtspStruct));
 	strcpy(m_rtspStruct.szSrcRtspPullUrl, szURL);
 
-	//²éÕÒ @ µÄÎ»ÖÃ
+	//æŸ¥æ‰¾ @ çš„ä½ç½®
 	nPos2 = strRtspURL.rfind("@", strlen(szURL));
 	if (nPos2 > 0)
 	{
@@ -227,7 +227,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 				memcpy(m_rtspStruct.szUser, m_rtspStruct.szSrcRtspPullUrl + nPos1 + 2, nPos3 - nPos1 - 2);
 				memcpy(m_rtspStruct.szPwd, m_rtspStruct.szSrcRtspPullUrl + nPos3 + 1, nPos2 - nPos3 - 1);
 
-				//²éÕÒ / ,·ÖÀë³öIP£¬¶Ë¿Ú
+				//æŸ¥æ‰¾ / ,åˆ†ç¦»å‡ºIPï¼Œç«¯å£
 				nPos4 = strRtspURL.find("/", nPos2 + 1);
 				if (nPos4 > 0)
 				{
@@ -241,12 +241,12 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 				strIPPort = szIPPort;
 				nPos5 = strIPPort.find(":", 0);
 				if (nPos5 > 0)
-				{//ÓĞÖ¸¶¨¶Ë¿Ú
+				{//æœ‰æŒ‡å®šç«¯å£
 					memcpy(m_rtspStruct.szIP, szIPPort, nPos5);
 					memcpy(m_rtspStruct.szPort, szIPPort + nPos5 + 1, strlen(szIPPort) - nPos5 - 1);
 				}
 				else
-				{//Ã»ÓĞÖ¸¶¨¶Ë¿Ú
+				{//æ²¡æœ‰æŒ‡å®šç«¯å£
 					strcpy(m_rtspStruct.szIP, szIPPort);
 					if (memcmp(szSrcRtspPullUrl, "rtsp://",7) == 0)
 					   strcpy(m_rtspStruct.szPort, "554");
@@ -258,7 +258,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 			}
 		}
 
-		//»Ø¸´µÄÊ±ºòÈ¥µôÓÃ»§£¬ÃÜÂë
+		//å›å¤çš„æ—¶å€™å»æ‰ç”¨æˆ·ï¼Œå¯†ç 
 		memset(szSrcRtspPullUrl, 0x00, sizeof(szSrcRtspPullUrl));
 		strcpy(szSrcRtspPullUrl, "rtsp://");
 		memcpy(szSrcRtspPullUrl + 7, m_rtspStruct.szSrcRtspPullUrl + (nPos2 + 1), strlen(m_rtspStruct.szSrcRtspPullUrl) - nPos2 - 1);
@@ -275,7 +275,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 		{
 			nPos2 = strRtspURL.find("/", nPos1 + 2);
 
-			//²éÕÒ / ,·ÖÀë³öIP£¬¶Ë¿Ú
+			//æŸ¥æ‰¾ / ,åˆ†ç¦»å‡ºIPï¼Œç«¯å£
 			if (nPos2 > 0)
 			{
 				memcpy(szIPPort, m_rtspStruct.szSrcRtspPullUrl + nPos1 + 2, nPos2 - nPos1 - 2);
@@ -288,12 +288,12 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 			strIPPort = szIPPort;
 			nPos5 = strIPPort.find(":", 0);
 			if (nPos5 > 0)
-			{//ÓĞÖ¸¶¨¶Ë¿Ú
+			{//æœ‰æŒ‡å®šç«¯å£
 				memcpy(m_rtspStruct.szIP, szIPPort, nPos5);
 				memcpy(m_rtspStruct.szPort, szIPPort + nPos5 + 1, strlen(szIPPort) - nPos5 - 1);
 			}
 			else
-			{//Ã»ÓĞÖ¸¶¨¶Ë¿Ú
+			{//æ²¡æœ‰æŒ‡å®šç«¯å£
 				strcpy(m_rtspStruct.szIP, szIPPort);
 				if (memcmp(szSrcRtspPullUrl, "rtsp://", 6) == 0)
 					strcpy(m_rtspStruct.szPort, "554");
@@ -321,7 +321,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 	}
 	else
 	{
-		//¿½±´ÓòÃû£¬ÅĞ¶ÏÊÇ·ñĞèÒª×ª»»ÎªIP
+		//æ‹·è´åŸŸåï¼Œåˆ¤æ–­æ˜¯å¦éœ€è¦è½¬æ¢ä¸ºIP
 		strcpy(domainName, m_rtspStruct.szIP);
 		string strDomainName = m_rtspStruct.szIP;
 #ifdef USE_BOOST
@@ -331,12 +331,12 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 		ABL::replace_all(strDomainName, ".", "");
 		if (!ABL::is_digits(strDomainName))
 #endif
-		{//²»ÊÇÊı×Ö£¬ĞèÒªÓòÃû×ª»»ÎªIP
+		{//ä¸æ˜¯æ•°å­—ï¼Œéœ€è¦åŸŸåè½¬æ¢ä¸ºIP
 			ifConvertFlag = true;
 
 			if (!ConvertDemainToIPAddress())
 			{
-				WriteLog(Log_Debug, "CNetRevcBase = %X ,nClient = %llu £¬domainName = %s ,ÓòÃû×ªÎªIP Ê§°Ü ", this,nClient,domainName);
+				WriteLog(Log_Debug, "CNetRevcBase = %X ,nClient = %llu ï¼ŒdomainName = %s ,åŸŸåè½¬ä¸ºIP å¤±è´¥ ", this,nClient,domainName);
 				return false;
 			}
 		}
@@ -361,7 +361,7 @@ bool  CNetRevcBase::ParseRtspRtmpHttpURL(char* szURL)
 }
 
 /*
-¼ì²âÊÓÆµÊÇ·ñÊÇIÖ¡
+æ£€æµ‹è§†é¢‘æ˜¯å¦æ˜¯Iå¸§
 */
 bool  CNetRevcBase::CheckVideoIsIFrame(char* szVideoName,unsigned char* szPVideoData, int nPVideoLength)
 {
@@ -375,18 +375,18 @@ bool  CNetRevcBase::CheckVideoIsIFrame(char* szVideoName,unsigned char* szPVideo
 	{
 		nNaluType = -1;
 		if (memcmp(szPVideoData + i,(unsigned char*) NALU_START_CODE, sizeof(NALU_START_CODE)) == 0)
-		{//ÓĞ³öÏÖ 00 00 01 µÄnaluÍ·±êÖ¾
+		{//æœ‰å‡ºç° 00 00 01 çš„naluå¤´æ ‡å¿—
 			nNaluType = 1;
 			nAddStep = sizeof(NALU_START_CODE);
 		}
 		else if (memcmp(szPVideoData + i, (unsigned char*)SLICE_START_CODE, sizeof(SLICE_START_CODE)) == 0)
-		{//ÓĞ³öÏÖ 00 00 00 01 µÄnaluÍ·±êÖ¾
+		{//æœ‰å‡ºç° 00 00 00 01 çš„naluå¤´æ ‡å¿—
 			nNaluType = 2;
 			nAddStep = sizeof(SLICE_START_CODE);
 		}
 
 		if (nNaluType >= 1)
-		{//ÕÒµ½Ö¡Æ¬¶Î
+		{//æ‰¾åˆ°å¸§ç‰‡æ®µ
 			if (strcmp(szVideoName, "H264") == 0)
 			{
 				nFrameType = (szPVideoData[i + nAddStep] & 0x1F);
@@ -406,11 +406,11 @@ bool  CNetRevcBase::CheckVideoIsIFrame(char* szVideoName,unsigned char* szPVideo
 				}
 			}
 
-			//Æ«ÒÆÎ»ÖÃ 
+			//åç§»ä½ç½® 
 			i += nAddStep;   
 		}
 
-		//²»ĞèÒªÈ«²¿¼ì²éÍê±Ï£¬¾Í¿ÉÒÔÅĞ¶ÏÒ»Ö¡ÀàĞÍ
+		//ä¸éœ€è¦å…¨éƒ¨æ£€æŸ¥å®Œæ¯•ï¼Œå°±å¯ä»¥åˆ¤æ–­ä¸€å¸§ç±»å‹
 		if (i >= 256)
 			return false;
  	}
@@ -420,7 +420,7 @@ bool  CNetRevcBase::CheckVideoIsIFrame(char* szVideoName,unsigned char* szPVideo
 
 void  CNetRevcBase::SyncVideoAudioTimestamp()
 {
-	//500ºÁÃëÍ¬²½Ò»´Î 
+	//500æ¯«ç§’åŒæ­¥ä¸€æ¬¡ 
 	if (GetTickCount() - nAsyncAudioStamp >= 500 )
 	{
 		if (videoDts / 1000 > audioDts / 1000 )
@@ -440,7 +440,7 @@ void  CNetRevcBase::SyncVideoAudioTimestamp()
 	}
 }
 
-//¼ÆËãÊÓÆµÖ¡ËÙ¶È
+//è®¡ç®—è§†é¢‘å¸§é€Ÿåº¦
 int  CNetRevcBase::CalcVideoFrameSpeed(unsigned char* pRtpData, int nLength)
 {
 	if (pRtpData == NULL)
@@ -469,7 +469,7 @@ int  CNetRevcBase::CalcVideoFrameSpeed(unsigned char* pRtpData, int nLength)
 				return -1;
 			else
 			{
- 				nCalcVideoFrameCount++; //¼ÆËã´ÎÊı
+ 				nCalcVideoFrameCount++; //è®¡ç®—æ¬¡æ•°
 				if (nVideoFrameSpeed == 6)
 					nSpeedCount[0] ++;
 				else if (nVideoFrameSpeed == 7)
@@ -502,7 +502,7 @@ int  CNetRevcBase::CalcVideoFrameSpeed(unsigned char* pRtpData, int nLength)
 	return -1;
 }
 
-//¼ÆËãflvµÄÊÓÆµÖ¡ËÙ¶È
+//è®¡ç®—flvçš„è§†é¢‘å¸§é€Ÿåº¦
 int   CNetRevcBase::CalcFlvVideoFrameSpeed(int nVideoPTS, int nMaxValue)
 {
 	int nVideoFrameSpeed = 25;
@@ -525,7 +525,7 @@ int   CNetRevcBase::CalcFlvVideoFrameSpeed(int nVideoPTS, int nMaxValue)
 				return -1;
 			else
 			{
-				nCalcVideoFrameCount ++ ; //¼ÆËã´ÎÊı
+				nCalcVideoFrameCount ++ ; //è®¡ç®—æ¬¡æ•°
 				if (nVideoFrameSpeed == 6)
 					nSpeedCount[0] ++;
 				else if (nVideoFrameSpeed == 7)
@@ -559,7 +559,7 @@ int   CNetRevcBase::CalcFlvVideoFrameSpeed(int nVideoPTS, int nMaxValue)
 	return -1;
 }
 
-//ÇĞ¸îapp ,stream 
+//åˆ‡å‰²app ,stream 
 bool  CNetRevcBase::SplitterAppStream(char* szMediaSoureFile)
 {
 	if (szMediaSoureFile == NULL || szMediaSoureFile[0] != '/' )
@@ -584,13 +584,13 @@ bool  CNetRevcBase::SplitterAppStream(char* szMediaSoureFile)
 	return true;
 }
 
-//»Ø¸´³É¹¦ĞÅÏ¢
+//å›å¤æˆåŠŸä¿¡æ¯
 bool  CNetRevcBase::ResponseHttp(uint64_t nHttpClient,char* szSuccessInfo,bool bClose)
 {
 	if (szSuccessInfo == NULL)
 		return false;
 
-	//¹¦ÄÜÊµÏÖÀàÒÑ¾­»Ø¸´
+	//åŠŸèƒ½å®ç°ç±»å·²ç»å›å¤
 	bResponseHttpFlag = true;
 
 	auto  pClient = GetNetRevcBaseClientNoLock(nHttpClient);
@@ -599,7 +599,7 @@ bool  CNetRevcBase::ResponseHttp(uint64_t nHttpClient,char* szSuccessInfo,bool b
 	if (pClient->bResponseHttpFlag)
 		return true;
 
-	//»Ø¸´httpÇëÇó
+	//å›å¤httpè¯·æ±‚
 	string strReponseError = szSuccessInfo ;
 #ifdef USE_BOOST
 	replace_all(strReponseError, "\r\n", " ");
@@ -608,7 +608,7 @@ bool  CNetRevcBase::ResponseHttp(uint64_t nHttpClient,char* szSuccessInfo,bool b
 #endif
 	strcpy(szSuccessInfo, strReponseError.c_str());
 
-	//²å¼şrequest_uuid 
+	//æ’ä»¶request_uuid 
 	InsertUUIDtoJson(szSuccessInfo, pClient->request_uuid);
 
 	int nLength = strlen(szSuccessInfo);
@@ -626,7 +626,7 @@ bool  CNetRevcBase::ResponseHttp(uint64_t nHttpClient,char* szSuccessInfo,bool b
 	return true;
 }
 
-//»Ø¸´³É¹¦ĞÅÏ¢
+//å›å¤æˆåŠŸä¿¡æ¯
 bool  CNetRevcBase::ResponseHttp2(uint64_t nHttpClient, char* szSuccessInfo, bool bClose)
 {
 	if (bResponseHttpFlag)
@@ -636,10 +636,10 @@ bool  CNetRevcBase::ResponseHttp2(uint64_t nHttpClient, char* szSuccessInfo, boo
 	if (pClient == NULL)
 		return true;
 
-	//¹¦ÄÜÊµÏÖÀàÒÑ¾­»Ø¸´
+	//åŠŸèƒ½å®ç°ç±»å·²ç»å›å¤
 	bResponseHttpFlag = true;
 
-	//»Ø¸´httpÇëÇó
+	//å›å¤httpè¯·æ±‚
 	string strReponseError = szSuccessInfo;
 #ifdef USE_BOOST
 	replace_all(strReponseError, "\r\n", " ");
@@ -649,7 +649,7 @@ bool  CNetRevcBase::ResponseHttp2(uint64_t nHttpClient, char* szSuccessInfo, boo
 
 	strcpy(szSuccessInfo, strReponseError.c_str());
 
-	//²å¼şrequest_uuid 
+	//æ’ä»¶request_uuid 
 	InsertUUIDtoJson(szSuccessInfo, pClient->request_uuid);
 
 	int nLength = strlen(szSuccessInfo);
@@ -665,7 +665,7 @@ bool  CNetRevcBase::ResponseHttp2(uint64_t nHttpClient, char* szSuccessInfo, boo
 	return true;
 }
 
-//»Ø¸´Í¼Æ¬
+//å›å¤å›¾ç‰‡
 bool  CNetRevcBase::ResponseImage(uint64_t nHttpClient, HttpImageType imageType,unsigned char* pImageBuffer, int nImageLength, bool bClose)
 {
 	std::lock_guard<std::mutex> lock(httpResponseLock);
@@ -705,8 +705,8 @@ bool  CNetRevcBase::ResponseImage(uint64_t nHttpClient, HttpImageType imageType,
 		}
 
 		if (nWriteRet != 0)
-		{//·¢ËÍ³ö´í
-  			WriteLog(Log_Debug, "CNetRevcBase = %X nHttpClient = %llu  ·¢ËÍÍ¼Æ¬³ö´í£¬×¼±¸É¾³ı ", this, nHttpClient);
+		{//å‘é€å‡ºé”™
+  			WriteLog(Log_Debug, "CNetRevcBase = %X nHttpClient = %llu  å‘é€å›¾ç‰‡å‡ºé”™ï¼Œå‡†å¤‡åˆ é™¤ ", this, nHttpClient);
 			pDisconnectBaseNetFifo.push((unsigned char*)&nHttpClient, sizeof(nHttpClient));
  			return false  ;
  		}
@@ -715,7 +715,7 @@ bool  CNetRevcBase::ResponseImage(uint64_t nHttpClient, HttpImageType imageType,
  	return true;
 }
 
-//url½âÂë 
+//urlè§£ç  
 bool CNetRevcBase::DecodeUrl(char *Src, char  *url, int  MaxLen)  
 {  
     if(NULL == url || NULL == Src || strlen(Src) == 0)  
@@ -727,78 +727,78 @@ bool CNetRevcBase::DecodeUrl(char *Src, char  *url, int  MaxLen)
         return false;  
     }  
 
-    char  *p = Src;  // ÓÃÀ´Ñ­»·  
-    int    i = 0;    // iÓÃÀ´¿ØÖÆurlÊı×é  
+    char  *p = Src;  // ç”¨æ¥å¾ªç¯  
+    int    i = 0;    // iç”¨æ¥æ§åˆ¶urlæ•°ç»„  
 
-    /* ÁÙÊ±±£´æurl±àÂëµÄÊı¾İ
-       ÀıÈç: %1A%2B%3C
+    /* ä¸´æ—¶ä¿å­˜urlç¼–ç çš„æ•°æ®
+       ä¾‹å¦‚: %1A%2B%3C
     */  
     char  t = '\0';  
     while(*p != '\0' && MaxLen--)  
     {  
         if(*p == 0x25) // 0x25 = '%'  
         {  
-            /* ÒÔÏÂÊÇÊ®Áù½øÖÆÊıÖĞ³£³öÏÖµÄ´óĞ´×ÖÄ¸,Ğ¡Ğ´×ÖÄ¸,Êı×ÖµÄÅĞ¶Ï */  
-            if(p[1] >= 'A' && p[1] <= 'Z') // ´óĞ´×ÖÄ¸  
+            /* ä»¥ä¸‹æ˜¯åå…­è¿›åˆ¶æ•°ä¸­å¸¸å‡ºç°çš„å¤§å†™å­—æ¯,å°å†™å­—æ¯,æ•°å­—çš„åˆ¤æ–­ */  
+            if(p[1] >= 'A' && p[1] <= 'Z') // å¤§å†™å­—æ¯  
             {  
-                t = p[1] - 'A' + 10;  // A = 10,ÏÂÍ¬  
+                t = p[1] - 'A' + 10;  // A = 10,ä¸‹åŒ  
             }  
-            else if(p[1] >= 'a' && p[1] <= 'z') // Ğ¡Ğ´×ÖÄ¸  
+            else if(p[1] >= 'a' && p[1] <= 'z') // å°å†™å­—æ¯  
             {  
                 t = p[1] - 'a' + 10;  
             }  
-            else if(p[1] >= '0' && p[1] <= '9') // Êı×Ö  
+            else if(p[1] >= '0' && p[1] <= '9') // æ•°å­—  
             {  
                 t = p[1] - '0';  
             }  
 
-            t *= 16;  // ½«Êı·Åµ½Ê®Î»ÉÏÈ¥  
+            t *= 16;  // å°†æ•°æ”¾åˆ°åä½ä¸Šå»  
 
-            if(p[2] >= 'A' && p[2] <= 'Z') // ´óĞ´×ÖÄ¸  
+            if(p[2] >= 'A' && p[2] <= 'Z') // å¤§å†™å­—æ¯  
             {  
                 t += p[2] - 'A' + 10;  
             }  
-            else if(p[2] >= 'a' && p[2] <= 'z') // Ğ¡Ğ´×ÖÄ¸  
+            else if(p[2] >= 'a' && p[2] <= 'z') // å°å†™å­—æ¯  
             {  
                 t += p[2] - 'a' + 10;  
             }  
-            else if(p[2] >= '0' && p[2] <= '9') // Êı×Ö  
+            else if(p[2] >= '0' && p[2] <= '9') // æ•°å­—  
             {  
                 t += p[2] - '0';  
             }  
 
-            // µ½´ËºÏ³ÉÁËÒ»¸öÊ®Áù½øÖÆÊı  
+            // åˆ°æ­¤åˆæˆäº†ä¸€ä¸ªåå…­è¿›åˆ¶æ•°  
             url[i] = t;  
             p += 3, i++;  
         }  
         else  
         {  
-            // Ã»ÓĞ±»url±àÂëµÄÊı¾İ  
-            // '+'ÌØÊâ´¦Àí.ËüÏàµ±ÓÚÒ»¸ö¿Õ¸ñ  
+            // æ²¡æœ‰è¢«urlç¼–ç çš„æ•°æ®  
+            // '+'ç‰¹æ®Šå¤„ç†.å®ƒç›¸å½“äºä¸€ä¸ªç©ºæ ¼  
             if(*p != '+')  
             {  
                 url[i] = *p;  
             }  
             else  
             {  
-                url[i] = *p;//+ºÅ£¬»¹ÊÇÔ­À´µÄ×Ö·ûÊä³ö£¬²»ÒªĞŞ¸ÄÎª ¿Õ¸ñ£¬·ñÔò»ªÎªµÄurl»áÆÆ»µ 
+                url[i] = *p;//+å·ï¼Œè¿˜æ˜¯åŸæ¥çš„å­—ç¬¦è¾“å‡ºï¼Œä¸è¦ä¿®æ”¹ä¸º ç©ºæ ¼ï¼Œå¦åˆ™åä¸ºçš„urlä¼šç ´å 
             }  
             i++;  
             p++;  
         }  
     }  
-    url[i] = '\0';  // ½áÊø·û  
+    url[i] = '\0';  // ç»“æŸç¬¦  
     return true;  
 }  
 
-//¸ù¾İÂ¼Ïñµã²¥µÄurl²éÑ¯Â¼ÏñÎÄ¼şÊÇ·ñ´æÔÚ 
+//æ ¹æ®å½•åƒç‚¹æ’­çš„urlæŸ¥è¯¢å½•åƒæ–‡ä»¶æ˜¯å¦å­˜åœ¨ 
 bool   CNetRevcBase::QueryRecordFileIsExiting(char* szReplayRecordFileURL)
 {
 	if (strlen(szMediaSourceURL) <= 0)
 		return false;
 
-	memset(szSplliterShareURL, 0x00, sizeof(szSplliterShareURL));//Â¼Ïñµã²¥Ê±ÇĞ¸îµÄurl 
-	memset(szReplayRecordFile, 0x00, sizeof(szReplayRecordFile));//Â¼Ïñµã²¥ÇĞ¸îµÄÂ¼ÏñÎÄ¼şÃû×Ö 
+	memset(szSplliterShareURL, 0x00, sizeof(szSplliterShareURL));//å½•åƒç‚¹æ’­æ—¶åˆ‡å‰²çš„url 
+	memset(szReplayRecordFile, 0x00, sizeof(szReplayRecordFile));//å½•åƒç‚¹æ’­åˆ‡å‰²çš„å½•åƒæ–‡ä»¶åå­— 
 	memset(szSplliterApp, 0x00, sizeof(szSplliterApp));
 	memset(szSplliterStream, 0x00, sizeof(szSplliterStream));
  	string strRequestMediaSourceURL = szReplayRecordFileURL;
@@ -822,7 +822,7 @@ bool   CNetRevcBase::QueryRecordFileIsExiting(char* szReplayRecordFileURL)
 	return true;
 }
 
-//¸ù¾İÂ¼ÏñÎÄ¼ş´´½¨µã²¥µÄÂ¼ÏñÃ½ÌåÔ´
+//æ ¹æ®å½•åƒæ–‡ä»¶åˆ›å»ºç‚¹æ’­çš„å½•åƒåª’ä½“æº
 #ifdef USE_BOOST
 boost::shared_ptr<CMediaStreamSource>   CNetRevcBase::CreateReplayClient(char* szReplayURL, uint64_t* nReturnReplayClient)
 #else
@@ -839,12 +839,12 @@ std::shared_ptr<CMediaStreamSource>   CNetRevcBase::CreateReplayClient(char* szR
 	if (pTempSource == NULL)
 	{
 		auto replayClient = CreateNetRevcBaseClient(ReadRecordFileInput_ReadFMP4File, 0, 0, szRequestReplayRecordFile, 0, szSplliterShareURL);
-		if (replayClient)//¼ÇÂ¼Â¼Ïñµã²¥µÄclient 
+		if (replayClient)//è®°å½•å½•åƒç‚¹æ’­çš„client 
 		 *nReturnReplayClient = replayClient->nClient;
 
 		int nWaitCount = 0;
  		while (true)
-		{//µÈ´ıÂ¼ÏñÎÄ¼ş´´½¨ºÃÃ½ÌåÔ´
+		{//ç­‰å¾…å½•åƒæ–‡ä»¶åˆ›å»ºå¥½åª’ä½“æº
 		   nWaitCount++;
 		   //Sleep(200);
 		   std::this_thread::sleep_for(std::chrono::milliseconds(200));
@@ -869,7 +869,7 @@ std::shared_ptr<CMediaStreamSource>   CNetRevcBase::CreateReplayClient(char* szR
 	return  pTempSource;
 }
 
-//¸ù¾İÍ¨µÀÊı£¬²ÉÑùÆµÂÊ»ñÈ¡µÄ sdp µÄ config 
+//æ ¹æ®é€šé“æ•°ï¼Œé‡‡æ ·é¢‘ç‡è·å–çš„ sdp çš„ config 
 char*   CNetRevcBase::getAACConfig(int nChanels, int nSampleRate)
 {
 	int  profile = 1;
@@ -895,7 +895,7 @@ char*   CNetRevcBase::getAACConfig(int nChanels, int nSampleRate)
 	return (char*) szConfigStr;
 }
 
-//request_uui µÄ key Öµ ²åÈë »Ø¸´µÄjson 
+//request_uui çš„ key å€¼ æ’å…¥ å›å¤çš„json 
 bool CNetRevcBase::InsertUUIDtoJson(char* szSrcJSON,char* szUUID)
 {
 	int  nLength2 = strlen(szUUID);
@@ -911,7 +911,7 @@ bool CNetRevcBase::InsertUUIDtoJson(char* szSrcJSON,char* szUUID)
 				sprintf(szTemp2, "\"request_uuid\":\"%s\",", szUUID);
 				nLength3 = strlen(szTemp2);
 
-				//²åÈëÔ­À´µÄjson×Ö·û´®ÖĞ
+				//æ’å…¥åŸæ¥çš„jsonå­—ç¬¦ä¸²ä¸­
 				memmove(szSrcJSON + nPos + nLength3, szSrcJSON + nPos, (strlen(szSrcJSON) - nPos) + strlen(szTemp2));
 				memcpy(szSrcJSON + nPos + 1, szTemp2, nLength3);
 
@@ -925,25 +925,25 @@ bool CNetRevcBase::InsertUUIDtoJson(char* szSrcJSON,char* szUUID)
 		return false;
 }
 
-//¸ù¾İAACÒôÆµÊı¾İ»ñÈ¡AACÃ½ÌåĞÅÏ¢,Ô­À´¶ÔÏóÒÑ¾­´æÔÚÒôÆµ,ËùÒÔĞèÒªĞÂÔöÒ»¸öº¯ÊıÖØĞÂ»ñÈ¡ÁíÍâÒ»¸ö½ÓÈë¶ÔÏóÒôÆµ 
+//æ ¹æ®AACéŸ³é¢‘æ•°æ®è·å–AACåª’ä½“ä¿¡æ¯,åŸæ¥å¯¹è±¡å·²ç»å­˜åœ¨éŸ³é¢‘,æ‰€ä»¥éœ€è¦æ–°å¢ä¸€ä¸ªå‡½æ•°é‡æ–°è·å–å¦å¤–ä¸€ä¸ªæ¥å…¥å¯¹è±¡éŸ³é¢‘ 
 void CNetRevcBase::GetAACAudioInfo2(unsigned char* nAudioData, int nLength, int* nSampleRate, int* nChans)
 {
  		unsigned char nSampleIndex = 1;
 		unsigned char  nChannels = 1;
 
-		nSampleIndex = ((nAudioData[2] & 0x3c) >> 2) & 0x0F;  //´Ó szAudio[2] ÖĞ»ñÈ¡²ÉÑùÆµÂÊµÄĞòºÅ
+		nSampleIndex = ((nAudioData[2] & 0x3c) >> 2) & 0x0F;  //ä» szAudio[2] ä¸­è·å–é‡‡æ ·é¢‘ç‡çš„åºå·
 		if (nSampleIndex >= 15)
 			nSampleIndex = 8;
 		*nSampleRate = SampleRateArray[nSampleIndex];
 
-		//Í¨µÀÊıÁ¿¼ÆËã pAVData[2]  ÖĞÓĞ2¸öÎ»£¬ÔÚ×îºó2Î»£¬¸ù 0x03 ÓëÔËËã£¬µÃµ½Á½Î»£¬×óÒÆ¶¯2Î» £¬ÔÙ »ò ÉÏ pAVData[3] µÄ×ó±ß×î¸ß2Î»
-		//pAVData[3] ×ó±ß×î¸ß2Î»»ñÈ¡·½·¨ ÏÈ ºÍ 0xc0 ÓëÔËËã£¬ÔÙÓÒÒÆ6Î»£¬ÎªÊ²Ã´ÒªÓÒÒÆ6Î»£¿ÒòÎªÕâ2Î»ÊÇÔÚ×î¸ßÎ»£¬ËùÒÔÒªÍùÓÒ±ßÒÆ¶¯6Î»
+		//é€šé“æ•°é‡è®¡ç®— pAVData[2]  ä¸­æœ‰2ä¸ªä½ï¼Œåœ¨æœ€å2ä½ï¼Œæ ¹ 0x03 ä¸è¿ç®—ï¼Œå¾—åˆ°ä¸¤ä½ï¼Œå·¦ç§»åŠ¨2ä½ ï¼Œå† æˆ– ä¸Š pAVData[3] çš„å·¦è¾¹æœ€é«˜2ä½
+		//pAVData[3] å·¦è¾¹æœ€é«˜2ä½è·å–æ–¹æ³• å…ˆ å’Œ 0xc0 ä¸è¿ç®—ï¼Œå†å³ç§»6ä½ï¼Œä¸ºä»€ä¹ˆè¦å³ç§»6ä½ï¼Ÿå› ä¸ºè¿™2ä½æ˜¯åœ¨æœ€é«˜ä½ï¼Œæ‰€ä»¥è¦å¾€å³è¾¹ç§»åŠ¨6ä½
 		nChannels = ((nAudioData[2] & 0x03) << 2) | ((nAudioData[3] & 0xc0) >> 6);
 		if (nChannels > 2)
 			nChannels = 1;
 		*nChans = nChannels;
   
-		WriteLog(Log_Debug, "CNetRevcBase = %X ,Ã½Ìå½ÓÈë AACĞÅÏ¢ szAudioName = %s,nChannels = %d ,nSampleRate = %d ", this, "AAC", *nChans, *nSampleRate);
+		WriteLog(Log_Debug, "CNetRevcBase = %X ,åª’ä½“æ¥å…¥ AACä¿¡æ¯ szAudioName = %s,nChannels = %d ,nSampleRate = %d ", this, "AAC", *nChans, *nSampleRate);
 }
 
 int CNetRevcBase::sdp_h264_load(uint8_t* data, int bytes, const char* config)
@@ -972,7 +972,7 @@ int CNetRevcBase::sdp_h264_load(uint8_t* data, int bytes, const char* config)
 	return off;
 }
 
-//´ÓÒ»¸ö×Ö·û´®ÖĞ¿½±´³öÁ½¸ö±êÖ¾Ö®¼äµÄ×Ó×Ö·û´®
+//ä»ä¸€ä¸ªå­—ç¬¦ä¸²ä¸­æ‹·è´å‡ºä¸¤ä¸ªæ ‡å¿—ä¹‹é—´çš„å­å­—ç¬¦ä¸²
 int  CNetRevcBase::GetSubFromString(char* szString, char* szStringFlag1, char* szStringFlag2, char* szOutString)
 {
 	string strSrc = szString;
@@ -996,7 +996,7 @@ int  CNetRevcBase::GetSubFromString(char* szString, char* szStringFlag1, char* s
 }
 
 bool  CNetRevcBase::GetH265VPSSPSPPS(char* szSDPString,int  nVideoPayload)
-{//»ñÈ¡h265µÄVPS¡¢SPS¡¢PPS 
+{//è·å–h265çš„VPSã€SPSã€PPS 
 	m_bHaveSPSPPSFlag = false;
 	char  vpsspsppsStr[string_length_2048] = { 0 };
 	char  szFmt[string_length_1024] = { 0 };
@@ -1011,7 +1011,7 @@ bool  CNetRevcBase::GetH265VPSSPSPPS(char* szSDPString,int  nVideoPayload)
 		GetSubFromString(vpsspsppsStr, "sprop-pps=", ";", szPPS);
 		int nLength1 = 0, nLength2 = 0, nLength3 = 0;
 		if (strlen(vpsspsppsStr) > 0)
-		{//×ª»»Îª¶ş½øÖÆµÄVPS¡¢SPS¡¢PPS
+		{//è½¬æ¢ä¸ºäºŒè¿›åˆ¶çš„VPSã€SPSã€PPS
 			nLength1 = sdp_h264_load((unsigned char*)m_pSpsPPSBuffer, sizeof(m_pSpsPPSBuffer), szVPS);
 			nLength2 = sdp_h264_load((unsigned char*)m_pSpsPPSBuffer + nLength1, sizeof(m_pSpsPPSBuffer), szSPS);
 			nLength3 = sdp_h264_load((unsigned char*)m_pSpsPPSBuffer + nLength1 + nLength2, sizeof(m_pSpsPPSBuffer), szPPS);
@@ -1023,7 +1023,7 @@ bool  CNetRevcBase::GetH265VPSSPSPPS(char* szSDPString,int  nVideoPayload)
 	}
 	return m_bHaveSPSPPSFlag;
 }
-//Ôö¼Óaac¾²Òô £¬ 1 Í¨µÀ £¬16000 ²ÉÑùÆµÂÊ 
+//å¢åŠ aacé™éŸ³ ï¼Œ 1 é€šé“ ï¼Œ16000 é‡‡æ ·é¢‘ç‡ 
 void   CNetRevcBase::AddMuteAACBuffer()
 {
 	if (nAddMuteAACBufferOrder <= 3)
@@ -1045,7 +1045,7 @@ void   CNetRevcBase::AddMuteAACBuffer()
 	  nAddMuteAACBufferOrder ++;
 }
 
-//»ñÈ¡µ±Ç°Ê±¼ä
+//è·å–å½“å‰æ—¶é—´
 void  CNetRevcBase::GetCurrentDatetime()
 {
 #ifdef OS_System_Windows
@@ -1061,7 +1061,7 @@ void  CNetRevcBase::GetCurrentDatetime()
 #endif
 }
 
-//µÈ´ı»ñÈ¡Ã½ÌåÔ´
+//ç­‰å¾…è·å–åª’ä½“æº
 #ifdef USE_BOOST
 boost::shared_ptr<CMediaStreamSource>  CNetRevcBase::WaitGetMediaStreamSource(char* szMediaSourceURL)
 #else
@@ -1087,7 +1087,7 @@ std::shared_ptr<CMediaStreamSource>  CNetRevcBase::WaitGetMediaStreamSource(char
 	}
 }
 
-//ÉèÖÃÂ·¾¶È¨ÏŞ 
+//è®¾ç½®è·¯å¾„æƒé™ 
 void  CNetRevcBase::SetPathAuthority(char* szPath)
 {
 #ifdef  OS_System_Windows
@@ -1099,7 +1099,7 @@ void  CNetRevcBase::SetPathAuthority(char* szPath)
 #endif	
 }
 
-//¸ù¾İÃëÊıÁ¿ ×ª»»ÎªÄêÔÂÈÕÊ±·ÖÃë 
+//æ ¹æ®ç§’æ•°é‡ è½¬æ¢ä¸ºå¹´æœˆæ—¥æ—¶åˆ†ç§’ 
 char*   CNetRevcBase::getDatetimeBySecond(time_t tSecond)
 {
 	memset(szDatetimeBySecond, 0x00, sizeof(szDatetimeBySecond));
@@ -1112,13 +1112,13 @@ char*   CNetRevcBase::getDatetimeBySecond(time_t tSecond)
 }
 
 #ifdef  OS_System_Windows
-//ÉèÖÃÎÄ¼ş´óĞ¡ 
+//è®¾ç½®æ–‡ä»¶å¤§å° 
 bool CNetRevcBase::ftruncate(char* szFileName, DWORD nFileSize)
 {
 	HANDLE hFile = CreateFile(szFileName, GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 	if (hFile == INVALID_HANDLE_VALUE)
 	{
-		WriteLog(Log_Debug, "ftruncate::CreateFile() Ê§°Ü £¬szFile = %s ", szFileName);
+		WriteLog(Log_Debug, "ftruncate::CreateFile() å¤±è´¥ ï¼ŒszFile = %s ", szFileName);
 		return false;
 	}
 
@@ -1126,14 +1126,14 @@ bool CNetRevcBase::ftruncate(char* szFileName, DWORD nFileSize)
 	if (dwFileNewSize == INVALID_SET_FILE_POINTER)
 	{
 		CloseHandle(hFile);
-		WriteLog(Log_Debug, "ftruncate::SetFilePointer() Ê§°Ü £¬szFile = %s ", szFileName);
+		WriteLog(Log_Debug, "ftruncate::SetFilePointer() å¤±è´¥ ï¼ŒszFile = %s ", szFileName);
 		return false;
 	}
 
 	if (!SetEndOfFile(hFile))
 	{
 		CloseHandle(hFile);
-		WriteLog(Log_Debug, "ftruncate::SetEndOfFile() Ê§°Ü £¬szFile = %s ", szFileName);
+		WriteLog(Log_Debug, "ftruncate::SetEndOfFile() å¤±è´¥ ï¼ŒszFile = %s ", szFileName);
 		return false;
 	}
 
@@ -1143,7 +1143,7 @@ bool CNetRevcBase::ftruncate(char* szFileName, DWORD nFileSize)
 
 #endif
 
-//ĞŞÕıSIM¿¨µÄºÅÂë
+//ä¿®æ­£SIMå¡çš„å·ç 
 bool CNetRevcBase::UpdateSim(char* szSIM)
 {
 	if (szSIM == NULL || atoi(szSIM) == 0)

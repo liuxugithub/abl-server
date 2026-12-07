@@ -1,10 +1,10 @@
 /*
-¹¦ÄÜ£º
-    ¸ºÔğ¿ØÖÆÖ÷¶¯À­Á÷ rtsp\rtmp\flv\hls 
-	¼ì²âÀ­Á÷ÊÇ·ñ¶ÏÏß¡¢¶ÏÏßÖØÁ¬¡¢³¹µ×Ïú»ÙÀ­Á÷µÈµÈ¹¦ÄÜ 
+åŠŸèƒ½ï¼š
+    è´Ÿè´£æ§åˆ¶ä¸»åŠ¨æ‹‰æµ rtsp\rtmp\flv\hls 
+	æ£€æµ‹æ‹‰æµæ˜¯å¦æ–­çº¿ã€æ–­çº¿é‡è¿ã€å½»åº•é”€æ¯æ‹‰æµç­‰ç­‰åŠŸèƒ½ 
 	 
-ÈÕÆÚ    2021-07-27
-×÷Õß    ÂŞ¼ÒĞÖµÜ
+æ—¥æœŸ    2021-07-27
+ä½œè€…    ç½—å®¶å…„å¼Ÿ
 QQ      79941308
 E-Mail  79941308@qq.com
 */
@@ -18,8 +18,8 @@ extern boost::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, b
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern boost::shared_ptr<CNetRevcBase>  CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 
 #else
@@ -29,8 +29,8 @@ extern std::shared_ptr<CMediaStreamSource> GetMediaStreamSource(char* szURL, boo
 extern bool                                  DeleteMediaStreamSource(char* szURL);
 extern bool                                  DeleteClientMediaStreamSource(uint64_t nClient);
 
-extern CMediaFifo                            pDisconnectBaseNetFifo; //ÇåÀí¶ÏÁÑµÄÁ´½Ó 
-extern char                                  ABL_MediaSeverRunPath[256]; //µ±Ç°Â·¾¶
+extern CMediaFifo                            pDisconnectBaseNetFifo; //æ¸…ç†æ–­è£‚çš„é“¾æ¥ 
+extern char                                  ABL_MediaSeverRunPath[256]; //å½“å‰è·¯å¾„
 extern std::shared_ptr<CNetRevcBase>  CreateNetRevcBaseClient(int netClientType, NETHANDLE serverHandle, NETHANDLE CltHandle, char* szIP, unsigned short nPort, char* szShareMediaURL, bool bLock = true);
 
 #endif
@@ -42,14 +42,14 @@ CNetClientAddStreamProxy::CNetClientAddStreamProxy(NETHANDLE hServer, NETHANDLE 
 	nMediaClient = 0;
 	nServer = hServer;
 	nClient = hClient;
-	WriteLog(Log_Debug, "CNetClientAddStreamProxy ¹¹Ôì = %X nClient = %llu ", this, hClient);
+	WriteLog(Log_Debug, "CNetClientAddStreamProxy æ„é€  = %X nClient = %llu ", this, hClient);
 }
 
 CNetClientAddStreamProxy::~CNetClientAddStreamProxy()
 {
 	pDisconnectBaseNetFifo.push((unsigned char*)&nMediaClient,sizeof(nMediaClient));
 
-	WriteLog(Log_Debug, "CNetClientAddStreamProxy Îö¹¹ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
+	WriteLog(Log_Debug, "CNetClientAddStreamProxy ææ„ = %X nClient = %llu ,nMediaClient = %llu\r\n", this, nClient, nMediaClient);
 	malloc_trim(0);
 }
 
@@ -84,7 +84,7 @@ int CNetClientAddStreamProxy::ProcessNetData()
  	return 0;
 }
 
-//·¢ËÍµÚÒ»¸öÇëÇó
+//å‘é€ç¬¬ä¸€ä¸ªè¯·æ±‚
 int CNetClientAddStreamProxy::SendFirstRequst()
 {
 	nProxyDisconnectTime = GetTickCount64();
@@ -98,9 +98,9 @@ int CNetClientAddStreamProxy::SendFirstRequst()
 		std::shared_ptr<CNetRevcBase> pClient = NULL;
 
 #endif
-	  if(nServer == NetRevcBaseClient_addStreamProxyControl)//×ÔÑĞ´úÀíÀ­Á÷ 
+	  if(nServer == NetRevcBaseClient_addStreamProxyControl)//è‡ªç ”ä»£ç†æ‹‰æµ 
 	    pClient = CreateNetRevcBaseClient(NetRevcBaseClient_addStreamProxy, 0, 0, m_addStreamProxyStruct.url, 0, m_szShareMediaURL);
-	  else if(nServer == NetRevcBaseClient_addFFmpegProxyControl)//µ÷ÓÃffmepgº¯ÊıÊµÏÖ´úÀíÀ­Á÷
+	  else if(nServer == NetRevcBaseClient_addFFmpegProxyControl)//è°ƒç”¨ffmepgå‡½æ•°å®ç°ä»£ç†æ‹‰æµ
 	    pClient = CreateNetRevcBaseClient(NetRevcBaseClient_addFFmpegProxy, 0, 0, m_addStreamProxyStruct.url, 0, m_szShareMediaURL);
 
 	  if (pClient)
@@ -113,8 +113,8 @@ int CNetClientAddStreamProxy::SendFirstRequst()
 		 memcpy((char*)&pClient->m_h265ConvertH264Struct, (char*)&m_h265ConvertH264Struct, sizeof(m_h265ConvertH264Struct));
 		 m_nXHRtspURLType = atoi(m_addStreamProxyStruct.isRtspRecordURL);
 
-		 pClient->nClient_http = nClient_http ;//°Ñhttp Á¬½ÓºÅ ¸³¸ø rtsp ¶ÔÏóÖĞµÄ nClient_http ;
-		 pClient->hParent      = nClient ;     //°Ñ´úÀíÁ¬½ÓºÅ ¸³Öµ¸ørtsp¶ÔÏóÖĞµÄ ¸¸Á¬½ÓºÅ 
+		 pClient->nClient_http = nClient_http ;//æŠŠhttp è¿æ¥å· èµ‹ç»™ rtsp å¯¹è±¡ä¸­çš„ nClient_http ;
+		 pClient->hParent      = nClient ;     //æŠŠä»£ç†è¿æ¥å· èµ‹å€¼ç»™rtspå¯¹è±¡ä¸­çš„ çˆ¶è¿æ¥å· 
 		 WriteLog(Log_Debug, "CNetClientAddStreamProxy->nClient_http = %d ",nClient_http );
 	  }
  	}
@@ -122,7 +122,7 @@ int CNetClientAddStreamProxy::SendFirstRequst()
 	 return 0;
 }
 
-//ÇëÇóm3u8ÎÄ¼ş
+//è¯·æ±‚m3u8æ–‡ä»¶
 bool  CNetClientAddStreamProxy::RequestM3u8File()
 {
 	return true;
