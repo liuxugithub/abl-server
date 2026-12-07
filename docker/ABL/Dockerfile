@@ -112,7 +112,7 @@ COPY 3rd/faac-1.30/COPYING 3rd/faac-1.30/README.md /usr/share/doc/ablmediaserver
 
 RUN chmod 0755 /usr/local/bin/ablmediaserver ./ABLMediaServer \
     && mkdir -p /data /etc/ablmediaserver \
-    && for directory in record picture www debugFile log; do \
+    && for directory in record picture www log; do \
         ln -s "/data/${directory}" "./${directory}"; \
     done
 VOLUME ["/data"]
