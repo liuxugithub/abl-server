@@ -2299,8 +2299,6 @@ bool CNetServerHTTP::index_api_getServerConfig()
 	strcat(szMediaSourceInfoBuffer, szTempBuffer);
 	sprintf(szTempBuffer, ",{\"on_stream_arrive\":\"%s\",\"memo\":\"Send event notification when a certain media source stream reaches its destination  .\"}", ABL_MediaServerPort.on_stream_arrive);
 	strcat(szMediaSourceInfoBuffer, szTempBuffer);
-	sprintf(szTempBuffer, ",{\"on_hls_ready\":\"%s\",\"memo\":\"Send event notification when HLS is ready  .\"}", ABL_MediaServerPort.on_hls_ready);
-	strcat(szMediaSourceInfoBuffer, szTempBuffer);
 	sprintf(szTempBuffer, ",{\"on_stream_not_arrive\":\"%s\",\"memo\":\"A certain media source was registered but the stream timed out and did not arrive. Send event notification  .\"}", ABL_MediaServerPort.on_stream_not_arrive);
 	strcat(szMediaSourceInfoBuffer, szTempBuffer);
 	sprintf(szTempBuffer, ",{\"on_stream_none_reader\":\"%s\",\"memo\":\"Send event notification when no one is watching a certain media source  .\"}", ABL_MediaServerPort.on_stream_none_reader);
@@ -3323,8 +3321,6 @@ bool CNetServerHTTP::WriteParamValue(char* szSection, char* szKey, char* szValue
 		strcpy(ABL_MediaServerPort.on_server_keepalive, szValue);
 	else if (strcmp("on_stream_arrive", szKey) == 0)
 		strcpy(ABL_MediaServerPort.on_stream_arrive, szValue);
-	else if (strcmp("on_hls_ready", szKey) == 0)
-		strcpy(ABL_MediaServerPort.on_hls_ready, szValue);
 	else if (strcmp("on_stream_not_arrive", szKey) == 0)
 		strcpy(ABL_MediaServerPort.on_stream_not_arrive, szValue);
 	else if (strcmp("on_stream_none_reader", szKey) == 0)

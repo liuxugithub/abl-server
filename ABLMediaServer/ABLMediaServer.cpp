@@ -2104,15 +2104,6 @@ CNetRevcBase_ptr CreateBaseClient(int netClientType, NETHANDLE serverHandle, NET
 					pXHClient->netBaseNetType = netClientType; //更新网络类型
 				}
 			}
-			else if (netClientType == NetBaseNetType_HttpClient_on_hls_ready)
-			{//事件通知16
-				pXHClient = boost::make_shared<CNetClientHttp>(serverHandle, CltHandle, szIP, nPort, szShareMediaURL);
-				if (pXHClient)
-				{
-					CltHandle = ABL_MediaServerPort.nClientHlsReady = pXHClient->nClient;
-					pXHClient->netBaseNetType = netClientType; //更新网络类型
-				}
-			}
 			else if (netClientType == NetBaseNetType_NetGB28181RecvRtpPS_TS)
 			{//单端口接收国标 
 				pXHClient = boost::make_shared<CNetServerRecvRtpTS_PS>(serverHandle, CltHandle, szIP, nPort, szShareMediaURL);
@@ -2569,15 +2560,6 @@ CNetRevcBase_ptr CreateBaseClient(int netClientType, NETHANDLE serverHandle, NET
 					pXHClient->netBaseNetType = netClientType; //更新网络类型
 				}
 			}
-			else if (netClientType == NetBaseNetType_HttpClient_on_hls_ready)
-			{//事件通知16
-				pXHClient = std::make_shared<CNetClientHttp>(serverHandle, CltHandle, szIP, nPort, szShareMediaURL);
-				if (pXHClient)
-				{
-					CltHandle = ABL_MediaServerPort.nClientHlsReady = pXHClient->nClient;
-					pXHClient->netBaseNetType = netClientType; //更新网络类型
-				}
-			}
 			else if (netClientType == NetBaseNetType_NetGB28181RecvRtpPS_TS)
 			{//单端口接收国标 
 				pXHClient = std::make_shared<CNetServerRecvRtpTS_PS>(serverHandle, CltHandle, szIP, nPort, szShareMediaURL);
@@ -2984,9 +2966,6 @@ int  CheckNetRevcBaseClientDisconnect()
 		}
 
 		//检查事件连接，如果设置hook_enable = 0 立即删除
-		if (ABL_MediaServerPort.hook_enable == 0 && netBaseNetType == NetBaseNetType_HttpClient_on_hls_ready)
-			pDisconnectBaseNetFifo.push((unsigned char*)&((*iterator1).second)->nClient, sizeof((unsigned char*)&((*iterator1).second)->nClient));
-
 		if(ABL_MediaServerPort.hook_enable == 0 && ((((*iterator1).second)->netBaseNetType >= NetBaseNetType_HttpClient_None_reader && ((*iterator1).second)->netBaseNetType <= NetBaseNetType_HttpClient_Record_Progress ) ||
 		    (((*iterator1).second)->netBaseNetType >= NetBaseNetType_HttpClient_ServerStarted && ((*iterator1).second)->netBaseNetType <= NetBaseNetType_HttpClient_on_publish ) ) )
 		  pDisconnectBaseNetFifo.push((unsigned char*)&((*iterator1).second)->nClient, sizeof((unsigned char*)&((*iterator1).second)->nClient));
@@ -3380,9 +3359,6 @@ std::shared_ptr<CNetRevcBase> CreateHttpClientFunc(int nMsgType)
  
  	if (ABL_MediaServerPort.hook_enable == 1 && nMsgType == NetBaseNetType_HttpClient_on_stream_arrive && strlen(ABL_MediaServerPort.on_stream_arrive) > 20 && memcmp(ABL_MediaServerPort.on_stream_arrive, "http", 4) == 0)
 		pMsgClient = CreateNetRevcBaseClient(NetBaseNetType_HttpClient_on_stream_arrive, 0, 0, ABL_MediaServerPort.on_stream_arrive, 0, "");
-
-	if (ABL_MediaServerPort.hook_enable == 1 && nMsgType == NetBaseNetType_HttpClient_on_hls_ready && strlen(ABL_MediaServerPort.on_hls_ready) > 20 && memcmp(ABL_MediaServerPort.on_hls_ready, "http", 4) == 0)
-		pMsgClient = CreateNetRevcBaseClient(NetBaseNetType_HttpClient_on_hls_ready, 0, 0, ABL_MediaServerPort.on_hls_ready, 0, "");
 
 	if (ABL_MediaServerPort.hook_enable == 1 && nMsgType == NetBaseNetType_HttpClient_on_stream_not_arrive && strlen(ABL_MediaServerPort.on_stream_not_arrive) > 20 && memcmp(ABL_MediaServerPort.on_stream_not_arrive, "http", 4) == 0)
 		pMsgClient = CreateNetRevcBaseClient(NetBaseNetType_HttpClient_on_stream_not_arrive, 0, 0, ABL_MediaServerPort.on_stream_not_arrive, 0, "");
@@ -4298,7 +4274,6 @@ ABL_Restart:
 	strcpy(ABL_MediaServerPort.on_server_started, ABL_ConfigFile.GetValue("ABLMediaServer", "on_server_started", ""));
 	strcpy(ABL_MediaServerPort.on_server_keepalive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_server_keepalive", ""));
 	strcpy(ABL_MediaServerPort.on_stream_arrive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_arrive", ""));
-	strcpy(ABL_MediaServerPort.on_hls_ready, ABL_ConfigFile.GetValue("ABLMediaServer", "on_hls_ready", ""));
 	strcpy(ABL_MediaServerPort.on_stream_not_arrive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_not_arrive", ""));
 	strcpy(ABL_MediaServerPort.on_stream_none_reader, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_none_reader", ""));
 	strcpy(ABL_MediaServerPort.on_stream_disconnect, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_disconnect", ""));
@@ -4586,7 +4561,6 @@ ABL_Restart:
 	strcpy(ABL_MediaServerPort.on_server_started, ABL_ConfigFile.GetValue("ABLMediaServer", "on_server_started",""));
 	strcpy(ABL_MediaServerPort.on_server_keepalive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_server_keepalive",""));
 	strcpy(ABL_MediaServerPort.on_stream_arrive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_arrive",""));
-	strcpy(ABL_MediaServerPort.on_hls_ready, ABL_ConfigFile.GetValue("ABLMediaServer", "on_hls_ready",""));
 	strcpy(ABL_MediaServerPort.on_stream_not_arrive, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_not_arrive",""));
 	strcpy(ABL_MediaServerPort.on_stream_none_reader, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_none_reader",""));
 	strcpy(ABL_MediaServerPort.on_stream_disconnect, ABL_ConfigFile.GetValue("ABLMediaServer", "on_stream_disconnect",""));

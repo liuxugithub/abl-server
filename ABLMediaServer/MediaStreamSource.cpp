@@ -169,7 +169,6 @@ CMediaStreamSource::CMediaStreamSource(char* szURL, uint64_t nClientTemp, MediaS
 	enable_hls = ABL_MediaServerPort.nHlsEnable;
 
 	bNoticeClientArriveFlag = false;
-	bNoticeHlsReadyFlag = false;
 	nVideoBitrate = 0 ;//视频码流
 	 nAudioBitrate = 0 ;//音频码流
     nEncodeCudaChan  = 0;
@@ -700,14 +699,6 @@ void   CMediaStreamSource::SaveTsMp4M3u8File()
 
 		//更新m3u8内容
 		CopyM3u8Buffer(szM3u8Buffer);
-
-		if (bNoticeHlsReadyFlag.exchange(true) == false && ABL_MediaServerPort.hook_enable == 1)
-		{
-			MessageNoticeStruct msgNotice;
-			msgNotice.nClient = NetBaseNetType_HttpClient_on_hls_ready;
-			sprintf(msgNotice.szMsg, "{\"eventName\":\"on_hls_ready\",\"app\":\"%s\",\"stream\":\"%s\",\"mediaServerId\":\"%s\",\"networkType\":%d,\"key\":%llu}", app, stream, ABL_MediaServerPort.mediaServerID, netBaseNetType, nClient);
-			pMessageNoticeFifo.push((unsigned char*)&msgNotice, sizeof(MessageNoticeStruct));
-		}
 
 		m3u8FileOrder++;
 	}
