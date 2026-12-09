@@ -410,6 +410,12 @@ namespace ABL {
 		on_stream_arrive.AddMember("memo", "Send event notification when a certain media source stream reaches its destination  .", allocator);
 		params.PushBack(on_stream_arrive, allocator);
 
+		// 添加 on_hls_ready 参数对象
+		Value on_hls_ready(kObjectType);
+		on_hls_ready.AddMember("on_hls_ready", Value(ABL_MediaServerPort.on_hls_ready, allocator).Move(), allocator);
+		on_hls_ready.AddMember("memo", "Send event notification when HLS is ready  .", allocator);
+		params.PushBack(on_hls_ready, allocator);
+
 		// 添加 on_stream_not_arrive 参数对象
 		Value on_stream_not_arrive(kObjectType);
 		on_stream_not_arrive.AddMember("on_stream_not_arrive", Value(ABL_MediaServerPort.on_stream_not_arrive, allocator).Move(), allocator);

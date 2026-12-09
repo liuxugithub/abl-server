@@ -218,7 +218,8 @@ struct MediaServerPort
 	int  hook_enable;//是否开启事件通知
 	int  noneReaderDuration;//无人观看时间长
 	char on_stream_arrive[string_length_512];
-	char on_stream_not_arrive[string_length_512]; //码流未到达 代理拉流，国标接收流中支持 
+	char on_hls_ready[string_length_512];
+	char on_stream_not_arrive[string_length_512]; //码流未到达 代理拉流，国标接收流中支持
 	char on_stream_none_reader[string_length_512];
 	char on_stream_disconnect[string_length_512];
 	char on_stream_not_found[string_length_512];
@@ -239,6 +240,7 @@ struct MediaServerPort
 	uint64_t    nClientDeleteRecordMp4;
 	uint64_t    nClientRecordProgress;
 	uint64_t    nClientArrive;
+	uint64_t    nClientHlsReady;
 	uint64_t    nClientNotArrive;
 	uint64_t    nClientDisconnect;
 	uint64_t    nClientRecordTS;
@@ -332,6 +334,7 @@ struct MediaServerPort
 		memset(on_record_mp4, 0x00, sizeof(on_record_mp4));
 		memset(on_record_progress, 0x00, sizeof(on_record_progress));
 		memset(on_stream_arrive, 0x00, sizeof(on_stream_arrive));
+		memset(on_hls_ready, 0x00, sizeof(on_hls_ready));
 		memset(on_stream_not_arrive, 0x00, sizeof(on_stream_not_arrive));
  		memset(on_record_ts, 0x00, sizeof(on_record_ts));
 		memset(on_stream_disconnect, 0x00, sizeof(on_stream_disconnect));
@@ -346,6 +349,7 @@ struct MediaServerPort
 		nClientDeleteRecordMp4 = 0;
 		nClientRecordProgress = 0;
 		nClientArrive = 0;
+		nClientHlsReady = 0;
 		nClientNotArrive = 0;
 		nClientDisconnect = 0;
 		nClientRecordTS = 0;
@@ -499,6 +503,7 @@ enum NetBaseNetType
 	NetBaseNetType_HttpClient_on_play              = 123,//播放视频事件通知
 	NetBaseNetType_HttpClient_on_publish           = 124,//码流接入通知 
 	NetBaseNetType_HttpClient_on_iframe_arrive     = 125,//i帧到达事件
+	NetBaseNetType_HttpClient_on_hls_ready         = 126,//HLS就绪事件
 
 	NetBaseNetType_NetClientWebrtcPlayer           = 130,//webrtc的播放 
 	NetBaseNetType_NetServerReadMultRecordFile     = 140,//连续读取多个录像文件

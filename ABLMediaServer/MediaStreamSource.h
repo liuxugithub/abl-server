@@ -113,6 +113,7 @@ public:
    void                   InitHlsResoure();
    volatile bool          bInitHlsResoureFlag;
    volatile bool          bNoticeClientArriveFlag;//是否通知码流到达
+   std::atomic<bool>      bNoticeHlsReadyFlag;//是否通知HLS就绪
    unsigned int           nVideoBitrate;//视频码流
    unsigned int           nAudioBitrate;//音频码流
    volatile uint64_t      nCalcBitrateTimestamp;//计算码流时间戳
