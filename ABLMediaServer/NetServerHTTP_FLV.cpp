@@ -207,8 +207,21 @@ void  CNetServerHTTP_FLV::MuxerAudioFlV(char* codeName, unsigned char* pAudio, i
 			flv_muxer_g711u(flvMuxer, pAudio, nLength, audioDts, audioDts);
 			audioDts += nLength / 8;
 		}
+		if (strcmp(mediaCodecInfo.szAudioName, "AAC") == 0 || strcmp(mediaCodecInfo.szAudioName, "MP3") == 0)
+        {
+            if (bUserNewAudioTimeStamp == false)
+                audioDts += mediaCodecInfo.nBaseAddAudioTimeStamp;
+            else
+            {
+                nUseNewAddAudioTimeStamp --;
+                audioDts += nNewAddAudioTimeStamp;
+                if (nUseNewAddAudioTimeStamp <= 0)
+                {
+                    bUserNewAudioTimeStamp = false;
+                }
+            }
+        }
 	}
-
 	//同步音视频 
 	SyncVideoAudioTimestamp();
 }
